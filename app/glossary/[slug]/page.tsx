@@ -49,8 +49,8 @@ const GLOSSARY_TITLE_OVERRIDES: Record<string, { title: string; desc?: string }>
     desc: "What is a Recurring Deposit (RD)? Monthly savings rates (6.5%–7.5%), premature withdrawal rules, TDS & instant RD maturity calculation.",
   },
   "credit-score": {
-    title: "Credit Score (CIBIL) Meaning: Good Range & Boost 750+ (2026)",
-    desc: "What is a good CIBIL credit score in India? Learn the 300–900 scale, 5 ranking factors & proven steps to push your score above 750.",
+    title: "Credit Score Meaning, 300–900 Scale & 750+ Guide (2026)",
+    desc: "What is a good credit score in India? Check the 300–900 CIBIL scale (750+ = Excellent), 5 scoring weights, free simulator & 90-day steps to boost your score.",
   },
 };
 
@@ -233,6 +233,26 @@ export default async function Page({
           )}
           {term.short}
         </p>
+        {(term.relatedHref || slug === "credit-score" || slug === "cibil-score") && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {term.relatedHref && (
+              <Link
+                href={term.relatedHref}
+                className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-forest-deep"
+              >
+                {term.relatedLabel ?? "Open Tool"} <IconArrow className="h-3.5 w-3.5" />
+              </Link>
+            )}
+            {(slug === "credit-score" || slug === "cibil-score") && (
+              <Link
+                href="/credit-score"
+                className="inline-flex items-center gap-1.5 rounded-full border border-forest/30 bg-card px-4 py-1.5 text-xs font-semibold text-forest transition-colors hover:border-forest"
+              >
+                Free 90-Day Credit Score Simulator <IconArrow className="h-3.5 w-3.5" />
+              </Link>
+            )}
+          </div>
+        )}
       </section>
 
       {/* Explainer + FAQ in the main column with related links in a sticky

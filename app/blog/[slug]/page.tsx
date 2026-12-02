@@ -787,6 +787,12 @@ function getRelatedResources(category: string, slug: string) {
       hub: { label: "Gold Guide Hub", href: "/gold" },
     };
   }
+  if (s.includes("youtube")) {
+    return {
+      calc: { label: "YouTube Earnings Calculator", href: "/calculators/youtube-earnings", desc: "Estimate India RPM & 1M views payout" },
+      hub: { label: "All Calculators", href: "/calculators" },
+    };
+  }
   if (s.includes("credit-score") || s.includes("cibil") || s.includes("credit-card")) {
     return {
       calc: { label: "Loan Eligibility Calculator", href: "/calculators/home-loan-eligibility", desc: "Check borrowing eligibility by credit" },
