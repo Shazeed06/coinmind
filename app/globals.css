@@ -544,4 +544,39 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   background: #ffffff;
   border-color: #d7e7f0;
 }
+.faq-accordion summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+}
+.faq-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.article-body .faq-accordion p,
+.bleep-article .faq-accordion p,
+.bleep-article .prose-container .faq-accordion p {
+  margin-bottom: 0;
+  text-align: left;
+  hyphens: none;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+.article-body .faq-accordion ul,
+.article-body .faq-accordion ol,
+.bleep-article .faq-accordion ul,
+.bleep-article .faq-accordion ol,
+.bleep-article .prose-container .faq-accordion ul,
+.bleep-article .prose-container .faq-accordion ol {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+.bleep-article .faq-accordion a,
+.bleep-article .prose-container .faq-accordion a {
+  color: var(--color-brand);
+  text-decoration-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+}
 /* end bleep-article */

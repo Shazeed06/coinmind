@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { fetchGoldRate, computeSilverRates, GOLD_CITIES } from "@/lib/gold-data";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
 import GoldBillCalculator from "@/components/GoldBillCalculator";
+import FaqAccordion from "@/components/FaqAccordion";
 import { Sparkles, TrendingUp, ShieldCheck, HelpCircle, ArrowRight } from "lucide-react";
 
 export const revalidate = 3600; // 1 hour revalidation
@@ -234,14 +235,7 @@ export default async function SilverRatePage() {
             <HelpCircle className="h-5 w-5 text-brand" />
             Frequently Asked Questions (FAQs)
           </h2>
-          <div className="space-y-3">
-            {faqs.map((faq) => (
-              <div key={faq.q} className="rounded-xl border border-border bg-white p-4 shadow-sm space-y-1.5">
-                <h3 className="font-bold text-sm text-text">{faq.q}</h3>
-                <p className="text-xs sm:text-sm text-text-muted leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={faqs} />
         </section>
       </main>
     </>

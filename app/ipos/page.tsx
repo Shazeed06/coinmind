@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import IpoGmpTracker from "@/components/IpoGmpTracker";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: { absolute: "IPO 2026 India: Open & Upcoming IPOs + GMP | CoinMind" },
@@ -356,10 +357,9 @@ export default function IpoPage() {
           </div>
 
           {/* FAQ */}
-          <div className="rounded-2xl border border-border bg-white p-6">
-            <h2 className="text-lg font-bold text-text mb-4">Frequently Asked Questions</h2>
-            <div className="space-y-4">
-              {[
+          <section className="space-y-4">
+            <h2 className="font-display text-xl sm:text-2xl text-ink">Frequently Asked Questions</h2>
+            <FaqAccordion items={[
                 {
                   q: "Which IPOs are open right now?",
                   a: "As of 25 October 2026, EAAA India Alternatives (Edelweiss, 26-28 Oct) and SFC Environmental Technologies (27-29 Oct) are open for subscription. The Reliance Jio Platforms IPO - India's largest-ever - has closed (subscribed ~21.4x) and lists on 28 October 2026 on BSE and NSE.",
@@ -380,14 +380,8 @@ export default function IpoPage() {
                   q: "How is IPO allotment decided?",
                   a: "For oversubscribed IPOs (most mainboard ones), allotment in the retail category is done by lottery - each applicant has the same probability of getting 1 lot regardless of how many lots they applied for. Applying from multiple accounts (different PANs) increases your chances.",
                 },
-              ].map((faq, i) => (
-                <div key={i} className="border-b border-border last:border-0 pb-4 last:pb-0">
-                  <p className="font-medium text-text">{faq.q}</p>
-                  <p className="text-sm text-text-muted mt-1">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+              ]} />
+          </section>
 
         </div>
       </section>

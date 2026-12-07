@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { GOLD_CITIES, fetchGoldRate, computeCityRates } from "@/lib/gold-data";
 import { graph, breadcrumb, collectionPage, faqPage } from "@/lib/ld";
 import GoldBillCalculator from "@/components/GoldBillCalculator";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const revalidate = 3600; // 1 hour background revalidation
 
@@ -174,14 +175,7 @@ export default async function Page() {
       {/* FAQs */}
       <section className="mt-12 space-y-4">
         <h2 className="font-display text-xl text-ink">Gold Rate &amp; Purity FAQs</h2>
-        <div className="space-y-3">
-          {faqs.map((f) => (
-            <div key={f.q} className="rounded-xl border border-line bg-card p-4">
-              <h3 className="text-sm font-semibold text-ink">{f.q}</h3>
-              <p className="mt-1 text-sm text-ink-soft leading-relaxed">{f.a}</p>
-            </div>
-          ))}
-        </div>
+        <FaqAccordion items={faqs} />
       </section>
 
       <p className="mt-8 text-xs text-ink-faint">

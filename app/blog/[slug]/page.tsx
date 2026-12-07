@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { ChevronRight } from "lucide-react";
 import CoverArt from "@/components/CoverArt";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
+import FaqAccordion from "@/components/FaqAccordion";
 import AuthorReviewBox from "@/components/AuthorReviewBox";
 import KeyTakeaways from "@/components/KeyTakeaways";
 import ArticleShareBar from "@/components/ArticleShareBar";
@@ -822,6 +823,24 @@ function calcTypeFor(href: string): CalcWidgetType {
   return "cta";
 }
 
+function extractToc(markdown?: string): { id: string; label: string }[] {
+  if (!markdown) return [];
+  const items: { id: string; label: string }[] = [];
+  for (const line of markdown.replace(/\r\n/g, "\n").split("\n")) {
+    const m = line.trim().match(/^##\s+(.+)$/);
+    if (!m) continue;
+    const raw = m[1].replace(/\*\*([^*]+)\*\*/g, "$1").trim();
+    if (/^disclaimer$/i.test(raw)) continue;
+    const id = raw
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    if (id && raw) items.push({ id, label: raw });
+  }
+  return items;
+}
+
 export default async function Page({
   params,
 }: {
@@ -832,7 +851,7 @@ export default async function Page({
   if (!post) notFound();
 
   const body = post.bodyMarkdown ? (
-    <ArticleMarkdown markdown={post.bodyMarkdown} />
+    <ArticleMarkdown markdown={post.bodyMarkdown} faqVariant="bleep" />
   ) : (
     bodies[post.slug]
   );
@@ -841,6 +860,7 @@ export default async function Page({
   const related = getRelatedResources(post.category, post.slug);
   const calcType = calcTypeFor(related.calc.href);
   const keyTakeaways = getKeyTakeaways(post);
+  const tocItems = extractToc(post.bodyMarkdown);
   const articleUrl = `${site.url}/blog/${post.slug}`;
 
   const graph: Record<string, unknown>[] = [
@@ -954,6 +974,55 @@ export default async function Page({
       <div className="mx-auto max-w-[900px] px-4 sm:px-6 pb-14 pt-10 sm:pt-12">
         <article id={`post-${post.slug}`} className="scroll-mt-24">
           {keyTakeaways.length ? <KeyTakeaways items={keyTakeaways} /> : null}
+
+          {/* Above-the-fold Calculator / Hub quick-action strip for CRO + dwell time */}
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#d7e7f0] bg-white px-5 py-4 shadow-2xs">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand">Free Tool</p>
+              <p className="text-sm font-semibold text-[#111] truncate">{related.calc.label}</p>
+              <p className="text-xs text-ink-soft">{related.calc.desc}</p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <Link
+                href={related.calc.href}
+                className="btn btn-accent py-2 px-4 text-xs sm:text-sm"
+              >
+                Open Calculator →
+              </Link>
+              <Link
+                href={related.hub.href}
+                className="btn btn-outline py-2 px-3.5 text-xs sm:text-sm"
+              >
+                {related.hub.label}
+              </Link>
+            </div>
+          </div>
+
+          {/* Scannable Jump-Links TOC for long guides (AEO sitelinks + UX) */}
+          {tocItems.length >= 3 && (
+            <nav
+              aria-label="In this guide"
+              className="mb-8 rounded-2xl border border-[#d7e7f0] bg-white/90 px-5 py-4"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint mb-2.5">
+                In this guide
+              </p>
+              <ol className="grid gap-1.5 sm:grid-cols-2 text-sm">
+                {tocItems.slice(0, 10).map((item, idx) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className="inline-flex items-baseline gap-2 text-ink-soft hover:text-brand transition-colors"
+                    >
+                      <span className="text-xs font-semibold text-brand/70">{idx + 1}.</span>
+                      <span className="hover:underline underline-offset-2">{item.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           <Prose>{body}</Prose>
 
           {faqItems.length > 0 && (
@@ -963,23 +1032,22 @@ export default async function Page({
                   ? "More frequently asked questions"
                   : "Frequently asked questions"}
               </h2>
-              <div className="mt-5 space-y-3.5">
-                {faqItems.map((f, i) => (
-                  <details
-                    key={i}
-                    className="group rounded-2xl border border-[#d7e7f0] bg-white p-4"
-                  >
-                    <summary className="cursor-pointer list-none text-[15px] font-semibold text-ink marker:hidden">
-                      {f.q}
-                    </summary>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{f.a}</p>
-                  </details>
-                ))}
-              </div>
+              <FaqAccordion items={faqItems} variant="bleep" className="mt-5" />
             </section>
           )}
 
-          <div className="mt-14 border-t border-[#d7e7f0] pt-8">
+          {/* High-intent interactive calculator + newsletter right after article/FAQ */}
+          <div className="mt-12 space-y-6">
+            <ArticleCalcWidget
+              type={calcType}
+              href={related.calc.href}
+              label={related.calc.label}
+              desc={related.calc.desc}
+            />
+            <NewsletterCard />
+          </div>
+
+          <div className="mt-12 border-t border-[#d7e7f0] pt-8">
             <AuthorReviewBox />
           </div>
 
@@ -988,16 +1056,8 @@ export default async function Page({
             Figures are illustrative. Confirm anything that affects a real decision.
           </div>
 
-          {/* End-of-article resources, stacked in the single column. */}
-          <div className="mt-12 space-y-6">
-            <ArticleCalcWidget
-              type={calcType}
-              href={related.calc.href}
-              label={related.calc.label}
-              desc={related.calc.desc}
-            />
+          <div className="mt-10">
             <RelatedArticles posts={more} />
-            <NewsletterCard />
           </div>
         </article>
       </div>

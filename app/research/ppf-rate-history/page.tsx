@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import Link from "next/link";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const revalidate = 86400; // daily revalidation
 
@@ -170,14 +171,7 @@ export default function PpfRateHistoryPage() {
       {/* FAQ */}
       <section className="mt-10 space-y-4">
         <h2 className="font-display text-xl text-ink">PPF Interest Rate FAQs</h2>
-        <div className="space-y-3">
-          {FAQS.map((f) => (
-            <div key={f.q} className="rounded-xl border border-line bg-card p-4">
-              <p className="text-sm font-semibold text-ink">{f.q}</p>
-              <p className="mt-1 text-sm text-ink-soft">{f.a}</p>
-            </div>
-          ))}
-        </div>
+        <FaqAccordion items={FAQS} />
       </section>
 
       <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">

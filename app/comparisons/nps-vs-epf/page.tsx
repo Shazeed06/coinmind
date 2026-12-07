@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
 import Link from "next/link";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: "NPS vs EPF - Which is Better for Salaried Indians?",
@@ -121,12 +122,7 @@ export default function NpsVsEpfPage() {
 
       <section className="mt-10 space-y-3">
         <h2 className="font-display text-xl text-ink">NPS vs EPF FAQs</h2>
-        {NPS_EPF_FAQS.map((f) => (
-          <div key={f.q} className="rounded-xl border border-line bg-card p-4">
-            <h3 className="text-sm font-semibold text-ink">{f.q}</h3>
-            <p className="mt-1 text-sm text-ink-soft">{f.a}</p>
-          </div>
-        ))}
+        <FaqAccordion items={NPS_EPF_FAQS} />
       </section>
 
       <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">

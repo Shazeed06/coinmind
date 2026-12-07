@@ -3,6 +3,7 @@ import { webApp } from "@/lib/ld";
 import { Breadcrumb, Pill } from "@/components/ui";
 import { AuthorByline } from "@/components/AuthorByline";
 import { FinancialDisclaimer } from "@/components/FinancialDisclaimer";
+import FaqAccordion from "@/components/FaqAccordion";
 
 type ToolPageLayoutProps = {
   title: string;
@@ -160,26 +161,7 @@ export function ToolPageLayout({
           <div className="container-main">
             <div className="max-w-[720px] mx-auto">
               <h2 className="h3 text-text">Frequently asked questions</h2>
-              {/* space-y-1 put a 4px hole between each row and the border-b of
-                  the row above it, so the rules floated free of the list rather
-                  than dividing it. divide-y draws one rule per boundary with no
-                  gap, and border-y closes the list at both ends.
-
-                  py-5 replaces py-4 so questions are 40px apart in the closed
-                  state, and the answer moves from 8px to 12px below its
-                  question with a prose measure, which is what separates the two
-                  now that both are 14px muted-to-dark text. */}
-              <div className="mt-5 divide-y divide-border border-y border-border">
-                {faqs.map((faq, i) => (
-                  <details key={i} className="py-5 group" open={i < 3}>
-                    <summary className="flex items-start justify-between gap-4 cursor-pointer text-sm font-medium text-text transition-colors hover:text-brand">
-                      <span>{faq.q}</span>
-                      <span className="text-text-muted text-lg leading-none mt-0.5 shrink-0 group-open:rotate-45 transition-transform">+</span>
-                    </summary>
-                    <p className="text-sm text-text-muted mt-3 pr-8 max-w-[600px] leading-relaxed text-justify hyphens-auto">{faq.a}</p>
-                  </details>
-                ))}
-              </div>
+              <FaqAccordion items={faqs} openCount={3} className="mt-5" />
             </div>
           </div>
         </section>

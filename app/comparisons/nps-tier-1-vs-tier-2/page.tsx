@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
 import Link from "next/link";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: { absolute: "NPS Tier 1 vs Tier 2 (2026): Tax Benefits, Lock-In & Rules" },
@@ -134,12 +135,7 @@ export default function NpsTier1VsTier2Page() {
 
       <section className="mt-8 space-y-3">
         <h2 className="font-display text-xl text-ink">NPS Tier 1 vs Tier 2 FAQs</h2>
-        {NPS_FAQS.map((f) => (
-          <div key={f.q} className="rounded-xl border border-line bg-card p-4">
-            <h3 className="text-sm font-semibold text-ink">{f.q}</h3>
-            <p className="mt-1 text-sm text-ink-soft">{f.a}</p>
-          </div>
-        ))}
+        <FaqAccordion items={NPS_FAQS} />
       </section>
 
       <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">

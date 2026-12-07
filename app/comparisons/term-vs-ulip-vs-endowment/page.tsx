@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
 import Link from "next/link";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: { absolute: "Term vs ULIP vs Endowment: Which Life Insurance Is Best?" },
@@ -141,12 +142,7 @@ export default function TermVsUlipVsEndowmentPage() {
 
       <section className="mt-10 space-y-3">
         <h2 className="font-display text-xl text-ink">Term vs ULIP vs Endowment FAQs</h2>
-        {TERM_ULIP_FAQS.map((f) => (
-          <div key={f.q} className="rounded-xl border border-line bg-card p-4">
-            <h3 className="text-sm font-semibold text-ink">{f.q}</h3>
-            <p className="mt-1 text-sm text-ink-soft">{f.a}</p>
-          </div>
-        ))}
+        <FaqAccordion items={TERM_ULIP_FAQS} />
       </section>
 
       <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">

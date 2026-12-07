@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: { absolute: "SME IPO: Meaning, Risks & How to Apply | CoinMind" },
@@ -269,17 +270,10 @@ export default function SmeIpoPage() {
           </div>
 
           {/* FAQ */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-4">SME IPO - FAQs</h2>
-            <div className="space-y-4">
-              {FAQS.map(({ q, a }, i) => (
-                <div key={i} className="border-b border-border last:border-0 pb-4 last:pb-0">
-                  <p className="font-medium text-text text-sm">{q}</p>
-                  <p className="text-sm text-text-muted mt-1">{a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <section className="space-y-4">
+            <h2 className="font-display text-xl sm:text-2xl text-ink">SME IPO - FAQs</h2>
+            <FaqAccordion items={FAQS} />
+          </section>
 
           {/* Disclaimer */}
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">

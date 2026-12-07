@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import IpoGmpTracker from "@/components/IpoGmpTracker";
 import IpoDematCta from "@/components/IpoDematCta";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: { absolute: "IPO GMP Today: Grey Market Premium & Estimates (Nov 2026)" },
@@ -182,17 +183,10 @@ export default function IpoGmpTodayPage() {
           </div>
 
           {/* FAQ Section */}
-          <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-text mb-4">Frequently Asked Questions (IPO GMP)</h2>
-            <div className="space-y-4">
-              {FAQS.map(({ q, a }, i) => (
-                <div key={i} className="border-b border-border last:border-0 pb-4 last:pb-0">
-                  <h3 className="font-semibold text-text text-sm">{q}</h3>
-                  <p className="text-sm text-text-muted mt-1 leading-relaxed">{a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <section className="space-y-4">
+            <h2 className="font-display text-xl sm:text-2xl text-ink">Frequently Asked Questions (IPO GMP)</h2>
+            <FaqAccordion items={FAQS} />
+          </section>
 
         </div>
       </div>

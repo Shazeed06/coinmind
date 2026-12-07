@@ -7,6 +7,7 @@ import { ChevronRight, Calculator, ArrowRight } from "lucide-react";
 import CoverArt from "@/components/CoverArt";
 import type { CoverVariant, CoverPalette } from "@/components/CoverArt";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
+import FaqAccordion from "@/components/FaqAccordion";
 import AuthorReviewBox from "@/components/AuthorReviewBox";
 import { Pill, Prose } from "@/components/ui";
 
@@ -227,21 +228,9 @@ export default async function Page({
               <ArticleMarkdown markdown={article.bodyMarkdown} />
             </Prose>
 
-            <section className="mt-12 border-t border-border pt-8" id="faq">
+            <section className="mt-12 border-t border-border pt-8 scroll-mt-24" id="faq">
               <h2 className="h3 text-text">Frequently asked questions</h2>
-              <div className="mt-5 space-y-4">
-                {article.faq.map((f, i) => (
-                  <details
-                    key={i}
-                    className="group rounded-card border border-border bg-bg-alt p-4"
-                  >
-                    <summary className="cursor-pointer list-none text-sm font-semibold text-text marker:hidden">
-                      {f.q}
-                    </summary>
-                    <p className="mt-2 text-sm text-text-muted leading-relaxed">{f.a}</p>
-                  </details>
-                ))}
-              </div>
+              <FaqAccordion items={article.faq} className="mt-5" />
             </section>
 
             <div className="mt-12 border-t border-border pt-8">

@@ -24,7 +24,7 @@ export default function FaqSection() {
       <p className="body text-text-muted text-center max-w-[720px] mx-auto mb-10">
         Below are the questions we hear most often from users about CoinMind calculators, data accuracy, privacy, and how our tools work. If your question is not listed here, you can ask our free AI assistant for an instant answer.
       </p>
-      <div className="max-w-[760px] mx-auto" role="region" aria-label="Frequently asked questions">
+      <div className="max-w-[760px] mx-auto space-y-3" role="region" aria-label="Frequently asked questions">
         {FAQS.map((faq, i) => {
           const isOpen = open === i;
           const id = `faq-${i}`;
@@ -36,10 +36,12 @@ export default function FaqSection() {
           return (
             <div
               key={i}
-              className={`border-border first:border-t transition-all duration-200 ${
+              className={`overflow-hidden rounded-xl border bg-card transition-all duration-200 ${
                 collapsed
-                  ? "max-h-0 overflow-hidden opacity-0 pointer-events-none"
-                  : "border-b"
+                  ? "max-h-0 overflow-hidden opacity-0 pointer-events-none border-transparent !mt-0"
+                  : isOpen
+                  ? "border-brand/55 shadow-[0_2px_10px_rgba(20,125,168,0.06)]"
+                  : "border-line hover:border-brand/45"
               }`}
               aria-hidden={collapsed}
             >
@@ -47,22 +49,31 @@ export default function FaqSection() {
                 id={id}
                 onClick={() => setOpen(isOpen ? null : i)}
                 tabIndex={collapsed ? -1 : undefined}
-                className="flex items-center justify-between w-full py-5 px-0 text-left text-base font-medium text-text"
+                className="group flex w-full items-start justify-between gap-4 px-5 py-4 text-left"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
               >
-                <span className="pr-8">{faq.q}</span>
-                <ChevronDown
-                  className={`h-5 w-5 text-text-muted shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                />
+                <span className="text-[15.5px] sm:text-base font-semibold leading-snug text-ink transition-colors group-hover:text-brand">
+                  {faq.q}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full transition-all duration-200 ${
+                    isOpen
+                      ? "rotate-180 bg-brand text-white"
+                      : "bg-paper-2 text-ink-soft group-hover:bg-brand/10 group-hover:text-brand"
+                  }`}
+                >
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </span>
               </button>
               <div
                 id={panelId}
                 role="region"
                 aria-labelledby={id}
-                className={`overflow-hidden transition-all duration-200 ${isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}
+                className={`overflow-hidden transition-all duration-200 ${isOpen ? "max-h-[500px] opacity-100 border-t border-line/70" : "max-h-0 opacity-0"}`}
               >
-                <p className="text-[15px] leading-relaxed text-text-muted pb-5 max-w-[680px]">{faq.a}</p>
+                <p className="px-5 pb-4 pt-3.5 text-[15px] leading-[1.7] text-ink-soft text-left">{faq.a}</p>
               </div>
             </div>
           );

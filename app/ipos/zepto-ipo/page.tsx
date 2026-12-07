@@ -2,6 +2,7 @@
 import Link from "next/link";
 import IpoDematCta from "@/components/IpoDematCta";
 import { site } from "@/lib/site";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: { absolute: "Zepto IPO 2026: Expected Date, Valuation, GMP & Review" },
@@ -248,14 +249,7 @@ export default function ZeptoIpoPage() {
         {/* FAQ */}
         <section>
           <h2 className="text-xl font-bold text-text mb-6">Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            {FAQS.map(({ q, a }, i) => (
-              <div key={i} className="rounded-xl border border-border p-5">
-                <h3 className="text-sm font-semibold text-text mb-2">{q}</h3>
-                <p className="text-sm text-text-muted leading-relaxed">{a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={FAQS} />
         </section>
 
         <IpoDematCta />

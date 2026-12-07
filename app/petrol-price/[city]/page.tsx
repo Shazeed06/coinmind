@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
+import FaqAccordion from "@/components/FaqAccordion";
 import { FUEL_CITIES, FUEL_CITY_SLUGS, getFuelCity } from "@/lib/fuel-data";
 import { graph, breadcrumb, faqPage } from "@/lib/ld";
 
@@ -198,17 +199,7 @@ export default async function Page({
       {/* FAQ */}
       <section className="mt-12">
         <h2 className="font-display text-2xl text-ink">Petrol price in {name} — FAQs</h2>
-        <div className="mt-5 divide-y divide-line border-y border-line">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-4">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 text-ink font-medium list-none">
-                {f.q}
-                <span className="shrink-0 text-ink-faint transition-transform group-open:rotate-45 text-xl leading-none">+</span>
-              </summary>
-              <p className="mt-3 text-sm text-ink-soft leading-relaxed">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion items={faqs} className="mt-5" />
       </section>
 
       {/* Other cities */}

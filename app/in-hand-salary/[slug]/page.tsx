@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
+import FaqAccordion from "@/components/FaqAccordion";
 import { formatCurrency } from "@/lib/format";
 import {
   INHAND_LPA,
@@ -14,6 +15,7 @@ import {
 } from "@/lib/pseo-inhand";
 import TakeHomeSalaryCalculator from "@/components/calc/TakeHomeSalaryCalculator";
 import AuthorReviewBox from "@/components/AuthorReviewBox";
+import AffiliateCta from "@/components/AffiliateCta";
 import { IconArrow, IconCalculator, IconCheck } from "@/components/icons";
 
 // Only the CTC values listed in INHAND_LPA are generated; anything else 404s.
@@ -41,8 +43,8 @@ export async function generateMetadata({
   const { monthly, netAnnual } = computeInHand(lpa);
   const monthlyStr = formatCurrency(monthly);
 
-  const title = `${label} In-Hand Salary: ${monthlyStr}/Month (2026-27)`;
-  const description = `${label} (${formatCurrency(lpa * 100000)}/yr) in-hand salary in India is ${monthlyStr}/month (${formatCurrency(netAnnual)}/yr) under FY 2026-27 New Tax Regime. Full PF, gratuity & tax breakdown.`;
+  const title = `${label} In-Hand Salary (2026-27): Monthly Pay, PF & Tax`;
+  const description = `Find exact take-home pay for a ₹${label} CTC (${monthlyStr}/month approx under FY 2026-27 New Tax Regime). Compare 40%–60% basic structures, PF, gratuity & tax.`;
 
   return {
     title: { absolute: title },
@@ -193,7 +195,7 @@ export default async function Page({
           "@type": "Person",
           name: site.author.fullName,
           jobTitle: site.author.credential,
-          url: `${site.url}/about#author`,
+          url: `${site.url}/authors/${site.author.slug}`,
         },
         publisher: {
           "@type": "Organization",
@@ -201,7 +203,7 @@ export default async function Page({
           url: site.url,
         },
         datePublished: "2026-07-24",
-        dateModified: "2026-07-24",
+        dateModified: "2026-12-01",
         mainEntityOfPage: `${site.url}/in-hand-salary/${slug}`,
       },
       {
@@ -563,20 +565,53 @@ export default async function Page({
         <h2 className="font-display text-2xl text-ink">
           Frequently asked questions
         </h2>
-        <div className="mt-5 divide-y divide-line border-y border-line">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-4">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 text-ink font-medium list-none">
-                {f.q}
-                <span className="text-ink-faint transition-transform group-open:rotate-45 text-xl leading-none">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-ink-soft leading-relaxed">{f.a}</p>
-            </details>
-          ))}
+        <FaqAccordion items={faqs} className="mt-5" />
+      </section>
+
+      {/* Next Steps CRO Funnel for Salaried Earners */}
+      <section className="mt-12 rounded-2xl border border-brand/20 bg-gradient-to-br from-[#eef6fb] to-white p-6 sm:p-7">
+        <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+          Optimize Your ₹{label} Salary
+        </p>
+        <h2 className="mt-1 font-display text-xl sm:text-2xl text-ink">
+          Next steps after checking your in-hand pay
+        </h2>
+        <p className="mt-1.5 text-sm text-ink-soft max-w-2xl">
+          Most salaried Indians lose ₹25,000–₹75,000 a year to sub-optimal tax regime choices or idle savings. Use these free tools to keep more of your {monthlyStr}/month:
+        </p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Link
+            href="/tax-regime-break-even"
+            className="rounded-xl border border-line bg-white p-4 hover:border-brand transition-colors"
+          >
+            <p className="text-sm font-semibold text-ink">Old vs New Break-Even →</p>
+            <p className="mt-1 text-xs text-ink-soft">Check exact deductions needed to beat the New Regime.</p>
+          </Link>
+          <Link
+            href="/calculators/zero-tax-salary"
+            className="rounded-xl border border-line bg-white p-4 hover:border-brand transition-colors"
+          >
+            <p className="text-sm font-semibold text-ink">Zero-Tax Planner →</p>
+            <p className="mt-1 text-xs text-ink-soft">Optimise NPS 80CCD(2), HRA &amp; LTA legally.</p>
+          </Link>
+          <Link
+            href="/calculators/sip"
+            className="rounded-xl border border-line bg-white p-4 hover:border-brand transition-colors"
+          >
+            <p className="text-sm font-semibold text-ink">Start Monthly SIP →</p>
+            <p className="mt-1 text-xs text-ink-soft">Turn 20–25% of {monthlyStr} into long-term wealth.</p>
+          </Link>
+          <Link
+            href="/credit-score"
+            className="rounded-xl border border-line bg-white p-4 hover:border-brand transition-colors"
+          >
+            <p className="text-sm font-semibold text-ink">750+ Credit Score →</p>
+            <p className="mt-1 text-xs text-ink-soft">Qualify for lowest home &amp; car loan rates.</p>
+          </Link>
         </div>
       </section>
+
+      <AffiliateCta offer="demat" className="mt-8" />
 
       {/* Sibling links: keeps the whole cluster internally linked */}
       <section className="mt-14">

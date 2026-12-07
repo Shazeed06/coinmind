@@ -6,6 +6,7 @@ import { FINANCE_PROMPTS, promptBySlug } from "@/lib/financePrompts";
 import { article, breadcrumb, faqPage, graph } from "@/lib/ld";
 import { PromptBox } from "@/components/AiGuidePage";
 import AuthorReviewBox from "@/components/AuthorReviewBox";
+import FaqAccordion from "@/components/FaqAccordion";
 import { FinancialDisclaimer } from "@/components/FinancialDisclaimer";
 import { ArrowRight } from "lucide-react";
 
@@ -133,17 +134,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
         <section className="mt-16">
           <h2 className="font-display text-2xl text-ink">Frequently asked questions</h2>
-          <div className="mt-5 divide-y divide-line border-y border-line">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-medium text-ink transition-colors hover:text-brand">
-                  <span>{f.q}</span>
-                  <span className="mt-0.5 shrink-0 text-xl leading-none text-ink-faint transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 max-w-[760px] pr-8 leading-relaxed text-ink-soft">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion items={faqs} className="mt-5" />
         </section>
 
         <div className="mt-16">

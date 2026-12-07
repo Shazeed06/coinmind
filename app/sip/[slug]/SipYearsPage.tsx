@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
+import FaqAccordion from "@/components/FaqAccordion";
 import { formatCurrency } from "@/lib/format";
 import { SIP_AMOUNTS, sipSlug } from "@/lib/pseo-sip";
 import {
@@ -440,19 +441,7 @@ export default function SipYearsPage({ slug }: { slug: string }) {
         <h2 className="font-display text-2xl text-ink">
           Frequently asked questions
         </h2>
-        <div className="mt-5 divide-y divide-line border-y border-line">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-4">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 text-ink font-medium list-none">
-                {f.q}
-                <span className="text-ink-faint transition-transform group-open:rotate-45 text-xl leading-none">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-ink-soft leading-relaxed">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion items={faqs} className="mt-5" />
       </section>
 
       {/* Sibling links on both axes: keeps all 91 pages interlinked */}

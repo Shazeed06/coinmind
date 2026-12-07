@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AiMoneyChat from "@/components/AiMoneyChat";
+import FaqAccordion from "@/components/FaqAccordion";
 import { IconSparkle } from "@/components/icons";
 import { site } from "@/lib/site";
 
@@ -161,14 +162,7 @@ export default function Page() {
         <h2 className="font-display text-2xl text-ink">
           Questions people ask about this assistant
         </h2>
-        <div className="mt-5 space-y-4">
-          {FAQS.map((f) => (
-            <div key={f.q} className="rounded-xl border border-line bg-card p-5">
-              <h3 className="text-base text-ink">{f.q}</h3>
-              <p className="mt-2 text-sm text-ink-soft leading-relaxed">{f.a}</p>
-            </div>
-          ))}
-        </div>
+        <FaqAccordion items={FAQS} className="mt-5" />
       </section>
 
       <section className="mt-12 max-w-3xl mx-auto rounded-2xl border border-line bg-paper-2 p-6 text-sm text-ink-soft">

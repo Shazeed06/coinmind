@@ -4,6 +4,7 @@ import SipCalculator from "@/components/calc/SipCalculator";
 import AuthorReviewBox, { type Source } from "@/components/AuthorReviewBox";
 import { FinancialDisclaimer } from "@/components/FinancialDisclaimer";
 import CalcActions from "@/components/calc/CalcActions";
+import FaqAccordion from "@/components/FaqAccordion";
 import { site } from "@/lib/site";
 import { calculators, indexablePosts as posts } from "@/lib/data";
 import { breadcrumb, faqPage, graph, howTo, webApp } from "@/lib/ld";
@@ -416,27 +417,7 @@ export default function Page() {
 
             <section id="faq" style={{ scrollMarginTop: "6rem" }}>
               <h2>Frequently Asked Questions</h2>
-              {FAQS.slice(0, 5).map((faq, i) => (
-                <details key={i} className="not-prose border-b border-border py-4 group" open={i < 1}>
-                  <summary className="flex items-center justify-between cursor-pointer text-sm font-medium text-text">
-                    {faq.q}
-                    <ChevronRight className="h-4 w-4 text-text-muted transition-transform group-open:rotate-90" />
-                  </summary>
-                  <p className="text-sm text-text-muted mt-2">{faq.a}</p>
-                </details>
-              ))}
-              <details className="not-prose mt-2">
-                <summary className="text-sm font-medium text-brand cursor-pointer hover:underline">Show all {FAQS.length} FAQs</summary>
-                {FAQS.slice(5).map((faq, i) => (
-                  <details key={i} className="border-b border-border py-4 group">
-                    <summary className="flex items-center justify-between cursor-pointer text-sm font-medium text-text">
-                      {faq.q}
-                      <ChevronRight className="h-4 w-4 text-text-muted transition-transform group-open:rotate-90" />
-                    </summary>
-                    <p className="text-sm text-text-muted mt-2">{faq.a}</p>
-                  </details>
-                ))}
-              </details>
+              <FaqAccordion items={FAQS} openCount={1} className="mt-5" />
             </section>
 
             <section id="key-takeaways" style={{ scrollMarginTop: "6rem" }}>

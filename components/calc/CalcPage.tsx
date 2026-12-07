@@ -8,6 +8,7 @@ import AffiliateCta from "@/components/AffiliateCta";
 import { FinancialDisclaimer } from "@/components/FinancialDisclaimer";
 import { offerForCategory } from "@/lib/affiliates";
 import CalcActions from "@/components/calc/CalcActions";
+import FaqAccordion from "@/components/FaqAccordion";
 import { site } from "@/lib/site";
 
 // Maps calculator slug → relevant hub page(s)
@@ -296,19 +297,7 @@ export default function CalcPage({
             <h2 className="font-display text-2xl text-ink">
               {title}: frequently asked questions
             </h2>
-            <div className="mt-5 divide-y divide-line border-y border-line">
-              {faqs.map((f) => (
-                <details key={f.q} className="group py-5">
-                  <summary className="flex cursor-pointer items-start justify-between gap-4 text-ink font-medium list-none transition-colors hover:text-forest">
-                    <span>{f.q}</span>
-                    <span className="mt-0.5 shrink-0 text-ink-faint transition-transform group-open:rotate-45 text-xl leading-none">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 max-w-[640px] pr-8 text-ink-soft leading-relaxed">{f.a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion items={faqs} className="mt-5" />
           </section>
 
           {/* Relevant partner offer, renders only when an affiliate href is set

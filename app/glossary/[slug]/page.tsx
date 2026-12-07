@@ -10,6 +10,9 @@ import {
   type GlossaryTerm,
 } from "@/lib/glossary";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
+import FaqAccordion from "@/components/FaqAccordion";
+import CreditScoreSimulator from "@/components/CreditScoreSimulator";
+import NewsletterCard from "@/components/NewsletterCard";
 import { IconArrow, IconCheck } from "@/components/icons";
 
 // Only the terms in GLOSSARY are generated; anything else 404s.
@@ -49,8 +52,8 @@ const GLOSSARY_TITLE_OVERRIDES: Record<string, { title: string; desc?: string }>
     desc: "What is a Recurring Deposit (RD)? Monthly savings rates (6.5%–7.5%), premature withdrawal rules, TDS & instant RD maturity calculation.",
   },
   "credit-score": {
-    title: "Credit Score Meaning, 300–900 Scale & 750+ Guide (2026)",
-    desc: "What is a good credit score in India? Check the 300–900 CIBIL scale (750+ = Excellent), 5 scoring weights, free simulator & 90-day steps to boost your score.",
+    title: "Credit Score Meaning, 300–900 Scale & Free Simulator (2026)",
+    desc: "What is a good credit score in India? Check the 300–900 CIBIL scale (750+ = Excellent), 5 scoring weights, interactive 90-day simulator & 750+ roadmap.",
   },
 };
 
@@ -255,6 +258,13 @@ export default async function Page({
         )}
       </section>
 
+      {/* Interactive simulator directly on high-traffic credit/CIBIL glossary pages */}
+      {(slug === "credit-score" || slug === "cibil-score") && (
+        <section className="mt-8">
+          <CreditScoreSimulator />
+        </section>
+      )}
+
       {/* Explainer + FAQ in the main column with related links in a sticky
           sidebar, so the long-form body reads at a comfortable width while the
           page still uses the full container width. Sidebar stacks on mobile. */}
@@ -272,14 +282,7 @@ export default async function Page({
                 The questions people most often ask about {term.term}, answered
                 for Indian readers.
               </p>
-              <div className="mt-5 space-y-3">
-                {term.faq.map((f) => (
-                  <div key={f.q} className="rounded-2xl border border-line bg-card p-5">
-                    <h3 className="font-display text-base text-ink">{f.q}</h3>
-                    <p className="mt-2 text-ink-soft leading-relaxed">{f.a}</p>
-                  </div>
-                ))}
-              </div>
+              <FaqAccordion items={term.faq} className="mt-5" />
             </section>
           )}
         </div>
@@ -336,6 +339,8 @@ export default async function Page({
                 All terms <IconArrow className="h-3.5 w-3.5" />
               </Link>
             </div>
+
+            <NewsletterCard />
           </div>
         </aside>
       </div>

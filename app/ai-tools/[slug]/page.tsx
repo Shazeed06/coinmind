@@ -5,6 +5,7 @@ import { aiTools } from "@/lib/data";
 import { aiToolDetails, detailBySlug, detailByName } from "@/lib/aiToolDetails";
 import { site } from "@/lib/site";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
+import FaqAccordion from "@/components/FaqAccordion";
 import { IconArrow, IconStar, IconCheck, IconX, IconBolt, IconSparkle } from "@/components/icons";
 
 export function generateStaticParams() {
@@ -303,14 +304,7 @@ export default async function Page({
           The questions people most often ask about {tool.name}, answered for
           Indian users.
         </p>
-        <div className="mt-5 space-y-3">
-          {detail.faq.map((f) => (
-            <div key={f.q} className="rounded-2xl border border-line bg-card p-5">
-              <h3 className="font-display text-base text-ink">{f.q}</h3>
-              <p className="mt-2 text-ink-soft leading-relaxed">{f.a}</p>
-            </div>
-          ))}
-        </div>
+        <FaqAccordion items={detail.faq} className="mt-5" />
       </section>
 
           <div className="mt-8 rounded-2xl border border-line bg-paper-2 p-6 text-sm text-ink-soft">

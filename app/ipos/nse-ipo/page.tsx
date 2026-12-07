@@ -2,6 +2,7 @@
 import Link from "next/link";
 import IpoDematCta from "@/components/IpoDematCta";
 import { site } from "@/lib/site";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: { absolute: "NSE IPO 2026: Listing Price, GMP & Review | CoinMind" },
@@ -310,10 +311,9 @@ export default function NseIpoPage() {
           </div>
 
           {/* FAQ */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-4">NSE IPO - Frequently Asked Questions</h2>
-            <div className="space-y-4">
-              {[
+          <section className="space-y-4">
+            <h2 className="font-display text-xl sm:text-2xl text-ink">NSE IPO - Frequently Asked Questions</h2>
+            <FaqAccordion items={[
                 {
                   q: "At what price did NSE IPO list?",
                   a: "NSE listed on BSE on 24 Sep 2026 at ₹1,800, up ~0.84% over the ₹1,785 issue price. Intraday it reached between ₹1,845 and ₹1,878 (sources differ) before closing near ₹1,818 on debut day.",
@@ -338,14 +338,8 @@ export default function NseIpoPage() {
                   q: "Should I buy NSE shares now?",
                   a: "NSE has excellent fundamentals and a near-monopoly in derivatives, but the valuation is rich and the stock is trading near its issue price. This is educational information, not investment advice - consult a SEBI-registered adviser before buying.",
                 },
-              ].map((faq, i) => (
-                <div key={i} className="border-b border-border last:border-0 pb-4 last:pb-0">
-                  <p className="font-medium text-text text-sm">{faq.q}</p>
-                  <p className="text-sm text-text-muted mt-1">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+              ]} />
+          </section>
 
           {/* Related IPOs - internal linking */}
           <div className="rounded-2xl border border-border bg-white p-5">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
+import FaqAccordion from "@/components/FaqAccordion";
 import { breadcrumb, faqPage, graph } from "@/lib/ld";
 import { IconArrow } from "@/components/icons";
 
@@ -167,14 +168,7 @@ export default function HubPage({
               {faqs && faqs.length > 0 && (
                 <section className={bodyMarkdown ? "mt-14" : ""}>
                   <SectionHeading>Frequently Asked Questions</SectionHeading>
-                  <div className="grid gap-4">
-                    {faqs.map((f) => (
-                      <div key={f.q} className="rounded-xl border border-line bg-card p-4 shadow-sm sm:p-5">
-                        <h3 className="font-semibold text-ink leading-snug">{f.q}</h3>
-                        <p className="mt-2 text-sm text-ink-soft leading-relaxed">{f.a}</p>
-                      </div>
-                    ))}
-                  </div>
+                  <FaqAccordion items={faqs} />
                 </section>
               )}
             </div>

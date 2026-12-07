@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
 import IpoDematCta from "@/components/IpoDematCta";
 import { ExternalLink, CheckCircle2, AlertCircle, TrendingUp, ShieldCheck } from "lucide-react";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: { absolute: "NTPC Green Energy IPO: Price Band ₹102-108, Live GMP & Review | CoinMind" },
@@ -296,14 +297,7 @@ export default function NtpcGreenEnergyIpoPage() {
         {/* FAQs */}
         <section className="space-y-4">
           <h2 className="text-xl sm:text-2xl font-bold text-text">NTPC Green Energy IPO FAQs</h2>
-          <div className="space-y-3">
-            {NTPC_FAQS.map((f) => (
-              <div key={f.q} className="rounded-xl border border-border bg-white p-4 shadow-sm">
-                <h3 className="text-sm font-bold text-text">{f.q}</h3>
-                <p className="mt-1 text-sm text-text-muted leading-relaxed">{f.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={NTPC_FAQS} />
         </section>
 
         {/* Demat CTA */}

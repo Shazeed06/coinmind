@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import IpoDematCta from "@/components/IpoDematCta";
 import { site } from "@/lib/site";
+import FaqAccordion from "@/components/FaqAccordion";
 
 // Razorpay filed CONFIDENTIALLY, so there is no public DRHP to quote. Every
 // figure here is a reported one (Reuters and mainstream Indian business press)
@@ -302,14 +303,7 @@ export default function RazorpayIpoPage() {
         {/* FAQ */}
         <section>
           <h2 className="text-xl font-bold text-text mb-6">Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            {FAQS.map(({ q, a }, i) => (
-              <div key={i} className="rounded-xl border border-border p-5">
-                <h3 className="text-sm font-semibold text-text mb-2">{q}</h3>
-                <p className="text-sm text-text-muted leading-relaxed">{a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={FAQS} />
         </section>
 
         <IpoDematCta />
