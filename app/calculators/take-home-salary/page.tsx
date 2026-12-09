@@ -8,8 +8,8 @@ import { INHAND_LPA, lpaSlug, lpaLabel } from "@/lib/pseo-inhand";
 const CALC = calculators.find((c) => c.slug === "take-home-salary")!;
 export const metadata = calcMeta(
   "take-home-salary",
-  "CTC to In-Hand Salary Calculator (India, 2026)",
-  "Free CTC to in-hand salary calculator for India, 2026. Turn your annual CTC into real monthly take-home pay: PF, professional tax and income tax shown."
+  "In-Hand Salary Calculator India (FY 2026-27): CTC to Monthly Pay",
+  "Convert your annual CTC (₹5L, ₹12L, ₹17.5L, ₹25L, ₹50L+) into exact monthly in-hand take-home salary after New vs Old Regime tax, EPF, gratuity & PT."
 );
 
 export default function Page() {
@@ -18,6 +18,11 @@ export default function Page() {
       slug="take-home-salary"
       title="Take-Home Salary Calculator"
       subtitle="A free CTC to in-hand salary calculator for India - turn your annual CTC into a real monthly take-home figure in seconds."
+      quickAnswer={{
+        title: "FY 2026-27 Take-Home Formula (New Regime + ₹75,000 Standard Deduction)",
+        text: "Under India's New Tax Regime for FY 2026-27, salaries up to ₹12.75L pay ₹0 income tax after the ₹75,000 standard deduction and Section 87A rebate. Enter any CTC below to see monthly bank credit after 12% employee EPF and professional tax.",
+        formula: "Monthly In-Hand = (Gross Salary − Employee PF − Professional Tax − Income Tax) ÷ 12",
+      }}
       calculator={<TakeHomeSalaryCalculator />}
       intro="Your CTC is what a company spends on you, not what lands in your bank account. The gap between CTC vs in-hand salary trips up even experienced professionals every time they switch jobs. Between employer PF, gratuity, your own PF contribution, professional tax and income tax, the take-home is always lower than the headline number on your offer letter. This free take-home salary calculator is a CTC to in-hand salary calculator built for India: it breaks down every deduction so you know your actual monthly in-hand salary before you accept an offer. If you have been trying to understand how in-hand salary vs CTC in India really works, this is the full breakdown, plus a tool that does the math for you."
       how={{

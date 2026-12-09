@@ -6,8 +6,18 @@ import { BookOpen, ArrowRight } from "lucide-react";
 
 const CATEGORIES = ["Investing", "Tax", "Personal Finance", "Credit", "AI + Money", "AI Tools"];
 
+const FEATURED_SLUGS = [
+  "belated-vs-revised-itr-31-december-2026-deadline",
+  "year-end-tax-saving-plan-fy-2026-27",
+  "rbi-repo-rate-december-2026-emi-fd-impact",
+  "itr-processing-time-status-2026",
+  "sbi-vs-hdfc-vs-icici-comparison",
+  "youtube-earnings-per-million-views-india",
+];
+
 export default function LearningHub() {
-  const guides = posts.slice(0, 3);
+  const bySlug = new Map(posts.map((p) => [p.slug, p]));
+  const guides = FEATURED_SLUGS.map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
     <Section variant="white">
@@ -31,7 +41,7 @@ export default function LearningHub() {
                 <BookOpen className="h-10 w-10 text-brand/30" />
               </div>
               <div className="p-5 flex flex-col flex-1">
-                <p className="eyebrow text-brand">{g.category} · {g.readMinutes} min</p>
+                <p className="eyebrow text-brand">{g.category} · {g.readMinutes} min · {g.date}</p>
                 <h3 className="text-lg font-semibold text-text mt-2 leading-snug line-clamp-2">{g.title}</h3>
                 <p className="text-sm text-text-muted mt-1 line-clamp-2 flex-1">{g.excerpt}</p>
               </div>

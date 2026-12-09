@@ -1194,13 +1194,13 @@ This article is for educational purposes and does not constitute career or finan
   },
   {
     slug: "youtube-earnings-per-million-views-india",
-    title: "YouTube Earnings in India (2026): 1M Views & Subscriber Salary",
-    metaTitle: "1 Million Views on YouTube Money India (2026): Niche RPM & Calc",
+    title: "YouTube Earnings in India (Dec 2026): 1M Views & Subscriber Salary",
+    metaTitle: "1 Million Views on YouTube Money India (Dec 2026): Niche RPM & Calc",
     excerpt:
-      "How much does YouTube pay for 1M & 2M views in India (2026)? Compare Finance vs Tech vs Vlog RPM rates, Shorts payout, 100K–5M subscriber income + tax rules.",
+      "How much does YouTube pay for 1M, 2M & 1B views in India (2026)? Compare Finance vs Tech vs Vlog RPM rates, Shorts payout, 100K–1Cr subscriber income + 44ADA tax rules.",
     category: "Career",
     readMinutes: 11,
-    date: "Dec 2, 2026",
+    date: "Dec 9, 2026",
     keywords: [
       "youtube earnings india",
       "1 million views on youtube money",
@@ -1252,19 +1252,20 @@ Typically, RPM is 40--60% of CPM for Indian channels.
 
 ### CPM by Niche
 
-| Niche | CPM (Rs) | RPM (Rs) | Earnings per 1M Views (Rs) |
+| Niche | CPM (₹) | Long-Form RPM (₹) | Earnings per 1M Views (₹) |
 |---|---|---|---|
-| Finance / Investment | Rs 150--400 | Rs 70--200 | Rs 70,000--2,00,000 |
-| Technology / Gadgets | Rs 100--300 | Rs 50--150 | Rs 50,000--1,50,000 |
-| Education / Courses | Rs 80--250 | Rs 40--125 | Rs 40,000--1,25,000 |
-| Business / Entrepreneurship | Rs 100--280 | Rs 50--140 | Rs 50,000--1,40,000 |
-| Health / Fitness | Rs 60--180 | Rs 30--90 | Rs 30,000--90,000 |
-| Gaming | Rs 30--100 | Rs 15--50 | Rs 15,000--50,000 |
-| Comedy / Entertainment | Rs 25--80 | Rs 12--40 | Rs 12,000--40,000 |
-| Vlogging / Lifestyle | Rs 30--90 | Rs 15--45 | Rs 15,000--45,000 |
-| Cooking / Food | Rs 40--120 | Rs 20--60 | Rs 20,000--60,000 |
-| News / Politics | Rs 20--70 | Rs 10--35 | Rs 10,000--35,000 |
-| Music / Song Covers | Rs 15--50 | Rs 8--25 | Rs 8,000--25,000 |
+| Finance / Investment / Stock Market | ₹250–₹600+ | ₹150–₹450 | ₹1,50,000–₹4,50,000 |
+| Technology / Gadgets / SaaS | ₹180–₹400 | ₹120–₹250 | ₹1,20,000–₹2,50,000 |
+| Education / Exam Prep / Courses | ₹120–₹300 | ₹80–₹180 | ₹80,000–₹1,80,000 |
+| Business / Entrepreneurship | ₹140–₹350 | ₹90–₹200 | ₹90,000–₹2,00,000 |
+| Health / Fitness | ₹90–₹220 | ₹50–₹120 | ₹50,000–₹1,20,000 |
+| Cooking / Food | ₹60–₹160 | ₹35–₹90 | ₹35,000–₹90,000 |
+| Gaming | ₹50–₹130 | ₹25–₹75 | ₹25,000–₹75,000 |
+| Vlogging / Comedy / Lifestyle | ₹45–₹120 | ₹40–₹70 | ₹40,000–₹70,000 |
+| News / Entertainment Clips | ₹30–₹90 | ₹20–₹50 | ₹20,000–₹50,000 |
+| YouTube Shorts (All Niches) | — | ₹1.50–₹3.50 | ₹1,500–₹3,500 |
+
+See our step-by-step companion guide [How to Start & Monetise a YouTube Channel in India](/blog/youtube-channel-earn-money-india) for YPP watch-hour strategy and creator growth checklists.
 
 **Key insight**: Finance and technology channels earn 5--10x more per view than entertainment or music channels because advertisers in those niches pay significantly higher CPMs.
 
@@ -1421,7 +1422,11 @@ This article is for educational purposes and does not constitute financial advic
     faq: [
       {
         q: "How much does YouTube pay for 1 million views in India?",
-        a: "YouTube pays approximately Rs 12,000--2,00,000 for 1 million views in India, depending on the niche. Finance channels earn the most (Rs 70,000--2,00,000), while entertainment and music channels earn less (Rs 8,000--40,000).",
+        a: "For 1 million long-form views in India, AdSense pays ₹40,000–₹70,000 for vlogs/entertainment, ₹1.2L–₹2.5L for tech/education, and ₹2.5L–₹4.5L for personal finance channels. For 1 million YouTube Shorts views, payout averages ₹1,500–₹3,500.",
+      },
+      {
+        q: "How much does YouTube pay for 1 billion views in India?",
+        a: "At typical Indian RPMs, 1 billion (100 crore) long-form views earn roughly ₹4 crore–₹7 crore in general entertainment and ₹15 crore–₹45 crore in tech/finance, while 1 billion Shorts views yield about ₹15 lakh–₹35 lakh in AdSense.",
       },
       {
         q: "What is the CPM rate in India for YouTube?",

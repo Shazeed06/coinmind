@@ -98,6 +98,13 @@ export default function Page() {
                     <td className="p-3">₹25,00,000 – ₹45,00,000</td>
                     <td className="p-3">₹15,000 – ₹35,000</td>
                   </tr>
+                  <tr className="hover:bg-paper-2">
+                    <td className="p-3 font-semibold text-ink">1 Billion Views (100 Cr)</td>
+                    <td className="p-3">₹4 Cr – ₹7 Cr</td>
+                    <td className="p-3">₹15 Cr – ₹25 Cr</td>
+                    <td className="p-3">₹25 Cr – ₹45 Cr</td>
+                    <td className="p-3">₹15L – ₹35L</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -229,6 +236,10 @@ export default function Page() {
         {
           q: "Do Indian YouTubers have to pay income tax on YouTube earnings?",
           a: "Yes. YouTube earnings, sponsorships, and affiliate commissions are treated as 'Profits and Gains of Business or Profession' (PGBP) under the Income Tax Act. Indian creators with annual turnover up to ₹75 Lakhs can opt for presumptive taxation under Section 44ADA (declaring 50% of revenue as taxable profit) or deduct genuine business expenses like camera gear, editing software, and internet bills.",
+        },
+        {
+          q: "How much does YouTube pay for 1 billion views in India in rupees?",
+          a: "For 1 billion (100 crore) long-form views in India, Google AdSense typically pays ₹4 crore to ₹7 crore for general entertainment/vlogs channels, ₹15 crore to ₹25 crore for tech/educational channels, and ₹25 crore to ₹45 crore in personal finance or with Western audience mix. For 1 billion YouTube Shorts views, AdSense pays roughly ₹15 lakh to ₹35 lakh.",
         },
         {
           q: "How much can Indian YouTubers earn from brand sponsorships?",
