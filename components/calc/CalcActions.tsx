@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 // Calculators that have a live embeddable widget at /widgets/<slug>, with the
 // iframe height that fits each one. Only these show the "Embed" button, which
@@ -37,6 +38,7 @@ export default function CalcActions({ title, url }: { title: string; url: string
     `<p style="font:13px/1.5 system-ui,sans-serif;text-align:center;margin:6px 0;">Free <a href="${base}/calculators/${slug}" target="_blank" rel="noopener">${title}</a> by CoinMind</p>`;
 
   const handleWhatsApp = () => {
+    trackEvent("calculator_share", { method: "whatsapp", slug });
     const shareUrl = liveUrl();
     const text = `${title}\n${shareUrl}`;
     const wa = `https://wa.me/?text=${encodeURIComponent(text)}`;
@@ -44,6 +46,7 @@ export default function CalcActions({ title, url }: { title: string; url: string
   };
 
   const handleShare = async () => {
+    trackEvent("calculator_share", { method: "web_or_copy", slug });
     const shareUrl = liveUrl();
     try {
       if (typeof navigator !== "undefined" && navigator.share) {
@@ -59,10 +62,12 @@ export default function CalcActions({ title, url }: { title: string; url: string
   };
 
   const handlePrint = () => {
+    trackEvent("calculator_print", { slug });
     if (typeof window !== "undefined") window.print();
   };
 
   const handleCopyEmbed = async () => {
+    trackEvent("calculator_embed_copy", { slug });
     try {
       await navigator.clipboard.writeText(embedCode);
       setEmbedCopied(true);

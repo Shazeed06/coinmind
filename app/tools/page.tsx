@@ -2,18 +2,17 @@
 
 import Link from "next/link";
 import { useState, useMemo } from "react";
-import { Search, FileText, FileCode, Shuffle, WandSparkles, Calculator, Clock, Sparkles, Gamepad2, Wrench, Shield, Briefcase, GraduationCap, ArrowRight, Image, FileType, FileDown, Scissors, Combine, Crop, PaintBucket, RefreshCw, Hash, TextSelect, Braces, Terminal, Key, QrCode, Ruler, DollarSign, Dices } from "lucide-react";
+import { Search, FileText, Calculator, Wrench, Briefcase, GraduationCap, ArrowRight, Hash, DollarSign, Shield } from "lucide-react";
 import { Pill, EmptyState } from "@/components/ui";
 
 const ICON_MAP: Record<string, typeof FileText> = {
-  "File Text": FileText, "Image": Image, "File Type": FileType, "Workflow": Shuffle,
-  "AI": WandSparkles, "Code": FileCode, "Calculator": Calculator, "Clock": Clock,
-  "Sparkles": Sparkles, "Game": Gamepad2, "Wrench": Wrench, "Shield": Shield,
-  "Business": Briefcase, "Students": GraduationCap, "PDF": FileDown, "Image Convert": RefreshCw,
-  "Image Editor": PaintBucket, "Image Utility": Crop, "Text": Hash, "Text Format": TextSelect,
-  "Dev": Braces, "Dev Tool": Terminal, "Security": Key, "Utility": QrCode,
-  "Convert": Ruler, "Money": DollarSign, "PDF Editor": Scissors, "PDF Tool": Combine,
-  "Fun": Dices, "Time": Clock, "Image Generate": Image,
+  "Calculator": Calculator,
+  "Business": Briefcase,
+  "Students": GraduationCap,
+  "Text": Hash,
+  "Money": DollarSign,
+  "Careers": FileText,
+  "Tax": DollarSign,
 };
 
 type Tool = {
@@ -21,53 +20,24 @@ type Tool = {
 };
 
 const TOOLS: Tool[] = [
-  { slug: "resume-builder", href: "/resume-builder", title: "Resume Builder", blurb: "Build a clean, professional CV with live preview and one-click PDF download.", tag: "Careers", category: "Business" },
-  { slug: "compress-image", href: "/tools/compress-image", title: "Compress Image", blurb: "Shrink JPG, PNG and WebP file sizes with a quality slider.", tag: "Image", category: "Image" },
-  { slug: "image-converter", href: "/tools/image-converter", title: "Image Converter", blurb: "Convert images between JPG, PNG and WebP in one click.", tag: "Image", category: "Image" },
-  { slug: "image-to-pdf", href: "/tools/image-to-pdf", title: "Image to PDF", blurb: "Combine JPG and PNG images into a single PDF.", tag: "PDF", category: "PDF" },
-  { slug: "merge-pdf", href: "/tools/merge-pdf", title: "Merge PDF", blurb: "Join multiple PDF files into one document.", tag: "PDF", category: "PDF" },
-  { slug: "split-pdf", href: "/tools/split-pdf", title: "Split PDF", blurb: "Extract a page range into a new PDF.", tag: "PDF", category: "PDF" },
-  { slug: "rotate-pdf", href: "/tools/rotate-pdf", title: "Rotate PDF", blurb: "Turn pages 90, 180 or 270 degrees.", tag: "PDF", category: "PDF" },
-  { slug: "organize-pdf", href: "/tools/organize-pdf", title: "Organize PDF", blurb: "Reorder and remove pages from a PDF.", tag: "PDF", category: "PDF" },
-  { slug: "resize-image", href: "/tools/resize-image", title: "Resize Image", blurb: "Change image dimensions by pixels or percentage.", tag: "Image", category: "Image" },
-  { slug: "crop-image", href: "/tools/crop-image", title: "Crop Image", blurb: "Trim a photo with a draggable crop box.", tag: "Image", category: "Image" },
-  { slug: "rotate-image", href: "/tools/rotate-image", title: "Rotate & Flip Image", blurb: "Rotate and flip images with a live preview.", tag: "Image", category: "Image" },
-  { slug: "favicon-generator", href: "/tools/favicon-generator", title: "Favicon Generator", blurb: "Turn any logo into favicon PNGs at every size.", tag: "Image", category: "Image" },
-  { slug: "image-to-base64", href: "/tools/image-to-base64", title: "Image to Base64", blurb: "Encode any image as a data URI.", tag: "Image", category: "Image" },
-  { slug: "ai-summarizer", href: "/tools/ai-summarizer", title: "AI Text Summarizer", blurb: "Paste any article and get an instant AI summary.", tag: "AI", category: "AI" },
-  { slug: "ai-paraphraser", href: "/tools/ai-paraphraser", title: "AI Paraphraser", blurb: "Reword and rephrase any text in seconds.", tag: "AI", category: "AI" },
-  { slug: "ai-grammar-checker", href: "/tools/ai-grammar-checker", title: "AI Grammar Checker", blurb: "Fix grammar, spelling and punctuation instantly.", tag: "AI", category: "AI" },
-  { slug: "ai-email-writer", href: "/tools/ai-email-writer", title: "AI Email Writer", blurb: "Generate ready-to-send emails and cover letters.", tag: "AI", category: "AI" },
-  { slug: "ai-business-name-generator", href: "/tools/ai-business-name-generator", title: "AI Business Name Generator", blurb: "Get creative startup name ideas.", tag: "AI", category: "AI" },
-  { slug: "ai-caption-generator", href: "/tools/ai-caption-generator", title: "AI Caption Generator", blurb: "Create platform-tuned captions and hashtags.", tag: "AI", category: "AI" },
-  { slug: "scientific-calculator", href: "/tools/scientific-calculator", title: "Scientific Calculator", blurb: "Trig, logs, powers, roots - a full scientific calculator.", tag: "Calculators", category: "Calculator" },
-  { slug: "gpa-calculator", href: "/tools/gpa-calculator", title: "GPA Calculator", blurb: "Work out GPA and CGPA from your grades.", tag: "Students", category: "Students" },
-  { slug: "color-picker", href: "/tools/color-picker", title: "Color Picker", blurb: "Pick colours and get HEX, RGB and HSL values.", tag: "Dev", category: "Dev" },
-  { slug: "character-counter", href: "/tools/character-counter", title: "Character Counter", blurb: "Live character, word and line counts.", tag: "Text", category: "Text" },
-  { slug: "word-counter", href: "/tools/word-counter", title: "Word Counter", blurb: "Count words, characters, sentences and reading time.", tag: "Text", category: "Text" },
-  { slug: "case-converter", href: "/tools/case-converter", title: "Case Converter", blurb: "Change text case - upper, lower, title, camelCase.", tag: "Text", category: "Text" },
-  { slug: "number-to-words", href: "/tools/number-to-words", title: "Number to Words", blurb: "Turn numbers into words in Lakh/Crore format.", tag: "Text", category: "Text" },
-  { slug: "text-compare", href: "/tools/text-compare", title: "Text Compare", blurb: "Compare two texts side-by-side.", tag: "Text", category: "Text" },
-  { slug: "remove-duplicate-lines", href: "/tools/remove-duplicate-lines", title: "Remove Duplicate Lines", blurb: "Delete repeated lines from a list.", tag: "Text", category: "Text" },
-  { slug: "json-formatter", href: "/tools/json-formatter", title: "JSON Formatter", blurb: "Beautify, minify and validate JSON.", tag: "Dev", category: "Dev" },
-  { slug: "base64", href: "/tools/base64", title: "Base64 Encode/Decode", blurb: "Convert text to and from Base64.", tag: "Dev", category: "Dev" },
-  { slug: "url-encode-decode", href: "/tools/url-encode-decode", title: "URL Encode/Decode", blurb: "Percent-encode and decode URLs.", tag: "Dev", category: "Dev" },
-  { slug: "password-generator", href: "/tools/password-generator", title: "Password Generator", blurb: "Create strong, random passwords.", tag: "Security", category: "Security" },
-  { slug: "qr-code-generator", href: "/tools/qr-code-generator", title: "QR Code Generator", blurb: "Create custom QR codes for any link.", tag: "Utility", category: "Utility" },
-  { slug: "unit-converter", href: "/tools/unit-converter", title: "Unit Converter", blurb: "Convert length, weight, temperature, area and more.", tag: "Convert", category: "Convert" },
-  { slug: "invoice-generator", href: "/tools/invoice-generator", title: "Invoice Generator", blurb: "Create professional invoices with live preview.", tag: "Business", category: "Business" },
-  { slug: "budget-planner", href: "/tools/budget-planner", title: "Budget Planner", blurb: "Plan your month with a 50/30/20 breakdown.", tag: "Money", category: "Business" },
-  { slug: "are-you-rich", href: "/tools/are-you-rich", title: "Are You Rich?", blurb: "See your income percentile by country.", tag: "Money", category: "Business" },
-  { slug: "stopwatch-timer", href: "/tools/stopwatch-timer", title: "Stopwatch & Timer", blurb: "Precise stopwatch with lap times and countdown.", tag: "Time", category: "Time" },
-  { slug: "countdown-to-date", href: "/tools/countdown-to-date", title: "Countdown to Date", blurb: "Count down to any date or event.", tag: "Time", category: "Time" },
+  { slug: "resume-builder", href: "/resume-builder", title: "Resume Builder", blurb: "Build an ATS-friendly resume with live preview and instant print/PDF export.", tag: "Careers", category: "Careers" },
+  { slug: "budget-planner", href: "/tools/budget-planner", title: "50/30/20 Budget Planner", blurb: "Organise monthly take-home pay into needs, wants, and SIP/PPF savings goals.", tag: "Money", category: "Personal Finance" },
+  { slug: "invoice-generator", href: "/tools/invoice-generator", title: "GST Invoice Generator", blurb: "Create clean freelance and small-business tax invoices in your browser.", tag: "Business", category: "Personal Finance" },
+  { slug: "are-you-rich", href: "/tools/are-you-rich", title: "India Income Percentile Check", blurb: "Compare your household income against India's distribution and tax brackets.", tag: "Money", category: "Personal Finance" },
+  { slug: "tax-regime-break-even", href: "/tax-regime-break-even", title: "Old vs New Tax Break-Even Tool", blurb: "Find the exact 80C/HRA deduction threshold where Old Regime beats New Regime.", tag: "Tax", category: "Tax & Salary" },
+  { slug: "credit-score", href: "/credit-score", title: "CIBIL Credit Score Simulator", blurb: "Model how utilisation, EMIs, and inquiries impact your 90-day score recovery.", tag: "Money", category: "Tax & Salary" },
+  { slug: "number-to-words", href: "/tools/number-to-words", title: "Number to Words (Lakh / Crore)", blurb: "Convert rupee figures accurately into Indian Lakh/Crore cheque words.", tag: "Text", category: "Utilities" },
+  { slug: "scientific-calculator", href: "/tools/scientific-calculator", title: "Scientific Calculator", blurb: "Powers, logarithms, percentages, and financial exponent checks.", tag: "Calculator", category: "Utilities" },
+  { slug: "gpa-calculator", href: "/tools/gpa-calculator", title: "CGPA & Percentage Converter", blurb: "Compute semester GPA, cumulative CGPA, and percentage equivalents.", tag: "Students", category: "Careers" },
 ];
 
-const CATEGORIES = ["All", "AI", "Image", "PDF", "Text", "Dev", "Business", "Security", "Utility", "Convert", "Time", "Students", "Calculator"] as const;
+const CATEGORIES = ["All", "Personal Finance", "Tax & Salary", "Careers", "Utilities"] as const;
 
-const CAT_ICONS: Record<string, typeof Sparkles> = {
-  AI: WandSparkles, Image, PDF: FileDown, Text: Hash, Dev: FileCode, Business: Briefcase,
-  Security: Shield, Utility: Wrench, Convert: Ruler, Time: Clock, Fun: Gamepad2,
-  Students: GraduationCap, Calculator: Calculator,
+const CAT_ICONS: Record<string, typeof Wrench> = {
+  "Personal Finance": Briefcase,
+  "Tax & Salary": Calculator,
+  Careers: GraduationCap,
+  Utilities: Wrench,
 };
 
 function padRow<T>(items: T[], cols: number): (T | null)[] {
@@ -110,13 +80,12 @@ export default function Page() {
     <div>
       <section className="section-pad bg-white">
         <div className="container-main">
-          <Pill>Free Tools</Pill>
-          <h1 className="h1 text-text mt-3">Free Online Tools</h1>
+          <Pill>Finance &amp; Productivity Tools</Pill>
+          <h1 className="h1 text-text mt-3">Free Finance &amp; Career Tools</h1>
           <p className="body text-text-muted mt-3 max-w-[640px]">
-            A growing set of free online tools for PDFs, images, text, code and AI: merge and split PDFs,
-            compress and convert images, count words, generate passwords and QR codes, build a resume, and
-            more. Everything runs in your browser, so your files are never uploaded to a server. No sign-up,
-            no watermarks, no limits.
+            Free browser-based tools for personal finance, freelancing, and everyday productivity: plan a 50/30/20
+            budget, generate GST invoices, check your India income percentile, build an ATS resume, and convert
+            Lakh/Crore numbers to words. Everything runs locally in your browser with no sign-up and no watermarks.
           </p>
           <div className="mt-4 inline-flex items-center gap-2 rounded-pill border border-border bg-bg-alt px-4 py-2 text-sm text-text-muted">
             <Shield className="h-4 w-4 text-brand" />
@@ -193,14 +162,14 @@ export default function Page() {
             <div className="space-y-16">
               {[...grouped.entries()].map(([cat, items]) => {
                 const CatIcon = CAT_ICONS[cat] || Wrench;
-                const cols = ["AI", "Image", "PDF", "Text", "Dev", "Business", "Utility", "Convert", "Time", "Fun"].includes(cat) ? 4 : 3;
+                const cols = 3;
                 return (
                   <section key={cat}>
                     <div className="flex items-center gap-2 mb-6">
                       <CatIcon className="h-5 w-5 text-brand" />
                       <h2 className="text-base font-semibold text-text">{cat}</h2>
                     </div>
-                    <div className={`grid grid-cols-2 sm:grid-cols-3 gap-4 ${cols === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 lg:grid-cols-3">
                       {(items.length > cols ? padRow(items, cols) : items).map((t, i) => {
                         if (!t) return <div key={`spacer-${i}`} className="hidden sm:block" />;
                         const Icon = ICON_MAP[t.tag] || Wrench;

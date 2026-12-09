@@ -16,6 +16,11 @@ export default function Page() {
       slug="youtube-earnings"
       title="YouTube Earnings Calculator India"
       subtitle="Calculate how much money YouTube pays in India for 1,000 to 10 Million views across Long-form and Shorts."
+      quickAnswer={{
+        title: "1 Million YouTube Views Payout in India (2026)",
+        text: "1 million long-form views in India pay ₹40,000–₹70,000 for vlogs/entertainment, ₹1.2L–₹2.5L for tech/education, and ₹2.5L–₹4.5L for finance channels (Shorts pay ₹1,500–₹3,500 per 1M views). Use the calculator below for your exact niche & audience mix.",
+        formula: "Estimated AdSense = (Monetised Views ÷ 1,000) × Niche RPM × Geo Multiplier",
+      }}
       calculator={<YouTubeEarningsCalculator />}
       intro="Ever wondered how much Indian YouTubers actually earn from 1 Million views or 100,000 views? YouTube earnings in India depend heavily on your RPM (Revenue Per Mille - earnings per 1,000 views), your channel's niche, video duration, and viewer location. While entertainment and vlog channels make between ₹40 and ₹80 per 1,000 views, high-intent niches like personal finance and enterprise tech can make ₹250 to ₹500+ per 1,000 views. This calculator estimates your potential earnings from both Google AdSense and brand sponsorships."
       how={{

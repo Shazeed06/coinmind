@@ -15,6 +15,7 @@ import ArticleCalcWidget, { type CalcWidgetType } from "@/components/ArticleCalc
 import CreditScoreSimulator from "@/components/CreditScoreSimulator";
 import RelatedArticles from "@/components/RelatedArticles";
 import NewsletterCard from "@/components/NewsletterCard";
+import { AdSlot } from "@/components/AdSlot";
 import { Prose } from "@/components/ui";
 import { getKeyTakeaways } from "@/lib/takeaways";
 
@@ -631,18 +632,41 @@ const bodies: Record<string, ReactNode> = {
 // ---------------------------------------------------------------------------
 
 const FAQ_HEADING =
-  /^#{1,6}\s*(?:frequently asked questions|faqs?|common questions)\b/im;
+  /^#{1,6}\s*(?:(?:frequently asked questions|faqs?|common questions)\b.*|.*\bfaq(?:s)?\b.*)$/im;
 
 function normalizeText(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+const FAQ_STOP = new Set(["the", "a", "an", "is", "are", "in", "for", "to", "of", "and", "or", "can", "i", "my", "do", "how", "what", "when", "does", "will"]);
+
+function faqTokens(q: string): string[] {
+  return normalizeText(q)
+    .split(" ")
+    .filter((w) => w.length > 1 && !FAQ_STOP.has(w));
+}
+
 function faqToRender(post: Post) {
   const markdown = post.bodyMarkdown ?? "";
   const bodyText = normalizeText(markdown);
-  const items = (post.faq ?? []).filter(
-    (f) => !bodyText.includes(normalizeText(f.q)),
-  );
+  // Extract markdown FAQ questions (### / #### / **Q: ...**) to prevent near-duplicate FAQs
+  const bodyQuestions = markdown
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => /^#{3,4}\s+/.test(l) || /^\*\*Q\d*\s*[:.]/.test(l))
+    .map((l) => new Set(faqTokens(l)));
+
+  const items = (post.faq ?? []).filter((f) => {
+    if (bodyText.includes(normalizeText(f.q))) return false;
+    const tokens = faqTokens(f.q);
+    if (tokens.length >= 3) {
+      for (const bSet of bodyQuestions) {
+        const hits = tokens.filter((t) => bSet.has(t)).length;
+        if (hits / tokens.length >= 0.75) return false;
+      }
+    }
+    return true;
+  });
   return { items, bodyHasFaqSection: FAQ_HEADING.test(markdown) };
 }
 
@@ -1037,6 +1061,7 @@ export default async function Page({
           )}
 
           {/* High-intent interactive calculator + newsletter right after article/FAQ */}
+          <AdSlot adUnit="blog-mid-content" width={728} height={90} />
           <div className="mt-12 space-y-6">
             <ArticleCalcWidget
               type={calcType}
@@ -1056,6 +1081,7 @@ export default async function Page({
             Figures are illustrative. Confirm anything that affects a real decision.
           </div>
 
+          <AdSlot adUnit="blog-footer" width={728} height={90} />
           <div className="mt-10">
             <RelatedArticles posts={more} />
           </div>

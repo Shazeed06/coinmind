@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         pill="Privacy Policy"
         title="Privacy Policy"
         subtitle="Your calculator inputs stay in your browser - we never upload the numbers you enter. Here's exactly what we do and don't collect."
-        lastUpdated="September 2026"
+        lastUpdated="December 2026"
         icon={<Shield className="h-6 w-6 text-[#5bbce8]" />}
       >
         <div className="space-y-10">
@@ -73,9 +73,9 @@ export default function PrivacyPage() {
               If you contact us via the contact form or email, we collect only the information you provide (name, email address, message). We use this solely to respond to your enquiry.
             </p>
 
-            <h3 className="font-semibold text-text mt-6">Advertising</h3>
+            <h3 className="font-semibold text-text mt-6">Advertising &amp; Google AdSense Cookies</h3>
             <p className="body text-text-muted mt-2">
-              We use Google AdSense to display advertisements. Google may use cookies to serve ads based on your prior visits to this and other websites. You can opt out via Google's ad settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">adssettings.google.com</a>.
+              We use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites on the internet. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to {site.name} and/or other sites. You may opt out of personalised advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">adssettings.google.com</a> or via <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">aboutads.info/choices</a>.
             </p>
           </section>
 
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
               <li><strong>Google Analytics 4</strong> - <a href="https://policies.google.com/privacy" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
               <li><strong>Google AdSense</strong> - <a href="https://policies.google.com/privacy" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
               <li><strong>Microsoft Clarity</strong> - <a href="https://privacy.microsoft.com/privacystatement" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a></li>
-              <li><strong>Vercel</strong> (hosting) - <a href="https://vercel.com/legal/privacy-policy" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Vercel Privacy Policy</a></li>
+              <li><strong>Cloudflare Workers</strong> (hosting &amp; edge security) - <a href="https://www.cloudflare.com/privacypolicy/" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a></li>
             </ul>
           </section>
 

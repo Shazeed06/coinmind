@@ -35,7 +35,7 @@ export default function EditorialPolicyPage() {
         pill="Editorial Policy"
         title="Editorial Policy"
         subtitle={`How ${site.name} researches, writes, reviews and updates every calculator and guide. Every formula is documented; every source is cited.`}
-        lastUpdated="September 2026"
+        lastUpdated="December 2026"
         icon={<BookOpen className="h-6 w-6 text-[#5bbce8]" />}
       >
         <div className="space-y-10">
@@ -52,7 +52,7 @@ export default function EditorialPolicyPage() {
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Every calculator formula is sourced from a primary official source: the Income Tax Act, RBI guidelines, SEBI circulars, EPFO rules, AMFI data or the relevant government notification.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We verify formulas against the official published source, not other websites or blogs.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Where a formula has standard mathematical derivation (compound interest, annuity), we state the formula explicitly so readers can verify it themselves.</li>
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We use AI tools as research and drafting aids. AI-generated content is reviewed for accuracy, completeness and tone before publication. We never publish AI output without human review.</li>
+              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Every article and calculator guide is authored, structured, and fact-checked by human editors against current Indian financial regulations before publication. Where digital drafting tools assist research, every figure, example, and statutory reference is independently verified by a human reviewer.</li>
             </ul>
           </section>
 
@@ -83,7 +83,7 @@ export default function EditorialPolicyPage() {
           <section>
             <h2 className="h3 text-text">How we update</h2>
             <ul className="mt-3 space-y-2 text-text-muted body">
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Calculator pages show a "Last verified" date. This is the date a human confirmed the formula and sources were current.</li>
+              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Calculator pages show a &ldquo;Last verified&rdquo; date. This is the date a human confirmed the formula and sources were current.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We trigger reviews after every Union Budget, RBI monetary policy announcement, SEBI regulation change, and EPFO/PFRDA notification that affects our calculators.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We monitor official sources (Income Tax Department, RBI, SEBI, EPFO, CBIC) for changes relevant to our tools.</li>
             </ul>

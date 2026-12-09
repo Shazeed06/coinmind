@@ -7,6 +7,7 @@ import { graph, breadcrumb, collectionPage } from "@/lib/ld";
 export const metadata: Metadata = {
   title: { absolute: "Petrol Price Today in India - All Cities (2026)" },
   description: "Petrol price today in all major Indian cities — Delhi, Mumbai, Chennai, Kolkata, Bangalore and 15+ more. Current fuel rates per litre, price breakdown, and FAQs.",
+  robots: { index: false, follow: true },
   alternates: { canonical: `${site.url}/petrol-price` },
   openGraph: {
     type: "website",
@@ -20,10 +21,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const todayShort = new Date().toLocaleDateString("en-IN", {
-    day: "numeric", month: "long", year: "numeric",
-  });
-
   const jsonLd = graph([
     breadcrumb([
       { name: "Home", path: "/" },
@@ -51,7 +48,7 @@ export default function Page() {
 
       <header className="mt-6">
         <div className="inline-flex items-center gap-2 rounded-full bg-forest-soft px-3 py-1 text-xs font-medium text-forest mb-3">
-          Updated {todayShort}
+          Reference city rates (Nov 2026 benchmark)
         </div>
         <h1 className="font-display text-3xl sm:text-4xl text-ink leading-tight">
           Petrol Price Today in India

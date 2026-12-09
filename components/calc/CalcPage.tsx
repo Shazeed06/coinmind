@@ -9,6 +9,7 @@ import { FinancialDisclaimer } from "@/components/FinancialDisclaimer";
 import { offerForCategory } from "@/lib/affiliates";
 import CalcActions from "@/components/calc/CalcActions";
 import FaqAccordion from "@/components/FaqAccordion";
+import { AdSlot } from "@/components/AdSlot";
 import { site } from "@/lib/site";
 
 // Maps calculator slug → relevant hub page(s)
@@ -273,6 +274,8 @@ export default function CalcPage({
         <FinancialDisclaimer type={disclaimerType} />
       </div>
 
+      <AdSlot adUnit="calc-below-tool" width={728} height={90} />
+
       {/* Below-calculator content: a two-column reading layout so the long-form
           SEO copy no longer sits in a narrow left column with an empty right
           half. The main column carries the explainer and FAQ; the sticky
@@ -376,6 +379,8 @@ export default function CalcPage({
                 </Link>
               </div>
             )}
+
+            <AdSlot adUnit="calc-sidebar" width={300} height={250} />
           </div>
         </aside>
       </div>

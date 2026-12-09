@@ -55,9 +55,9 @@ const SHORTLIST: ShortlistItem[] = [
     sector: "Telecom & Digital Services",
     does: "India's largest telecom and digital-services platform, with 524+ million subscribers and roughly 60% of the country's wireless data traffic, spanning Jio 5G, JioFiber, JioAirFiber and enterprise services.",
     issueSize: "~₹30,213 cr (100% fresh issue)",
-    notable: "India's biggest-ever IPO and the only name on this list with confirmed dates (subscription 21-23 Oct 2026) - it is already live in the grey market.",
-    sentiment: "GMP around ₹250 (+22% over the ₹1,119 upper band) as of 18 Oct 2026 - unofficial and indicative only.",
-    trading: true,
+    notable: "Prospective telecom-and-digital listing that retail investors follow closely for subscriber scale, ARPU progression, and 5G monetization.",
+    sentiment: "No official price band or RHP announced yet — genuine grey market quotes do not exist prior to RHP filing.",
+    trading: false,
     risk: "Rich reported valuation ($114-146 billion) leaves little margin of safety, and the huge issue size means heavy retail competition and possibly thin allotment odds.",
   },
   {
@@ -129,57 +129,46 @@ const SHORTLIST: ShortlistItem[] = [
 ];
 
 const BIGGEST_BY_SIZE = [
-  { name: "Reliance Jio Platforms", size: "~₹30,213 cr", note: "100% fresh issue · dates confirmed" },
-  { name: "PhonePe", size: "Est. ₹12,000-15,000 cr", note: "Estimate · unconfirmed" },
-  { name: "Zepto", size: "~₹8,010 cr", note: "Fresh + OFS · U-DRHP filed" },
-  { name: "OYO (Oravel Stays)", size: "~₹6,650 cr", note: "Fresh · SEBI observations in" },
-  { name: "Razorpay", size: "~₹5,000 cr", note: "Estimate · confidential filing" },
-  { name: "Hero FinCorp", size: "₹3,668 cr", note: "Fresh + OFS · DRHP filed" },
-  { name: "boAt (Imagine Marketing)", size: "~₹1,500 cr", note: "Updated DRHP" },
+  { name: "Reliance Jio Platforms", size: "RHP Awaited", note: "Telecom & digital leader · pipeline" },
+  { name: "National Stock Exchange (NSE)", size: "SEBI Clearance Awaited", note: "Capital markets franchise" },
+  { name: "PhonePe", size: "Est. Pipeline", note: "DRHP/RHP unconfirmed" },
+  { name: "Zepto", size: "Draft Filing Stage", note: "Quick commerce · dates TBA" },
+  { name: "OYO (Oravel Stays)", size: "Pipeline", note: "Hospitality tech · dates TBA" },
+  { name: "Razorpay", size: "Pipeline", note: "Post-redomicile · dates TBA" },
+  { name: "Hero FinCorp", size: "₹3,668 cr", note: "DRHP filed · RHP dates TBA" },
 ];
 
 const FAQS = [
   {
-    q: "Which upcoming IPO has the highest GMP?",
-    a: "Among the big upcoming IPOs, only Reliance Jio is actually trading in the grey market right now, with a GMP of about ₹250 (+22% over the ₹1,119 upper band) as of 18 Oct 2026 - unofficial and indicative. PhonePe, Razorpay, Zepto, OYO, Hero FinCorp and boAt have no price band yet, so no GMP exists for them; any figure quoted for those is speculation.",
+    q: "Do any of these pipeline IPOs have confirmed price bands or official GMP right now?",
+    a: "No. Confirmed price bands, lot sizes, and bidding windows are set only in the Red Herring Prospectus (RHP) a few days before an issue opens. Pre-RHP grey market figures quoted online are speculative.",
   },
   {
-    q: "Which is the biggest upcoming IPO in India?",
-    a: "Reliance Jio Platforms is the biggest, at roughly ₹30,213 crore in a 100% fresh issue - India's largest-ever public offering. PhonePe would be the next largest if it lists at its estimated ₹12,000-15,000 crore, followed by Zepto (~₹8,010 cr) and OYO (~₹6,650 cr). Sizes for every name except Jio are unconfirmed estimates.",
+    q: "What should retail investors look for when an upcoming IPO files its DRHP?",
+    a: "Focus on Fresh Issue vs Offer for Sale (OFS) ratio, debt repayment vs growth capex plans, listed peer P/E or EV/EBITDA comparisons, promoter lock-in periods, and risk factors.",
   },
   {
     q: "Should I apply to an IPO just for listing gains?",
-    a: "Applying only for listing gains is a bet on short-term grey-market sentiment, which is unregulated and frequently wrong on magnitude. GMP can collapse in the final days before listing, and oversubscribed retail quotas are allotted by lottery, so you may not even get shares. Treat listing gains as a possibility, not a plan, and never apply with money you cannot afford to have blocked.",
+    a: "Applying purely for listing-day gains carries market and liquidity risk. Grey market sentiment can reverse before listing, and oversubscribed retail quotas allocate by lottery.",
   },
   {
     q: "How do I judge if an IPO is worth applying to?",
-    a: "Read the RHP rather than headlines. Check what the company actually does and whether it is profitable, how the proceeds will be used (fresh issue funds the business; an OFS mainly lets existing holders exit), the valuation versus listed peers, promoter holding and lock-ins, and the key risk factors the company itself discloses. GMP is sentiment, not a substitute for that work.",
-  },
-  {
-    q: "What is the most anticipated IPO of 2026?",
-    a: "Reliance Jio is the most anticipated IPO of 2026 - it is the largest-ever Indian issue and the only one on our shortlist with confirmed dates. PhonePe is the most awaited among the fintech names still in the pipeline, with Razorpay and Zepto close behind.",
+    a: "Read the RHP business overview and financials rather than social headlines, compare valuation multiples with listed peers, and match the investment horizon to your asset allocation.",
   },
 ];
 
 export default function BestUpcomingIposPage() {
-  const todayFormatted = new Date().toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const todayIso = new Date().toISOString().split("T")[0];
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Best Upcoming IPOs 2026 in India - Our Ranked Editorial Shortlist",
+    headline: "Upcoming IPO Watchlist India — Business Quality & Key Risks",
     description:
-      "An editorial, ranked shortlist of the most notable upcoming IPOs in India for 2026, with issue size, why each is notable, GMP where it trades and the key risk.",
+      "An editorial watchlist of major Indian private companies in the IPO pipeline — business model, disclosure readiness, and key investor risk factors.",
     url: `${site.url}/ipos/best-upcoming-ipos-2026`,
     author: { "@type": "Person", name: site.author.fullName },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     datePublished: "2026-10-18",
-    dateModified: todayIso,
+    dateModified: "2026-12-09",
     mainEntityOfPage: `${site.url}/ipos/best-upcoming-ipos-2026`,
   };
 
@@ -226,7 +215,7 @@ export default function BestUpcomingIposPage() {
           <p className="mt-3 text-text-muted max-w-[680px] leading-relaxed">
             A ranked editorial shortlist of the most notable upcoming IPOs in India for 2026 - what each company does, how big the issue is, why it stands out and the key risk to weigh. This is our analysis, not a recommendation to buy.
           </p>
-          <p className="mt-2 text-xs text-text-muted">Last updated: {todayFormatted} · <span className="text-amber-600">Ranking is editorial opinion; GMP is unofficial and indicative only.</span></p>
+          <p className="mt-2 text-xs text-text-muted">Last verified: 9 December 2026 · <span className="text-amber-700">Educational watchlist only — verify final terms in official SEBI RHP filings.</span></p>
         </div>
       </section>
 
@@ -235,18 +224,18 @@ export default function BestUpcomingIposPage() {
 
           {/* Quick answer block */}
           <div className="rounded-2xl border border-border bg-surface p-5">
-            <h2 className="text-base font-bold text-text mb-2">The short answer: our top three</h2>
+            <h2 className="text-base font-bold text-text mb-2">Pipeline Watchlist Summary</h2>
             <p className="text-sm text-text leading-relaxed font-semibold">
-              Our top three upcoming IPOs for 2026 are <strong className="text-brand">Reliance Jio</strong> (India's biggest-ever issue, strong franchise, the only one with confirmed dates), <strong className="text-brand">PhonePe</strong> (dominant UPI payments scale, the most awaited fintech listing) and <strong className="text-brand">Razorpay</strong> (a maturing full-stack merchant-payments business). All rankings below are editorial opinion, not investment advice.
+              Notable Indian private enterprises in the public-listing pipeline include <strong className="text-brand">Reliance Jio Platforms</strong>, <strong className="text-brand">PhonePe</strong>, and <strong className="text-brand">Razorpay</strong> alongside Zepto, OYO, and Hero FinCorp. None currently have confirmed RHP price bands or dates — always treat pre-RHP numbers as tentative until SEBI filings go live.
             </p>
           </div>
 
           {/* Ranked shortlist */}
           <section className="space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-text">Our ranked shortlist of upcoming IPOs</h2>
+              <h2 className="text-xl font-bold text-text">Upcoming IPO Watchlist</h2>
               <p className="text-sm text-text-muted mt-1">
-                Ranked on business quality, issue structure, disclosure readiness and how close each is to listing. Only Jio has confirmed dates and a live grey market; every other size and timeline below is an unconfirmed estimate.
+                Reviewed on business scale, revenue quality, disclosure status, and risk factors. Official RHP timelines and final valuation multiples remain TBA across this pipeline.
               </p>
             </div>
 

@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { IconArrow, IconSparkle } from "@/components/icons";
+import { trackEvent } from "@/lib/analytics";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -25,6 +26,7 @@ export default function AiMoneyChat() {
   async function send(text: string) {
     const q = text.trim();
     if (!q || loading) return;
+    trackEvent("ai_prompt_sent", { length: q.length });
     const next = [...messages, { role: "user" as const, content: q }];
     setMessages(next);
     setInput("");

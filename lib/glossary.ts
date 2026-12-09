@@ -8465,34 +8465,39 @@ Follow our step-by-step guide on [how to open a demat account online](/blog/how-
       "A trading account is the account you use to place buy and sell orders for shares on a stock exchange - it works alongside a demat account, which stores what you own.",
     bodyMarkdown: `## What is a trading account?
 
-A **trading account** is the account that lets you **place buy and sell orders** for [shares](/glossary/ipo), [ETFs](/glossary/etf) and other securities on a stock exchange like the NSE or BSE. It is the transacting layer of investing: when you tap "Buy" in a broker app, the order goes to the exchange through your trading account.
+A **trading account** is the account that lets you **place buy and sell orders** for [shares](/glossary/ipo), [ETFs](/glossary/etf), sovereign gold bonds, and other securities on a stock exchange like the **NSE** or **BSE**. It acts as the transacting layer of investing: when you tap "Buy" or "Sell" in a SEBI-registered broker app (such as Zerodha, Groww, Angel One, or ICICI Direct), the order is routed to the exchange through your trading account and settled via clearing corporations.
 
-It almost always works together with a [demat account](/glossary/demat-account). The two are opened at the same time with a SEBI-registered broker but do different jobs.
+Your trading account almost always works alongside a [demat account](/glossary/demat-account) and your linked bank account. Think of it as a three-way pipeline: cash moves from your bank account, orders execute through your trading account, and the purchased shares are safely stored electronically in your demat account.
 
 ## Trading account vs demat account
 
-| Account | What it does |
-|---|---|
-| Trading account | **Places** buy and sell orders on the exchange |
-| Demat account | **Stores** the shares and securities you own, like a locker |
+| Feature | Trading Account | Demat Account |
+|---|---|---|
+| Primary role | **Places** buy and sell orders on NSE/BSE | **Stores** shares, ETFs &amp; bonds electronically |
+| Held with | A SEBI-registered stockbroker | A depository (NSDL or CDSL) via a DP |
+| Needed for equity delivery? | Yes, to execute the order | Yes, to receive and hold the shares |
+| Needed for F&amp;O / Intraday? | Yes, mandatory for placing orders | Optional for pure intraday/F&amp;O settled in cash |
+| Typical fee | Brokerage per order + statutory taxes | Annual Maintenance Charge (AMC) |
 
-So money and orders flow through the trading account, while the units you buy sit in the demat account.
+## How a trade settles in India (T+1 Cycle)
 
-## How to open a trading account
+India follows the **T+1 settlement cycle** (Trade Day + 1 working day) across equities. When you buy shares using your trading account on Monday (T), funds are debited from your trading ledger immediately, and the shares are credited to your demat account by Tuesday (T+1). When you sell, shares leave your demat account via e-DIS (TPIN/OTP) or DDPI authorisation, and cash returns to your trading ledger ready for withdrawal to your bank account.
 
-1. Pick a SEBI-registered broker. Most offer a combined demat + trading account.
-2. Fill the online form with your PAN, Aadhaar and bank details.
-3. Complete KYC and in-person verification (IPV), usually a short video.
-4. E-sign with an Aadhaar OTP.
-5. The account is usually active in one to two working days.
+## How to open a trading account in India
 
-## Charges to check
+1. **Pick a SEBI-registered broker:** Compare discount brokers (flat ₹0–₹20 per order) and full-service bank brokers depending on whether you need research or zero-cost delivery investing.
+2. **Submit KYC details online:** Keep your PAN card, Aadhaar card (linked to your mobile number), a cancelled cheque or bank statement, and a signature photo ready.
+3. **Complete In-Person Verification (IPV):** Record a quick 10-second live selfie/video check mandated by SEBI.
+4. **E-sign via Aadhaar OTP:** Digitally sign the account opening form. Most brokers activate your combined trading + demat account within 24 to 48 hours.
 
-- **Account opening:** often free, but confirm.
-- **Brokerage:** a fee per trade, either flat (for example ₹20 per order) or a percentage.
-- **Statutory charges:** STT, exchange fees, GST and stamp duty apply on each trade.
+## Charges and taxes to check before opening
 
-Once active, you can buy shares, invest in ETFs, apply for an [IPO](/glossary/ipo) or start a [SIP](/calculators/sip). See the [Investing Hub](/investing) to plan what to buy.`,
+- **Account opening &amp; AMC:** Many brokers charge ₹0 opening fee, while Annual Maintenance Charges (AMC) range from ₹0 (Basic Services Demat Account up to ₹4 lakh holdings) to ₹300–₹750/year.
+- **Brokerage:** Usually ₹0 for equity delivery or flat ₹20 per executed order for intraday and F&amp;O.
+- **Statutory charges:** Every trade attracts **Securities Transaction Tax (STT)**, SEBI turnover fees, NSE/BSE transaction charges, stamp duty (on buy orders), and 18% GST on brokerage + exchange fees.
+- **Tax on profits:** Gains from selling shares via your trading account are taxed as [Short-Term Capital Gains (STCG)](/calculators/capital-gains) at 20% (held ≤ 12 months) or Long-Term Capital Gains (LTCG) at 12.5% above ₹1.25 lakh/year (held &gt; 12 months).
+
+Once your trading and demat accounts are active, you can buy stocks, invest in low-cost index ETFs, apply for an [IPO](/glossary/ipo), or compare returns using our [Mutual Fund vs Stocks guide](/comparisons/mutual-fund-vs-stocks) and [SIP Calculator](/calculators/sip). Visit the [Investing Hub](/investing) to plan your asset allocation.`,
     faq: [
       {
         q: "What is a trading account?",

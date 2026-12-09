@@ -16,6 +16,7 @@ import {
 import TakeHomeSalaryCalculator from "@/components/calc/TakeHomeSalaryCalculator";
 import AuthorReviewBox from "@/components/AuthorReviewBox";
 import AffiliateCta from "@/components/AffiliateCta";
+import { AdSlot } from "@/components/AdSlot";
 import { IconArrow, IconCalculator, IconCheck } from "@/components/icons";
 
 // Only the CTC values listed in INHAND_LPA are generated; anything else 404s.
@@ -24,11 +25,6 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return INHAND_SLUGS.map((slug) => ({ slug }));
 }
-
-const TOP_INHAND_LPA = new Set([
-  3, 3.5, 4, 4.5, 5, 6, 7, 8, 9, 10, 10.5, 11.5, 12, 14.5, 15, 15.5, 17.5, 18,
-  18.5, 20, 25, 30, 34, 36, 38, 42, 50, 55, 65,
-]);
 
 export async function generateMetadata({
   params,
@@ -40,7 +36,7 @@ export async function generateMetadata({
   if (lpa === null) return {};
 
   const label = lpaLabel(lpa);
-  const { monthly, netAnnual } = computeInHand(lpa);
+  const { monthly } = computeInHand(lpa);
   const monthlyStr = formatCurrency(monthly);
 
   const title = `${label} In-Hand Salary (2026-27): Monthly Pay, PF & Tax`;
@@ -611,6 +607,7 @@ export default async function Page({
         </div>
       </section>
 
+      <AdSlot adUnit="salary-below-tools" width={728} height={90} />
       <AffiliateCta offer="demat" className="mt-8" />
 
       {/* Sibling links: keeps the whole cluster internally linked */}

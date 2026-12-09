@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, TrendingUp, Sparkles, ShieldCheck, ExternalLink, ArrowUpRight, Flame } from "lucide-react";
+import { Search, TrendingUp, ShieldCheck, ExternalLink, ArrowUpRight, Clock } from "lucide-react";
 
 import { ALL_IPOS, type IpoItem } from "@/lib/ipo-data";
 
@@ -11,7 +11,7 @@ export const LIVE_IPOS: IpoItem[] = ALL_IPOS;
 
 export default function IpoGmpTracker() {
   const [search, setSearch] = useState("");
-  const [filterType, setFilterType] = useState<"ALL" | "MAINBOARD" | "HIGH_GAIN">("ALL");
+  const [filterType, setFilterType] = useState<"ALL" | "MAINBOARD" | "QUOTED">("ALL");
 
   const filteredIpos = useMemo(() => {
     return LIVE_IPOS.filter((item) => {
@@ -19,9 +19,8 @@ export default function IpoGmpTracker() {
       if (!matchesSearch) return false;
 
       if (filterType === "MAINBOARD") return item.type === "Mainboard";
-      if (filterType === "HIGH_GAIN") {
-        const gainPct = (item.gmp / item.upperPrice) * 100;
-        return gainPct >= 15;
+      if (filterType === "QUOTED") {
+        return item.upperPrice > 0 && item.gmp > 0;
       }
       return true;
     });
@@ -35,7 +34,7 @@ export default function IpoGmpTracker() {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted" />
           <input
             type="text"
-            placeholder="Search IPO by company name (e.g. Jio, Zepto, NTPC)..."
+            placeholder="Search IPO by company name (e.g. Jio, NSE, Zepto)..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-border bg-bg-alt/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 transition-all text-text placeholder:text-text-muted"
@@ -51,17 +50,17 @@ export default function IpoGmpTracker() {
                 : "bg-bg-alt text-text-muted hover:text-text"
             }`}
           >
-            All IPOs ({LIVE_IPOS.length})
+            All Pipeline ({LIVE_IPOS.length})
           </button>
           <button
-            onClick={() => setFilterType("HIGH_GAIN")}
+            onClick={() => setFilterType("QUOTED")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all ${
-              filterType === "HIGH_GAIN"
+              filterType === "QUOTED"
                 ? "bg-emerald-600 text-white shadow-sm"
                 : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
             }`}
           >
-            <Flame className="h-3.5 w-3.5" /> High Gain (&gt;15%)
+            <Clock className="h-3.5 w-3.5" /> Confirmed Price Band
           </button>
           <button
             onClick={() => setFilterType("MAINBOARD")}
@@ -91,11 +90,19 @@ export default function IpoGmpTracker() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {filteredIpos.map((ipo, idx) => {
-              const impliedListing = ipo.upperPrice + ipo.gmp;
-              const gainPct = ((ipo.gmp / ipo.upperPrice) * 100).toFixed(1);
-              const estProfit = ipo.lotSize * ipo.gmp;
-              const isPositive = ipo.gmp > 0;
+            {filteredIpos.length === 0 ? (
+              <tr>
+                <td colSpan={7} className="px-4 py-8 text-center text-sm text-text-muted">
+                  No mainboard IPO currently has an official SEBI-confirmed price band open on the calendar. Check the{" "}
+                  <Link href="/ipos/upcoming-ipo" className="text-brand underline">Upcoming IPO pipeline</Link> or verify live bids on{" "}
+                  <a href="https://www.bseindia.com/publicissue.html" target="_blank" rel="noopener noreferrer" className="text-brand underline">BSE India</a>.
+                </td>
+              </tr>
+            ) : filteredIpos.map((ipo, idx) => {
+              const hasPrice = ipo.upperPrice > 0;
+              const impliedListing = hasPrice ? ipo.upperPrice + ipo.gmp : 0;
+              const gainPct = hasPrice ? ((ipo.gmp / ipo.upperPrice) * 100).toFixed(1) : "0.0";
+              const estProfit = hasPrice ? ipo.lotSize * ipo.gmp : 0;
 
               return (
                 <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
@@ -112,38 +119,56 @@ export default function IpoGmpTracker() {
                         {ipo.type}
                       </span>
                     </div>
-                    {ipo.registrar && (
-                      <p className="text-xs text-text-muted mt-0.5">Registrar: {ipo.registrar}</p>
+                    {ipo.issueSize && (
+                      <p className="text-xs text-text-muted mt-0.5">Issue size: {ipo.issueSize}</p>
                     )}
                   </td>
 
                   <td className="px-4 py-4 whitespace-nowrap font-medium text-text">
                     {ipo.priceBand}
-                    <span className="block text-xs text-text-muted">Lot: {ipo.lotSize} shares</span>
+                    {ipo.lotSize > 0 && (
+                      <span className="block text-xs text-text-muted">Lot: {ipo.lotSize} shares</span>
+                    )}
                   </td>
 
                   <td className="px-4 py-4 whitespace-nowrap">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs">
-                      <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
-                      +{ipo.gmp} ({gainPct}%)
-                    </div>
+                    {hasPrice && ipo.gmp > 0 ? (
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs">
+                        <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
+                        +₹{ipo.gmp} ({gainPct}%)
+                      </div>
+                    ) : (
+                      <span className="text-xs text-text-muted">Not quoted (RHP awaited)</span>
+                    )}
                   </td>
 
                   <td className="px-4 py-4 whitespace-nowrap">
-                    <span className="font-extrabold text-text">₹{impliedListing}</span>
-                    <span className="block text-xs text-emerald-600 font-semibold">+{gainPct}% gain</span>
+                    {hasPrice ? (
+                      <>
+                        <span className="font-extrabold text-text">₹{impliedListing}</span>
+                        <span className="block text-xs text-emerald-600 font-semibold">+{gainPct}% gain</span>
+                      </>
+                    ) : (
+                      <span className="text-xs text-text-muted">Awaited</span>
+                    )}
                   </td>
 
                   <td className="px-4 py-4 whitespace-nowrap font-bold text-emerald-700">
-                    ₹{estProfit.toLocaleString("en-IN")}
-                    <span className="block text-[11px] font-normal text-text-muted">per 1 lot</span>
+                    {hasPrice ? (
+                      <>
+                        ₹{estProfit.toLocaleString("en-IN")}
+                        <span className="block text-[11px] font-normal text-text-muted">per 1 lot</span>
+                      </>
+                    ) : (
+                      <span className="text-xs font-normal text-text-muted">Awaited</span>
+                    )}
                   </td>
 
                   <td className="px-4 py-4 whitespace-nowrap">
                     <span
                       className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                         ipo.status === "Open"
-                          ? "bg-green-100 text-green-800 animate-pulse"
+                          ? "bg-green-100 text-green-800"
                           : ipo.status === "Allotment Out"
                           ? "bg-blue-100 text-blue-800"
                           : "bg-slate-100 text-slate-700"
@@ -152,7 +177,7 @@ export default function IpoGmpTracker() {
                       {ipo.status}
                     </span>
                     <span className="block text-xs text-text-muted mt-0.5">
-                      {ipo.openDate} - {ipo.closeDate}
+                      {ipo.openDate}
                     </span>
                   </td>
 
@@ -161,7 +186,7 @@ export default function IpoGmpTracker() {
                       href={ipo.slug ? `/ipos/${ipo.slug}` : "/ipos/ipo-allotment-status"}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
                     >
-                      Check Allotment <ArrowUpRight className="h-3 w-3" />
+                      View Guide <ArrowUpRight className="h-3 w-3" />
                     </Link>
                   </td>
                 </tr>

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useRef } from "react";
 import { Currency, currencyMeta, formatCurrency, formatCompact } from "@/lib/format";
 import { CurrencyToggle, Field, Stat } from "./shared";
+import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 
 interface NicheConfig {
@@ -104,6 +105,13 @@ export default function YouTubeEarningsCalculator() {
   const [customRpm, setCustomRpm] = useState(100);
   const [geoKey, setGeoKey] = useState<keyof typeof GEO_MULTIPLIERS>("in");
   const [includeSponsorship, setIncludeSponsorship] = useState(true);
+  const trackedRef = useRef(false);
+
+  const trackYtCalc = () => {
+    if (trackedRef.current) return;
+    trackedRef.current = true;
+    trackEvent("calculator_used", { calc_type: "youtube-earnings", source: "calculator_page" });
+  };
 
   const selectedNiche = NICHES[nicheKey] || NICHES.finance;
   const geo = GEO_MULTIPLIERS[geoKey];
@@ -250,7 +258,7 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
               <button
                 key={p.label}
                 type="button"
-                onClick={() => setMonthlyViews(p.views)}
+                onClick={() => { trackYtCalc(); setMonthlyViews(p.views); }}
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
                   monthlyViews === p.views
                     ? "bg-forest text-white"
@@ -267,7 +275,7 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
               <button
                 key={p.label}
                 type="button"
-                onClick={() => setMonthlyViews(p.views)}
+                onClick={() => { trackYtCalc(); setMonthlyViews(p.views); }}
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
                   monthlyViews === p.views
                     ? "bg-forest text-white"
@@ -290,7 +298,7 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
               <button
                 key={key}
                 type="button"
-                onClick={() => setNicheKey(key)}
+                onClick={() => { trackYtCalc(); setNicheKey(key); }}
                 className={`rounded-xl border p-2.5 text-left text-xs transition-all ${
                   nicheKey === key
                     ? "border-forest bg-forest/5 text-forest font-semibold"

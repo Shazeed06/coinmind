@@ -5,20 +5,10 @@ import IpoDematCta from "@/components/IpoDematCta";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "SFC Environmental Technologies IPO: GMP, Dates & Price" },
+  title: { absolute: "SFC Environmental Technologies IPO: Archive & Reference | CoinMind" },
   description:
-    "SFC Environmental Technologies IPO opens Oct 2026 at ₹313-330 per share. Check GMP trend, lot size, financial health and review.",
-  keywords: [
-    "SFC Environmental Technologies IPO",
-    "SFC Environmental IPO GMP",
-    "SFC Environmental IPO GMP today",
-    "SFC Environmental IPO price band",
-    "SFC Environmental IPO date",
-    "SFC Environmental IPO allotment status",
-    "SFC Environmental IPO listing date",
-    "SFC Environmental IPO review",
-    "SFC Environmental IPO lot size",
-  ],
+    "Historical IPO reference page and registrar allotment guide for SFC Environmental Technologies.",
+  robots: { index: false, follow: true },
   alternates: { canonical: `${site.url}/ipos/sfc-environmental-technologies-ipo` },
   openGraph: {
     locale: "en_IN",

@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Sparkles, TrendingUp } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 function getTier(score: number): { label: string; color: string; bg: string } {
   if (score >= 780) return { label: "Excellent (Best Loan Rates)", color: "text-emerald-700", bg: "bg-emerald-50 border-emerald-200" };
@@ -20,6 +21,13 @@ export default function CreditScoreSimulator() {
   const [disputeError, setDisputeError] = useState(false);
   const [noNewInquiries, setNoNewInquiries] = useState(true);
   const [keepOldCards, setKeepOldCards] = useState(true);
+  const trackedRef = useRef(false);
+
+  const trackSim = () => {
+    if (trackedRef.current) return;
+    trackedRef.current = true;
+    trackEvent("simulator_used", { tool: "credit_score_90d" });
+  };
 
   const sim = useMemo(() => {
     // Realistic point gain model capped at 850 (standard CIBIL/FICO ceiling for consumer range)
@@ -73,7 +81,7 @@ export default function CreditScoreSimulator() {
         Slide your current score and credit card usage to estimate your realistic 90-day CIBIL/credit score boost.
       </p>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12" onChange={trackSim}>
         {/* Controls */}
         <div className="space-y-5 lg:col-span-7">
           <div>

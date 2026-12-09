@@ -6,83 +6,71 @@ import IpoDematCta from "@/components/IpoDematCta";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "IPO GMP Today: Grey Market Premium & Estimates (Nov 2026)" },
+  title: { absolute: "IPO GMP Guide: How Grey Market Premium & Listing Gains Work | CoinMind" },
   description:
-    "Track IPO GMP today for open and upcoming Indian IPOs in Nov 2026. View estimated listing prices, profit per lot, and grey market trends.",
+    "How IPO Grey Market Premium (GMP) works in India, how to calculate implied listing price and lot gains, official registrar links, and SEBI risk caveats.",
   keywords: [
     "IPO GMP today",
     "grey market premium today",
-    "latest IPO GMP",
-    "IPO GMP list",
-    "IPO GMP today India",
-    "today IPO grey market premium",
-    "IPO GMP live",
-    "mainboard IPO GMP",
-    "upcoming IPO GMP November 2026",
-    "NTPC green energy IPO GMP",
-    "Zepto IPO GMP",
+    "IPO GMP guide",
+    "how to calculate IPO GMP",
+    "IPO listing price formula",
   ],
   alternates: { canonical: `${site.url}/ipos/ipo-gmp-today` },
   openGraph: {
     locale: "en_IN",
-    title: "IPO GMP Today: Grey Market Premium & Estimates (Nov 2026)",
+    title: "IPO GMP Guide: Grey Market Premium, Listing Math & Allotment Links",
     description:
-      "Track IPO GMP today for open and upcoming Indian IPOs in Nov 2026 with estimated listing gains and profit per lot.",
+      "Learn how IPO Grey Market Premium (GMP) works in India, check the SEBI pipeline tracker, and access verified BSE, NSE, KFintech & Link Intime allotment portals.",
     url: `${site.url}/ipos/ipo-gmp-today`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "IPO GMP Today: Grey Market Premium & Estimates (Nov 2026)",
-    description: "Track IPO GMP today for open and upcoming Indian IPOs in Nov 2026 with estimated listing gains and profit per lot.",
+    title: "IPO GMP Guide: Grey Market Premium, Listing Math & Allotment Links",
+    description:
+      "Learn how IPO Grey Market Premium (GMP) works in India, check the SEBI pipeline tracker, and access verified BSE, NSE, KFintech & Link Intime allotment portals.",
     images: ["/opengraph-image"],
   },
 };
 
-export const revalidate = 3600; // 1 hour background revalidation
+export const revalidate = 3600;
 
 const FAQS = [
   {
-    q: "What is the IPO GMP today?",
-    a: "As of November 2026, active IPOs with strong grey market premium include NTPC Green Energy, Zepto, Swiggy and Reliance Jio Platforms. GMP reflects unofficial investor sentiment and implied listing gains over the upper price band. GMP changes daily depending on institutional subscription numbers and market conditions.",
+    q: "Is IPO Grey Market Premium (GMP) official or regulated?",
+    a: "No. GMP reflects unofficial, over-the-counter sentiment and is neither tracked nor regulated by SEBI, BSE, or NSE. Genuine GMP benchmarks apply only after a company declares an official RHP price band.",
   },
   {
     q: "How is the expected listing price calculated using GMP?",
-    a: "The formula is: Estimated Listing Price = Upper Price Band + Grey Market Premium (GMP). For example, if an IPO's upper price band is ₹450 and its GMP is ₹125, the expected listing price is ₹575 (+27.8% gain).",
+    a: "The formula is: Estimated Listing Price = Upper Price Band + Grey Market Premium (GMP). For example, if an IPO's upper price band is ₹500 and GMP is +₹100, the implied listing price is ₹600 (+20%).",
   },
   {
     q: "Is a high GMP a guarantee of listing gains?",
-    a: "No. GMP is informal grey-market sentiment, not a guarantee. High GMP indicates strong buyer demand, but the actual listing price on BSE and NSE depends on final subscription numbers and broad stock market sentiment on listing day.",
+    a: "No. GMP indicates informal sentiment and can change sharply before listing day based on QIB subscription demand and overall equity market conditions.",
   },
   {
     q: "How to calculate expected profit per lot from GMP?",
-    a: "Multiply the GMP amount by the Lot Size (shares per lot). For example, if the lot size is 33 shares and the GMP is ₹125, the estimated profit per retail application lot is: 33 × ₹125 = ₹4,125.",
+    a: "Multiply GMP by the RHP lot size: Estimated Lot Gain = Lot Size × GMP (subject to SEBI allotment in oversubscribed issues).",
   },
   {
     q: "Where can I check official IPO allotment status?",
-    a: "You can check official allotment status directly on the registrar portal (Link Intime or KFintech) or on the BSE India / NSE websites using your PAN or application number. Always verify on official exchange and registrar portals.",
+    a: "Use only the official registrar named in the RHP (MUFG Intime / Link Intime, KFintech, Bigshare) or BSE India and NSE websites using your PAN or Application Number.",
   },
 ];
 
 export default function IpoGmpTodayPage() {
-  const todayFormatted = new Date().toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const todayIso = new Date().toISOString().split("T")[0];
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "IPO GMP Today - Grey Market Premium & Estimates",
+    headline: "IPO GMP Guide — How Grey Market Premium & Listing Gains Work",
     description:
-      "Grey market premium (GMP) tracker for open and upcoming IPOs in India, with implied listing prices and allotment links.",
+      "Guide to Indian IPO grey market premium (GMP) formulas, upcoming pipeline tracker, and official BSE/NSE allotment links.",
     url: `${site.url}/ipos/ipo-gmp-today`,
     author: { "@type": "Person", name: site.author.fullName },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     datePublished: "2026-10-18",
-    dateModified: todayIso,
+    dateModified: "2026-12-09",
     mainEntityOfPage: `${site.url}/ipos/ipo-gmp-today`,
   };
 
@@ -124,15 +112,14 @@ export default function IpoGmpTodayPage() {
           </nav>
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-4">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            Live Market Quotes · Updated {todayFormatted}
+            IPO Pipeline &amp; GMP Reference · Verified 9 Dec 2026
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight leading-tight">
-            IPO GMP Today: Live Grey Market Premium Tracker
+            IPO GMP Guide &amp; Pipeline Tracker
           </h1>
           <p className="mt-3 text-text-muted max-w-[720px] leading-relaxed">
-            Real-time grey market premium (GMP) for open and upcoming Mainboard and SME IPOs in India. Check estimated listing gains, profit per lot, and official allotment links updated daily.
+            Understand how Grey Market Premium (GMP) works for Indian Mainboard &amp; SME IPOs, calculate implied listing percentages safely, and access official registrar allotment links.
           </p>
         </div>
       </section>

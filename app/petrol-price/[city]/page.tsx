@@ -21,10 +21,10 @@ export async function generateMetadata({
   const cityData = getFuelCity(city);
   if (!cityData) return {};
   const { name, state } = cityData;
-  const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   return {
     title: { absolute: `Petrol Price Today in ${name}: Rate Per Litre` },
     description: `Petrol rate in ${name}, ${state} today: ₹${cityData.petrol}/litre. Daily fuel prices, state tax breakdown, price trends and mileage tips.`,
+    robots: { index: false, follow: true },
     alternates: { canonical: `/petrol-price/${city}` },
     openGraph: {
       type: "article",
@@ -54,9 +54,6 @@ export default async function Page({
   const { name, state, petrol, diesel, lastUpdated } = cityData;
   const updatedDate = new Date(lastUpdated).toLocaleDateString("en-IN", {
     day: "numeric", month: "long", year: "numeric",
-  });
-  const todayFull = new Date().toLocaleDateString("en-IN", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric",
   });
 
   const faqs = [
@@ -122,7 +119,7 @@ export default async function Page({
           Petrol Price Today in {name}
         </h1>
         <p className="mt-3 text-lg text-ink-soft leading-relaxed">
-          Current petrol rate in {name}, {state} — {todayFull}.
+          Reference petrol rate in {name}, {state} — last verified {updatedDate} (check IOCL/BPCL/HPCL pump display for today&apos;s live station rate).
         </p>
       </header>
 

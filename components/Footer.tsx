@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { site } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 import { ArrowRight } from "lucide-react";
 
 // Footer modelled on the Bleep Sleep footer: one solid sky-blue band, white
@@ -12,8 +13,8 @@ import { ArrowRight } from "lucide-react";
 const QUICK_LINKS = [
   { label: "Calculators", href: "/calculators" },
   { label: "Guides & Articles", href: "/blog" },
-  { label: "Free Tools", href: "/tools" },
-  { label: "AI Tools", href: "/ai-tools" },
+  { label: "Research & Rates", href: "/research" },
+  { label: "Comparisons", href: "/comparisons" },
   { label: "IPOs", href: "/ipos" },
   { label: "Finance Today", href: "/finance-today" },
   { label: "Glossary", href: "/glossary" },
@@ -68,7 +69,12 @@ export default function Footer() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-      setStatus(res.ok ? "done" : "error");
+      if (res.ok) {
+        trackEvent("newsletter_signup", { method: "footer" });
+        setStatus("done");
+      } else {
+        setStatus("error");
+      }
     } catch {
       setStatus("error");
     }

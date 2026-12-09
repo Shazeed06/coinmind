@@ -4,7 +4,6 @@ import { calculators, posts, NOINDEX_POST_SLUGS } from "@/lib/data";
 import { newsArticles } from "@/lib/newsArticles";
 import { INHAND_SLUGS, parseLpaSlug } from "@/lib/pseo-inhand";
 import { GOLD_CITY_SLUGS } from "@/lib/gold-data";
-import { FUEL_CITY_SLUGS } from "@/lib/fuel-data";
 import { GLOSSARY } from "@/lib/glossary";
 import { aiToolDetails } from "@/lib/aiToolDetails";
 
@@ -15,6 +14,7 @@ const NOINDEX_SECTIONS = [
   "/income-tax/",
   "/calculators/fd/",
   "/diesel-price/",
+  "/petrol-price/",
   "/finance-prompts/",
 ];
 
@@ -59,7 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/gold",
     "/gold-rate",
     "/silver-rate",
-    "/petrol-price",
     "/about",
     "/widgets",
     "/tax-regime-break-even",
@@ -78,18 +77,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/comparisons",
     // IPO tracker
     "/ipos",
-    "/ipos/ntpc-green-energy-ipo",
     "/ipos/nse-ipo",
     "/ipos/reliance-jio-ipo",
     "/ipos/jio-ipo-gmp-today",
     "/ipos/jio-ipo-allotment-status",
     "/ipos/zepto-ipo",
-    "/ipos/ss-retail-ipo",
     "/ipos/oyo-ipo",
     "/ipos/hero-fincorp-ipo",
     "/ipos/phonepe-ipo",
-    "/ipos/eaaa-india-alternatives-ipo",
-    "/ipos/sfc-environmental-technologies-ipo",
     "/ipos/razorpay-ipo",
     // Evergreen IPO hubs
     "/ipos/ipo-gmp-today",
@@ -144,9 +139,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // In-hand salary calculation pages (all salary bands)
   INHAND_SLUGS.forEach((s) => entries.push({ path: `/in-hand-salary/${s}` }));
 
-  // Gold & petrol rates by city
+  // Gold rates by city
   GOLD_CITY_SLUGS.forEach((s) => entries.push({ path: `/gold-rate/${s}` }));
-  FUEL_CITY_SLUGS.forEach((s) => entries.push({ path: `/petrol-price/${s}` }));
 
   // Personal finance glossary terms (Crypto terms excluded from sitemap to prevent dilution)
   GLOSSARY.filter((g) => g.category !== "Crypto").forEach((g) =>
@@ -220,7 +214,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const lastModified = entry.lastmod
       ? new Date(entry.lastmod)
       : p === "" || p.startsWith("/ipos")
-        ? new Date("2026-10-25")
+        ? new Date("2026-12-09")
         : undefined;
 
     return {

@@ -4,21 +4,10 @@ import { site } from "@/lib/site";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "SS Retail IPO: Listed ~50% Up, Review & Result | CoinMind" },
+  title: { absolute: "SS Retail IPO: Archive & Allotment Guide | CoinMind" },
   description:
-    "SS Retail IPO listed 23 Sep 2026 at a strong premium (~+47-51% over the ₹424 issue price). Subscribed ~103-108x. Full review, subscription and listing result.",
-  keywords: [
-    "SS Retail IPO",
-    "SS Retail IPO GMP today",
-    "SS Retail IPO allotment",
-    "SS Retail IPO listing date",
-    "SS Retail IPO price band",
-    "SS Retail IPO review",
-    "SS Retail IPO subscription status",
-    "SS Retail listing September 2026",
-    "SS Retail IPO expected listing price",
-    "SS Retail IPO lot size",
-  ],
+    "Historical IPO archive and registrar allotment check guide.",
+  robots: { index: false, follow: true },
   alternates: { canonical: `${site.url}/ipos/ss-retail-ipo` },
   openGraph: {
     locale: "en_IN",
@@ -263,7 +252,7 @@ export default function SsRetailIpoPage() {
               SS Retail India Limited is a <strong className="text-text">multi-brand retail chain</strong> operating across fashion apparel, footwear, and lifestyle accessories in India. The company runs a network of retail stores targeting tier-2 and tier-3 cities where branded retail penetration is still growing.
             </p>
             <p>
-              The IPO proceeds (₹355 crore fresh issue) will be used primarily for <strong className="text-text">expanding its store network</strong> and repaying borrowings. The listing on <strong className="text-text">NSE Emerge</strong> (NSE's SME platform) reflects its mid-sized scale - making it accessible to retail investors at a lower minimum investment than mainboard IPOs.
+              The IPO proceeds will be used primarily for <strong className="text-text">expanding its store network</strong> and repaying borrowings. The listing on <strong className="text-text">NSE Emerge</strong> (NSE&apos;s SME platform) reflects its mid-sized scale - making it accessible to retail investors at a lower minimum investment than mainboard IPOs.
             </p>
             <p>
               The 108.69x subscription across all categories signals extremely high investor demand, driven by attractive GMP and strong sector sentiment in organised retail.

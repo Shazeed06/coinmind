@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Calculator, ArrowRight, BarChart3 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 // Compact, live calculator embedded in the article sidebar. The article page
 // picks `type` from the post's topic (see getRelatedResources), so each blog
@@ -92,6 +93,13 @@ export default function ArticleCalcWidget({
   const [loanYears, setLoanYears] = useState(20);
   const [loanRate, setLoanRate] = useState(8.5);
   const [ppfYearly, setPpfYearly] = useState(150000);
+  const trackedRef = useRef(false);
+
+  const trackCalcUse = (nextType = type) => {
+    if (trackedRef.current) return;
+    trackedRef.current = true;
+    trackEvent("calculator_used", { calc_type: nextType, source: "article_widget" });
+  };
 
   const result = useMemo(() => {
     switch (type) {
@@ -156,7 +164,7 @@ export default function ArticleCalcWidget({
         </div>
       )}
 
-      <div className="mt-4 space-y-3">
+      <div className="mt-4 space-y-3" onChange={() => trackCalcUse()}>
         {type === "sip" && mode === "sip" && (
           <NumberField label="Monthly Investment (₹)" value={monthly} onChange={setMonthly} prefix="₹" />
         )}
@@ -200,6 +208,7 @@ export default function ArticleCalcWidget({
 
       <Link
         href={href}
+        onClick={() => trackEvent("cta_click", { cta_type: "article_calc_open", target: href })}
         className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline"
       >
         Open Full Calculator <ArrowRight className="h-4 w-4" />

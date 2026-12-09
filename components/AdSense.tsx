@@ -20,8 +20,13 @@ import { useEffect } from "react";
 export default function AdSense({ clientId }: { clientId: string }) {
   useEffect(() => {
     if (!clientId) return;
-    // Already injected (e.g. client-side nav re-mount). Do nothing.
-    if (document.querySelector("script[data-adsense]")) return;
+    // Already present in <head> or previously injected. Do nothing to avoid
+    // duplicate adsbygoogle.js script requests.
+    if (
+      document.querySelector('script[data-adsense], script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')
+    ) {
+      return;
+    }
 
     const s = document.createElement("script");
     s.async = true;

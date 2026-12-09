@@ -12,7 +12,14 @@ type AdSlotProps = {
   enabled?: boolean;
 };
 
-export function AdSlot({ adUnit, width = 728, height = 90, enabled = false }: AdSlotProps) {
+const ADSENSE_SLOTS_ENABLED = process.env.NEXT_PUBLIC_ADSENSE_SLOTS === "true";
+
+export function AdSlot({
+  adUnit,
+  width = 728,
+  height = 90,
+  enabled = ADSENSE_SLOTS_ENABLED,
+}: AdSlotProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -30,12 +37,12 @@ export function AdSlot({ adUnit, width = 728, height = 90, enabled = false }: Ad
   return (
     <div
       ref={ref}
-      className="mx-auto my-8 flex items-center justify-center overflow-hidden"
-      style={{ width, height, minHeight: height }}
+      className="mx-auto my-8 flex items-center justify-center overflow-hidden max-w-full"
+      style={{ minHeight: height }}
     >
       <ins
         className="adsbygoogle"
-        style={{ display: "block", width, height }}
+        style={{ display: "block", width: "100%", maxWidth: width, height }}
         data-ad-client="ca-pub-5677983073792236"
         data-ad-slot={adUnit}
         data-ad-format="auto"

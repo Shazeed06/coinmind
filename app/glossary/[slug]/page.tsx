@@ -13,6 +13,7 @@ import ArticleMarkdown from "@/components/ArticleMarkdown";
 import FaqAccordion from "@/components/FaqAccordion";
 import CreditScoreSimulator from "@/components/CreditScoreSimulator";
 import NewsletterCard from "@/components/NewsletterCard";
+import { AdSlot } from "@/components/AdSlot";
 import { IconArrow, IconCheck } from "@/components/icons";
 
 // Only the terms in GLOSSARY are generated; anything else 404s.
@@ -285,6 +286,8 @@ export default async function Page({
               <FaqAccordion items={term.faq} className="mt-5" />
             </section>
           )}
+
+          <AdSlot adUnit="glossary-below-faq" width={728} height={90} />
         </div>
 
         <aside className="lg:col-span-4">
@@ -341,6 +344,7 @@ export default async function Page({
             </div>
 
             <NewsletterCard />
+            <AdSlot adUnit="glossary-sidebar" width={300} height={250} />
           </div>
         </aside>
       </div>

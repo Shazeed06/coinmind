@@ -5,20 +5,9 @@ import IpoDematCta from "@/components/IpoDematCta";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "EAAA India Alternatives IPO: GMP, Price Band & Dates" },
-  description: "EAAA India Alternatives IPO details: ₹1,585-1,665 price band, 9-share lot size, latest GMP, key dates, financial analysis and review.",
-  keywords: [
-    "EAAA India Alternatives IPO",
-    "EAAA IPO GMP",
-    "EAAA IPO GMP today",
-    "EAAA India Alternatives IPO price band",
-    "EAAA IPO date",
-    "EAAA IPO allotment status",
-    "EAAA IPO listing date",
-    "Edelweiss Alternatives IPO",
-    "EAAA IPO review",
-    "EAAA IPO lot size",
-  ],
+  title: { absolute: "EAAA India Alternatives IPO: Archive & Reference | CoinMind" },
+  description: "Historical IPO reference page and registrar allotment guide for EAAA India Alternatives.",
+  robots: { index: false, follow: true },
   alternates: { canonical: `${site.url}/ipos/eaaa-india-alternatives-ipo` },
   openGraph: {
     locale: "en_IN",

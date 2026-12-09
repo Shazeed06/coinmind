@@ -3,25 +3,14 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
 import IpoDematCta from "@/components/IpoDematCta";
-import { ExternalLink, CheckCircle2, AlertCircle, TrendingUp, ShieldCheck } from "lucide-react";
+import { ExternalLink, ShieldCheck } from "lucide-react";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "NTPC Green Energy IPO: Price Band ₹102-108, Live GMP & Review | CoinMind" },
+  title: { absolute: "NTPC Green Energy IPO: Historical Archive & Allotment Guide | CoinMind" },
   description:
-    "NTPC Green Energy IPO analysis: issue size ₹10,000 Cr, price band ₹102-108, lot size 138, live GMP today, KFintech allotment link, financials and verdict.",
-  keywords: [
-    "NTPC Green Energy IPO",
-    "NTPC Green IPO GMP today",
-    "NTPC Green Energy IPO date",
-    "NTPC Green IPO price band",
-    "NTPC Green lot size",
-    "NTPC Green IPO allotment status",
-    "NTPC Green IPO subscription status",
-    "NTPC Green Energy IPO review",
-    "NTPC Green IPO listing date",
-    "NTPC Green IPO registrar KFintech",
-  ],
+    "Historical IPO archive for NTPC Green Energy Ltd (listed November 2024 on BSE & NSE) and official KFintech allotment guide.",
+  robots: { index: false, follow: true },
   alternates: { canonical: `${site.url}/ipos/ntpc-green-energy-ipo` },
   openGraph: {
     locale: "en_IN",
@@ -88,16 +77,11 @@ const NTPC_FAQS = [
 ];
 
 export default function NtpcGreenEnergyIpoPage() {
-  const todayFormatted = new Date().toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
   const schema = graph([
     article(
-      "NTPC Green Energy IPO: Price Band ₹102-108, Live GMP & Allotment Review",
-      "Detailed analysis of NTPC Green Energy IPO with issue structure, live GMP, valuation, and KFintech allotment link.",
-      new Date().toISOString().split("T")[0]
+      "NTPC Green Energy IPO: Historical Archive & Allotment Guide",
+      "Historical archive of NTPC Green Energy IPO structure and official KFintech allotment lookup steps.",
+      "2024-11-27"
     ),
     breadcrumb([
       { name: "Home", path: "/" },
@@ -127,18 +111,16 @@ export default function NtpcGreenEnergyIpoPage() {
         {/* Header Section */}
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Allotment Status Out (25 Nov 2026) · Check Online
+            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200">
+              Historical Archive · Listed on BSE &amp; NSE (Nov 2024)
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700 border border-sky-200">
               Mainboard PSU
             </span>
-            <span className="text-xs text-text-muted">Updated: {todayFormatted}</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-text">
-            NTPC Green Energy IPO: Price Band, Live GMP & Allotment
+            NTPC Green Energy IPO: Archive &amp; Issue Summary
           </h1>
 
           <p className="text-base sm:text-lg text-text-muted max-w-3xl leading-relaxed">

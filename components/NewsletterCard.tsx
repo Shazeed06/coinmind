@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { Mail } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 // Sidebar newsletter signup. Submits to /api/subscribe, which adds the email to
 // the Resend audience (configured via RESEND_API_KEY / RESEND_AUDIENCE_ID env
 // vars). Fires a GA4 "newsletter_signup" event on success so demand is
 // measurable.
-type GtagWindow = Window & { gtag?: (...args: unknown[]) => void };
 
 export default function NewsletterCard() {
   const [email, setEmail] = useState("");
@@ -34,11 +34,7 @@ export default function NewsletterCard() {
         setError(data?.error ?? "Could not subscribe. Please try again.");
         return;
       }
-      if (typeof window !== "undefined") {
-        (window as GtagWindow).gtag?.("event", "newsletter_signup", {
-          method: "sidebar",
-        });
-      }
+      trackEvent("newsletter_signup", { method: "article_card" });
       setStatus("done");
     } catch {
       setStatus("idle");
@@ -52,10 +48,10 @@ export default function NewsletterCard() {
         <Mail className="h-4.5 w-4.5" />
       </span>
       <p className="mt-3 text-base font-semibold leading-snug">
-        Get Personal Finance Tips in Your Inbox
+        Free FY 2026-27 Tax &amp; SIP Checklist + Weekly Rate Alerts
       </p>
-      <p className="mt-1 text-xs text-white/70">
-        Get the latest guides, calculator updates and investment insights, straight to your inbox.
+      <p className="mt-1 text-xs text-white/75">
+        Get updated RBI/EPF rate alerts, ITR timelines, and calculator updates — straight to your inbox. No spam.
       </p>
 
       {status === "done" ? (

@@ -1,17 +1,24 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import TipCalculator from "@/components/calc/TipCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 
-const CALC = calculators.find((c) => c.slug === "tip-calculator")!;
-export const metadata = calcMeta("tip-calculator", CALC.title + " - Split the Bill & Tip Fairly", CALC.blurb);
+export const metadata = calcMeta(
+  "tip-calculator",
+  "Tip Calculator (10%, 15%, 20%): Split Bill & Service Charge",
+  "Calculate exact tip (10%, 15%, 20% or custom %) and split any restaurant or group bill per person in seconds. Includes India service charge vs tip rules."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="tip-calculator"
-      title="Tip Calculator"
+      title="Tip & Bill Split Calculator"
       subtitle="Work out the tip, the total, and each person's share in seconds."
+      quickAnswer={{
+        title: "Quick Tip Formula & Standard Rates",
+        text: "Tip = Bill × (Tip % ÷ 100), and Per-Person Share = (Bill + Tip) ÷ People. Standard restaurant tips are 5–10% (optional) in India, 10–12.5% in the UK, and 15–20% in the US.",
+        formula: "Total = Bill × (1 + Tip% / 100)  ·  Each Pays = Total ÷ People",
+      }}
       calculator={<TipCalculator />}
       intro="A tip calculator takes the mental maths out of the end of a meal. Enter your bill, choose how generous you want to be, and tell it how many people are splitting the cheque. It instantly shows the tip amount, the grand total, and exactly what each person owes. Handy for restaurants, bars, taxis, salons and food delivery, whether you're paying in dollars, pounds or rupees."
       how={{

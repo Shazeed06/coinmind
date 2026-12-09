@@ -1195,9 +1195,9 @@ This article is for educational purposes and does not constitute career or finan
   {
     slug: "youtube-earnings-per-million-views-india",
     title: "YouTube Earnings in India (2026): 1M Views & Subscriber Salary",
-    metaTitle: "1 Million Views on YouTube Money India (2026): ₹40K–₹4.5L",
+    metaTitle: "1 Million Views on YouTube Money India (2026): Niche RPM & Calc",
     excerpt:
-      "1 million views on YouTube in India pays ₹40,000–₹4.5 lakh in 2026 (Shorts ₹1.5K–₹3.5K), varying by niche RPM. Check 100K–5M subscriber salary + tax guide.",
+      "How much does YouTube pay for 1M & 2M views in India (2026)? Compare Finance vs Tech vs Vlog RPM rates, Shorts payout, 100K–5M subscriber income + tax rules.",
     category: "Career",
     readMinutes: 11,
     date: "Dec 2, 2026",
