@@ -1,3 +1,4 @@
+import VsBand from "@/components/VsBand";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
@@ -80,7 +81,7 @@ export default function OldVsNewTaxRegimePage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className="cmp container-main py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mb-2">
         <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← All comparisons</Link>
@@ -89,6 +90,8 @@ export default function OldVsNewTaxRegimePage() {
       <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">Old vs New Tax Regime FY 2026-27</h1>
       <p className="mt-3 text-ink-soft max-w-2xl">Which income tax regime saves you more money? A slab-by-slab breakdown with real examples and a breakeven calculator.</p>
       <p className="mt-1 text-xs text-ink-faint">Last updated: September 2026 · Source: Finance Act 2025, Income Tax Department</p>
+
+      <VsBand sides={["Old Regime", "New Regime"]} />
 
       {/* Quick verdict */}
       <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">
@@ -113,7 +116,7 @@ export default function OldVsNewTaxRegimePage() {
           <div className="rounded-xl border border-forest/30 overflow-hidden">
             <div className="bg-forest px-4 py-2.5">
               <p className="font-semibold text-white text-sm">New Regime (Default)</p>
-              <p className="text-xs text-white/70">Standard deduction: ₹75,000 · 87A rebate: up to ₹60,000</p>
+              <p className="text-xs text-white/90">Standard deduction: ₹75,000 · 87A rebate: up to ₹60,000</p>
             </div>
             <table className="w-full text-sm">
               <tbody>
@@ -130,7 +133,7 @@ export default function OldVsNewTaxRegimePage() {
           <div className="rounded-xl border border-brass/30 overflow-hidden">
             <div className="bg-brass px-4 py-2.5">
               <p className="font-semibold text-white text-sm">Old Regime (Opt-in)</p>
-              <p className="text-xs text-white/70">Standard deduction: ₹50,000 · 87A rebate: up to ₹12,500</p>
+              <p className="text-xs text-white/90">Standard deduction: ₹50,000 · 87A rebate: up to ₹12,500</p>
             </div>
             <table className="w-full text-sm">
               <tbody>

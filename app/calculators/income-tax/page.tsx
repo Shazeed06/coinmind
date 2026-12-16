@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import IncomeTaxCalculator from "@/components/calc/IncomeTaxCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "income-tax",
@@ -35,9 +36,9 @@ export default function Page() {
             <p>
               After computing slab-wise tax, a Section 87A rebate of up to ₹25,000 is available for income below ₹7 lakh (new regime) or ₹5 lakh (old regime). Surcharge applies above ₹50 lakh. A 4% health and education cess applies to total tax.
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Tax = Slab Tax + Surcharge − Rebate (87A) + 4% Cess
-            </p>
+            <Formula>
+              <Eq name="Tax">Slab Tax + Surcharge − Rebate (87A) + 4% Cess</Eq>
+            </Formula>
           </>
         ),
       }}

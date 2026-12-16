@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { Prose } from "@/components/ui";
+import { Breadcrumb } from "@/components/ui";
+import { ContentsRail, DocMeta } from "@/components/trust/ContentsRail";
+import s from "./LegalPage.module.css";
 
 type LegalPageProps = {
   pill: string;
@@ -8,60 +9,44 @@ type LegalPageProps = {
   subtitle?: string;
   lastUpdated?: string;
   icon?: ReactNode;
+  /** Number the clauses 01, 02 ... Turn off when the headings carry their own numbers. */
+  numbered?: boolean;
   children: ReactNode;
 };
 
-export function LegalPage({ pill, title, subtitle, lastUpdated, icon, children }: LegalPageProps) {
+// A calm, readable document: summary strip on top, contents that follow the
+// reader on the side, clauses numbered, and a print layout that drops the chrome.
+export function LegalPage({ pill, title, subtitle, lastUpdated, icon, numbered = true, children }: LegalPageProps) {
   return (
-    <div>
-      {/* Dark hero - matches header/footer */}
-      <section className="relative bg-[#0c1628] overflow-hidden">
-        <div className="h-[2px] bg-gradient-to-r from-[#2f5bea] via-[#2aa7de] to-[#2f5bea]" />
-        {/* Subtle background glow */}
-        <div className="pointer-events-none absolute top-0 right-0 h-[300px] w-[400px] rounded-full bg-[#2f5bea]/6 blur-3xl" />
-        <div className="relative container-main py-12 sm:py-16">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-sm text-slate-500 mb-8">
-            <Link href="/" className="hover:text-slate-300 transition-colors">Home</Link>
-            <span>›</span>
-            <span className="text-slate-400">{title}</span>
-          </nav>
-
-          <div className="flex items-start gap-4 max-w-[760px]">
-            {icon && (
-              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#2f5bea]/30 to-[#2aa7de]/20 border border-[#1e3a5f] flex items-center justify-center shrink-0 mt-1">
-                {icon}
-              </div>
-            )}
-            <div>
-              <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-[#5bbce8] bg-[#2aa7de]/10 border border-[#2aa7de]/30 rounded-full px-3 py-1 mb-3">
-                {pill}
+    <div className={s.page}>
+      <div className={s.wrap}>
+        <div className={s.hero}>
+          <Breadcrumb items={[{ label: title }]} />
+          <div className={s.kickRow}>
+            {icon && <span className={s.icon}>{icon}</span>}
+            <span className={s.pill}>{pill}</span>
+          </div>
+          <h1 className={s.title}>{title}</h1>
+          {subtitle && <p className={s.lede}>{subtitle}</p>}
+          <div className={s.strip}>
+            {lastUpdated && (
+              <span className={s.updated}>
+                <i aria-hidden="true" /> Last updated: {lastUpdated}
               </span>
-              {/* inline color: global h1 { color: var(--color-text) } overrides text-white utility */}
-              <h1 style={{ color: "#ffffff" }} className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
-                {title}
-              </h1>
-              {subtitle && (
-                <p className="mt-3 text-slate-400 leading-relaxed max-w-[600px]">{subtitle}</p>
-              )}
-              {lastUpdated && (
-                <p className="mt-3 text-sm text-slate-500">Last updated: {lastUpdated}</p>
-              )}
-            </div>
+            )}
+            <DocMeta scope="#legal-doc" />
           </div>
         </div>
-      </section>
 
-      {/* Content */}
-      <section className="bg-[#f7f9fc]">
-        <div className="container-main py-12 sm:py-16">
-          <div className="max-w-[760px] mx-auto">
-            <div className="rounded-2xl border border-border bg-white shadow-sm p-6 sm:p-10">
-              <Prose>{children}</Prose>
+        <div className={s.body}>
+          <aside className={s.side}>
+            <ContentsRail scope="#legal-doc" numbered={numbered} />
+          </aside>
+          <article id="legal-doc" className={`${s.doc} ${numbered ? "" : s.plain}`}>
+            {children}
+          </article>
             </div>
           </div>
         </div>
-      </section>
-    </div>
   );
 }

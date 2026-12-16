@@ -140,7 +140,7 @@ export default function SsRetailIpoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       {/* Hero */}
-      <section className="bg-[#0c1628] py-12 sm:py-16">
+      <section className="bg-[#0e0e10] py-12 sm:py-16">
         <div className="container-main">
           <div className="mb-4">
             <Link href="/ipos" className="text-sm text-white/50 hover:text-white/80 transition-colors">
@@ -157,7 +157,7 @@ export default function SsRetailIpoPage() {
             Subscribed ~103-108x. Listed on 23 September 2026 at a strong premium
             (around +47-51%) over the ₹424 issue price.
           </p>
-          <p className="mt-4 text-xs text-white/40">Last updated: 18 October 2026 · Listing figures are per public trackers; verify on the exchange.</p>
+          <p className="mt-4 text-xs text-white/60">Last updated: 18 October 2026 · Listing figures are per public trackers; verify on the exchange.</p>
 
           {/* GMP Banner */}
           <div className="mt-6 rounded-xl bg-sky-500/10 border border-sky-400/20 px-5 py-4 flex items-center gap-4">
@@ -169,7 +169,7 @@ export default function SsRetailIpoPage() {
             <div className="ml-auto text-right">
               <p className="text-xs text-white/50 mb-1">Issue Price</p>
               <p className="text-2xl font-bold text-white">₹424</p>
-              <p className="text-xs text-white/40">top of ₹403-₹424 band</p>
+              <p className="text-xs text-white/60">top of ₹403-₹424 band</p>
             </div>
           </div>
 
@@ -265,10 +265,10 @@ export default function SsRetailIpoPage() {
           <h2 className="text-xl font-bold text-text mb-4">Pros & Cons</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-5">
-              <h3 className="text-sm font-bold text-[#147da8] mb-3">✓ Positives</h3>
+              <h3 className="text-sm font-bold text-[#0e0e10] mb-3">✓ Positives</h3>
               <ul className="space-y-2">
                 {PROS.map((p, i) => (
-                  <li key={i} className="text-sm text-[#334155] flex gap-2 leading-relaxed">
+                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
                     <span className="shrink-0 mt-0.5">•</span>{p}
                   </li>
                 ))}
@@ -278,7 +278,7 @@ export default function SsRetailIpoPage() {
               <h3 className="text-sm font-bold text-rose-700 mb-3">✗ Risks</h3>
               <ul className="space-y-2">
                 {CONS.map((c, i) => (
-                  <li key={i} className="text-sm text-[#334155] flex gap-2 leading-relaxed">
+                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
                     <span className="shrink-0 mt-0.5">•</span>{c}
                   </li>
                 ))}

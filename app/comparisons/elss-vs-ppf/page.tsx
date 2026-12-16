@@ -1,3 +1,4 @@
+import VsBand from "@/components/VsBand";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
@@ -70,13 +71,15 @@ export default function ElssVsPpfPage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className="cmp container-main py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mb-2">
         <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← Comparison Engine</Link>
       </div>
       <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">ELSS vs PPF</h1>
       <p className="mt-3 text-ink-soft">Both save tax under Section 80C. But their returns, risk and lock-in are very different. Here's how to choose.</p>
+
+      <VsBand sides={["ELSS", "PPF"]} />
 
       {/* Key note on new regime */}
       <div className="mt-6 rounded-xl border border-brass/40 bg-brass/10 p-4 text-sm">

@@ -178,6 +178,7 @@ export default function Page() {
       title="Savings & Investment Schemes"
       description="Choose the right savings scheme for your goals. Compare returns, tax benefits, lock-in periods, and risk across all major Indian savings instruments."
       badge="Savings Hub"
+      kind="savings"
       sections={[
         {
           title: "Savings Calculators",

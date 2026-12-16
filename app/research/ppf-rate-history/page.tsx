@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
+import RateChart from "../_parts/RateChart";
+import { Crumb, JumpNav, ChipLinks, Stats } from "../_parts/Parts";
+import s from "../research.module.css";
 
 export const revalidate = 86400; // daily revalidation
 
@@ -78,6 +81,8 @@ const FAQS = [
   },
 ];
 
+const CHART_RATES = PPF_RATES.map((r) => ({ label: r.period, value: parseFloat(r.rate) })).reverse();
+
 export default function PpfRateHistoryPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -90,102 +95,82 @@ export default function PpfRateHistoryPage() {
   };
 
   return (
-    <main className="container-main py-12">
+    <main className={s.wrap}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <Crumb />
 
-      <div className="mb-2">
-        <Link href="/research" className="text-xs text-ink-faint hover:text-forest">← Research Hub</Link>
+      <h1 className={s.title}>PPF Interest Rate Today &amp; History (2000–2026)</h1>
+      <p className={s.lede}>Complete year-by-year record of Public Provident Fund interest rates declared by the Government of India.</p>
+      <p className={s.source}>Source: National Savings Institute (NSI), Ministry of Finance notifications · Verified: November 2026</p>
+
+      <section className={s.hero} id="chart">
+        <div className={s.heroTop}>
+          <div>
+            <p className={s.kicker}>Current PPF interest rate (Q3 FY 2026-27 · Oct–Dec 2026)</p>
+            <p className={s.big}>7.1% p.a.</p>
+            <p className={s.heroNote}>Compounded annually · 100% Tax-Free (EEE). Unchanged since April 2020.</p>
       </div>
-
-      <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">PPF Interest Rate Today &amp; History (2000–2026)</h1>
-      <p className="mt-3 text-ink-soft">Complete year-by-year record of Public Provident Fund interest rates declared by the Government of India.</p>
-      <p className="mt-1 text-xs text-ink-faint">Source: National Savings Institute (NSI), Ministry of Finance notifications · Verified: November 2026</p>
-
-      {/* Current rate + instant calculator link */}
-      <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <p className="text-sm text-forest-deep font-semibold">Current PPF interest rate (Q3 FY 2026-27 · Oct–Dec 2026)</p>
-          <p className="mt-1 font-display text-4xl text-forest font-600">7.1% p.a.</p>
-          <p className="mt-1 text-sm text-forest-deep">Compounded annually · 100% Tax-Free (EEE). Unchanged since April 2020.</p>
+          <Link href="/calculators/ppf" className={s.cta}>Calculate PPF Maturity →</Link>
         </div>
-        <Link
-          href="/calculators/ppf"
-          className="inline-flex items-center justify-center rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-white hover:bg-forest/90 transition-colors shrink-0"
-        >
-          Calculate PPF Maturity →
-        </Link>
-      </div>
+        <RateChart series={[{ name: "PPF rate", points: CHART_RATES }]} label="PPF interest rate, FY 2000-01 to FY 2026-27" />
+      </section>
 
-      {/* Key facts */}
-      <div className="mt-8 grid sm:grid-cols-3 gap-4">
-        {[
+      <Stats
+        items={[
           { label: "Highest ever rate", value: "12%", sub: "At PPF launch in 1968" },
           { label: "Recent high", value: "8.8%", sub: "FY 2012-13" },
           { label: "Current (since Apr 2020)", value: "7.1%", sub: "Unchanged for 6+ years" },
-        ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-line bg-card p-4 text-center">
-            <p className="font-display text-2xl text-ink">{s.value}</p>
-            <p className="text-xs text-brass font-semibold mt-0.5">{s.label}</p>
-            <p className="text-xs text-ink-faint mt-0.5">{s.sub}</p>
-          </div>
-        ))}
-      </div>
+        ]}
+      />
 
-      {/* Rate table */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-4">Year-by-year PPF rates (FY 2000-01 to FY 2026-27)</h2>
-        <div className="rounded-xl border border-line overflow-hidden">
-          <table className="w-full text-sm">
+      <JumpNav items={[{ id: "chart", label: "Chart" }, { id: "history", label: "Rate table" }, { id: "how", label: "How it is set" }, { id: "faq", label: "FAQs" }]} />
+
+      <section className={s.section} id="history">
+        <h2>Year-by-year PPF rates (FY 2000-01 to FY 2026-27)</h2>
+        <div className={s.table}>
+          <table>
             <thead>
-              <tr className="bg-paper-2">
-                <th className="text-left px-4 py-3 font-semibold text-ink-soft">Period</th>
-                <th className="text-left px-4 py-3 font-semibold text-ink">Interest Rate</th>
-                <th className="text-left px-4 py-3 font-semibold text-ink-faint hidden sm:table-cell">Notes</th>
+              <tr>
+                <th>Period</th>
+                <th>Interest Rate</th>
+                <th className={s.hideSm}>Notes</th>
               </tr>
             </thead>
             <tbody>
-              {PPF_RATES.map((r, i) => (
-                <tr key={r.period} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft font-medium">{r.period}</td>
-                  <td className="px-4 py-2.5 font-semibold text-forest">{r.rate}</td>
-                  <td className="px-4 py-2.5 text-ink-faint text-xs hidden sm:table-cell">{r.notes}</td>
+              {PPF_RATES.map((r) => (
+                <tr key={r.period}>
+                  <td>{r.period}</td>
+                  <td className={s.em}>{r.rate}</td>
+                  <td className={[s.small, s.hideSm].join(" ")}>{r.notes}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-ink-faint">Rates are compounded annually and paid on the lowest balance held between the 5th and the last day of each month. PPF rates moved to quarterly revision from Q1 FY 2016-17.</p>
+        <p className={s.note}>Rates are compounded annually and paid on the lowest balance held between the 5th and the last day of each month. PPF rates moved to quarterly revision from Q1 FY 2016-17.</p>
       </section>
 
-      {/* How PPF rate is set */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink">How the PPF rate is set</h2>
-        <p className="mt-2 text-sm text-ink-soft">
+      <section className={s.section} id="how">
+        <h2>How the PPF rate is set</h2>
+        <p>
           The PPF interest rate is set by the Ministry of Finance, Government of India. Since FY 2016-17, rates are reviewed and declared quarterly (though in practice, the PPF rate has been unchanged since April 2020). The rate is linked to government security (G-Sec) yields — specifically, PPF is meant to offer a spread of 0.25% above the average yield of comparable government bonds.
         </p>
       </section>
 
-      {/* FAQ */}
-      <section className="mt-10 space-y-4">
-        <h2 className="font-display text-xl text-ink">PPF Interest Rate FAQs</h2>
+      <section className={s.section} id="faq">
+        <h2>PPF Interest Rate FAQs</h2>
         <FaqAccordion items={FAQS} />
       </section>
 
-      <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">
-        {[
+      <ChipLinks items={[
           { label: "PPF Calculator", href: "/calculators/ppf" },
           { label: "EPF Rate History", href: "/research/epf-rate-history" },
           { label: "PPF vs FD", href: "/comparisons/ppf-vs-fd" },
           { label: "PPF vs NPS", href: "/comparisons/ppf-vs-nps" },
-        ].map((l) => (
-          <Link key={l.href} href={l.href} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors">
-            {l.label}
-          </Link>
-        ))}
-      </div>
+      ]} />
     </main>
   );
 }

@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 import { posts, indexablePosts, type Post, NOINDEX_POST_SLUGS } from "@/lib/data";
 import { site } from "@/lib/site";
 import { ChevronRight } from "lucide-react";
-import CoverArt from "@/components/CoverArt";
+import { resolveCoverImageUrl } from "@/components/CoverArt";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
 import FaqAccordion from "@/components/FaqAccordion";
 import AuthorReviewBox from "@/components/AuthorReviewBox";
@@ -17,7 +17,9 @@ import RelatedArticles from "@/components/RelatedArticles";
 import NewsletterCard from "@/components/NewsletterCard";
 import { AdSlot } from "@/components/AdSlot";
 import { Prose } from "@/components/ui";
+import ArticleTOC from "@/components/ArticleTOC";
 import { getKeyTakeaways } from "@/lib/takeaways";
+import s from "../blog.module.css";
 
 export const dynamicParams = false;
 
@@ -937,109 +939,86 @@ export default async function Page({
   return (
     <div className="bleep-article">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJson) }} />
+      <div className={s.progress} aria-hidden="true" />
 
-      {/* Hero — Bleep style: centred, airy, on the pale-blue page. */}
-      <section className="pt-8 sm:pt-12 pb-2">
-        <div className="mx-auto max-w-[900px] px-4 sm:px-6 text-center">
-          {/* Breadcrumb — minimal, centred */}
-          <nav className="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-ink-soft" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-ink transition-colors">Home</Link>
+      {/* Title on the left, uncropped picture on the right. */}
+      <header className={`container-main ${s.head}`}>
+        <div className="min-w-0">
+          <nav className={s.crumbs} aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <Link href="/blog" className="hover:text-ink transition-colors">Guides</Link>
+            <Link href="/blog">Guides</Link>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-            <span className="text-ink truncate max-w-[220px] sm:max-w-none">{post.category}</span>
+            <span className="text-ink">{post.category}</span>
           </nav>
 
-          {/* Big, medium-weight, centred title */}
-          <h1 className="mx-auto mt-5 max-w-[820px] font-display text-[2rem] font-medium leading-[1.12] tracking-tight text-[#111] sm:text-[2.5rem] md:text-[2.85rem]">
-            {post.title}
-          </h1>
+          <h1>{post.title}</h1>
 
-          {/* Lead excerpt */}
-          <p className="mx-auto mt-5 max-w-[640px] text-base leading-relaxed text-ink-soft sm:text-lg">
-            {post.excerpt}
-          </p>
+          <p className={s.lead}>{post.excerpt}</p>
 
-          {/* Author + meta + share, centred */}
-          <div className="mt-7 flex flex-col items-center gap-4">
-            <div className="flex items-center gap-3">
-              <Link href={`/authors/${site.author.slug}`}>
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+          <div className={s.by}>
+            <div className={s.byRow}>
+              <Link href={`/authors/${site.author.slug}`} className={s.avatar} aria-label={site.author.fullName}>
                   {site.author.fullName.charAt(0)}
-                </span>
               </Link>
-              <div className="text-left text-sm">
+              <div>
                 <p className="font-semibold text-ink">
                   <Link href={`/authors/${site.author.slug}`} className="hover:underline">
                     {site.author.fullName}
                   </Link>
                   <span className="font-normal text-ink-soft"> · {site.author.credential}</span>
                 </p>
-                <p className="text-xs text-ink-faint">{post.date} · {post.readMinutes} min read · Reviewed for accuracy</p>
+                <small>{post.date} · {post.readMinutes} min read · Reviewed for accuracy</small>
               </div>
             </div>
             <ArticleShareBar url={articleUrl} title={post.title} />
           </div>
-
-          {/* Featured hero image */}
-          <div className="mt-9 aspect-[16/9] sm:aspect-[2/1] max-h-[480px] w-full overflow-hidden rounded-3xl bg-slate-900 shadow-sm">
-            <CoverArt
-              seed={post.slug}
-              variant={post.art.variant}
-              palette={post.art.palette}
-              label={post.category}
-              className="h-full w-full"
+        </div>
+        <div className={s.cover}>
+          <img
+            src={resolveCoverImageUrl(post.slug, post.category, post.art.variant)}
+            alt={`${post.category} editorial cover`}
+            width={1200}
+            height={675}
             />
           </div>
-        </div>
-      </section>
+      </header>
 
-      {/* Article body — one centred reading column, no sidebar. */}
-      <div className="mx-auto max-w-[900px] px-4 sm:px-6 pb-14 pt-10 sm:pt-12">
-        <article id={`post-${post.slug}`} className="scroll-mt-24">
+      {/* Contents down the side on wide screens, article beside it. */}
+      <div className={`container-main ${s.body}`}>
+        <aside className={s.side}>
+          <div className={s.sideIn}>
+            {tocItems.length >= 3 && <ArticleTOC items={tocItems} />}
+        </div>
+        </aside>
+        <article id={`post-${post.slug}`} className="min-w-0 scroll-mt-24">
           {keyTakeaways.length ? <KeyTakeaways items={keyTakeaways} /> : null}
 
-          {/* Above-the-fold Calculator / Hub quick-action strip for CRO + dwell time */}
-          <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#d7e7f0] bg-white px-5 py-4 shadow-2xs">
+          <div className={s.tool}>
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand">Free Tool</p>
-              <p className="text-sm font-semibold text-[#111] truncate">{related.calc.label}</p>
-              <p className="text-xs text-ink-soft">{related.calc.desc}</p>
+              <small>Free Tool</small>
+              <strong>{related.calc.label}</strong>
+              <span>{related.calc.desc}</span>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <Link
-                href={related.calc.href}
-                className="btn btn-accent py-2 px-4 text-xs sm:text-sm"
-              >
+            <div className={s.toolBtns}>
+              <Link href={related.calc.href} className="btn btn-accent py-2 px-4 text-xs sm:text-sm">
                 Open Calculator →
               </Link>
-              <Link
-                href={related.hub.href}
-                className="btn btn-outline py-2 px-3.5 text-xs sm:text-sm"
-              >
+              <Link href={related.hub.href} className="btn btn-outline py-2 px-3.5 text-xs sm:text-sm">
                 {related.hub.label}
               </Link>
             </div>
           </div>
 
-          {/* Scannable Jump-Links TOC for long guides (AEO sitelinks + UX) */}
           {tocItems.length >= 3 && (
-            <nav
-              aria-label="In this guide"
-              className="mb-8 rounded-2xl border border-[#d7e7f0] bg-white/90 px-5 py-4"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint mb-2.5">
-                In this guide
-              </p>
-              <ol className="grid gap-1.5 sm:grid-cols-2 text-sm">
+            <nav aria-label="In this guide" className={s.mobileToc}>
+              <p>In this guide</p>
+              <ol>
                 {tocItems.slice(0, 10).map((item, idx) => (
                   <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className="inline-flex items-baseline gap-2 text-ink-soft hover:text-brand transition-colors"
-                    >
-                      <span className="text-xs font-semibold text-brand/70">{idx + 1}.</span>
-                      <span className="hover:underline underline-offset-2">{item.label}</span>
+                    <a href={`#${item.id}`}>
+                      <span>{idx + 1}.</span>
+                      <span>{item.label}</span>
                     </a>
                   </li>
                 ))}
@@ -1050,8 +1029,8 @@ export default async function Page({
           <Prose>{body}</Prose>
 
           {faqItems.length > 0 && (
-            <section className="mt-14 border-t border-[#d7e7f0] pt-8 scroll-mt-24" id="faq">
-              <h2 className="font-display text-2xl font-medium text-[#111]">
+            <section className={s.faq} id="faq">
+              <h2>
                 {bodyHasFaqSection
                   ? "More frequently asked questions"
                   : "Frequently asked questions"}
@@ -1060,9 +1039,8 @@ export default async function Page({
             </section>
           )}
 
-          {/* High-intent interactive calculator + newsletter right after article/FAQ */}
           <AdSlot adUnit="blog-mid-content" width={728} height={90} />
-          <div className="mt-12 space-y-6">
+          <div className={s.stack}>
             <ArticleCalcWidget
               type={calcType}
               href={related.calc.href}
@@ -1072,21 +1050,20 @@ export default async function Page({
             <NewsletterCard />
           </div>
 
-          <div className="mt-12 border-t border-[#d7e7f0] pt-8">
+          <div className={s.divider}>
             <AuthorReviewBox />
           </div>
 
-          <div className="mt-6 rounded-2xl border border-[#d7e7f0] bg-white p-5 text-sm text-ink-soft">
-            <strong className="text-ink">A note on trust:</strong> this guide is for education, not personalised financial advice.
+          <div className={s.trust}>
+            <strong>A note on trust:</strong> this guide is for education, not personalised financial advice.
             Figures are illustrative. Confirm anything that affects a real decision.
           </div>
 
           <AdSlot adUnit="blog-footer" width={728} height={90} />
-          <div className="mt-10">
-            <RelatedArticles posts={more} />
-          </div>
         </article>
       </div>
+
+      <RelatedArticles posts={more} />
     </div>
   );
 }

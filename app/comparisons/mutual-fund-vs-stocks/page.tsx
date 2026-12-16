@@ -1,3 +1,4 @@
+import VsBand from "@/components/VsBand";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
@@ -70,13 +71,15 @@ export default function MutualFundVsStocksPage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className="cmp container-main py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mb-2">
         <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← Comparison Engine</Link>
       </div>
       <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">Mutual Fund vs Stocks</h1>
       <p className="mt-3 text-ink-soft">Which is better for building wealth - investing in mutual funds or picking individual stocks? Detailed comparison for Indian investors.</p>
+
+      <VsBand sides={["Mutual Fund", "Stocks"]} />
 
       {/* Verdict banner */}
       <div className="mt-8 grid sm:grid-cols-2 gap-4">
@@ -114,10 +117,10 @@ export default function MutualFundVsStocksPage() {
             </tr></thead>
             <tbody>
               {[
-                { s: "Nifty 50 index fund (~12%)", c12: "₹99.9L", c15: " - " },
-                { s: "Active large-cap MF (~11-13%)", c12: "₹91-₹1.1Cr", c15: " - " },
-                { s: "Direct stocks, skilled (~15%)", c12: " - ", c15: "₹1.34Cr" },
-                { s: "Direct stocks, average (~9%)", c12: " - ", c15: "₹67.5L" },
+                { s: "Nifty 50 index fund (~12%)", c12: "₹99.9L", c15: "N/A" },
+                { s: "Active large-cap MF (~11-13%)", c12: "₹91-₹1.1Cr", c15: "N/A" },
+                { s: "Direct stocks, skilled (~15%)", c12: "N/A", c15: "₹1.34Cr" },
+                { s: "Direct stocks, average (~9%)", c12: "N/A", c15: "₹67.5L" },
               ].map((r, i) => (
                 <tr key={r.s} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
                   <td className="px-4 py-2.5 text-ink-soft">{r.s}</td>

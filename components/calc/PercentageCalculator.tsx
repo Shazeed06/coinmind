@@ -106,7 +106,7 @@ export default function PercentageCalculator() {
   }, [mode, ofA, ofB, isA, isB, chA, chB]);
 
   return (
-    <div className="grid lg:grid-cols-[1fr_0.85fr] gap-6">
+    <div className="calc-grid grid lg:grid-cols-[1fr_0.85fr] gap-6">
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <p className="text-sm font-medium text-ink-soft mb-2.5">Calculation</p>
         <div className="inline-flex flex-wrap rounded-lg border border-line-strong bg-card p-0.5">
@@ -154,18 +154,18 @@ export default function PercentageCalculator() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7">
+      <div className="calc-result rounded-3xl p-6 sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-wider text-brass">
           {result ? result.caption : "Result"}
         </p>
         <p className="mt-1 font-display text-4xl font-600 text-forest break-words">
-          {result ? result.display : "-"}
+          {result ? result.display : "N/A"}
         </p>
         <div className="mt-6 rounded-xl bg-card border border-line p-4 text-sm text-ink-soft leading-relaxed">
           {result ? (
             result.sentence
           ) : (
-            <>Enter both values to see the result. Empty fields and division by zero show <strong className="text-ink">-</strong> instead of an error.</>
+            <>Enter both values to see the result. Empty fields and division by zero show <strong className="text-ink">N/A</strong> instead of an error.</>
           )}
         </div>
       </div>

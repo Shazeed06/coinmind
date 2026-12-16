@@ -86,7 +86,7 @@ export default function CalcActions({ title, url }: { title: string; url: string
         <button
           type="button"
           onClick={handleWhatsApp}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#128C7E] hover:border-[#25D366] hover:bg-[#25D366]/15 transition-colors min-h-[40px]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#0b6e63] hover:border-[#25D366] hover:bg-[#25D366]/15 transition-colors min-h-[40px]"
           aria-label="Share this calculator on WhatsApp"
         >
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

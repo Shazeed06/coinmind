@@ -35,13 +35,14 @@ export default function PrivacyPage() {
         title="Privacy Policy"
         subtitle="Your calculator inputs stay in your browser - we never upload the numbers you enter. Here's exactly what we do and don't collect."
         lastUpdated="December 2026"
-        icon={<Shield className="h-6 w-6 text-[#5bbce8]" />}
+        icon={<Shield className="h-6 w-6 text-[#f4b21b]" />}
+        numbered={false}
       >
         <div className="space-y-10">
           <section>
             <h2 className="h3 text-text">The short version</h2>
             <ul className="mt-3 space-y-2 text-text-muted body">
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> <strong>Your calculator inputs stay in your browser.</strong> We never collect the numbers you enter into any calculator.</li>
+              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> <span><strong>Your calculator inputs stay in your browser.</strong> We never collect the numbers you enter into any calculator.</span></li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We use Google Analytics 4 to understand aggregate traffic. It is anonymised.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We use Microsoft Clarity for heatmaps and session replay. It records how pages are used, not the numbers you type into calculators.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We use Google AdSense to serve ads. Google sets cookies for this.</li>

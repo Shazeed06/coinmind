@@ -34,13 +34,13 @@ export default async function OgImage({
         {/* Brand */}
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <svg width="44" height="44" viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="20" r="15" fill="none" stroke="#2563eb" strokeWidth="4.6" strokeLinecap="round" strokeDasharray="72 22.2" transform="rotate(-4 20 20)" />
-            <rect x="12.5" y="22" width="3.6" height="8.5" rx="1.6" fill="#2aa7de" />
-            <rect x="18.2" y="18" width="3.6" height="12.5" rx="1.6" fill="#2aa7de" />
-            <rect x="23.9" y="13.5" width="3.6" height="17" rx="1.6" fill="#2aa7de" />
-            <circle cx="25.7" cy="8.6" r="2.7" fill="#2aa7de" />
+            <circle cx="20" cy="20" r="15" fill="none" stroke="#0e0e10" strokeWidth="4.6" strokeLinecap="round" strokeDasharray="72 22.2" transform="rotate(-4 20 20)" />
+            <rect x="12.5" y="22" width="3.6" height="8.5" rx="1.6" fill="#8a5c00" />
+            <rect x="18.2" y="18" width="3.6" height="12.5" rx="1.6" fill="#8a5c00" />
+            <rect x="23.9" y="13.5" width="3.6" height="17" rx="1.6" fill="#8a5c00" />
+            <circle cx="25.7" cy="8.6" r="2.7" fill="#8a5c00" />
           </svg>
-          <span style={{ fontSize: 28, fontWeight: 700, color: "#2563eb" }}>coinmind.in</span>
+          <span style={{ fontSize: 28, fontWeight: 700, color: "#0e0e10" }}>coinmind.in</span>
         </div>
 
         {/* Title */}
@@ -49,7 +49,7 @@ export default async function OgImage({
             style={{
               fontSize: 60,
               fontWeight: 700,
-              color: "#0f1424",
+              color: "#0e0e10",
               lineHeight: 1.12,
               letterSpacing: -0.5,
             }}
@@ -57,7 +57,7 @@ export default async function OgImage({
             {title}
           </div>
           {tag && (
-            <div style={{ fontSize: 28, color: "#3f4661", fontWeight: 500 }}>
+            <div style={{ fontSize: 28, color: "#3a3a40", fontWeight: 500 }}>
               {tag}
             </div>
           )}
@@ -65,8 +65,8 @@ export default async function OgImage({
 
         {/* Footer */}
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ height: 8, width: 64, background: "#2563eb", borderRadius: 999 }} />
-          <div style={{ height: 8, width: 32, background: "#2aa7de", borderRadius: 999 }} />
+          <div style={{ height: 8, width: 64, background: "#0e0e10", borderRadius: 999 }} />
+          <div style={{ height: 8, width: 32, background: "#8a5c00", borderRadius: 999 }} />
         </div>
       </div>
     ),

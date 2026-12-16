@@ -44,7 +44,7 @@ export default function IpoGmpTracker() {
         <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
           <button
             onClick={() => setFilterType("ALL")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
               filterType === "ALL"
                 ? "bg-brand text-white shadow-sm"
                 : "bg-bg-alt text-text-muted hover:text-text"
@@ -54,7 +54,7 @@ export default function IpoGmpTracker() {
           </button>
           <button
             onClick={() => setFilterType("QUOTED")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all ${
+            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all ${
               filterType === "QUOTED"
                 ? "bg-emerald-600 text-white shadow-sm"
                 : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
@@ -64,7 +64,7 @@ export default function IpoGmpTracker() {
           </button>
           <button
             onClick={() => setFilterType("MAINBOARD")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
               filterType === "MAINBOARD"
                 ? "bg-brand text-white shadow-sm"
                 : "bg-bg-alt text-text-muted hover:text-text"
@@ -134,7 +134,7 @@ export default function IpoGmpTracker() {
                   <td className="px-4 py-4 whitespace-nowrap">
                     {hasPrice && ipo.gmp > 0 ? (
                       <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs">
-                        <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
+                        <TrendingUp className="h-3.5 w-3.5 text-ink" />
                         +₹{ipo.gmp} ({gainPct}%)
                       </div>
                     ) : (
@@ -197,7 +197,7 @@ export default function IpoGmpTracker() {
       </div>
 
       {/* 1-Click Allotment Portals Hub */}
-      <div className="bg-gradient-to-br from-[#0c1628] to-[#122340] rounded-2xl p-6 text-white shadow-lg">
+      <div className="bg-gradient-to-br from-[#0e0e10] to-[#122340] rounded-2xl p-6 text-white shadow-lg">
         <div className="flex items-center gap-2 mb-2">
           <ShieldCheck className="h-5 w-5 text-emerald-400" />
           <h3 className="text-base font-bold text-white">Direct Official IPO Allotment Check Links</h3>

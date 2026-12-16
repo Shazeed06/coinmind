@@ -2,6 +2,7 @@ import { calcMeta } from "@/lib/seo";
 import YouTubeEarningsCalculator from "@/components/calc/YouTubeEarningsCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import Link from "next/link";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "youtube-earnings",
@@ -30,9 +31,9 @@ export default function Page() {
             <p>
               YouTube pays creators through the <strong>YouTube Partner Program (YPP)</strong> via Google AdSense. The standard creator revenue calculation uses <strong>RPM (Revenue Per Mille)</strong>:
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink my-3">
-              Total Earnings = (Total Monetised Views ÷ 1,000) × RPM
-            </p>
+            <Formula>
+              <Eq name="Total Earnings">(Total Monetised Views ÷ 1,000) × RPM</Eq>
+            </Formula>
             <p>
               Under Google&apos;s monetization policy, creators receive <strong>55% of net ad revenue</strong> on long-form videos (YouTube retains 45%), and <strong>45% on YouTube Shorts</strong> (YouTube retains 55% to cover music licensing and creator pool costs).
             </p>

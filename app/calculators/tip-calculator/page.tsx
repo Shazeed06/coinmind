@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import TipCalculator from "@/components/calc/TipCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "tip-calculator",
@@ -30,9 +31,11 @@ export default function Page() {
               tip rate, add it back to get the total, then divide by the number
               of people sharing:
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              tip = bill × (tip% ÷ 100) · total = bill + tip · per person = total ÷ people
-            </p>
+            <Formula>
+              <Eq name="tip">bill × (tip% ÷ 100)</Eq>
+              <Eq name="total">bill + tip</Eq>
+              <Eq name="per person">total ÷ people</Eq>
+            </Formula>
             <p>
               Most people tip on the pre-tax bill, though some tip on the total.
               Either is fine, it&apos;s your call. If you&apos;re paying in

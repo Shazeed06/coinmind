@@ -89,8 +89,8 @@ function makePassword(opts: Options): string {
 const STRENGTH = [
   { label: "Weak", color: "#db2777" }, // berry
   { label: "Fair", color: "#d97706" }, // amber (status)
-  { label: "Strong", color: "#2563eb" }, // forest
-  { label: "Very strong", color: "#2aa7de" }, // brass
+  { label: "Strong", color: "#0e0e10" }, // forest
+  { label: "Very strong", color: "#8a5c00" }, // brass
 ] as const;
 
 function strengthFor(length: number, poolSize: number) {

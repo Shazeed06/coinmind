@@ -4,84 +4,131 @@
    preventing system OS dark-mode from breaking light-themed pages. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------------------------------------------------------------------------
-   Colour tokens.
-
-   The site grew two parallel names for the same thing: bg/text/border/brand on
-   one side and paper/ink/line/blue on the other. Both are kept because ~1500
-   call sites use each, but every duplicated pair below is now pinned to one
-   literal value and marked, so the two halves cannot drift apart again. Pick
-   either name; they render identically.
-
-   Text ramp (the three steps below --color-text) was reset for WCAG AA. It used
-   to run #0f172a / #64748b / #94a3b8, where the faint step measured 2.56:1 on
-   white and 2.34:1 on the tinted panel fill: well under the 4.5:1 required for
-   body text, and it was carrying real sentences (the byline note in
-   AuthorReviewBox, the affiliate disclosure, card metadata). Shifting the ramp
-   one step darker fixes that and, as a side effect, pulls description text and
-   metadata apart, which is what made card interiors read flat.
-
-     --color-text        #0f172a   17.9:1 on white   titles
-     --color-*-soft      #475569    7.5:1 on white   descriptions, article body
-     --color-*-faint     #64748b    4.8:1 on white   metadata, fine print
---------------------------------------------------------------------------- */
+/* Theme "Coin": white, near-black, one gold accent, Onest. */
 @theme {
-  /* Palette: sky blue (#2AA7DE) as the primary/interactive colour and rust
-     (#2aa7de) as the single accent, on a white base with charcoal (#333333)
-     text. No green. All token NAMES are unchanged so the ~1500 call sites keep
-     resolving; only the values moved. "brand"/"blue"/"sky"/"purple" map to the
-     blue, and "accent"/"forest"/"berry"/"brass"/"amber" all map to the rust. */
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f7f9;
-  --color-bg-invert: #0f3a5a;
-  --color-bg-invert-end: #16517d;
-  --color-text: #333333;
-  --color-text-muted: #5a5f66;
-  --color-border: #e6e6e6;
-  --color-brand: #147da8;
-  --color-accent: #147da8;
+  --color-bg-alt: #f5f4f1;
+  --color-bg-invert: #0e0e10;
+  --color-bg-invert-end: #0e0e10;
+  --color-text: #0e0e10;
+  --color-text-muted: #5b5b64;
+  --color-border: #e7e5e0;
+  --color-brand: #8a5c00;
+  --color-accent: #8a5c00;
+  --color-ink: #0e0e10;
+  --color-ink-soft: #5b5b64;
+  --color-ink-faint: #6b6b73;
+  --color-ink-muted: #5b5b64;
+  --color-line: #e7e5e0;
+  --color-line-strong: #cfccc4;
+  --color-card: #ffffff;
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f4f1;
+  --color-gold: #f4b21b;
+  --color-gold-soft: #fdf1d3;
+  --color-gold-ink: #8a5c00;
+  --color-forest: #8a5c00;
+  --color-forest-soft: #fdf1d3;
+  --color-brass: #8a5c00;
+  --color-brass-soft: #fdf1d3;
+  --color-blue: #8a5c00;
+  --color-blue-soft: #f5f4f1;
+  --color-amber: #8a5c00;
+  --color-amber-soft: #fdf1d3;
+  --color-purple: #8a5c00;
+  --color-purple-soft: #f5f4f1;
+  --color-sky: #8a5c00;
+  --color-sky-soft: #f5f4f1;
+  --color-berry: #8a5c00;
+  --color-berry-soft: #f5f4f1;
+  --color-forest-deep: #6f4a00;
+  --color-sky-50: #faf9f6;
+  --color-sky-100: #f5f4f1;
+  --color-sky-200: #e7e5e0;
+  --color-sky-300: #f8cf6a;
+  --color-sky-400: #f4b21b;
+  --color-sky-500: #d99a0b;
+  --color-sky-600: #8a5c00;
+  --color-sky-700: #6f4a00;
+  --color-sky-800: #2b2b30;
+  --color-sky-900: #0e0e10;
+  --color-sky-950: #0e0e10;
+  --color-blue-50: #faf9f6;
+  --color-blue-100: #f5f4f1;
+  --color-blue-200: #e7e5e0;
+  --color-blue-300: #f8cf6a;
+  --color-blue-400: #f4b21b;
+  --color-blue-500: #d99a0b;
+  --color-blue-600: #8a5c00;
+  --color-blue-700: #6f4a00;
+  --color-blue-800: #2b2b30;
+  --color-blue-900: #0e0e10;
+  --color-blue-950: #0e0e10;
+  --color-cyan-50: #faf9f6;
+  --color-cyan-100: #f5f4f1;
+  --color-cyan-200: #e7e5e0;
+  --color-cyan-300: #f8cf6a;
+  --color-cyan-400: #f4b21b;
+  --color-cyan-500: #d99a0b;
+  --color-cyan-600: #8a5c00;
+  --color-cyan-700: #6f4a00;
+  --color-cyan-800: #2b2b30;
+  --color-cyan-900: #0e0e10;
+  --color-cyan-950: #0e0e10;
+  --color-indigo-50: #faf9f6;
+  --color-indigo-100: #f5f4f1;
+  --color-indigo-200: #e7e5e0;
+  --color-indigo-300: #f8cf6a;
+  --color-indigo-400: #f4b21b;
+  --color-indigo-500: #d99a0b;
+  --color-indigo-600: #8a5c00;
+  --color-indigo-700: #6f4a00;
+  --color-indigo-800: #2b2b30;
+  --color-indigo-900: #0e0e10;
+  --color-indigo-950: #0e0e10;
+  --color-violet-50: #faf9f6;
+  --color-violet-100: #f5f4f1;
+  --color-violet-200: #e7e5e0;
+  --color-violet-300: #d6d3cc;
+  --color-violet-400: #8b8b93;
+  --color-violet-500: #6b6b73;
+  --color-violet-600: #4c4c54;
+  --color-violet-700: #35353c;
+  --color-violet-800: #222228;
+  --color-violet-900: #0e0e10;
+  --color-violet-950: #0e0e10;
+  --color-slate-50: #faf9f6;
+  --color-slate-100: #f5f4f1;
+  --color-slate-200: #e7e5e0;
+  --color-slate-300: #d6d3cc;
+  --color-slate-400: #8b8b93;
+  --color-slate-500: #6b6b73;
+  --color-slate-600: #4c4c54;
+  --color-slate-700: #35353c;
+  --color-slate-800: #222228;
+  --color-slate-900: #0e0e10;
+  --color-slate-950: #0e0e10;
+  --color-gray-50: #faf9f6;
+  --color-gray-100: #f5f4f1;
+  --color-gray-200: #e7e5e0;
+  --color-gray-300: #d6d3cc;
+  --color-gray-400: #8b8b93;
+  --color-gray-500: #6b6b73;
+  --color-gray-600: #4c4c54;
+  --color-gray-700: #35353c;
+  --color-gray-800: #222228;
+  --color-gray-900: #0e0e10;
+  --color-gray-950: #0e0e10;
 
-  /* Aliases of the five above. Same values, second naming system. */
-  --color-ink: #333333;          /* = --color-text */
-  --color-ink-soft: #5a5f66;     /* = --color-text-muted */
-  --color-ink-faint: #6f757d;
-  --color-ink-muted: #5a5f66;    /* = --color-text-muted */
-  --color-line: #e6e6e6;         /* = --color-border */
-  --color-line-strong: #cfd4d9;
-  --color-card: #ffffff;         /* = --color-bg */
-  --color-paper-2: #f4f7f9;      /* = --color-bg-alt */
-  --color-forest: #147da8;       /* = --color-accent (rust) */
-  --color-forest-soft: #eef6f9;  /* pale rust badge fill */
-  --color-forest-deep: #0f668a;  /* darker rust for button hover */
-  --color-brass: #147da8;
-  --color-brass-soft: #eef6f9;
-  --color-blue: #147da8;         /* = --color-brand */
-  --color-blue-soft: #eef6f9;
-  --color-amber: #147da8;
-  --color-amber-soft: #eef6f9;
-  --color-purple: #147da8;       /* mapped to the blue (no 3rd hue) */
-  --color-purple-soft: #eef6f9;
-  --color-sky: #147da8;          /* = --color-brand */
-  --color-sky-soft: #eef6f9;
-  --color-paper: #ffffff;        /* = --color-bg */
-  --color-berry: #147da8;        /* rust for alerts/highlights */
-  --color-berry-soft: #eef6f9;
+  --shadow-card: none;
+  --shadow-card-lift: 0 14px 32px rgba(14, 14, 16, 0.08);
+  --shadow-overlay: 0 4px 12px rgba(14, 14, 16, 0.08), 0 16px 40px rgba(14, 14, 16, 0.16);
 
-  --font-weight-600: 600;
+  --font-display: var(--font-onest), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Elevation. Two steps only: cards sit on the first and rise to the second on
-     hover; anything that floats over the page (the consent bar) uses --shadow-
-     overlay. These live in @theme so `shadow-card` etc. work as utilities and
-     one-off shadow-[...] arbitrary values are no longer needed. */
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
-  --shadow-card-lift: 0 2px 6px rgba(15, 23, 42, 0.08), 0 14px 32px rgba(15, 23, 42, 0.09);
-  --shadow-overlay: 0 4px 12px rgba(15, 23, 42, 0.08), 0 16px 40px rgba(15, 23, 42, 0.16);
-
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-
-  --radius-card: 12px;
-  --radius-input: 8px;
+  --radius-card: 20px;
+  --radius-input: 12px;
   --radius-pill: 999px;
 }
 
@@ -140,14 +187,14 @@ h1, .display, .h1 {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.045em;
 }
 
 h2, .h2 {
   font-size: clamp(1.625rem, 3.2vw, 2.25rem);
   font-weight: 700;
   line-height: 1.18;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 h3, .h3 {
@@ -181,9 +228,10 @@ h4 {
 /* Long-form copy reads better slightly larger with a measure cap. */
 .article-body p, .prose p { font-size: 1.0625rem; line-height: 1.75; }
 
-.section-pad { padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(3rem, 6vw, 6rem); }
+/* in the components layer so that pt-* / pb-* on a section can tighten it */
+@layer components { .section-pad { padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(3rem, 6vw, 6rem); } }
 .container-main {
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
   padding-inline: clamp(1rem, 4vw, 1.5rem);
 }
@@ -200,7 +248,7 @@ h4 {
   font-size: 1.125rem; font-weight: 600; line-height: 1.35;
   color: var(--color-ink); margin-top: 1.75rem; margin-bottom: 0.5rem;
 }
-.article-body p { color: var(--color-ink-soft); line-height: 1.7; margin-bottom: 1rem; text-align: justify; hyphens: auto; }
+.article-body p { color: var(--color-ink-soft); line-height: 1.7; margin-bottom: 1rem; }
 .article-body ul, .article-body ol {
   color: var(--color-ink-soft); line-height: 1.7;
   margin: 0 0 1rem 0; padding-left: 1.25rem;
@@ -272,7 +320,7 @@ h4 {
 .underline-stroke { position: relative; display: inline-block; }
 .underline-stroke::after {
   content: ""; position: absolute; bottom: -4px; left: 0; width: 100%; height: 10px;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 9C40 3 120 3 198 8' stroke='%23147DA8' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 9C40 3 120 3 198 8' stroke='%23f4b21b' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
   background-size: 100% 100%;
 }
 
@@ -379,7 +427,7 @@ h4 {
 }
 
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 999px; background: var(--color-border); outline: none; }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--color-brand); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(42, 167, 222, 0.4); cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--color-brand); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(14, 14, 16, 0.25); cursor: pointer; }
 input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--color-brand); border: 3px solid #fff; cursor: pointer; }
 
 ::selection { background: var(--color-brand); color: #fff; }
@@ -498,18 +546,17 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
    so the Prose component itself stays untouched for its other callers.
    -------------------------------------------------------------------------- */
 .bleep-article {
-  background: #eef6f9; /* Bleep pale-blue page */
+  background: #ffffff; /* Bleep pale-blue page */
 }
 /* Hero title: medium weight + black, the airy Bleep headline. The site's global
    h1 is an unlayered element rule (weight 800), which out-ranks Tailwind
    utilities, so the Bleep look is set here with a more specific (and still
    unlayered) selector rather than classes on the element. */
 .bleep-article h1 {
-  color: #111111;
-  font-weight: 500;
-  font-size: clamp(2rem, 4.5vw, 2.85rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  font-size: clamp(2rem, 1rem + 3vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
 }
 /* Section headings sit a touch lighter than the global 700/600 for the Bleep feel. */
 .bleep-article h2,
@@ -530,53 +577,308 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   letter-spacing: -0.01em;
 }
 /* Links: black + black underline, exactly like the reference article. */
-.bleep-article .prose-container a {
+.bleep-article .prose-container a:not([class*="bg-"]) {
   color: #111111;
   text-decoration-color: #111111;
 }
-.bleep-article .prose-container a:hover {
+.bleep-article .prose-container a:not([class*="bg-"]):hover {
   color: #000000;
   text-decoration-color: #000000;
 }
 /* The Key Takeaways callout fill (forest-soft) equals the page tint, so it
    would vanish — give it a white sheet that pops on the pale-blue page. */
-.bleep-article .not-prose {
-  background: #ffffff;
-  border-color: #d7e7f0;
-}
-.faq-accordion summary {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  text-align: left;
-}
-.faq-accordion summary::-webkit-details-marker {
-  display: none;
-}
-.article-body .faq-accordion p,
-.bleep-article .faq-accordion p,
-.bleep-article .prose-container .faq-accordion p {
-  margin-bottom: 0;
-  text-align: left;
-  hyphens: none;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--color-ink-soft);
-}
-.article-body .faq-accordion ul,
-.article-body .faq-accordion ol,
-.bleep-article .faq-accordion ul,
-.bleep-article .faq-accordion ol,
-.bleep-article .prose-container .faq-accordion ul,
-.bleep-article .prose-container .faq-accordion ol {
-  margin: 0.5rem 0 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--color-ink-soft);
-}
-.bleep-article .faq-accordion a,
-.bleep-article .prose-container .faq-accordion a {
-  color: var(--color-brand);
-  text-decoration-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+.bleep-article .takeaways {
+  background: var(--color-gold-soft);
 }
 /* end bleep-article */
+
+/* ---------- compact FAQ ---------- */
+.fq details { border-bottom: 1px solid var(--color-line); }
+.fq details:first-child { border-top: 1px solid var(--color-line); }
+.fq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; font-size: 0.98rem; font-weight: 600; line-height: 1.45; cursor: pointer; list-style: none; }
+.fq summary::-webkit-details-marker { display: none; }
+.fq summary::after { content: "+"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--color-paper-2); display: grid; place-items: center; line-height: 1; transition: rotate 0.3s ease, background-color 0.2s; }
+.fq details[open] > summary::after { background: var(--color-gold); rotate: 45deg; }
+.fq .fq-a { padding-bottom: 14px; font-size: 0.96rem; line-height: 1.65; color: var(--color-ink-soft); text-align: left; }
+.fq .fq-a p { margin: 0; font-size: inherit; line-height: inherit; color: inherit; text-align: left; hyphens: none; }
+.fq .fq-a p + p, .fq .fq-a ul, .fq .fq-a ol { margin-top: 0.5rem; }
+.fq .fq-a a { text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: 3px; }
+.fq.two { position: relative; display: flow-root; }
+.fq.two details { width: 46%; }
+.fq.two summary::after { content: "\2192"; }
+.fq.two details[open] > summary { color: var(--color-gold-ink); }
+.fq.two details[open] > summary::after { rotate: none; }
+.fq.two .fq-a { position: absolute; top: 0; left: 52%; width: 48%; background: var(--color-paper-2); border-radius: var(--radius-card); padding: 24px 28px; color: var(--color-ink); }
+
+/* ---------- calmer boxes: hairlines instead of card walls ---------- */
+main :is(div, section, article, aside, li).rounded-2xl.border:is(.bg-card, .bg-white):not(:has(input, select, textarea, canvas, iframe, table, details)) {
+  border-width: 1px 0 0; border-radius: 0; background: transparent; box-shadow: none; padding-inline: 0;
+}
+main a.rounded-2xl.border:is(.bg-card, .bg-white) {
+  border-width: 0 0 1px; border-radius: 0; box-shadow: none; padding-inline: 0.25rem;
+}
+main a.rounded-2xl.border:is(.bg-card, .bg-white):hover { border-color: var(--color-ink); }
+.card { border-width: 0 0 1px; border-radius: 0; padding-inline: 0.25rem; }
+.card:hover { transform: none; border-color: var(--color-ink); box-shadow: none; }
+
+/* dark buttons stay near-black; gold is for highlights */
+:is(.bg-brand, .bg-accent, .bg-forest, .bg-blue, .bg-sky, .bg-purple).text-white { background-color: var(--color-ink); }
+.btn-accent { background: var(--color-ink); }
+.btn-accent:hover { background: #2b2b30; }
+/* ...except on near-black panels, where a black button would disappear: gold there */
+:is(.bg-bg-invert, .bg-ink, .bg-\[\#0e0e10\]) :is(.bg-brand, .bg-accent, .bg-forest, .bg-blue, .bg-sky, .bg-purple).text-white { background-color: var(--color-gold); color: var(--color-ink); }
+:is(.bg-bg-invert, .bg-ink, .bg-\[\#0e0e10\]) :is(.bg-brand, .bg-accent, .bg-forest).text-white:hover { background-color: #fff; }
+input[type="range"]::-webkit-slider-thumb { background: var(--color-gold); border: 3px solid var(--color-ink); }
+input[type="range"]::-moz-range-thumb { background: var(--color-gold); border: 3px solid var(--color-ink); }
+::selection { background: var(--color-gold); color: var(--color-ink); }
+:focus-visible { outline-color: var(--color-gold-ink); }
+
+/* ---------- motion: headline rises in, sections slide up, a gold reading bar ---------- */
+@keyframes pop { from { translate: 0 28px; opacity: 0.01; } }
+@keyframes rise { from { translate: 0 40px; opacity: 0.3; } }
+@keyframes readbar { from { scale: 0 1; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  main h1 { animation: pop 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+  @supports (animation-timeline: view()) {
+    main section ~ section { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 25%; }
+    body::after { content: ""; position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: var(--color-gold); transform-origin: left; z-index: 60; animation: readbar linear both; animation-timeline: scroll(); }
+  }
+}
+
+/* ---------- calculator result: a dark panel with gold figures ---------- */
+.calc-result {
+  --color-ink: #ffffff;
+  --color-text: #ffffff;
+  --color-ink-soft: #c9c9d1;
+  --color-text-muted: #c9c9d1;
+  --color-ink-faint: #a4a4ae;
+  --color-line: rgba(255, 255, 255, 0.14);
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-line-strong: rgba(255, 255, 255, 0.3);
+  --color-card: #1c1c20;
+  --color-paper-2: #1c1c20;
+  --color-paper: #1c1c20;
+  --color-paper-3: #26262c;
+  --color-bg-alt: #26262c;
+  --color-forest-soft: #26262c;
+  --color-brand-soft: #26262c;
+  --color-accent-soft: #26262c;
+  --color-brass-soft: #26262c;
+  --color-gold-soft: #26262c;
+  --color-forest-deep: var(--color-gold);
+  --color-bg: #1c1c20;
+  --color-forest: var(--color-gold);
+  --color-brand: var(--color-gold);
+  --color-accent: var(--color-gold);
+  --color-brass: #ffffff;
+  --color-gold-ink: var(--color-gold);
+  background: #0e0e10;
+  color: #ffffff;
+}
+.calc-result :is(h2, h3, h4) { color: #ffffff; }
+.calc-result :is(.bg-forest, .bg-brand, .bg-accent).text-white { background: var(--color-gold); color: #0e0e10; }
+.calc-result :is(.bg-white, .bg-slate-50, .bg-forest-soft, .bg-emerald-50, .bg-amber-50, .bg-rose-50, .bg-sky-50) { background: #1c1c20; }
+.calc-result :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-emerald-900) { color: #6ee7b7; }
+.calc-result :is(.text-rose-600, .text-rose-700, .text-red-600, .text-red-700) { color: #fda4af; }
+.calc-result :is(.text-amber-700, .text-amber-800, .text-amber-900, .text-slate-700, .text-slate-800, .text-slate-900) { color: var(--color-gold); }
+
+/* ---------- comparison pages ---------- */
+.vsband { display: flex; margin: 28px 0 8px; border-radius: 32px; overflow: hidden; }
+.vsband > div { position: relative; flex: 1; min-width: 0; display: grid; place-items: center; min-height: 150px; padding: 20px 28px; text-align: center; background: var(--color-ink); color: #fff; }
+.vsband > div:nth-child(2) { background: var(--color-gold); color: var(--color-ink); }
+.vsband > div:nth-child(3) { background: var(--color-paper-2); color: var(--color-ink); }
+.vsband span { font-size: clamp(1.4rem, 0.6rem + 3.6vw, 3.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; overflow-wrap: anywhere; }
+.vsband b { position: absolute; left: 0; top: 50%; translate: -50% -50%; z-index: 1; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--color-ink); font-size: 0.9rem; box-shadow: 0 8px 24px #0004; }
+@media (prefers-reduced-motion: no-preference) {
+  .vsband > div:first-child { animation: fromLeft 0.7s cubic-bezier(0.2, 1.1, 0.4, 1) both; }
+  .vsband > div + div { animation: fromRight 0.7s cubic-bezier(0.2, 1.1, 0.4, 1) both; }
+}
+@keyframes fromLeft { from { translate: -48px 0; opacity: 0; } }
+@keyframes fromRight { from { translate: 48px 0; opacity: 0; } }
+.cmp section h2 { font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.4rem); }
+/* the two sides of a pair keep the band's colours */
+.cmp .grid:has(> :nth-child(2):last-child) > div:is(.rounded-xl, .rounded-2xl):not(:has(table)) { border: 0; border-radius: 26px; padding: 26px; }
+.cmp .grid:has(> :nth-child(2):last-child) > div:is(.rounded-xl, .rounded-2xl):not(:has(table)):first-child { background: var(--color-ink); }
+.cmp .grid:has(> :nth-child(2):last-child) > div:is(.rounded-xl, .rounded-2xl):not(:has(table)):first-child, .cmp .grid:has(> :nth-child(2):last-child) > div:is(.rounded-xl, .rounded-2xl):not(:has(table)):first-child * { color: #fff; }
+.cmp .grid:has(> :nth-child(2):last-child) > div:is(.rounded-xl, .rounded-2xl):not(:has(table)):last-child { background: var(--color-gold); }
+.cmp .grid:has(> :nth-child(2):last-child) > div:is(.rounded-xl, .rounded-2xl):not(:has(table)):last-child, .cmp .grid:has(> :nth-child(2):last-child) > div:is(.rounded-xl, .rounded-2xl):not(:has(table)):last-child * { color: var(--color-ink); }
+.cmp table thead tr, .cmp table tbody tr { background: transparent; }
+.cmp table th { border-bottom: 2px solid var(--color-ink); }
+.cmp table th:nth-child(2) { background: var(--color-ink); color: #fff; }
+.cmp table th:nth-child(3) { background: var(--color-gold); color: var(--color-ink); }
+.cmp table td { border-bottom: 1px solid var(--color-line); }
+.cmp table td:first-child { background: var(--color-paper-2); font-weight: 600; }
+@media (max-width: 600px) {
+  .vsband { border-radius: 22px; }
+  .vsband > div { min-height: 110px; padding: 14px 8px; }
+  .vsband:has(> :nth-child(3)) span { font-size: 1.05rem; letter-spacing: -0.02em; }
+  .vsband b { width: 32px; height: 32px; font-size: 0.7rem; }
+}
+
+/* anything with its own light fill inside the dark panel turns dark too */
+.calc-result :is(.bg-amber-50\/80, .bg-red-50, .bg-slate-100, .bg-emerald-100, .bg-amber-100) { background: #26262c; }
+.calc-result :is(.text-red-500, .text-rose-500) { color: #fda4af; }
+.text-emerald-600 { color: #047857; }
+.calc-result .text-emerald-600 { color: #6ee7b7; }
+/* headings asked to be white must stay white on dark bands */
+:is(h1, h2, h3, h4).text-white { color: #ffffff; }
+/* nothing on the site smaller than 11px */
+.text-\[10px\] { font-size: 0.6875rem; }
+
+/* Long-form text: there is no typography plugin, so headings need their own breathing room. */
+:is(.prose, .article) > :is(h2, h3):not(:first-child) { margin-top: 1.75rem; }
+:is(.prose, .article) > :is(h2, h3) { margin-bottom: 0.75rem; }
+@layer components {
+  .article > p { margin-bottom: 1rem; line-height: 1.75; }
+  .article > :is(ul, ol) { margin-bottom: 1rem; padding-left: 1.25rem; list-style: disc; line-height: 1.75; }
+  .article > ol { list-style: decimal; }
+}
+
+/* Status colours dark enough to read on white. */
+.text-red-500 { color: #dc2626; }
+.text-amber-600 { color: #b45309; }
+.calc-result .text-amber-600 { color: var(--color-gold); }
+
+/* One accent: the old blue, sky, indigo and violet shades all resolve to the gold scale. */
+@theme {
+  --color-blue-50: #fdf8ea;
+  --color-blue-100: #fdf1d3;
+  --color-blue-200: #f5e3ae;
+  --color-blue-300: #f9cf6b;
+  --color-blue-400: #f4b21b;
+  --color-blue-500: #c98d0c;
+  --color-blue-600: #8a5c00;
+  --color-blue-700: #7a5100;
+  --color-blue-800: #4d3500;
+  --color-blue-900: #2f2100;
+  --color-blue-950: #1c1400;
+  --color-sky-50: #fdf8ea;
+  --color-sky-100: #fdf1d3;
+  --color-sky-200: #f5e3ae;
+  --color-sky-300: #f9cf6b;
+  --color-sky-400: #f4b21b;
+  --color-sky-500: #c98d0c;
+  --color-sky-600: #8a5c00;
+  --color-sky-700: #7a5100;
+  --color-sky-800: #4d3500;
+  --color-sky-900: #2f2100;
+  --color-sky-950: #1c1400;
+  --color-indigo-50: #fdf8ea;
+  --color-indigo-100: #fdf1d3;
+  --color-indigo-200: #f5e3ae;
+  --color-indigo-300: #f9cf6b;
+  --color-indigo-400: #f4b21b;
+  --color-indigo-500: #c98d0c;
+  --color-indigo-600: #8a5c00;
+  --color-indigo-700: #7a5100;
+  --color-indigo-800: #4d3500;
+  --color-indigo-900: #2f2100;
+  --color-indigo-950: #1c1400;
+  --color-violet-50: #fdf8ea;
+  --color-violet-100: #fdf1d3;
+  --color-violet-200: #f5e3ae;
+  --color-violet-300: #f9cf6b;
+  --color-violet-400: #f4b21b;
+  --color-violet-500: #c98d0c;
+  --color-violet-600: #8a5c00;
+  --color-violet-700: #7a5100;
+  --color-violet-800: #4d3500;
+  --color-violet-900: #2f2100;
+  --color-violet-950: #1c1400;
+}
+
+/* Phones: nothing may push the page sideways. */
+@layer components {
+  :where(.grid) > * { min-width: 0; }
+  :where(input, select, textarea) { min-width: 0; max-width: 100%; }
+}
+
+/* Phones: number boxes and small text buttons need a finger-sized target. */
+@media (max-width: 640px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]) { min-height: 36px; }
+  button:is(.text-xs, .text-sm, .text-lg) { min-height: 32px; min-width: 32px; }
+}
+
+/* Phones: tighter table cells, so columns neither run together nor get cut off. */
+@media (max-width: 640px) {
+  :is(.overflow-x-auto, .table-scroll) table :is(th, td) { padding-left: 8px; padding-right: 8px; }
+  :is(.overflow-x-auto, .table-scroll) table :is(th, td):first-child { padding-left: 10px; }
+  .cmp table { font-size: 0.78rem; }
+}
+
+/* buttons placed inside article text keep their own colour, not the link colour */
+.prose-container a.bg-ink.text-white { color: #fff; }
+
+/* ---------- calculator widget: the two boxes share one height without blank space ---------- */
+@media (min-width: 1024px) {
+  .calc-grid:not(.items-start) > * { display: flex; flex-direction: column; }
+  /* a shorter result panel centres its content */
+  .calc-grid:not(.items-start) > .calc-result { justify-content: center; }
+  /* shorter inputs spread down the box instead of leaving its bottom empty */
+  .calc-grid:not(.items-start) > :not(.calc-result) > [class*="space-y-"] { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+  /* much longer input lists: the shorter result panel follows the reader instead */
+  .calc-grid.items-start > .calc-result { position: sticky; top: 88px; }
+}
+/* result figures sit two to a row when the panel is wide enough */
+.calc-result div:has(> .stat) { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); column-gap: 24px; }
+.calc-result div:has(> .stat) > * { margin: 0; }
+.calc-result div:has(> .stat) > :not(.stat) { grid-column: 1 / -1; }
+.calc-result .stat { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; padding: 10px 0; border-width: 1px 0 0; }
+
+/* ---------- formulas: large figures, stacked fractions, a legend ---------- */
+.formula { margin: 1.25rem 0; padding: 1.5rem 1.25rem; border-radius: var(--radius-card); background: #fdf8ea; border: 1px solid #f5e3ae; color: var(--color-ink); }
+.formula::before { content: "Formula" / ""; display: block; text-align: center; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold-ink); margin-bottom: 0.25rem; }
+.formula .formula-line { margin: 0; padding: 0.75rem 0; text-align: center; font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.4rem); font-weight: 600; line-height: 2; color: var(--color-ink); overflow-wrap: anywhere; }
+.formula .formula-line + .formula-line { border-top: 1px dashed #e8d08a; }
+.formula-name { color: var(--color-gold-ink); font-weight: 800; }
+.formula-is { padding-inline: 0.25rem; color: var(--color-ink-faint); }
+.formula sup { font-size: 0.66em; line-height: 0; }
+.frac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; margin-inline: 0.3em; text-align: center; line-height: 1.6; max-width: 100%; }
+.frac > span:not(.sr-only) { padding-inline: 0.4em; }
+.frac > span:not(.sr-only) ~ span:not(.sr-only) { border-top: 2px solid currentColor; }
+.formula-where { display: grid; gap: 0.625rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 1rem 0 0; }
+.formula-where > div { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 14px; background: #fff; }
+.formula-where dt { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--color-ink); color: var(--color-gold); font-weight: 700; }
+.formula-where dd { margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--color-ink-soft); }
+
+/* cards inside long text keep their own tight spacing and sizes */
+.prose-container .not-prose p { margin-bottom: 0; line-height: 1.55; font-size: 1rem; }
+.prose-container .not-prose p.eyebrow { font-size: 0.75rem; }
+.prose-container .not-prose p.text-xs { font-size: 0.875rem; }
+/* sidebar headings stay sidebar sized */
+aside h2.text-lg { font-size: 1.125rem; letter-spacing: -0.01em; }
+
+/* ---------- soft scroll motion (components/motion/SoftScroll.tsx) ---------- */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; background: var(--color-gold); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: scroll-progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes scroll-progress { to { transform: scaleX(1); } }
+
+[data-reveal] { transition: opacity 0.8s ease, translate 1s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--reveal-delay, 0ms); }
+[data-reveal="wait"] { opacity: 0; translate: 0 36px; }
+[data-reveal] img { transition: scale 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+[data-reveal="wait"] img { scale: 1.08; }
+
+/* The top of each page settles into place. Movement only, so text paints at once. */
+@media (prefers-reduced-motion: no-preference) {
+  main h1, main h1 ~ * { animation: settle 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  main h1 ~ * { animation-delay: 0.08s; }
+}
+@keyframes settle { from { translate: 0 18px; } }
+
+@media print { [data-reveal] { opacity: 1 !important; translate: none !important; } }
+
+/* Line icons: thin black strokes, no fills. They draw themselves on hover. */
+.calc-ic { overflow: visible; }
+.calc-ic * { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.lucide { stroke-width: 1.4; }
+@media (prefers-reduced-motion: no-preference) {
+  a:hover .calc-ic *,
+  a:focus-visible .calc-ic * { stroke-dasharray: 1; animation: calc-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  [data-reveal="in"] .calc-ic * { stroke-dasharray: 1; animation: calc-draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) both; }
+}
+@keyframes calc-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

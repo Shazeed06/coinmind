@@ -456,7 +456,7 @@ export default function SipYearsPage({ slug }: { slug: string }) {
               href={`/sip/${sipYearSlug(monthly, y)}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-4 py-2 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors"
             >
-              <IconCheck className="h-3.5 w-3.5 text-forest" />
+              <IconCheck className="h-3.5 w-3.5 text-ink" />
               {y} years
             </Link>
           ))}

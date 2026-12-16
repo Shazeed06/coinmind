@@ -124,7 +124,7 @@ export default function SfcEnvironmentalIpoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
-      <section className="bg-[#0c1628] py-12 sm:py-16">
+      <section className="bg-[#0e0e10] py-12 sm:py-16">
         <div className="container-main">
           <div className="mb-4 flex items-center gap-2">
             <Link href="/ipos" className="text-sm text-white/50 hover:text-white/80 transition-colors">
@@ -160,7 +160,7 @@ export default function SfcEnvironmentalIpoPage() {
               <p className="text-xl font-bold text-white">3 Nov 2026</p>
             </div>
           </div>
-          <p className="mt-4 text-xs text-white/40">Last updated: {LAST_UPDATED}. GMP is unofficial &amp; indicative.</p>
+          <p className="mt-4 text-xs text-white/60">Last updated: {LAST_UPDATED}. GMP is unofficial &amp; indicative.</p>
         </div>
       </section>
 
@@ -227,10 +227,10 @@ export default function SfcEnvironmentalIpoPage() {
           <h2 className="text-xl font-bold text-text mb-4">Pros &amp; Cons - Should You Apply?</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-5">
-              <h3 className="text-sm font-bold text-[#147da8] mb-3">✓ Strengths</h3>
+              <h3 className="text-sm font-bold text-[#0e0e10] mb-3">✓ Strengths</h3>
               <ul className="space-y-2">
                 {PROS.map((p, i) => (
-                  <li key={i} className="text-sm text-[#334155] flex gap-2 leading-relaxed">
+                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
                     <span className="shrink-0 mt-0.5">•</span>{p}
                   </li>
                 ))}
@@ -240,7 +240,7 @@ export default function SfcEnvironmentalIpoPage() {
               <h3 className="text-sm font-bold text-rose-700 mb-3">✗ Risks</h3>
               <ul className="space-y-2">
                 {CONS.map((c, i) => (
-                  <li key={i} className="text-sm text-[#334155] flex gap-2 leading-relaxed">
+                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
                     <span className="shrink-0 mt-0.5">•</span>{c}
                   </li>
                 ))}

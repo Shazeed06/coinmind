@@ -96,7 +96,7 @@ export default function GoalCalculator({
   }, [goalAmount, years, expectedReturn, inflation, currentSavings, inflationAdjust]);
 
   return (
-    <div className="grid lg:grid-cols-[1fr_0.9fr] gap-6">
+    <div className="calc-grid grid lg:grid-cols-[1fr_0.9fr] gap-6">
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <h2 className="font-display text-xl text-ink">Your goal</h2>
 
@@ -211,7 +211,7 @@ export default function GoalCalculator({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7 flex flex-col gap-5">
+      <div className="calc-result rounded-3xl p-6 sm:p-7 flex flex-col gap-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-brass">Monthly SIP needed</p>
           <p className="mt-1 font-display text-4xl font-600 text-forest break-words">

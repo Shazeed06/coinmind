@@ -1,3 +1,4 @@
+import VsBand from "@/components/VsBand";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
@@ -64,7 +65,7 @@ export default function PpfVsFdPage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className="cmp container-main py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mb-2">
         <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← All comparisons</Link>
@@ -73,6 +74,8 @@ export default function PpfVsFdPage() {
       <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">PPF vs FD: Which is Better in 2026?</h1>
       <p className="mt-3 text-ink-soft max-w-2xl">Both are safe, government-backed instruments - but PPF wins significantly on post-tax returns for anyone in the 20-30% bracket. Here's why.</p>
       <p className="mt-1 text-xs text-ink-faint">Last updated: September 2026 · Sources: NSI, RBI, Income Tax Dept</p>
+
+      <VsBand sides={["PPF", "FD"]} />
 
       <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">
         <p className="text-sm font-semibold text-forest-deep">Quick verdict</p>

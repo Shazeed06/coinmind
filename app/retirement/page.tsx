@@ -174,6 +174,7 @@ export default function Page() {
       title="Retirement Planning"
       description="Retire with confidence. Calculate the corpus you need, choose the right retirement vehicles, and plan a sustainable withdrawal strategy for your post-work life."
       badge="Retirement Hub"
+      kind="retirement"
       sections={[
         {
           title: "Retirement Calculators",

@@ -194,6 +194,7 @@ export default function Page() {
       title="Credit Score & CIBIL"
       description="Your credit score is your financial reputation. Understand how it's calculated, what affects it, and how to improve it for better loan terms and credit card approvals."
       badge="Credit Hub"
+      kind="credit-score"
       sections={[
         {
           title: "Credit Score Guides",

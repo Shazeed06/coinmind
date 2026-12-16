@@ -9,7 +9,8 @@ import { site } from "@/lib/site";
 import { calculators, indexablePosts as posts } from "@/lib/data";
 import { breadcrumb, faqPage, graph, howTo, webApp } from "@/lib/ld";
 import { Calculator, ArrowRight, CheckCircle, AlertTriangle, User, ChevronRight } from "lucide-react";
-import { Breadcrumb, Pill, Prose, DataTable, CardBody, CardFooter, Grid } from "@/components/ui";
+import { Breadcrumb, Prose, DataTable, CardBody, CardFooter, Grid } from "@/components/ui";
+import { Formula, Eq, Frac, Pow, Where } from "@/components/calc/Formula";
 
 const CALC = calculators.find((c) => c.slug === "sip")!;
 const CAT = CALC.category;
@@ -156,26 +157,24 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_GRAPH) }}
       />
 
-      <section className="section-pad pb-0 bg-white">
+      <section className="section-pad pt-8 pb-0 bg-white">
         <div className="container-main">
           <Breadcrumb items={[{ label: "Calculators", href: "/calculators" }, { label: "SIP Calculator" }]} />
-          <div className="flex flex-wrap items-center gap-2">
-            <Pill>SIP Calculator</Pill>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> Verified FY 2026–27
-            </span>
-          </div>
-          <h1 className="h1-article text-text mt-3">SIP Calculator India - Monthly Returns, Maturity & Tax Impact</h1>
-          <p className="body text-text-muted mt-3 max-w-[640px]">
+          <h1 className="h1-article text-text">SIP Calculator India - Monthly Returns, Maturity & Tax Impact</h1>
+          <p className="body text-text-muted mt-3">
             Calculate SIP returns with step-up, LTCG tax, and inflation-adjusted real value. Free, instant and private.
           </p>
-          <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-text max-w-2xl">
-            <p className="font-semibold text-text mb-1">⚡ Quick Answer (How SIP Works & Real Example):</p>
+          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-gold-ink">
+            <span>SIP Calculator</span>
+            <span className="text-ink-faint font-medium">Verified FY 2026–27</span>
+          </p>
+          <div className="mt-5 border-l-[3px] border-gold pl-4 text-sm text-text max-w-4xl">
+            <p className="font-semibold text-text mb-1">Quick Answer (How SIP Works & Real Example):</p>
             <p className="text-text-muted leading-relaxed">
               A Systematic Investment Plan (SIP) invests a fixed sum every month in mutual funds to harness compound growth. For example, investing <strong>₹10,000/month at a 12% expected return for 15 years</strong> results in a total investment of ₹18 Lakh yielding a maturity corpus of <strong>₹50.46 Lakh</strong> (wealth gain: ₹32.46 Lakh).
             </p>
-            <p className="mt-2 text-xs text-text-muted font-mono">
-              Formula: FV = P × [((1 + i)^n - 1) / i] × (1 + i) | LTCG over ₹1.25L taxed at 12.5%
+            <p className="mt-2 text-sm font-medium text-text">
+              Formula: FV = P × [((1 + i)ⁿ − 1) / i] × (1 + i) | LTCG over ₹1.25L taxed at 12.5%
             </p>
           </div>
           <div className="mt-4">
@@ -192,15 +191,15 @@ export default function Page() {
               a placeholder chart box; nothing bound it to the calculator's state,
               so the headline number never moved when a visitor changed the inputs. */}
           <SipCalculator />
-          <div className="mt-6 max-w-[720px]">
+          <div className="mt-6">
             <FinancialDisclaimer type="investment" />
           </div>
         </div>
       </section>
 
-      <div className="grid lg:grid-cols-12 container-main section-pad gap-8">
-        <aside className="hidden lg:block lg:col-span-3">
-          <nav className="sticky top-24 space-y-1" aria-label="Table of contents">
+      <div className="grid container-main section-pad gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
+        <aside className="hidden lg:block">
+          <nav className="article-sidebar space-y-1" aria-label="Table of contents">
             <p className="eyebrow text-text-muted mb-3">On this page</p>
             {TOC_ITEMS.map(({ id, label }) => (
               <a key={id} href={`#${id}`} className="block text-sm py-1.5 border-l-2 border-border pl-3 text-text-muted hover:text-text hover:border-text-muted transition-colors">
@@ -208,19 +207,9 @@ export default function Page() {
               </a>
             ))}
           </nav>
-          <div className="mt-8 p-4 rounded-card border border-border bg-bg-alt">
-            <p className="text-xs font-semibold text-text-muted uppercase tracking-wider">Related</p>
-            <div className="mt-3 space-y-2">
-              {relatedCalcs.slice(0, 4).map((c) => (
-                <Link key={c.slug} href={`/calculators/${c.slug}`} className="block text-sm text-text-muted hover:text-brand transition-colors">
-                  {c.title}
-                </Link>
-              ))}
-            </div>
-          </div>
         </aside>
 
-        <div className="lg:col-span-6">
+        <div className="min-w-0">
           <Prose>
             <section id="what-is-sip" style={{ scrollMarginTop: "6rem" }}>
               <h2 className="h3 text-text mb-4">What Is a SIP Calculator?</h2>
@@ -248,11 +237,16 @@ export default function Page() {
 
             <section id="formula" style={{ scrollMarginTop: "6rem" }}>
               <h2>The Formula</h2>
-              <div className="not-prose p-4 rounded-card bg-bg-alt border-l-4 border-brand font-mono text-sm my-4">
-                FV = P × [((1 + r)<sup>n</sup> − 1) / r] × (1 + r)
-                <br /><br />
-                Where: P = Monthly SIP amount, r = Monthly return rate (annual/12), n = Total months
-              </div>
+              <Formula>
+                <Eq name="FV">P × <Frac top={<>(1 + r)<Pow>n</Pow> − 1</>} bottom="r" /> × (1 + r)</Eq>
+                <Where
+                  items={[
+                    ["P", "Monthly SIP amount"],
+                    ["r", "Monthly return rate (annual/12)"],
+                    ["n", "Total months"],
+                  ]}
+                />
+              </Formula>
             </section>
 
             <section id="examples" style={{ scrollMarginTop: "6rem" }}>
@@ -310,7 +304,7 @@ export default function Page() {
                   "Step-up option aligns with income growth",
                 ].map((b) => (
                   <div key={b} className="flex items-start gap-2">
-                    <CheckCircle className="h-4 w-4 text-accent mt-0.5 shrink-0" />
+                    <CheckCircle className="h-4 w-4 text-ink mt-0.5 shrink-0" />
                     <p className="text-sm text-text-muted">{b}</p>
                   </div>
                 ))}
@@ -329,7 +323,7 @@ export default function Page() {
                   "Goal-based financial planners",
                 ].map((w) => (
                   <div key={w} className="flex items-start gap-2">
-                    <User className="h-4 w-4 text-brand mt-0.5 shrink-0" />
+                    <User className="h-4 w-4 text-ink mt-0.5 shrink-0" />
                     <p className="text-sm text-text-muted">{w}</p>
                   </div>
                 ))}
@@ -347,7 +341,7 @@ export default function Page() {
                   { icon: AlertTriangle, text: "Ignoring inflation: planning with nominal rather than real returns", good: false },
                 ].map(({ icon: Icon, text, good }) => (
                   <div key={text} className={`flex items-start gap-3 p-3 rounded-card ${good ? "bg-accent/5" : "bg-bg-alt"}`}>
-                    <Icon className={`h-5 w-5 shrink-0 mt-0.5 ${good ? "text-accent" : "text-amber-500"}`} />
+                    <Icon className={`h-5 w-5 shrink-0 mt-0.5 ${good ? "text-ink" : "text-ink"}`} />
                     <p className="text-sm text-text-muted">{text}</p>
                   </div>
                 ))}
@@ -432,7 +426,7 @@ export default function Page() {
                     "Stay invested through market cycles: do not stop during falls",
                   ].map((t) => (
                     <div key={t} className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+                      <CheckCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" />
                       <p className="text-sm text-text">{t}</p>
                     </div>
                   ))}
@@ -467,35 +461,36 @@ export default function Page() {
           </Prose>
         </div>
 
-        <aside className="hidden lg:block lg:col-span-3">
-          <div className="sticky top-24 space-y-6">
-            <div className="p-5 rounded-card border border-border bg-gradient-to-br from-brand/5 to-transparent">
-              <Calculator className="h-8 w-8 text-brand" />
+      </div>
+
+      <aside className="container-main pb-16">
+        <div className="grid gap-10 border-t-2 border-ink pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div className="space-y-6">
+            <div className="p-5 rounded-card bg-bg-alt">
+              <Calculator className="h-8 w-8 text-ink" />
               <p className="text-sm font-semibold text-text mt-3">Try the SIP Calculator</p>
               <p className="text-xs text-text-muted mt-1">Calculate your returns instantly</p>
               <Link href="#calculator" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
                 Open <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+            <Link href="/sip" className="text-sm font-medium text-brand hover:underline flex items-center gap-1">
+              SIP Hub: guides &amp; strategies <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
             <div>
               <p className="eyebrow text-text-muted mb-3">Related Guides</p>
-              <div className="space-y-3">
+            <div className="grid gap-5 sm:grid-cols-3">
                 {relatedPosts.slice(0, 3).map((p) => (
                   <Link key={p.slug} href={`/blog/${p.slug}`} className="block">
-                    <p className="text-sm text-text hover:text-brand transition-colors line-clamp-2">{p.title}</p>
-                    <p className="text-xs text-text-muted mt-0.5">{p.readMinutes} min read</p>
+                  <p className="text-sm font-medium text-text hover:text-brand transition-colors line-clamp-3">{p.title}</p>
+                  <p className="text-xs text-text-muted mt-1">{p.readMinutes} min read</p>
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="pt-2 border-t border-border">
-              <Link href="/sip" className="text-sm font-medium text-brand hover:underline flex items-center gap-1">
-                SIP Hub - guides &amp; strategies <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
           </div>
         </aside>
-      </div>
 
       <section className="section-pad bg-bg-alt" id="related-calculators">
         <div className="container-main">
@@ -503,7 +498,7 @@ export default function Page() {
           <Grid cols={3}>
             {relatedCalcs.map((c) => (
               <Link key={c.slug} href={`/calculators/${c.slug}`} className="card card-h-full p-5">
-                <Calculator className="h-8 w-8 text-brand" />
+                <Calculator className="h-8 w-8 text-ink" />
                 <CardBody>
                   <h3 className="text-sm font-semibold text-text mt-2">{c.title}</h3>
                   <p className="text-xs text-text-muted mt-1 line-clamp-2">{c.blurb}</p>

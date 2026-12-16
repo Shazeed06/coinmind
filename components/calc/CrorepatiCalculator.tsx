@@ -1,5 +1,6 @@
 "use client";
 
+import { Copy } from "lucide-react";
 import { useState, useMemo, useCallback } from "react";
 import { Currency, currencyMeta, formatCurrency, formatCompact } from "@/lib/format";
 import { CurrencyToggle, Field, Stat, Donut } from "./shared";
@@ -142,7 +143,7 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
   }, [targetCorpus, years, returnRate, stepUp, requiredMonthly, totalInvested, gains, wealthMultiplier, currency]);
 
   return (
-    <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
+    <div className="calc-grid grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
       {/* Input Configuration */}
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -288,7 +289,7 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
       </div>
 
       {/* Output Summary Card */}
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7 flex flex-col justify-between">
+      <div className="calc-result rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-wider text-brass">
@@ -344,7 +345,7 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
           {/* Golden Rule Insight */}
           <div className="mt-5 rounded-xl border border-line bg-card p-3.5 text-xs leading-relaxed text-ink-soft">
             <strong className="text-ink font-semibold block mb-1">
-              ⚡ The Compounding Secret:
+              The Compounding Secret:
             </strong>
             Notice how out of {formatCompact(targetCorpus, currency)}, your pocket only invests{" "}
             <span className="font-semibold text-ink">{formatCompact(totalInvested, currency)}</span>.
@@ -359,7 +360,7 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
             onClick={handleCopy}
             className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-card px-3 py-2 text-xs font-medium text-ink-soft hover:text-forest hover:border-forest transition-colors"
           >
-            📋 Copy SIP plan
+            <Copy className="mr-1.5 inline h-4 w-4" aria-hidden="true" />Copy SIP plan
           </button>
           <Link
             href="/calculators/step-up-sip"

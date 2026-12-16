@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Onest } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import Header from "@/components/Header";
@@ -10,34 +10,20 @@ import AdSense from "@/components/AdSense";
 import { GtmScript, GtmNoScript } from "@/components/Gtm";
 import SiteJsonLd from "@/components/SiteJsonLd";
 import ChromeGate from "@/components/ChromeGate";
+import SoftScroll from "@/components/motion/SoftScroll";
 import Clarity from "@/components/Clarity";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
-  preload: true,
-  fallback: ["system-ui", "Segoe UI", "Roboto", "sans-serif"],
-});
-
-// Headings previously used --font-display, which resolved to Inter, the same
-// face as body copy. Nothing separated a heading from a paragraph except size,
-// so the pages read flat. Plus Jakarta Sans is geometric and a little warmer
-// than Inter, which gives headings their own voice while staying sober enough
-// for a finance site. Only the weights the type scale actually uses are loaded.
-const display = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  display: "swap",
-  preload: true,
   fallback: ["system-ui", "Segoe UI", "Roboto", "sans-serif"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} - ${site.tagline}`,
+    default: `${site.name} | ${site.tagline}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -62,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} - ${site.tagline}`,
+    title: `${site.name} | ${site.tagline}`,
     description: site.description,
     locale: "en_IN",
     images: [
@@ -71,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} - ${site.tagline}`,
+    title: `${site.name} | ${site.tagline}`,
     description: site.description,
     images: ["/twitter-image"],
   },
@@ -111,7 +97,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} h-full`}>
+    <html lang="en" className={`${onest.variable} h-full`} data-scroll-behavior="smooth">
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -134,6 +120,7 @@ export default function RootLayout({
         <GtmNoScript id={site.gtmId} />
         <SiteJsonLd />
         <ChromeGate><Header /></ChromeGate>
+        <ChromeGate><SoftScroll /></ChromeGate>
         <main id="main-content" className="flex-1">{children}</main>
         <ChromeGate><Footer /></ChromeGate>
         <ChromeGate><CookieConsent /></ChromeGate>

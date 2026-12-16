@@ -131,7 +131,7 @@ Real Value: ${formatCurrency(realValue, currency)}`;
   }, [monthly, rate, years, stepUp, invested, future, gains, ltcgTax, afterTax, realValue, currency, sym]);
 
   return (
-    <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
+    <div className="calc-grid grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <h2 className="font-display text-xl text-ink">Your investment</h2>
@@ -186,7 +186,7 @@ Real Value: ${formatCurrency(realValue, currency)}`;
         )}
       </div>
 
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7">
+      <div className="calc-result rounded-3xl p-6 sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-wider text-brass">Projected value</p>
         <p className="mt-1 font-display text-3xl sm:text-4xl font-600 text-forest break-words">
           {formatCompact(future, currency)}

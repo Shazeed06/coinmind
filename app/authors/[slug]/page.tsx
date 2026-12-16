@@ -214,7 +214,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
           </section>
 
           <div className="p-5 rounded-card bg-bg-alt border border-border flex items-start gap-3">
-            <ShieldAlert className="h-5 w-5 text-brand shrink-0 mt-0.5" />
+            <ShieldAlert className="h-5 w-5 text-ink shrink-0 mt-0.5" />
             <p className="text-sm text-text-muted">{author.sebiDisclaimer}</p>
           </div>
         </div>

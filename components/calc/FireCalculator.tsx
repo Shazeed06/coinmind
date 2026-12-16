@@ -80,7 +80,7 @@ export default function FireCalculator() {
   ]);
 
   return (
-    <div className="grid lg:grid-cols-[1fr_0.9fr] gap-6">
+    <div className="calc-grid grid lg:grid-cols-[1fr_0.9fr] gap-6">
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <h2 className="font-display text-xl text-ink">Your FIRE inputs</h2>
         <p className="mt-1 text-xs text-ink-faint">Financial Independence, Retire Early</p>
@@ -95,7 +95,7 @@ export default function FireCalculator() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7 flex flex-col gap-5">
+      <div className="calc-result rounded-3xl p-6 sm:p-7 flex flex-col gap-5">
         {/* FIRE number */}
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-brass">Your FIRE number (25× rule)</p>

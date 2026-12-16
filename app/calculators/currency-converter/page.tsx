@@ -4,6 +4,7 @@ import Link from "next/link";
 import CurrencyConverter from "@/components/calc/CurrencyConverter";
 import CalcPage from "@/components/calc/CalcPage";
 import { CURRENCY_PAIRS, pairSlug } from "@/lib/pseo-currency";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 const CALC = calculators.find((c) => c.slug === "currency-converter")!;
 export const metadata = calcMeta("currency-converter", CALC.title + " - Live Exchange Rates", CALC.blurb);
@@ -56,9 +57,9 @@ export default function Page() {
               your amount in dollars, then multiply by the target currency&apos;s
               rate:
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              result = (amount ÷ rate_from) × rate_to
-            </p>
+            <Formula>
+              <Eq name="result">(amount ÷ rate_from) × rate_to</Eq>
+            </Formula>
             <p>
               Rates are pulled from a live feed and refresh regularly. Real-world
               rates you get from a bank or card usually include a small margin, so

@@ -43,8 +43,8 @@ export default function NewsletterCard() {
   };
 
   return (
-    <div className="rounded-card bg-bg-invert p-5 text-white">
-      <span className="grid h-9 w-9 place-items-center rounded-lg bg-white/10">
+    <div className="rounded-[28px] bg-bg-invert p-6 sm:p-8 text-white">
+      <span className="grid h-9 w-9 place-items-center rounded-full bg-gold text-ink">
         <Mail className="h-4.5 w-4.5" />
       </span>
       <p className="mt-3 text-base font-semibold leading-snug">
@@ -71,17 +71,17 @@ export default function NewsletterCard() {
               placeholder="Enter your email"
               aria-label="Email address"
               disabled={status === "loading"}
-              className="min-w-0 flex-1 rounded-input bg-white px-3 py-2.5 text-sm text-text placeholder:text-text-muted outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-60"
+              className="min-w-0 flex-1 rounded-pill bg-white px-4 py-3 text-sm text-text placeholder:text-text-muted outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={status === "loading"}
-              className="shrink-0 rounded-input bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-deep transition-colors disabled:opacity-60"
+              className="shrink-0 rounded-pill bg-gold px-5 py-3 text-sm font-bold text-ink hover:bg-gold-soft transition-colors disabled:opacity-60"
             >
               {status === "loading" ? "..." : "Subscribe"}
             </button>
           </div>
-          {error && <p className="mt-2 text-xs text-berry-soft">{error}</p>}
+          {error && <p className="mt-2 text-xs text-gold-soft">{error}</p>}
           <p className="mt-2 text-[11px] text-white/50">No spam. Unsubscribe anytime.</p>
         </form>
       )}

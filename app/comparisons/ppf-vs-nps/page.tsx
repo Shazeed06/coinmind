@@ -1,3 +1,4 @@
+import VsBand from "@/components/VsBand";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
@@ -69,7 +70,7 @@ export default function PpfVsNpsPage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className="cmp container-main py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mb-2">
         <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← All comparisons</Link>
@@ -78,6 +79,8 @@ export default function PpfVsNpsPage() {
       <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">PPF vs NPS: Which is Better for Retirement?</h1>
       <p className="mt-3 text-ink-soft max-w-2xl">India's two flagship retirement savings instruments compared on returns, tax, lock-in and flexibility.</p>
       <p className="mt-1 text-xs text-ink-faint">Last updated: September 2026 · Sources: Finance Ministry, PFRDA, NSI</p>
+
+      <VsBand sides={["PPF", "NPS"]} />
 
       {/* Verdict */}
       <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">

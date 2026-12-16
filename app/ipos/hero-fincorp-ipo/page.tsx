@@ -139,7 +139,7 @@ export default function HeroFincorpIpoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
-      <section className="bg-[#0c1628] py-12 sm:py-16">
+      <section className="bg-[#0e0e10] py-12 sm:py-16">
         <div className="container-main">
           <div className="mb-4">
             <Link href="/ipos" className="text-sm text-white/50 hover:text-white/80 transition-colors">
@@ -156,7 +156,7 @@ export default function HeroFincorpIpoPage() {
             NBFC arm of the Hero Group plans to raise ₹3,358 crore. DRHP filed November 2025.
             Price band and dates to be officially announced.
           </p>
-          <p className="mt-4 text-xs text-white/40">Last updated: 18 October 2026 · Dates and figures are unconfirmed until the RHP is filed.</p>
+          <p className="mt-4 text-xs text-white/60">Last updated: 18 October 2026 · Dates and figures are unconfirmed until the RHP is filed.</p>
 
           <div className="mt-6 flex flex-wrap gap-4">
             <div className="rounded-xl bg-white/10 border border-white/10 px-5 py-3 text-center">
@@ -217,10 +217,10 @@ export default function HeroFincorpIpoPage() {
           <h2 className="text-xl font-bold text-text mb-4">Pros & Cons - Should You Apply?</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-5">
-              <h3 className="text-sm font-bold text-[#147da8] mb-3">✓ Strengths</h3>
+              <h3 className="text-sm font-bold text-[#0e0e10] mb-3">✓ Strengths</h3>
               <ul className="space-y-2">
                 {PROS.map((p, i) => (
-                  <li key={i} className="text-sm text-[#334155] flex gap-2 leading-relaxed">
+                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
                     <span className="shrink-0 mt-0.5">•</span>{p}
                   </li>
                 ))}
@@ -230,7 +230,7 @@ export default function HeroFincorpIpoPage() {
               <h3 className="text-sm font-bold text-rose-700 mb-3">✗ Risks</h3>
               <ul className="space-y-2">
                 {CONS.map((c, i) => (
-                  <li key={i} className="text-sm text-[#334155] flex gap-2 leading-relaxed">
+                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
                     <span className="shrink-0 mt-0.5">•</span>{c}
                   </li>
                 ))}

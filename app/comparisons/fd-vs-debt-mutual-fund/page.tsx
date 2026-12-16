@@ -1,3 +1,4 @@
+import VsBand from "@/components/VsBand";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
@@ -68,13 +69,15 @@ export default function FdVsDebtMutualFundPage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className="cmp container-main py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mb-2">
         <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← Comparison Engine</Link>
       </div>
       <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">FD vs Debt Mutual Fund</h1>
       <p className="mt-3 text-ink-soft">Both are safer alternatives to equity. But their tax treatment, risk and returns differ. Here's the post-2023 picture.</p>
+
+      <VsBand sides={["FD", "Debt Fund"]} />
 
       {/* 2023 rule change callout */}
       <div className="mt-6 rounded-xl border border-brass/40 bg-brass/10 p-4 text-sm">

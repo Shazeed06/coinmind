@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+import { PenLine, Building2, Newspaper } from "lucide-react";
+import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -52,12 +53,12 @@ export default function WidgetsPage() {
       {/* Use cases */}
       <div className="grid sm:grid-cols-3 gap-4 mb-10">
         {[
-          { icon: "✍️", title: "Finance bloggers", desc: "Keep readers on your page longer with interactive tools." },
-          { icon: "🏢", title: "Financial advisors", desc: "Offer calculators on your website without building them." },
-          { icon: "📰", title: "Publishers", desc: "Enhance articles with real-time calculations." },
+          { icon: PenLine, title: "Finance bloggers", desc: "Keep readers on your page longer with interactive tools." },
+          { icon: Building2, title: "Financial advisors", desc: "Offer calculators on your website without building them." },
+          { icon: Newspaper, title: "Publishers", desc: "Enhance articles with real-time calculations." },
         ].map((uc) => (
           <div key={uc.title} className="rounded-xl border border-line bg-card p-4">
-            <div className="text-2xl mb-2">{uc.icon}</div>
+            <uc.icon className="mb-2 h-8 w-8 text-ink" aria-hidden="true" />
             <h3 className="font-semibold text-ink text-sm">{uc.title}</h3>
             <p className="text-xs text-ink-faint mt-1">{uc.desc}</p>
           </div>

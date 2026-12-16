@@ -162,6 +162,7 @@ export default function Page() {
       title="Gold Investment in India"
       description="Gold has never been more accessible. Compare Sovereign Gold Bonds, Gold ETFs, digital gold, and physical gold across returns, tax, safety, and liquidity. Find the right gold investment for you."
       badge="Gold Hub"
+      kind="gold"
       sections={[
         {
           title: "Gold Investment Guides",

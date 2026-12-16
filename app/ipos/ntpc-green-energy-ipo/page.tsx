@@ -157,7 +157,7 @@ export default function NtpcGreenEnergyIpoPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-bold text-text flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-brand" />
+                <ShieldCheck className="h-5 w-5 text-ink" />
                 Official Registrar Allotment Status Link
               </h2>
               <p className="text-xs sm:text-sm text-text-muted mt-1">

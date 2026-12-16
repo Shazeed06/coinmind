@@ -1,3 +1,4 @@
+import VsBand from "@/components/VsBand";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
@@ -55,13 +56,15 @@ export default function LoanPrepaymentVsInvestingPage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className="cmp container-main py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mb-2">
         <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← Comparison Engine</Link>
       </div>
       <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">Loan Prepayment vs Investing</h1>
       <p className="mt-3 text-ink-soft">You have ₹5 lakh extra. Do you prepay your home loan or invest in equity? The math is clear - but so is the psychology.</p>
+
+      <VsBand sides={["Prepay", "Invest"]} />
 
       {/* Rule of thumb */}
       <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">

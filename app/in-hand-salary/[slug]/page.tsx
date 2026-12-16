@@ -332,7 +332,7 @@ export default async function Page({
           const yearsTo1Cr = Math.max(1, Math.round(monthsTo1Cr / 12));
 
           return (
-            <div className="rounded-2xl border border-forest/25 bg-gradient-to-br from-[#eef6fb] to-white p-6 md:col-span-5 flex flex-col justify-between">
+            <div className="rounded-2xl border border-forest/25 bg-gradient-to-br from-[#f5f4f1] to-white p-6 md:col-span-5 flex flex-col justify-between">
               <div>
                 <span className="inline-block rounded-full bg-forest px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
                   India Salary Rank: {topPct}
@@ -565,7 +565,7 @@ export default async function Page({
       </section>
 
       {/* Next Steps CRO Funnel for Salaried Earners */}
-      <section className="mt-12 rounded-2xl border border-brand/20 bg-gradient-to-br from-[#eef6fb] to-white p-6 sm:p-7">
+      <section className="mt-12 rounded-2xl border border-brand/20 bg-gradient-to-br from-[#f5f4f1] to-white p-6 sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-wider text-brand">
           Optimize Your ₹{label} Salary
         </p>
@@ -622,7 +622,7 @@ export default async function Page({
               href={`/in-hand-salary/${lpaSlug(v)}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-4 py-2 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors"
             >
-              <IconCheck className="h-3.5 w-3.5 text-forest" />
+              <IconCheck className="h-3.5 w-3.5 text-ink" />
               {lpaLabel(v)}
             </Link>
           ))}

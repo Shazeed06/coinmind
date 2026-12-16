@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { Section } from "@/components/ui";
-import SectionIntro from "./SectionIntro";
-import { Sprout, TrendingUp, Sunset, Target, ArrowRight } from "lucide-react";
+import Tabs from "./Tabs";
+import s from "./home.module.css";
 
 const ROADMAPS = [
   {
-    icon: Sprout,
     title: "For Starters",
     caption: "Just beginning your financial journey",
     items: [
@@ -15,7 +13,6 @@ const ROADMAPS = [
     ],
   },
   {
-    icon: TrendingUp,
     title: "For Growing",
     caption: "Building wealth and diversifying",
     items: [
@@ -25,7 +22,6 @@ const ROADMAPS = [
     ],
   },
   {
-    icon: Sunset,
     title: "For Retirement",
     caption: "Securing your golden years",
     items: [
@@ -35,7 +31,6 @@ const ROADMAPS = [
     ],
   },
   {
-    icon: Target,
     title: "For Advanced",
     caption: "Deep dive into advanced planning",
     items: [
@@ -48,39 +43,35 @@ const ROADMAPS = [
 
 export default function FinancialRoadmaps() {
   return (
-    <Section variant="alt">
-      <SectionIntro
-        eyebrow="Journeys"
-        title="Your Financial Journey, Mapped Out"
-        subline="Start where you are. We will show you the next step."
-      />
-      <p className="body text-text-muted text-center max-w-[720px] mx-auto mb-10">
-        Your financial needs change as your income, responsibilities, and goals evolve. These four roadmaps group calculators and guides by life stage, from building your first emergency fund to planning withdrawals in retirement, so you always know the right next step.
-      </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
-        {ROADMAPS.map((r) => (
-          <div key={r.title} className="card flex flex-col h-full p-6">
-            <r.icon className="h-8 w-8 text-brand" />
-            <h3 className="text-lg font-semibold text-text mt-2">{r.title}</h3>
-            <p className="text-sm text-text-muted mt-1">{r.caption}</p>
-            <div className="mt-5 space-y-1 flex-1">
+    <section className={`${s.wrap} ${s.sec}`}>
+      <div className={s.mid}>
+        <p className={s.kicker}>Journeys</p>
+        <h2 className={s.h2}>Your Financial Journey, Mapped Out</h2>
+        <p className={s.sub}>Start where you are. We will show you the next step.</p>
+        <details className={s.more}>
+          <summary>More about this</summary>
+          <p>Your financial needs change as your income, responsibilities, and goals evolve. These four roadmaps group calculators and guides by life stage, from building your first emergency fund to planning withdrawals in retirement, so you always know the right next step.</p>
+        </details>
+      </div>
+      <Tabs
+        label="Life stage"
+        listClass={s.seg}
+        tabs={ROADMAPS.map((r) => r.title)}
+        panels={ROADMAPS.map((r) => (
+          <div key={r.title} className={s.road}>
+            <h3>{r.title}</h3>
+            <p>{r.caption}</p>
+            <ul>
               {r.items.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="flex items-center gap-2 h-9 text-sm text-text-muted hover:text-brand transition-colors rounded-input hover:bg-bg-alt px-2 -mx-2"
-                >
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                  {item.label}
-                </Link>
+                <li key={item.label}>
+                  <Link href={item.href}>{item.label}<span aria-hidden="true">→</span></Link>
+                </li>
               ))}
-            </div>
-            <div className="mt-auto pt-4 border-t border-border">
-              <span className="text-xs text-text-muted">Explore more in Calculators</span>
-            </div>
+            </ul>
+            <p>Explore more in <Link href="/calculators" className={s.textLink}>Calculators</Link></p>
           </div>
         ))}
-      </div>
-    </Section>
+      />
+    </section>
   );
 }

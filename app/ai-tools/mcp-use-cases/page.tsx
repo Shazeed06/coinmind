@@ -118,7 +118,7 @@ export default function Page() {
 }`}</pre>
         </figure>
         <p className="mt-4 leading-relaxed text-ink-soft">
-          In <strong className="text-ink">Cursor</strong> or <strong className="text-ink">VS Code</strong> the idea is the same — add the server in the MCP settings and it becomes available to the AI. Many servers are also one-click installs from a connector directory, so you may not need to touch the config file at all.
+          In <strong className="text-ink">Cursor</strong> or <strong className="text-ink">VS Code</strong> the idea is the same, add the server in the MCP settings and it becomes available to the AI. Many servers are also one-click installs from a connector directory, so you may not need to touch the config file at all.
         </p>
       </section>
 

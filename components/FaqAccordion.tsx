@@ -1,5 +1,6 @@
-import { ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+"use client";
+
+import { ReactNode, useEffect, useId, useRef } from "react";
 
 export interface FaqAccordionItem {
   q: string;
@@ -14,54 +15,54 @@ interface FaqAccordionProps {
   className?: string;
 }
 
-export default function FaqAccordion({
-  items,
-  variant = "default",
-  openFirst = true,
-  openCount,
-  className = "",
-}: FaqAccordionProps) {
+/**
+ * Compact FAQ. A plain list on phones; on wide boxes the questions sit on the
+ * left and one answer on the right. Every answer is in the server HTML.
+ */
+export default function FaqAccordion({ items, openFirst = true, openCount, className = "" }: FaqAccordionProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const name = useId();
+  const startOpen = (openCount ?? (openFirst ? 1 : 0)) > 0;
+
+  useEffect(() => {
+    const box = ref.current;
+    if (!box) return;
+    const all = Array.from(box.querySelectorAll<HTMLDetailsElement>(":scope > details"));
+    const open = () => all.find((d) => d.open);
+    const height = () => {
+      const d = box.classList.contains("two") ? open() : undefined;
+      box.style.minHeight = d ? `${d.querySelector<HTMLElement>(".fq-a")!.offsetHeight}px` : "";
+    };
+    const fit = () => {
+      const two = all.length > 1 && box.clientWidth >= 640;
+      box.classList.toggle("two", two);
+      if (two && !open()) all[0].open = true;
+      height();
+    };
+    // Side by side, one answer always stays open.
+    const keepOpen = (e: Event) => {
+      const d = (e.target as Element).closest("summary")?.parentElement as HTMLDetailsElement | undefined;
+      if (d?.open && box.classList.contains("two")) e.preventDefault();
+    };
+    const watch = new ResizeObserver(fit);
+    watch.observe(box);
+    box.addEventListener("click", keepOpen);
+    all.forEach((d) => d.addEventListener("toggle", height));
+    return () => {
+      watch.disconnect();
+      box.removeEventListener("click", keepOpen);
+      all.forEach((d) => d.removeEventListener("toggle", height));
+    };
+  }, [items.length]);
+
   if (!items.length) return null;
 
-  const initialOpen = openCount ?? (openFirst ? 1 : 0);
-  const cardTone =
-    variant === "bleep"
-      ? "border-[#d7e7f0] bg-white hover:border-brand/45 open:border-brand/55 open:shadow-[0_2px_10px_rgba(20,125,168,0.06)]"
-      : "border-line bg-card hover:border-brand/45 open:border-brand/55 open:shadow-[0_2px_10px_rgba(20,125,168,0.06)]";
-
-  const dividerTone =
-    variant === "bleep" ? "border-[#e6f0f6]" : "border-line/70";
-
   return (
-    <div className={`faq-accordion not-prose space-y-3 ${className}`}>
+    <div ref={ref} className={`fq faq-accordion not-prose ${className}`}>
       {items.map((item, i) => (
-        <details
-          key={`${i}-${item.q}`}
-          open={i < initialOpen}
-          className={`group overflow-hidden rounded-xl border transition-colors duration-150 ${cardTone}`}
-        >
-          <summary className="flex w-full cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-left select-none [&::-webkit-details-marker]:hidden">
-            <span className="text-[15.5px] sm:text-base font-semibold leading-snug text-ink transition-colors group-hover:text-brand">
-              {item.q}
-            </span>
-            <span
-              aria-hidden="true"
-              className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper-2 text-ink-soft transition-all duration-200 group-hover:bg-brand/10 group-hover:text-brand group-open:rotate-180 group-open:bg-brand group-open:text-white"
-            >
-              <ChevronDown className="h-3.5 w-3.5" />
-            </span>
-          </summary>
-          <div
-            className={`border-t ${dividerTone} px-5 pb-4 pt-3.5 text-left text-[15px] leading-[1.7] text-ink-soft`}
-          >
-            {typeof item.a === "string" ? (
-              <p className="!m-0 !text-left !text-[15px] !leading-[1.7] !text-ink-soft ![hyphens:none]">
-                {item.a}
-              </p>
-            ) : (
-              item.a
-            )}
-          </div>
+        <details key={`${i}-${item.q}`} name={name} open={startOpen && i === 0}>
+          <summary>{item.q}</summary>
+          <div className="fq-a">{typeof item.a === "string" ? <p>{item.a}</p> : item.a}</div>
         </details>
       ))}
     </div>

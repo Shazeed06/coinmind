@@ -27,17 +27,17 @@ export default function ArticleTOC({ items }: { items: TOCItem[] }) {
   }, [items]);
 
   return (
-    <nav aria-label="On this page" className="hidden rounded-card border border-border bg-bg p-5 shadow-card lg:block">
+    <nav aria-label="On this page" className="hidden lg:block">
       <p className="eyebrow text-text-muted mb-3">On this page</p>
-      <div className="space-y-1">
+      <div className="space-y-0.5 border-l border-line">
         {items.map(({ id, label }) => (
           <a
             key={id}
             href={`#${id}`}
-            className={`block border-l-2 py-1.5 pl-3 text-sm transition-colors ${
+            className={`-ml-px block border-l-[3px] py-1.5 pl-4 text-sm leading-snug transition-all duration-300 ${
               active === id
-                ? "border-brand font-medium text-brand"
-                : "border-line text-text-muted hover:border-line-strong hover:text-text"
+                ? "border-gold font-bold text-ink"
+                : "border-transparent text-text-muted hover:border-line-strong hover:pl-5 hover:text-text"
             }`}
             aria-current={active === id ? "true" : undefined}
           >

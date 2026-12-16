@@ -1,0 +1,33 @@
+/* Contents list that follows the reader. Sideways chips on phones, a sticky
+   column from 1024px. Shared by the legal documents and the methodology page. */
+.rail { display: block; }
+.railTitle { margin: 0 0 8px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-soft); }
+.meter { display: block; height: 3px; border-radius: 3px; background: var(--color-line); overflow: hidden; margin-bottom: 14px; }
+.meter i { display: block; height: 100%; background: var(--color-gold); transform-origin: left; transition: transform 0.2s linear; }
+.railList { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.railList::-webkit-scrollbar { display: none; }
+.railList li { flex: none; }
+.railList a { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 99px; background: var(--color-paper-2); color: var(--color-ink); font-weight: 700; font-size: 0.86rem; white-space: nowrap; text-decoration: none; transition: background 0.2s, color 0.2s; }
+.railList a b { font-size: 0.7rem; color: var(--color-gold-ink); font-weight: 800; }
+.railList a[aria-current="true"] { background: var(--color-ink); color: #fff; }
+.railList a[aria-current="true"] b { color: var(--color-gold); }
+.railList a:hover { background: var(--color-gold-soft); color: var(--color-ink); }
+.railList a:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+
+@media (min-width: 1024px) {
+  .railTitle { margin-bottom: 10px; }
+  .railList { display: grid; gap: 2px; overflow: visible; border-left: 2px solid var(--color-line); }
+  .railList a { height: auto; min-height: 36px; padding: 7px 10px 7px 16px; margin-left: -2px; border-left: 2px solid transparent; border-radius: 0 12px 12px 0; background: none; white-space: normal; line-height: 1.3; font-size: 0.93rem; font-weight: 600; color: var(--color-ink-soft); }
+  .railList a b { flex: none; min-width: 1.6em; }
+  .railList a:hover { background: var(--color-paper-2); color: var(--color-ink); }
+  .railList a[aria-current="true"] { background: var(--color-gold-soft); color: var(--color-ink); border-left-color: var(--color-gold); font-weight: 800; }
+  .railList a[aria-current="true"] b { color: var(--color-gold-ink); }
+}
+
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 99px; background: #fff; border: 1px solid var(--color-line); font-weight: 700; font-size: 0.85rem; color: var(--color-ink); animation: chipIn 0.5s cubic-bezier(0.2, 1, 0.3, 1) backwards; }
+.print { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--color-ink); background: none; color: var(--color-ink); font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.print:hover { background: var(--color-ink); color: #fff; }
+.print:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+@keyframes chipIn { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .chip { animation: none; } .meter i { transition: none; } }
+@media print { .rail, .print { display: none !important; } }

@@ -6,13 +6,13 @@ import { site } from "@/lib/site";
 // /manifest.webmanifest and auto-injects <link rel="manifest">.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} - Free finance calculators, tools & AI`,
+    name: `${site.name}: Free finance calculators, tools & AI`,
     short_name: site.name,
     description: site.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#f5f6fb",
-    theme_color: "#2563eb",
+    background_color: "#ffffff",
+    theme_color: "#0e0e10",
     categories: ["finance", "productivity", "utilities"],
     icons: [
       { src: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },

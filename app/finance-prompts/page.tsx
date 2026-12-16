@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { FINANCE_PROMPTS, PROMPT_CATEGORIES } from "@/lib/financePrompts";
 import { breadcrumb, collectionPage, graph } from "@/lib/ld";
 import { ArrowRight, Sparkles } from "lucide-react";
+import s from "./prompts.module.css";
 
 const title = "Finance Prompts for Claude, ChatGPT & Gemini — 20 Premium Prompts";
 const description =
@@ -36,66 +37,65 @@ export default function Page() {
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden border-b border-border bg-gradient-to-b from-[#eef6fb] via-[#f7fbfd] to-white">
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#2aa7de]/15 blur-3xl" aria-hidden="true" />
-        <div className="relative container-main py-16 text-center sm:py-20">
-          <span className="inline-flex items-center gap-2 rounded-pill border border-[#d4e7f3] bg-white/80 px-4 py-1.5 text-xs font-medium text-text-muted shadow-sm backdrop-blur">
-            <Sparkles className="h-3.5 w-3.5 text-brand" /> For Claude · ChatGPT · Gemini
-          </span>
-          <h1 className="mx-auto mt-6 max-w-[800px] text-[2.25rem] font-extrabold leading-[1.06] tracking-tight text-text sm:text-5xl">
-            Premium finance prompts that do the <span className="text-brand">real work</span>
+      <div className={s.wrap}>
+        <section className={s.hero}>
+          <p className={s.kicker}><Sparkles size={14} aria-hidden="true" /> For Claude · ChatGPT · Gemini</p>
+          <h1>
+            Premium finance prompts that do the <span>real work</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[620px] text-base leading-relaxed text-text-muted sm:text-lg">
+          <p className={s.lede}>
             {FINANCE_PROMPTS.length} copy-paste prompts that turn any AI into a financial analyst — full plans, portfolio x-rays, tax optimisation, debt strategy and more. Not the basic &ldquo;make me a budget&rdquo; ones: each assigns an expert role, takes your numbers, and returns an adviser-grade result. Free, and built for India and worldwide.
           </p>
+        </section>
         </div>
-      </section>
 
-      {/* Prompts by category */}
-      <section className="section-pad bg-bg-alt">
-        <div className="container-main space-y-14">
-          {PROMPT_CATEGORIES.map((cat) => {
+      <nav className={s.chips} aria-label="Prompt categories">
+        <div className={s.wrap}>
+          <div className={s.chipRow}>
+            {PROMPT_CATEGORIES.map((cat, i) => (
+              <a key={cat} href={`#cat-${i}`} className={s.chip}>
+                {cat} <small>{FINANCE_PROMPTS.filter((p) => p.category === cat).length}</small>
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      <div className={s.wrap}>
+        <section className={s.lib}>
+          {PROMPT_CATEGORIES.map((cat, i) => {
             const items = FINANCE_PROMPTS.filter((p) => p.category === cat);
             return (
-              <div key={cat}>
-                <h2 className="text-xl font-extrabold tracking-tight text-text">{cat}</h2>
-                <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div key={cat} id={`cat-${i}`} className={s.group}>
+                <div className={s.groupHead}>
+                  <h2>{cat}</h2>
+                  <small>{items.length}</small>
+                </div>
+                <div className={s.grid}>
                   {items.map((p) => (
-                    <Link
-                      key={p.slug}
-                      href={`/finance-prompts/${p.slug}`}
-                      className="group flex flex-col rounded-2xl border border-border bg-bg p-6 transition-all hover:-translate-y-1 hover:border-brand/40 hover:shadow-card-lift"
-                    >
-                      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-semibold text-brand">
-                        {p.bestWith.join(" · ")}
-                      </span>
-                      <h3 className="mt-4 text-[17px] font-bold leading-snug text-text">{p.title}</h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-text-muted">{p.tagline}</p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-all group-hover:gap-2.5">
-                        Get the prompt <ArrowRight className="h-4 w-4" />
-                      </span>
+                    <Link key={p.slug} href={`/finance-prompts/${p.slug}`} className={s.card}>
+                      <span className={s.tag}>{p.bestWith.join(" · ")}</span>
+                      <h3>{p.title}</h3>
+                      <p>{p.tagline}</p>
+                      <span className={s.go}>Get the prompt <ArrowRight size={16} aria-hidden="true" /></span>
                     </Link>
                   ))}
                 </div>
               </div>
             );
           })}
-        </div>
       </section>
 
-      {/* CTA band */}
-      <section className="bg-[#0f3a5a]">
-        <div className="container-main flex flex-col items-start justify-between gap-6 py-10 sm:flex-row sm:items-center">
+        <section className={s.cta}>
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Prefer the maths done for you?</h2>
-            <p className="mt-1.5 text-sm text-white/70">Use CoinMind&rsquo;s free calculators to verify any number the AI gives you.</p>
+            <h2>Prefer the maths done for you?</h2>
+            <p>Use CoinMind&rsquo;s free calculators to verify any number the AI gives you.</p>
           </div>
-          <Link href="/calculators" className="inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90">
-            Explore calculators <ArrowRight className="h-4 w-4" />
+          <Link href="/calculators" className={s.pill}>
+            Explore calculators <ArrowRight size={16} aria-hidden="true" />
           </Link>
+        </section>
         </div>
-      </section>
     </div>
   );
 }

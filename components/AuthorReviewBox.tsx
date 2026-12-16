@@ -18,10 +18,10 @@ export default function AuthorReviewBox({
     // Was rounded-2xl (16px) sitting beside 12px cards on the same page. The
     // .panel class puts it on --radius-card with the rest.
     <aside
-      className={`panel bg-bg-alt p-5 sm:p-6 text-sm ${className}`}
+      className={`panel !rounded-[28px] bg-bg-alt p-5 sm:p-7 text-sm ${className}`}
     >
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-pill bg-forest text-white text-base font-semibold">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-pill bg-gold text-ink text-base font-semibold">
           {site.author.fullName.charAt(0)}
         </span>
         <div>
@@ -32,7 +32,7 @@ export default function AuthorReviewBox({
             </Link>
             , {site.author.credential}
           </p>
-          {/* This sentence was text-ink-faint at the old #94a3b8: 2.34:1 on the
+          {/* This sentence was text-ink-faint at the old #74747d: 2.34:1 on the
               panel fill, well under the 4.5:1 body-text minimum, and it is real
               prose rather than metadata. It moves up to the -soft step. */}
           <p className="mt-1 text-ink-soft leading-relaxed">

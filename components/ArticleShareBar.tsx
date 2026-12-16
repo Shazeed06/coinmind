@@ -21,12 +21,12 @@ export default function ArticleShareBar({ url }: { url: string; title?: string }
   };
 
   const btn =
-    "inline-flex items-center gap-1.5 rounded-full border border-border px-3 h-9 text-xs font-medium text-text-muted hover:border-brand hover:text-brand transition-colors";
+    "inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-bg px-4 h-10 text-sm font-semibold text-ink hover:bg-gold-soft hover:border-gold transition-colors";
 
   return (
     <div className="flex items-center gap-2">
       <button type="button" onClick={copy} className={btn} aria-label={copied ? "Link copied" : "Copy link"}>
-        {copied ? <Check className="h-4 w-4 text-accent" /> : <Link2 className="h-4 w-4" />}
+        {copied ? <Check className="h-4 w-4 text-ink" /> : <Link2 className="h-4 w-4" />}
         <span>{copied ? "Copied" : "Copy link"}</span>
       </button>
       <button
@@ -42,7 +42,7 @@ export default function ArticleShareBar({ url }: { url: string; title?: string }
             /* storage blocked; ignore */
           }
         }}
-        className={`grid h-9 w-9 place-items-center rounded-full border border-border text-text-muted hover:border-brand hover:text-brand transition-colors ${saved ? "border-brand text-brand" : ""}`}
+        className={`grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-bg text-ink hover:bg-gold-soft hover:border-gold transition-colors ${saved ? "bg-gold border-gold" : ""}`}
         aria-label={saved ? "Remove bookmark" : "Bookmark this article"}
         aria-pressed={saved}
       >

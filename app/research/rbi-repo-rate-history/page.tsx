@@ -3,6 +3,9 @@ import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
 import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
+import RateChart from "../_parts/RateChart";
+import { Crumb, JumpNav, ChipLinks, Stats } from "../_parts/Parts";
+import s from "../research.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: "RBI Repo Rate Today (2026): 5.75% + History (2010–2026)" },
@@ -76,6 +79,10 @@ const REPO_FAQS = [
   },
 ];
 
+const CHART_RATES = REPO_RATES.filter((r) => !r.rate.includes("-"))
+  .map((r) => ({ label: r.date, value: parseFloat(r.rate) }))
+  .reverse();
+
 export default function RbiRepoRateHistoryPage() {
   const schema = graph([
     article(
@@ -92,68 +99,59 @@ export default function RbiRepoRateHistoryPage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className={s.wrap}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mb-2">
-        <Link href="/research" className="text-xs text-ink-faint hover:text-forest">← Research Hub</Link>
-      </div>
+      <Crumb />
 
-      <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">RBI Repo Rate History (2010-2026)</h1>
-      <p className="mt-3 text-ink-soft">All Reserve Bank of India Monetary Policy Committee (MPC) rate decisions. The repo rate is the rate at which RBI lends to commercial banks - it drives home loan, car loan and FD rates across India.</p>
-      <p className="mt-1 text-xs text-ink-faint">Source: Reserve Bank of India (rbi.org.in) · Last updated: September 2026</p>
+      <h1 className={s.title}>RBI Repo Rate History (2010-2026)</h1>
+      <p className={s.lede}>All Reserve Bank of India Monetary Policy Committee (MPC) rate decisions. The repo rate is the rate at which RBI lends to commercial banks, it drives home loan, car loan and FD rates across India.</p>
+      <p className={s.source}>Source: Reserve Bank of India (rbi.org.in) · Last updated: September 2026</p>
 
-      {/* Current rate */}
-      <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">
-        <p className="text-sm text-forest-deep font-semibold">Current RBI Repo Rate (June 2025)</p>
-        <p className="mt-1 font-display text-4xl text-forest font-600">5.75%</p>
-        <p className="mt-1 text-sm text-forest-deep">Cut by 0.25% in June 2025. The rate cycle has been in easing mode since February 2025, with three cuts totalling 0.75%.</p>
-      </div>
+      <section className={s.hero} id="chart">
+        <p className={s.kicker}>Current RBI Repo Rate (June 2025)</p>
+        <p className={s.big}>5.75%</p>
+        <p className={s.heroNote}>Cut by 0.25% in June 2025. The rate cycle has been in easing mode since February 2025, with three cuts totalling 0.75%.</p>
+        <RateChart series={[{ name: "Repo rate", points: CHART_RATES }]} label="RBI repo rate by MPC decision, 2013 to 2025" />
+      </section>
 
-      {/* Key data points */}
-      <div className="mt-8 grid sm:grid-cols-3 gap-4">
-        {[
+      <Stats
+        items={[
           { label: "Current rate", value: "5.75%", sub: "As of June 2025" },
           { label: "Recent peak (2023-25)", value: "6.50%", sub: "Held for ~2 years" },
           { label: "COVID-era low", value: "4.00%", sub: "May 2020 - Apr 2022" },
-        ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-line bg-card p-4 text-center">
-            <p className="font-display text-2xl text-ink">{s.value}</p>
-            <p className="text-xs text-brass font-semibold mt-0.5">{s.label}</p>
-            <p className="text-xs text-ink-faint mt-0.5">{s.sub}</p>
-          </div>
-        ))}
-      </div>
+        ]}
+      />
 
-      {/* Why it matters */}
-      <div className="mt-8 rounded-xl bg-paper-2 border border-line p-5 text-sm">
-        <p className="font-semibold text-ink mb-2">Why the repo rate matters to you</p>
-        <ul className="space-y-1.5 text-ink-soft">
-          <li>📉 <strong>Rate cut</strong> → banks lower home loan, car loan EMIs within weeks</li>
-          <li>📈 <strong>Rate hike</strong> → floating rate EMIs increase; FD rates typically rise</li>
-          <li>💰 <strong>FD rates</strong> are loosely linked - banks raise/lower FD rates in the same direction</li>
-          <li>🏠 <strong>Home loans</strong>: most modern home loans are EBLR (external benchmark linked) - repo rate changes flow through directly, usually within one billing cycle</li>
+      <JumpNav items={[{ id: "chart", label: "Chart" }, { id: "why", label: "Why it matters" }, { id: "history", label: "Decisions" }, { id: "faq", label: "FAQs" }]} />
+
+      <div className={s.why} id="why">
+        <p>Why the repo rate matters to you</p>
+        <ul>
+          <li><strong>Rate cut</strong> → banks lower home loan, car loan EMIs within weeks</li>
+          <li><strong>Rate hike</strong> → floating rate EMIs increase; FD rates typically rise</li>
+          <li><strong>FD rates</strong> are loosely linked: banks raise/lower FD rates in the same direction</li>
+          <li><strong>Home loans</strong>: most modern home loans are EBLR (external benchmark linked), repo rate changes flow through directly, usually within one billing cycle</li>
         </ul>
       </div>
 
-      {/* Rate table */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-4">MPC decision history</h2>
-        <div className="rounded-xl border border-line overflow-hidden">
-          <table className="w-full text-sm">
+      <section className={s.section} id="history">
+        <h2>MPC decision history</h2>
+        <div className={s.table}>
+          <table>
             <thead>
-              <tr className="bg-paper-2">
-                <th className="text-left px-4 py-3 font-semibold text-ink-soft">Period</th>
-                <th className="text-left px-4 py-3 font-semibold text-ink">Repo Rate</th>
-                <th className="text-left px-4 py-3 font-semibold text-ink-faint">Change</th>
+              <tr>
+                <th>Period</th>
+                <th>Repo Rate</th>
+                <th>Change</th>
               </tr>
             </thead>
             <tbody>
-              {REPO_RATES.map((r, i) => (
-                <tr key={r.date + r.rate} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft">{r.date}</td>
-                  <td className="px-4 py-2.5 font-semibold text-ink">{r.rate}</td>
-                  <td className="px-4 py-2.5">
-                    <span className={`text-xs font-semibold ${r.action === "Cut" ? "text-forest" : r.action === "Hike" ? "text-red-500" : "text-ink-faint"}`}>
+              {REPO_RATES.map((r) => (
+                <tr key={r.date + r.rate}>
+                  <td>{r.date}</td>
+                  <td className={s.em}>{r.rate}</td>
+                  <td>
+                    <span className={r.action === "Cut" ? s.cut : r.action === "Hike" ? s.hike : s.hold}>
                       {r.change}
                     </span>
                   </td>
@@ -164,22 +162,16 @@ export default function RbiRepoRateHistoryPage() {
         </div>
       </section>
 
-      <section className="mt-10 space-y-3">
-        <h2 className="font-display text-xl text-ink">RBI Repo Rate FAQs</h2>
+      <section className={s.section} id="faq">
+        <h2>RBI Repo Rate FAQs</h2>
         <FaqAccordion items={REPO_FAQS} />
       </section>
 
-      <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">
-        {[
+      <ChipLinks items={[
           { label: "EMI Calculator", href: "/calculators/emi" },
           { label: "FD Calculator", href: "/calculators/fd" },
           { label: "Research Hub", href: "/research" },
-        ].map((l) => (
-          <Link key={l.href} href={l.href} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors">
-            {l.label}
-          </Link>
-        ))}
-      </div>
+      ]} />
     </main>
   );
 }

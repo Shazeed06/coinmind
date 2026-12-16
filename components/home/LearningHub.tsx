@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { Section } from "@/components/ui";
-import SectionIntro from "./SectionIntro";
 import { posts } from "@/lib/data";
-import { BookOpen, ArrowRight } from "lucide-react";
+import s from "./home.module.css";
 
 const CATEGORIES = ["Investing", "Tax", "Personal Finance", "Credit", "AI + Money", "AI Tools"];
 
@@ -17,77 +15,47 @@ const FEATURED_SLUGS = [
 
 export default function LearningHub() {
   const bySlug = new Map(posts.map((p) => [p.slug, p]));
-  const guides = FEATURED_SLUGS.map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const guides = FEATURED_SLUGS.map((slug) => bySlug.get(slug)).filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
-    <Section variant="white">
-      <SectionIntro
-        eyebrow="Guides"
-        title="Guides That Build Financial Confidence"
-        subline="Practical, jargon-free guides written for India."
-      />
-      <p className="body text-text-muted text-center max-w-[720px] mx-auto mb-10">
-        Numbers alone do not build financial literacy. Our guides explain the concepts behind each calculator, from how SIP compounding works to which tax-saving instruments suit different income brackets, so you understand the why behind every decision you make.
-      </p>
-      <div className="grid lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {guides.map((g) => (
-            <Link
-              key={g.slug}
-              href={`/blog/${g.slug}`}
-              className="card flex flex-col h-full overflow-hidden group"
-            >
-              <div className="relative w-full aspect-[16/9] bg-gradient-to-br from-brand/10 to-bg-alt flex items-center justify-center overflow-hidden">
-                <BookOpen className="h-10 w-10 text-brand/30" />
+    <section className={`${s.wrap} ${s.sec}`}>
+      <div className={s.guides}>
+        <div className={s.ghead}>
+          <p className={s.kicker}>Guides</p>
+          <h2 className={s.h2}>Guides That Build Financial Confidence</h2>
+          <p className={s.sub}>Practical, jargon-free guides written for India.</p>
+          <details className={s.more}>
+            <summary>More about this</summary>
+            <p>Numbers alone do not build financial literacy. Our guides explain the concepts behind each calculator, from how SIP compounding works to which tax-saving instruments suit different income brackets, so you understand the why behind every decision you make.</p>
+          </details>
+          <div className={s.gbtns}>
+            <Link href="/blog" className={s.btn}>View all guides</Link>
+            <Link href="/blog" className={s.textLink}>Browse All {posts.length} Guides</Link>
               </div>
-              <div className="p-5 flex flex-col flex-1">
-                <p className="eyebrow text-brand">{g.category} · {g.readMinutes} min · {g.date}</p>
-                <h3 className="text-lg font-semibold text-text mt-2 leading-snug line-clamp-2">{g.title}</h3>
-                <p className="text-sm text-text-muted mt-1 line-clamp-2 flex-1">{g.excerpt}</p>
-              </div>
+          <details className={s.more}>
+            <summary>Topics</summary>
+            <div className={s.topicChips}>
+              {CATEGORIES.map((cat) => (
+                <Link key={cat} href={`/blog?category=${encodeURIComponent(cat.toLowerCase())}`}>
+                  {cat} <small>{posts.filter((p) => p.category === cat).length}</small>
             </Link>
           ))}
         </div>
-
-        <div className="lg:col-span-4 lg:sticky lg:top-24">
-          <div className="card p-6">
-            <p className="eyebrow text-text-muted mb-4">Topics</p>
-            <div className="divide-y divide-border">
-              {CATEGORIES.map((cat) => {
-                const count = posts.filter((p) => p.category === cat).length;
-              return (
-                <Link
-                  key={cat}
-                  href={`/blog?category=${encodeURIComponent(cat.toLowerCase())}`}
-                  className="flex items-center justify-between h-11 text-sm text-text hover:bg-bg-alt transition-colors px-1 -mx-1 rounded-input"
-                  >
-                    <span>{cat}</span>
-                    <span className="flex items-center gap-2">
-                      <span className="text-xs text-text-muted tabular-nums">{count}</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-text-muted" />
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-            <Link
-              href="/blog"
-              className="mt-5 pt-4 border-t border-border flex items-center justify-center gap-1.5 text-sm font-medium text-brand hover:underline"
-            >
-              View all guides <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+          </details>
         </div>
-      </div>
-
-      <div className="mt-12 text-center">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 rounded-pill border border-border px-6 py-3 text-sm font-medium text-text hover:border-brand hover:text-brand transition-colors"
-        >
-          Browse All {posts.length} Guides <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
-    </Section>
+        <ul className={s.glist}>
+          {guides.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/blog/${g.slug}`}>
+                <small>{g.category} · {g.readMinutes} min · {g.date}</small>
+                <h3>{g.title}</h3>
+                <p>{g.excerpt}</p>
+                <i aria-hidden="true">→</i>
+                  </Link>
+            </li>
+          ))}
+        </ul>
+            </div>
+    </section>
   );
 }

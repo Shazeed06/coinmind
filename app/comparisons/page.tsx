@@ -113,51 +113,51 @@ const COMPARISONS = [
 
 export default function ComparisonsPage() {
   return (
-    <main className="container-main py-12">
-      {/* Header */}
-      <div className="mb-10">
-        <p className="text-xs font-semibold uppercase tracking-wider text-brass mb-2">Comparisons</p>
-        <h1 className="font-display text-3xl sm:text-4xl text-ink">Financial Comparison Engine</h1>
-        <p className="mt-3 text-ink-soft max-w-2xl">
+    <main className="container-main py-10">
+      <header className="grid items-center gap-x-14 gap-y-6 pb-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div>
+          <p className="text-sm font-bold text-gold-ink">Comparisons</p>
+          <h1 className="font-display mt-3 text-4xl text-ink leading-[1.05] sm:text-6xl">Financial Comparison Engine</h1>
+          <p className="mt-5 text-lg text-ink-soft max-w-2xl">
           Side-by-side analyses of India&apos;s most important financial choices - built on real numbers, not opinions. Each comparison uses the same metrics so you can make a fair decision.
         </p>
       </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/compare.svg" alt="" width={320} height={240} className="hidden h-auto w-full lg:block" />
+      </header>
 
-      {/* Sections */}
-      <div className="space-y-10">
         {COMPARISONS.map((section) => (
-          <section key={section.category}>
-            <h2 className="font-display text-xl text-ink mb-4 pb-2 border-b border-line">{section.category}</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section key={section.category} className="grid gap-x-12 gap-y-2 border-t border-line py-10 lg:grid-cols-[240px_minmax(0,1fr)]">
+          <h2 className="font-display text-2xl text-ink">{section.category}</h2>
+          <ul className="grid content-start gap-x-9 sm:grid-cols-2">
               {section.items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group rounded-xl border border-line bg-card p-4 hover:border-forest transition-colors"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-semibold text-ink group-hover:text-forest transition-colors">{item.title}</h3>
-                    {item.badge && (
-                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${item.badge === "Calculator" ? "bg-forest text-white" : "bg-brass/15 text-brass"}`}>
-                        {item.badge}
+              <li key={item.href} className="border-b border-line">
+                <Link href={item.href} className="group flex items-center gap-4 py-4">
+                  <span className="flex shrink-0 -space-x-2" aria-hidden="true">
+                    <span className="h-9 w-9 rounded-full bg-ink transition-transform group-hover:-translate-x-1" />
+                    <span className="h-9 w-9 rounded-full bg-gold transition-transform group-hover:translate-x-1" />
                       </span>
-                    )}
-                  </div>
-                  <p className="mt-1.5 text-sm text-ink-faint">{item.desc}</p>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-baseline gap-x-2">
+                      <h3 className="text-base font-semibold leading-snug text-ink">{item.title}</h3>
+                      {item.badge && <small className="text-xs font-semibold text-gold-ink">{item.badge}</small>}
+                    </span>
+                    <p className="mt-0.5 text-sm leading-snug text-ink-soft">{item.desc}</p>
+                  </span>
+                  <span aria-hidden="true" className="font-extrabold transition-transform group-hover:translate-x-1 group-hover:text-gold-ink">&rarr;</span>
                 </Link>
+              </li>
               ))}
-            </div>
+          </ul>
           </section>
         ))}
-      </div>
 
-      {/* How comparisons work */}
-      <div className="mt-12 rounded-2xl border border-line bg-paper-2 p-6">
-        <h2 className="font-display text-lg text-ink mb-2">How our comparisons work</h2>
-        <p className="text-sm text-ink-soft">
+      <div className="grid gap-x-12 gap-y-2 border-t border-line pt-10 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <h2 className="font-display text-2xl text-ink">How our comparisons work</h2>
+        <p className="max-w-2xl text-ink-soft">
           Every comparison on CoinMind uses real current rates from official sources (RBI, SEBI, Income Tax Dept), shows post-tax returns, and discloses its assumptions. We do not accept payment to favour any product or instrument.
-          See our <Link href="/editorial-policy" className="text-forest hover:underline">editorial policy</Link> and{" "}
-          <Link href="/affiliate-disclosure" className="text-forest hover:underline">affiliate disclosure</Link>.
+          See our <Link href="/editorial-policy" className="underline decoration-gold decoration-2 underline-offset-4">editorial policy</Link> and{" "}
+          <Link href="/affiliate-disclosure" className="underline decoration-gold decoration-2 underline-offset-4">affiliate disclosure</Link>.
         </p>
       </div>
     </main>

@@ -93,7 +93,7 @@ export default function Page() {
       <section>
         <GuideH2>Is MCP safe?</GuideH2>
         <p className="mt-4 leading-relaxed text-ink-soft">
-          MCP makes connections easy, but it does not make them safe by default. A malicious or compromised server can describe its tools with hidden instructions the AI then follows — a risk known as <strong className="text-ink">tool poisoning</strong> — and local servers run code on your machine. The rules of thumb: only connect servers you control or trust from reputable providers, approve the consent screen for each new connection, and keep sensitive systems on self-hosted or official connectors.
+          MCP makes connections easy, but it does not make them safe by default. A malicious or compromised server can describe its tools with hidden instructions the AI then follows, a risk known as <strong className="text-ink">tool poisoning</strong>: and local servers run code on your machine. The rules of thumb: only connect servers you control or trust from reputable providers, approve the consent screen for each new connection, and keep sensitive systems on self-hosted or official connectors.
         </p>
         <p className="mt-5 leading-relaxed text-ink-soft">
           Ready to see it in action? Read{" "}

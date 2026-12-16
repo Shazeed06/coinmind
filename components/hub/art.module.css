@@ -1,0 +1,62 @@
+/* Hub hero illustrations. Colours come from the tone set on the hero panel. */
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fAcc { fill: var(--acc); } .fAcc2 { fill: var(--acc2); } .fFg { fill: var(--fg); } .fTile { fill: var(--tile); }
+.fTile2 { fill: var(--tile2); } .fMid { fill: var(--mid); } .fSoft { fill: var(--stroke); } .fWhite { fill: #fff; }
+.sAcc { stroke: var(--acc); } .sAcc2 { stroke: var(--acc2); } .sFg { stroke: var(--fg); } .sMid { stroke: var(--mid); } .sSoft { stroke: var(--stroke); }
+.none { fill: none; }
+.round { stroke-linecap: round; stroke-linejoin: round; }
+
+/* resting (final) states, so reduced motion shows a finished picture */
+.needle { transform-origin: 200px 230px; transform: rotate(42deg); }
+.sun { transform: translate(200px, 135px); }
+@supports (offset-path: path("M0 0")) {
+  .sun { transform: none; offset-path: path("M60 250 Q200 20 340 250"); offset-distance: 50%; offset-rotate: 0deg; }
+}
+.box { transform-box: fill-box; transform-origin: center; }
+.base { transform-box: fill-box; transform-origin: 50% 100%; }
+
+@keyframes grow { from { stroke-dasharray: 0 1000; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes swing { from { transform: rotate(-96deg); } }
+@keyframes rise { from { transform: scaleY(0); } }
+@keyframes pop { from { transform: scale(0); opacity: 0; } }
+@keyframes bob { 50% { transform: translateY(-9px); } }
+@keyframes fall { 0% { transform: translateY(-30px); opacity: 0; } 14% { opacity: 1; } 72% { transform: translateY(150px); opacity: 1; } 86%, 100% { transform: translateY(160px); opacity: 0; } }
+@keyframes level { from { transform: translateY(120px); } }
+@keyframes ripple { 0% { transform: scale(0.55); opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sweep { from { transform: translateX(-180px) skewX(-18deg); } to { transform: translateX(520px) skewX(-18deg); } }
+@keyframes orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes drift { 50% { transform: translateX(26px); } }
+@keyframes twinkle { 50% { transform: scale(0.35); opacity: 0.4; } }
+@keyframes drop { 0% { transform: translateY(-140px); opacity: 0; } 55% { transform: translateY(8px); opacity: 1; } 75% { transform: translateY(-5px); } 100% { transform: none; } }
+@keyframes hop {
+  0%, 8% { transform: translate(0, 0); opacity: 1; }
+  20% { transform: translate(56px, -38px); } 32% { transform: translate(112px, -76px); }
+  44% { transform: translate(168px, -114px); } 56%, 84% { transform: translate(224px, -152px); opacity: 1; }
+  92% { transform: translate(224px, -152px); opacity: 0; } 93% { transform: translate(0, 0); opacity: 0; } 100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes up { from { transform: translateY(46px); opacity: 0; } }
+@keyframes glow { 50% { transform: scale(1.18); opacity: 0.12; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .grow { animation: grow 1.5s cubic-bezier(0.3, 0.8, 0.3, 1) var(--d, 0s) both; }
+  .draw { stroke-dasharray: 1; animation: draw 1.7s cubic-bezier(0.3, 0.8, 0.3, 1) var(--d, 0s) both; }
+  .needle { animation: swing 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both; }
+  .rise { animation: rise 0.9s cubic-bezier(0.2, 1, 0.3, 1) var(--d, 0s) both; }
+  .pop { animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both; }
+  .bob { animation: bob 3.6s ease-in-out var(--d, 0s) infinite; }
+  .fall { animation: fall 2.6s ease-in var(--d, 0s) infinite; }
+  .level { animation: level 2.2s cubic-bezier(0.2, 1, 0.3, 1) 0.2s both; }
+  .ripple { animation: ripple 3.6s ease-out var(--d, 0s) infinite; }
+  .spin { animation: spin 40s linear infinite; transform-origin: 200px 170px; }
+  .spinBack { animation: spin 26s linear infinite reverse; transform-origin: 200px 170px; }
+  .shine { animation: sweep 3.8s ease-in-out var(--d, 1.4s) infinite; }
+  .sun { animation: orbit 9s ease-in-out infinite alternate; }
+  .drift { animation: drift 9s ease-in-out var(--d, 0s) infinite; }
+  .twinkle { animation: twinkle 2.4s ease-in-out var(--d, 0s) infinite; }
+  .drop { animation: drop 1s cubic-bezier(0.3, 0.9, 0.4, 1) var(--d, 0s) both; }
+  .hop { animation: hop 6.4s ease-in-out 1s infinite; }
+  .up { animation: up 0.8s cubic-bezier(0.2, 1, 0.3, 1) var(--d, 0s) both; }
+  .glow { animation: glow 3s ease-in-out infinite; }
+}

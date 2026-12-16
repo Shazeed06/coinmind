@@ -2,6 +2,7 @@ import { calcMeta } from "@/lib/seo";
 import { calculators } from "@/lib/data";
 import EighthPayCommissionCalculator from "@/components/calc/EighthPayCommissionCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 const CALC = calculators.find((c) => c.slug === "8th-pay-commission")!;
 export const metadata = calcMeta(
@@ -27,9 +28,9 @@ export default function Page() {
               employees using a single multiplier called the{" "}
               <strong>fitment factor</strong>. The core formula is simple:
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              New basic pay = Current basic pay × Fitment factor
-            </p>
+            <Formula>
+              <Eq name="New basic pay">Current basic pay × Fitment factor</Eq>
+            </Formula>
             <p>
               For example, if your current basic pay is ₹25,500 and the fitment
               factor is 2.86, your revised basic pay would be about ₹72,930. The

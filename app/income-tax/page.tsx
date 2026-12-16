@@ -49,6 +49,7 @@ export default function Page() {
       title="Income Tax India"
       description="Navigate India's income tax system with confidence. Compare tax regimes, calculate your liability, claim every deduction you are entitled to, and file your returns correctly. Updated for FY 2026-27."
       badge="Tax Hub"
+      kind="income-tax"
       sections={[
         {
           title: "Tax Calculators",

@@ -2,6 +2,7 @@ import { calcMeta } from "@/lib/seo";
 import Link from "next/link";
 import EpfCalculator from "@/components/calc/EpfCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta("epf", "EPF Calculator 2026 - Interest & PF Balance", "Free EPF calculator 2026. Project your PF corpus from your salary, current EPF balance, contribution rate and the EPF interest rate.");
 
@@ -24,9 +25,9 @@ export default function Page() {
               but 8.33% of that is diverted to the EPS pension scheme, so only
               3.67% actually lands in your EPF account.
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Monthly EPF = 15.67% × (basic + DA)
-            </p>
+            <Formula>
+              <Eq name="Monthly EPF">15.67% × (basic + DA)</Eq>
+            </Formula>
             <p>
               The calculator simulates every year until retirement: your basic
               grows by the annual increase you set, twelve months of

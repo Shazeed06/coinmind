@@ -22,7 +22,7 @@ export default function GstCalculator() {
   }, [amount, rate, mode]);
 
   return (
-    <div className="grid lg:grid-cols-[1fr_0.85fr] gap-6">
+    <div className="calc-grid grid lg:grid-cols-[1fr_0.85fr] gap-6">
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <h2 className="font-display text-xl text-ink">GST details</h2>
         <div className="mt-5">
@@ -52,7 +52,7 @@ export default function GstCalculator() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7">
+      <div className="calc-result rounded-3xl p-6 sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-wider text-brass">Total amount</p>
         <p className="mt-1 font-display text-4xl font-600 text-forest break-words">{formatCurrency(total)}</p>
         <div className="mt-6">

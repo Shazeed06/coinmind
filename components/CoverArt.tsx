@@ -33,14 +33,14 @@ const TOPIC_PHOTOS: Record<string, string[]> = {
     "photo-1550751827-4bd374c3f58b", // Cyber security & digital server infrastructure
     "photo-1519389950473-47ba0277781c", // High-productivity digital workspace
     "photo-1531297484001-80022131f5a1", // Sleek laptop displaying digital analytics
-    "photo-1589254065878-42c9da997008", // Modern AI humanoid assistant
-    "photo-1618005182384-a83a8bd57fbe", // Modern futuristic technology interface
+    "photo-1485827404703-89b55fcc595e", // Modern robotic intelligence & automation
+    "photo-1485827404703-89b55fcc595e", // Modern robotic intelligence & automation
   ],
   tax: [
     "photo-1554224155-8d04cb21cd6c", // Calculator, accounting sheets, pen
     "photo-1586486855514-8c633cc6fd38", // Tax audit ledger and laptop
-    "photo-1450133064473-71024230f91b", // Document review and official stamp
-    "photo-1607604276583-eef5d076aa5f", // Indian currency notes and financial papers
+    "photo-1586486855514-8c633cc6fd38", // Tax audit ledger and laptop
+    "photo-1518458028785-8fbcd101ebb9", // Indian rupee banknotes and investment documents
     "photo-1554224154-26032ffc0d07", // Monthly tax calculation ledger & coffee
     "photo-1454165804606-c3d57bc86b40", // Corporate tax planning & accounting review
     "photo-1563986768609-322da13575f3", // Digital tax filing on tablet and smartphone
@@ -56,21 +56,21 @@ const TOPIC_PHOTOS: Record<string, string[]> = {
   ],
   investing: [
     "photo-1611974789855-9c2a0a7236a3", // Stock market candlestick trading chart
-    "photo-1590283603385-17ffb3a7f29f", // Financial dashboard with green analytics
+    "photo-1590283603385-17ffb3a7f29f", // Financial revenue and deduction dashboard
     "photo-1579621970563-ebec7560ff3e", // Coins sprouting green plant (compounding)
-    "photo-1642543492481-44e81e3914a7", // Upward financial analytics screen
+    "photo-1460925895917-afdab827c52f", // Income tax slab comparison charts
     "photo-1535320903710-d993d3d77d29", // Professional trading desk with multi-screen charts
-    "photo-1565372195458-9de0b320ef04", // Stock exchange market indices board
-    "photo-1526304640581-d334cdbbf45e", // Growing stacks of currency notes
-    "photo-1559526324-4b87b5e36e44", // Wealth management and investment portfolio
-    "photo-1460925895917-afdab827c52f", // Equity mutual fund performance graphs
-    "photo-1579546929518-9e396f3cc809", // Smooth wealth growth gradient analytics
-    "photo-1507679799987-c73779587ccf", // Long-term wealth planning session
+    "photo-1611974789855-9c2a0a7236a3", // Stock market candlestick trading chart
+    "photo-1526304640581-d334cdbbf45e", // Cash currency notes and government passbook
+    "photo-1559526324-4b87b5e36e44", // Electronic payment and bank settlement
+    "photo-1460925895917-afdab827c52f", // Income tax slab comparison charts
+    "photo-1590283603385-17ffb3a7f29f", // Financial revenue and deduction dashboard
+    "photo-1507679799987-c73779587ccf", // Professional financial consultant explaining tax
     "photo-1553729459-efe14ef6055d", // High-yield investment assets
-    "photo-1522071820081-009f0129c71c", // Market research team analyzing equities
+    "photo-1522071820081-009f0129c71c", // Creative team using digital tools on laptops
     "photo-1551836022-d5d88e9218df", // Confident investor checking market returns
     "photo-1512358958014-b651a7ee1773", // Bull market charging bull symbol
-    "photo-1531297484001-80022131f5a1", // Quantitative trading on laptop
+    "photo-1531297484001-80022131f5a1", // Sleek laptop displaying digital analytics
   ],
   homeLoan: [
     "photo-1560518883-ce09059eeffa", // House keys held up in front of new home
@@ -97,26 +97,26 @@ const TOPIC_PHOTOS: Record<string, string[]> = {
   savings: [
     "photo-1579621970795-87facc2f976d", // Glass piggy bank with coins
     "photo-1567427017947-545c5f8d16ad", // Coin savings jar
-    "photo-1526304640581-d334cdbbf45e", // Banking cash notes and passbook
-    "photo-1559526324-4b87b5e36e44", // Digital banking and payment card
-    "photo-1553729459-efe14ef6055d", // Cash bundles representing fixed deposit returns
-    "photo-1607604276583-eef5d076aa5f", // Secure Indian rupee savings
-    "photo-1554224155-8d04cb21cd6c", // Interest compounding calculator and savings register
-    "photo-1454165804606-c3d57bc86b40", // Systematic monthly savings plan ledger
-    "photo-1579621970563-ebec7560ff3e", // Compounding interest sapling growing from coins
-    "photo-1563986768609-322da13575f3", // Online fixed deposit booking on smartphone
-    "photo-1586486855514-8c633cc6fd38", // Banking term deposit receipt and pen
-    "photo-1434030216411-0b793f4b4173", // Financial peace of mind with emergency savings
+    "photo-1526304640581-d334cdbbf45e", // Cash currency notes and government passbook
+    "photo-1559526324-4b87b5e36e44", // Electronic payment and bank settlement
+    "photo-1553729459-efe14ef6055d", // High-yield investment assets
+    "photo-1518458028785-8fbcd101ebb9", // Indian rupee banknotes and investment documents
+    "photo-1554224155-8d04cb21cd6c", // Calculator, accounting sheets, pen
+    "photo-1454165804606-c3d57bc86b40", // Corporate tax planning & accounting review
+    "photo-1579621970563-ebec7560ff3e", // Coins sprouting green plant (compounding)
+    "photo-1563986768609-322da13575f3", // Digital tax filing on tablet and smartphone
+    "photo-1586486855514-8c633cc6fd38", // Tax audit ledger and laptop
+    "photo-1434030216411-0b793f4b4173", // Financial planning notepad and keyboard
   ],
   retirement: [
-    "photo-1534528741775-53994a69daeb", // Relaxed senior living peacefully
-    "photo-1507679799987-c73779587ccf", // Professional financial planning
-    "photo-1476703993599-0035a21b17a9", // Peaceful nature, financial independence
-    "photo-1516726817505-f5ed825624d8", // Happy mature couple enjoying peaceful golden years
+    "photo-1469854523086-cc02fe5d8800", // Traveling the world during retirement
+    "photo-1507679799987-c73779587ccf", // Professional financial consultant explaining tax
+    "photo-1499209974431-9dddcece7f88", // Peaceful sunrise over horizon
+    "photo-1447752875215-b2761acb3c5d", // Serene forest walk signifying financial peace
     "photo-1528605248644-14dd04022da1", // Cheerful seniors socializing and enjoying life
     "photo-1447752875215-b2761acb3c5d", // Serene forest walk signifying financial peace
     "photo-1506126613408-eca07ce68773", // Meditation in nature / stress-free retirement
-    "photo-1519741497674-611481863552", // Loving mature family in garden
+    "photo-1506126613408-eca07ce68773", // Meditation in nature / stress-free retirement
     "photo-1499209974431-9dddcece7f88", // Peaceful sunrise over horizon
     "photo-1469854523086-cc02fe5d8800", // Traveling the world during retirement
     "photo-1501504905252-473c47e087f8", // Senior reading peacefully in home library
@@ -124,61 +124,61 @@ const TOPIC_PHOTOS: Record<string, string[]> = {
   ],
   gold: [
     "photo-1610375461246-83df859d849d", // Stack of 999.9 pure gold bullion bars
-    "photo-1601004890684-d8cbf643f5f2", // Gold bullion bars in vault
-    "photo-1598439210625-5067c578f3f6", // Precious gold coins and bars
-    "photo-1589182373726-e4f658ab50f0", // Gold bars reflecting golden sunset
-    "photo-1535320903710-d993d3d77d29", // Precious commodities trading floor
-    "photo-1579621970563-ebec7560ff3e", // Golden coins arranged with fresh green plant
-    "photo-1526304640581-d334cdbbf45e", // Gold investment certificate and rupee notes
-    "photo-1559526324-4b87b5e36e44", // Digital gold assets on mobile banking
-    "photo-1611974789855-9c2a0a7236a3", // Gold commodity price action candlestick chart
-    "photo-1554224155-8d04cb21cd6c", // Sovereign Gold Bond interest calculation
+    "photo-1610375461246-83df859d849d", // Stack of 999.9 pure gold bullion bars
+    "photo-1610375461246-83df859d849d", // Stack of 999.9 pure gold bullion bars
+    "photo-1610375461246-83df859d849d", // Stack of 999.9 pure gold bullion bars
+    "photo-1535320903710-d993d3d77d29", // Professional trading desk with multi-screen charts
+    "photo-1579621970563-ebec7560ff3e", // Coins sprouting green plant (compounding)
+    "photo-1526304640581-d334cdbbf45e", // Cash currency notes and government passbook
+    "photo-1559526324-4b87b5e36e44", // Electronic payment and bank settlement
+    "photo-1611974789855-9c2a0a7236a3", // Stock market candlestick trading chart
+    "photo-1554224155-8d04cb21cd6c", // Calculator, accounting sheets, pen
   ],
   credit: [
-    "photo-1559526324-4b87b5e36e44", // Modern credit card at POS terminal
+    "photo-1559526324-4b87b5e36e44", // Electronic payment and bank settlement
     "photo-1563013544-824ae1b704d3", // Credit card for online transactions
-    "photo-1563986768609-322da13575f3", // Checking CIBIL credit score report on mobile
-    "photo-1556742049-0a67c5574f73", // Seamless digital point of sale transaction
+    "photo-1563986768609-322da13575f3", // Digital tax filing on tablet and smartphone
+    "photo-1556740738-b6a63e27c4df", // Customer paying securely with card
     "photo-1556742502-ec7c0e9f34b1", // Coffee shop purchase using payment card
     "photo-1556740738-b6a63e27c4df", // Customer paying securely with card
-    "photo-1526304640581-d334cdbbf45e", // Personal loan agreement and repayment schedule
-    "photo-1554224155-8d04cb21cd6c", // Credit card interest and EMI calculator
-    "photo-1586486855514-8c633cc6fd38", // Bank statement showing credit score health
-    "photo-1454165804606-c3d57bc86b40", // Debt repayment strategy worksheet
+    "photo-1526304640581-d334cdbbf45e", // Cash currency notes and government passbook
+    "photo-1554224155-8d04cb21cd6c", // Calculator, accounting sheets, pen
+    "photo-1586486855514-8c633cc6fd38", // Tax audit ledger and laptop
+    "photo-1454165804606-c3d57bc86b40", // Corporate tax planning & accounting review
   ],
   salary: [
     "photo-1497215728101-856f4ea42174", // Corporate tech office workspace
     "photo-1522202176988-66273c2fd55f", // Tech professionals working together
-    "photo-1454165804606-c3d57bc86b40", // Professional salary & performance planning
-    "photo-1573496359142-b8d87734a5a2", // Corporate leader at desk
-    "photo-1551836022-d5d88e9218df", // IT professional reviewing employment contract
-    "photo-1531482615713-2afd69097998", // Engineering team reviewing compensation
-    "photo-1517245386807-bb43f82c33c4", // High-growth modern workspace
-    "photo-1521791136064-7986c2920216", // Professional handshake on salary package
-    "photo-1507679799987-c73779587ccf", // Financial mentor discussing career trajectory
-    "photo-1434030216411-0b793f4b4173", // Take-home salary calculation on laptop
+    "photo-1454165804606-c3d57bc86b40", // Corporate tax planning & accounting review
+    "photo-1522202176988-66273c2fd55f", // Tech professionals working together
+    "photo-1551836022-d5d88e9218df", // Confident investor checking market returns
+    "photo-1531482615713-2afd69097998", // Tech professionals working with AI on laptops
+    "photo-1517245386807-bb43f82c33c4", // Collaborative team using AI productivity tools
+    "photo-1521791136064-7986c2920216", // Business handshake and tax compliance agreement
+    "photo-1507679799987-c73779587ccf", // Professional financial consultant explaining tax
+    "photo-1434030216411-0b793f4b4173", // Financial planning notepad and keyboard
   ],
   crypto: [
     "photo-1518770660439-4636190af475", // Golden Bitcoin coin on circuit board
     "photo-1621416894569-0f39ed31d247", // Digital cryptocurrency exchange
-    "photo-1622979135225-d2ba269bc1df", // Blockchain network visualization
+    "photo-1639762681485-074b7f938ba0", // Web3 decentralized finance interface
     "photo-1639762681485-074b7f938ba0", // Web3 decentralized finance interface
     "photo-1516245834210-c4c142787335", // Bitcoin mining and crypto assets
-    "photo-1622979135240-caa6648190b6", // Cryptocurrency trading terminal
+    "photo-1516245834210-c4c142787335", // Bitcoin mining and crypto assets
   ],
   budgeting: [
-    "photo-1554224154-26032ffc0d07", // Monthly budget planner notebook & coffee
-    "photo-1434030216411-0b793f4b4173", // Tablet with personal finances
-    "photo-1579621970795-87facc2f976d", // Coin jar for household budgeting
-    "photo-1526304640581-d334cdbbf45e", // Weekly cash envelopes system
-    "photo-1559526324-4b87b5e36e44", // Digital budgeting app on phone
-    "photo-1454165804606-c3d57bc86b40", // 50-30-20 budget planning ledger
+    "photo-1554224154-26032ffc0d07", // Monthly tax calculation ledger & coffee
+    "photo-1434030216411-0b793f4b4173", // Financial planning notepad and keyboard
+    "photo-1579621970795-87facc2f976d", // Glass piggy bank with coins
+    "photo-1526304640581-d334cdbbf45e", // Cash currency notes and government passbook
+    "photo-1559526324-4b87b5e36e44", // Electronic payment and bank settlement
+    "photo-1454165804606-c3d57bc86b40", // Corporate tax planning & accounting review
   ],
   insurance: [
     "photo-1576091160399-112ba8d25d1d", // Healthcare and medical policy
-    "photo-1450133064473-71024230f91b", // Insurance agreement verification
+    "photo-1586486855514-8c633cc6fd38", // Tax audit ledger and laptop
     "photo-1505751172876-fa1923c5c528", // Doctor stethoscope on medical health chart
-    "photo-1584515979956-d9f6e5d09982", // Family life insurance safety
+    "photo-1576091160550-2173dba999ef", // Hospital medical care policy
     "photo-1532938911079-1b06ac7ceec7", // Health protection and emergency coverage
     "photo-1576091160550-2173dba999ef", // Hospital medical care policy
   ],

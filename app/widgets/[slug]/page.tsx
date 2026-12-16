@@ -78,7 +78,7 @@ export default async function Page({
             rel="noopener"
             className="text-xs font-medium text-ink-soft transition-colors hover:text-brand"
           >
-            ⚡ Free {w.title} by <span className="font-semibold text-brand">CoinMind</span> →
+            Free {w.title} by <span className="font-semibold text-brand">CoinMind</span> →
           </a>
         </div>
       </div>

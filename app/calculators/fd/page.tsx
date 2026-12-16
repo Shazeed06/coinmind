@@ -3,6 +3,7 @@ import Link from "next/link";
 import FdCalculator from "@/components/calc/FdCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import { FD_AMOUNTS, fdSlug, fdLabel } from "@/lib/pseo-fd";
+import { Formula, Eq, Pow } from "@/components/calc/Formula";
 
 export const metadata = calcMeta("fd", "FD Maturity Calculator 2026 - Fixed Deposit Interest", "Free FD maturity calculator for 2026. Get your fixed deposit maturity value and compound interest with quarterly compounding, instantly.");
 
@@ -53,9 +54,9 @@ export default function Page() {
         body: (
           <>
             <p>The calculator uses the compound-interest formula:</p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              A = P × (1 + r/n)^(n × t)
-            </p>
+            <Formula>
+              <Eq name="A">P × (1 + r/n)<Pow>n × t</Pow></Eq>
+            </Formula>
             <p>
               Where <strong>P</strong> is your principal, <strong>r</strong> is
               the annual interest rate, <strong>n</strong> is the number of times

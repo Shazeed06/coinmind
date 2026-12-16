@@ -293,7 +293,7 @@ export default function ResumeBuilder() {
         }));
       } else if (json.reply) {
         apply(json.reply.trim());
-        setAiNote((n) => ({ ...n, [target]: "Updated with AI ✨" }));
+        setAiNote((n) => ({ ...n, [target]: "Updated with AI" }));
       } else {
         setAiNote((n) => ({
           ...n,
@@ -729,17 +729,17 @@ export default function ResumeBuilder() {
             className="resume-paper rounded-lg border border-line bg-white shadow-md"
           >
             {/* Header */}
-            <header className="border-b border-[#e5e7f2] pb-5">
-              <h2 className="font-display text-[26px] leading-tight font-700 text-[#0f1424]">
+            <header className="border-b border-[#e7e5e0] pb-5">
+              <h2 className="font-display text-[26px] leading-tight font-700 text-[#0e0e10]">
                 {data.name || "Your Name"}
               </h2>
               {data.title && (
-                <p className="mt-1 text-[15px] font-semibold text-[#2563eb]">
+                <p className="mt-1 text-[15px] font-semibold text-[#0e0e10]">
                   {data.title}
                 </p>
               )}
               {hasContact && (
-                <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-[#3f4661]">
+                <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-[#3a3a40]">
                   {data.email && <span>{data.email}</span>}
                   {data.phone && (
                     <>
@@ -770,7 +770,7 @@ export default function ResumeBuilder() {
             {/* Summary */}
             {data.summary.trim() && (
               <Section title="Summary">
-                <p className="text-[13px] leading-relaxed text-[#3f4661] whitespace-pre-line">
+                <p className="text-[13px] leading-relaxed text-[#3a3a40] whitespace-pre-line">
                   {data.summary}
                 </p>
               </Section>
@@ -792,17 +792,17 @@ export default function ResumeBuilder() {
                       return (
                         <div key={exp.id}>
                           <div className="flex items-baseline justify-between gap-3">
-                            <p className="text-[14px] font-700 text-[#0f1424]">
+                            <p className="text-[14px] font-700 text-[#0e0e10]">
                               {exp.role || "Role"}
                               {exp.company && (
-                                <span className="font-500 text-[#3f4661]">
+                                <span className="font-500 text-[#3a3a40]">
                                   {" "}
                                   · {exp.company}
                                 </span>
                               )}
                             </p>
                             {(exp.start || exp.end) && (
-                              <p className="shrink-0 text-[12px] font-medium text-[#6b7288]">
+                              <p className="shrink-0 text-[12px] font-medium text-[#5b5b64]">
                                 {exp.start}
                                 {exp.start && exp.end ? " - " : ""}
                                 {exp.end}
@@ -814,9 +814,9 @@ export default function ResumeBuilder() {
                               {bullets.map((b, bi) => (
                                 <li
                                   key={bi}
-                                  className="relative pl-4 text-[13px] leading-relaxed text-[#3f4661]"
+                                  className="relative pl-4 text-[13px] leading-relaxed text-[#3a3a40]"
                                 >
-                                  <span className="absolute left-0 top-[7px] h-[5px] w-[5px] rounded-full bg-[#2563eb]" />
+                                  <span className="absolute left-0 top-[7px] h-[5px] w-[5px] rounded-full bg-[#0e0e10]" />
                                   {b}
                                 </li>
                               ))}
@@ -840,19 +840,19 @@ export default function ResumeBuilder() {
                         key={ed.id}
                         className="flex items-baseline justify-between gap-3"
                       >
-                        <p className="text-[13.5px] text-[#0f1424]">
+                        <p className="text-[13.5px] text-[#0e0e10]">
                           <span className="font-700">
                             {ed.degree || "Degree"}
                           </span>
                           {ed.school && (
-                            <span className="text-[#3f4661]">
+                            <span className="text-[#3a3a40]">
                               {" "}
                               · {ed.school}
                             </span>
                           )}
                         </p>
                         {ed.year && (
-                          <p className="shrink-0 text-[12px] font-medium text-[#6b7288]">
+                          <p className="shrink-0 text-[12px] font-medium text-[#5b5b64]">
                             {ed.year}
                           </p>
                         )}
@@ -869,7 +869,7 @@ export default function ResumeBuilder() {
                   {skillList.map((s, i) => (
                     <span
                       key={`${s}-${i}`}
-                      className="rounded-md border border-[#d3d7e8] bg-[#f5f6fb] px-2.5 py-1 text-[12px] font-medium text-[#0f1424]"
+                      className="rounded-md border border-[#d3d7e8] bg-[#f5f6fb] px-2.5 py-1 text-[12px] font-medium text-[#0e0e10]"
                     >
                       {s}
                     </span>
@@ -898,7 +898,7 @@ function Section({
 }) {
   return (
     <section className="mt-5">
-      <h3 className="mb-2 text-[11px] font-700 uppercase tracking-[0.14em] text-[#2563eb]">
+      <h3 className="mb-2 text-[11px] font-700 uppercase tracking-[0.14em] text-[#0e0e10]">
         {title}
       </h3>
       {children}

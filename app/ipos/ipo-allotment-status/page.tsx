@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+import { CheckCircle2, XCircle } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -292,7 +293,7 @@ export default function IpoAllotmentStatusPage() {
           {/* Allotted vs not */}
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-sky-200 bg-sky-50 p-5">
-              <h2 className="font-bold text-sky-800 mb-2">✅ If you are allotted</h2>
+              <h2 className="font-bold text-sky-800 mb-2"><CheckCircle2 className="mr-1.5 inline h-4 w-4" aria-hidden="true" />If you are allotted</h2>
               <ul className="space-y-1.5 text-sm text-sky-800">
                 <li className="flex gap-2"><span>•</span>The blocked amount is debited only for the shares allotted to you.</li>
                 <li className="flex gap-2"><span>•</span>Shares are credited to your demat a day before listing.</li>
@@ -300,7 +301,7 @@ export default function IpoAllotmentStatusPage() {
               </ul>
             </div>
             <div className="rounded-2xl border border-red-200 bg-red-50 p-5">
-              <h2 className="font-bold text-red-800 mb-2">❌ If you are not allotted</h2>
+              <h2 className="font-bold text-red-800 mb-2"><XCircle className="mr-1.5 inline h-4 w-4" aria-hidden="true" />If you are not allotted</h2>
               <ul className="space-y-1.5 text-sm text-red-800">
                 <li className="flex gap-2"><span>•</span>Your ASBA blocked amount is released/unblocked automatically.</li>
                 <li className="flex gap-2"><span>•</span>For UPI applications, the mandate is revoked - no money is debited.</li>

@@ -4,6 +4,7 @@ import AiMoneyChat from "@/components/AiMoneyChat";
 import FaqAccordion from "@/components/FaqAccordion";
 import { IconSparkle } from "@/components/icons";
 import { site } from "@/lib/site";
+import s from "./assistant.module.css";
 
 const OG_TITLE = "Free AI Money Assistant - Ask Any Finance Question";
 const OG_DESC =
@@ -113,24 +114,22 @@ export default function Page() {
   };
 
   return (
-    <div className="container-main pb-10">
+    <div className={s.wrap}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header className="pt-14 pb-6 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full bg-forest-soft px-3 py-1.5 text-xs font-semibold text-forest">
+      <header className={s.head}>
+        <span className={s.badge}>
           <IconSparkle className="h-3.5 w-3.5" /> Free AI Assistant
         </span>
-        <h1 className="mt-4 text-4xl sm:text-5xl text-ink leading-[1.05]">
-          Your free AI money assistant
-        </h1>
-        <p className="mt-4 text-lg text-ink-soft leading-relaxed max-w-xl mx-auto">
+        <h1>Your free AI money assistant</h1>
+        <p className={s.lead}>
           Ask anything about investing, taxes, saving, budgeting or AI tools,
           and get a clear, instant answer. No sign-up, no cost.
         </p>
-        <p className="mt-3 text-sm text-ink-faint leading-relaxed max-w-xl mx-auto">
+        <p className={s.fine}>
           This assistant gives general educational information. It is not
           personalised financial advice, and {site.name} is not a
           SEBI-registered investment adviser.
@@ -139,44 +138,36 @@ export default function Page() {
 
       <AiMoneyChat />
 
-      <section className="mt-14 max-w-3xl mx-auto">
-        <h2 className="font-display text-2xl text-ink">
-          What can it help with?
-        </h2>
-        <div className="mt-4 grid sm:grid-cols-2 gap-3 text-sm text-ink-soft">
+      <section className={`${s.sec} ${s.narrow}`}>
+        <h2>What can it help with?</h2>
+        <div className={s.can}>
           {CAN_DO.map((t) => (
-            <div key={t} className="rounded-xl border border-line bg-card p-4">
-              {t}
-            </div>
+            <div key={t}>{t}</div>
           ))}
         </div>
-        <p className="mt-6 text-sm text-ink-faint leading-relaxed">
+        <p className={s.note}>
           This assistant gives general, educational information, not personalised
           financial advice. Always verify figures and, for major decisions,
           consider a qualified professional. Read our full{" "}
-          <Link href="/disclaimer" className="text-forest underline underline-offset-2">disclaimer</Link>.
+          <Link href="/disclaimer">disclaimer</Link>.
         </p>
       </section>
 
-      <section className="mt-14 max-w-3xl mx-auto">
-        <h2 className="font-display text-2xl text-ink">
-          Questions people ask about this assistant
-        </h2>
-        <FaqAccordion items={FAQS} className="mt-5" />
+      <section className={`${s.sec} ${s.narrow}`}>
+        <h2>Questions people ask about this assistant</h2>
+        <FaqAccordion items={FAQS} />
       </section>
 
-      <section className="mt-12 max-w-3xl mx-auto rounded-2xl border border-line bg-paper-2 p-6 text-sm text-ink-soft">
-        <h2 className="font-display text-lg text-ink">
-          Prefer to run the numbers yourself?
-        </h2>
-        <p className="mt-2 leading-relaxed">
+      <section className={`${s.calc} ${s.narrow}`}>
+        <h2>Prefer to run the numbers yourself?</h2>
+        <p>
           The assistant explains concepts; our{" "}
-          <Link href="/calculators" className="text-forest underline underline-offset-2">free calculators</Link>{" "}
+          <Link href="/calculators">free calculators</Link>{" "}
           do the maths, privately in your browser. Every formula and source is
           documented on our{" "}
-          <Link href="/methodology" className="text-forest underline underline-offset-2">methodology</Link>{" "}
+          <Link href="/methodology">methodology</Link>{" "}
           page, and our wider process is set out in our{" "}
-          <Link href="/editorial-standards" className="text-forest underline underline-offset-2">editorial standards</Link>.
+          <Link href="/editorial-standards">editorial standards</Link>.
         </p>
       </section>
     </div>

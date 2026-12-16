@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import { IconArrow, IconSparkle } from "@/components/icons";
 import { trackEvent } from "@/lib/analytics";
+import s from "./AiMoneyChat.module.css";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -20,7 +21,7 @@ export default function AiMoneyChat() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+    if (messages.length) scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
 
   async function send(text: string) {
@@ -53,29 +54,28 @@ export default function AiMoneyChat() {
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-card overflow-hidden flex flex-col h-[560px]">
+    <div className={s.chat}>
+      <div className={s.top}>
+        <span className={s.dot} aria-hidden="true" />
+        <span>CoinMind AI</span>
+      </div>
+
       {/* Messages */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+      <div ref={scrollRef} className={s.log} role="log" aria-live="polite">
         {messages.length === 0 && (
-          <div className="h-full flex flex-col items-center justify-center text-center px-4">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest-soft text-forest">
+          <div className={s.empty}>
+            <span className={s.spark}>
               <IconSparkle className="h-7 w-7" />
             </span>
-            <h2 className="mt-4 text-2xl text-ink">
-              Ask me anything about money & AI
-            </h2>
-            <p className="mt-2 text-ink-soft max-w-md">
+            <h2>Ask me anything about money & AI</h2>
+            <p>
               Free, instant answers on investing, taxes, saving and AI tools. Try
               one of these:
             </p>
-            <div className="mt-5 grid sm:grid-cols-2 gap-2 w-full max-w-lg">
-              {STARTERS.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => send(s)}
-                  className="text-left text-sm rounded-xl border border-line px-3.5 py-2.5 text-ink-soft hover:border-forest hover:text-forest transition-colors"
-                >
-                  {s}
+            <div className={s.starters}>
+              {STARTERS.map((st) => (
+                <button key={st} type="button" onClick={() => send(st)} className={s.starter}>
+                  {st}
                 </button>
               ))}
             </div>
@@ -83,30 +83,15 @@ export default function AiMoneyChat() {
         )}
 
         {messages.map((m, i) => (
-          <div
-            key={i}
-            className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
-          >
-            <div
-              className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
-                m.role === "user"
-                  ? "bg-forest text-white"
-                  : "bg-paper-2 text-ink"
-              }`}
-            >
-              {m.content}
-            </div>
+          <div key={i} className={`${s.row} ${m.role === "user" ? s.me : s.ai}`}>
+            <div className={s.bubble}>{m.content}</div>
           </div>
         ))}
 
         {loading && (
-          <div className="flex justify-start">
-            <div className="rounded-2xl bg-paper-2 px-4 py-3 text-sm text-ink-faint">
-              <span className="inline-flex gap-1">
-                <span className="h-2 w-2 rounded-full bg-ink-faint animate-bounce [animation-delay:-0.3s]" />
-                <span className="h-2 w-2 rounded-full bg-ink-faint animate-bounce [animation-delay:-0.15s]" />
-                <span className="h-2 w-2 rounded-full bg-ink-faint animate-bounce" />
-              </span>
+          <div className={`${s.row} ${s.ai}`}>
+            <div className={s.bubble} aria-label="Typing">
+              <span className={s.typing}><i /><i /><i /></span>
             </div>
           </div>
         )}
@@ -118,7 +103,7 @@ export default function AiMoneyChat() {
           e.preventDefault();
           send(input);
         }}
-        className="border-t border-line p-3 sm:p-4 flex items-end gap-2"
+        className={s.form}
       >
         <textarea
           value={input}
@@ -130,20 +115,16 @@ export default function AiMoneyChat() {
             }
           }}
           rows={1}
+          aria-label="Your question"
           placeholder="Ask about SIP, tax, budgeting, AI tools…"
-          className="flex-1 resize-none rounded-xl border border-line-strong bg-paper px-4 py-3 text-sm text-ink outline-none focus:border-forest transition-colors max-h-32"
+          className={s.input}
         />
-        <button
-          type="submit"
-          disabled={loading || !input.trim()}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-forest text-white transition-colors hover:bg-forest-deep disabled:opacity-40"
-          aria-label="Send"
-        >
+        <button type="submit" disabled={loading || !input.trim()} className={s.send} aria-label="Send">
           <IconArrow className="h-5 w-5" />
         </button>
       </form>
 
-      <p className="px-4 pb-3 text-[11px] text-ink-faint text-center">
+      <p className={s.foot}>
         Educational information, not personalised financial advice. Verify figures
         before acting.
       </p>

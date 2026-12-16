@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
 import GoalCalculator from "@/components/calc/GoalCalculator";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "goal-emergency-fund",
@@ -27,15 +28,15 @@ export default function Page() {
         { label: "RBI - Household Finance Survey", href: "https://www.rbi.org.in" },
         { label: "SEBI - Investor Awareness", href: "https://investor.sebi.gov.in" },
       ]}
-      intro="An emergency fund is the foundation of any sound financial plan - it is the money that keeps a job loss, medical emergency, or major repair from becoming a financial catastrophe. Without one, you are forced to take a personal loan at 15-24% interest or liquidate investments (often at a loss) when emergencies happen. The rule of thumb: keep 3-6 months of total expenses (including EMIs) in a safe, liquid account. This calculator helps you build that buffer as quickly as possible."
+      intro="An emergency fund is the foundation of any sound financial plan, it is the money that keeps a job loss, medical emergency, or major repair from becoming a financial catastrophe. Without one, you are forced to take a personal loan at 15-24% interest or liquidate investments (often at a loss) when emergencies happen. The rule of thumb: keep 3-6 months of total expenses (including EMIs) in a safe, liquid account. This calculator helps you build that buffer as quickly as possible."
       how={{
         heading: "How to calculate your emergency fund target",
         body: (
           <>
             <p>Your emergency fund target = Monthly expenses (including all EMIs) × 3 to 6 months:</p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Target = Monthly expenses × months of cover (3-6)
-            </p>
+            <Formula>
+              <Eq name="Target">Monthly expenses × months of cover (3-6)</Eq>
+            </Formula>
             <p>Since this is a short-term goal (build in 6-12 months), we use 6% return - liquid funds or high-yield savings accounts. Inflation adjustment is off because the amount is fixed, not a future purchase.</p>
             <p className="mt-2 font-medium text-ink">Where to keep it:</p>
             <ul className="list-disc pl-5 space-y-1 text-sm">

@@ -59,7 +59,7 @@ export function ToolPageLayout({
             <h1 className="h1 text-text mt-3 break-words">{title}</h1>
             {/* 16px rather than 12px: this h1 reaches 56px, and the description
                 needs to clear its descenders to read as the same unit. */}
-            <p className="body text-text-muted mt-4 max-w-[600px] text-justify hyphens-auto">{description}</p>
+            <p className="body text-text-muted mt-4 max-w-[600px] hyphens-auto">{description}</p>
             <AuthorByline className="mt-6 pt-6 border-t border-border" />
           </div>
         </div>
@@ -99,7 +99,7 @@ export function ToolPageLayout({
                     </span>
                     <div>
                       <p className="text-base font-semibold text-text">{step.step}</p>
-                      <p className="text-sm text-text-muted mt-1 text-justify hyphens-auto">{step.detail}</p>
+                      <p className="text-sm text-text-muted mt-1 hyphens-auto">{step.detail}</p>
                     </div>
                   </li>
                 ))}
@@ -118,7 +118,7 @@ export function ToolPageLayout({
                 {whenToUse.map((scenario, i) => (
                   <div key={i}>
                     <p className="text-base font-semibold text-text">{scenario.scenario}</p>
-                    <p className="text-sm text-text-muted mt-1 text-justify hyphens-auto">{scenario.detail}</p>
+                    <p className="text-sm text-text-muted mt-1 hyphens-auto">{scenario.detail}</p>
                   </div>
                 ))}
               </div>
@@ -132,7 +132,7 @@ export function ToolPageLayout({
           <div className="container-main">
             <div className="max-w-[720px] mx-auto">
               <h2 className="h3 text-text">How it works</h2>
-              <p className="body text-text-muted mt-5 max-w-[600px] text-justify hyphens-auto">{howItWorks}</p>
+              <p className="body text-text-muted mt-5 max-w-[600px] hyphens-auto">{howItWorks}</p>
             </div>
           </div>
         </section>

@@ -6,9 +6,7 @@ import { site } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowRight } from "lucide-react";
 
-// Footer modelled on the Bleep Sleep footer: one solid sky-blue band, white
-// text, a brand column on the left, two link columns, and a newsletter column
-// with a white pill input, then a legal strip across the bottom.
+// Dark footer: brand column, two link columns, newsletter, then a legal strip.
 
 const QUICK_LINKS = [
   { label: "Calculators", href: "/calculators" },
@@ -38,16 +36,15 @@ const LEGAL_LINKS = [
   { label: "Sitemap", href: "/sitemap.xml" },
 ];
 
-// A white version of the brand mark, since the real one is sky-blue and would
-// disappear on the blue footer.
+// A gold version of the brand mark for the dark footer.
 function FooterLogoMark() {
   return (
     <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true" fill="none">
-      <circle cx="20" cy="20" r="15" fill="none" stroke="#ffffff" strokeWidth="4.4" strokeLinecap="round" strokeDasharray="72 22.2" transform="rotate(-4 20 20)" />
-      <rect x="12.5" y="22" width="3.6" height="8.5" rx="1.6" fill="#ffffff" />
-      <rect x="18.2" y="18" width="3.6" height="12.5" rx="1.6" fill="#ffffff" />
-      <rect x="23.9" y="13.5" width="3.6" height="17" rx="1.6" fill="#ffffff" />
-      <circle cx="25.7" cy="8.6" r="2.7" fill="#bfe6f5" />
+      <circle cx="20" cy="20" r="15" fill="none" stroke="#f4b21b" strokeWidth="4.4" strokeLinecap="round" strokeDasharray="72 22.2" transform="rotate(-4 20 20)" />
+      <rect x="12.5" y="22" width="3.6" height="8.5" rx="1.6" fill="#f4b21b" />
+      <rect x="18.2" y="18" width="3.6" height="12.5" rx="1.6" fill="#f4b21b" />
+      <rect x="23.9" y="13.5" width="3.6" height="17" rx="1.6" fill="#f4b21b" />
+      <circle cx="25.7" cy="8.6" r="2.7" fill="#f4b21b" />
     </svg>
   );
 }
@@ -81,14 +78,14 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#147da8] text-white">
+    <footer className="mt-10 rounded-t-[28px] bg-ink text-white sm:rounded-t-[40px] [--color-gold-ink:var(--color-gold)]">
       <div className="container-main py-14 lg:py-16">
         <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <FooterLogoMark />
-              <span className="text-[1.5rem] font-700 lowercase leading-none tracking-tight text-white">
+              <span className="text-[1.5rem] font-bold lowercase leading-none tracking-tight text-white">
                 coinmind
               </span>
             </Link>
@@ -101,16 +98,16 @@ export default function Footer() {
             >
               {site.email}
             </a>
-            <p className="mt-3 text-sm text-white/80">Made in India 🇮🇳</p>
+            <p className="mt-3 text-sm text-white/80">Made in India</p>
           </div>
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <p className="text-lg font-700 text-white">Quick Links</p>
+            <p className="text-lg font-bold text-white">Quick Links</p>
             <ul className="mt-4 space-y-1">
               {QUICK_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="inline-block py-1.5 text-sm text-white/85 transition-colors hover:text-white">
+                  <Link href={l.href} className="inline-block py-1.5 text-sm text-white/80 transition-colors hover:text-gold">
                     {l.label}
                   </Link>
                 </li>
@@ -120,11 +117,11 @@ export default function Footer() {
 
           {/* Company */}
           <div className="lg:col-span-2">
-            <p className="text-lg font-700 text-white">Company</p>
+            <p className="text-lg font-bold text-white">Company</p>
             <ul className="mt-4 space-y-1">
               {COMPANY_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="inline-block py-1.5 text-sm text-white/85 transition-colors hover:text-white">
+                  <Link href={l.href} className="inline-block py-1.5 text-sm text-white/80 transition-colors hover:text-gold">
                     {l.label}
                   </Link>
                 </li>
@@ -134,7 +131,7 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div className="lg:col-span-4">
-            <p className="text-2xl font-700 leading-tight text-white">Subscribe to our newsletter</p>
+            <p className="text-2xl font-bold leading-tight text-white">Subscribe to our newsletter</p>
             <p className="mt-2 text-sm text-white/80">
               New calculators, finance insights and guides — straight to your inbox.
             </p>
@@ -154,13 +151,13 @@ export default function Footer() {
                     onChange={(e) => { setEmail(e.target.value); if (status === "error") setStatus("idle"); }}
                     placeholder="Email"
                     aria-label="Email address"
-                    className="h-14 w-full rounded-full border border-white/40 bg-white px-6 pr-16 text-sm text-text outline-none transition-shadow placeholder:text-text-muted focus:ring-2 focus:ring-white/60"
+                    className="h-14 w-full rounded-full border border-white/20 bg-white/10 px-6 pr-16 text-base text-white outline-none transition-shadow placeholder:text-white/60 focus:ring-2 focus:ring-gold"
                   />
                   <button
                     type="submit"
                     disabled={status === "loading"}
                     aria-label="Subscribe"
-                    className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#16517d] text-white transition-colors hover:bg-[#0f3a5a] disabled:opacity-60"
+                    className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-gold text-ink transition-transform hover:scale-105 disabled:opacity-60"
                   >
                     <ArrowRight className="h-5 w-5" />
                   </button>
@@ -177,7 +174,7 @@ export default function Footer() {
         <div className="mt-14 border-t border-white/20 pt-7">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             {LEGAL_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="inline-block py-1.5 text-sm text-white/85 transition-colors hover:text-white">
+              <Link key={l.href} href={l.href} className="inline-block py-1.5 text-sm text-white/80 transition-colors hover:text-gold">
                 {l.label}
               </Link>
             ))}

@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
 import { FINANCE_PROMPTS, promptBySlug } from "@/lib/financePrompts";
 import { article, breadcrumb, faqPage, graph } from "@/lib/ld";
-import { PromptBox } from "@/components/AiGuidePage";
+import PromptPanel from "../PromptPanel";
+import s from "../prompts.module.css";
 import AuthorReviewBox from "@/components/AuthorReviewBox";
 import FaqAccordion from "@/components/FaqAccordion";
 import { FinancialDisclaimer } from "@/components/FinancialDisclaimer";
@@ -62,87 +63,82 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   ]);
 
   return (
-    <div className="container-main">
+    <div className={s.wrap}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <nav className="flex flex-wrap items-center gap-2 pt-8 text-sm text-ink-faint">
-        <Link href="/" className="hover:text-brand">Home</Link><span>/</span>
-        <Link href="/finance-prompts" className="hover:text-brand">Finance Prompts</Link><span>/</span>
-        <span className="text-ink">{p.title}</span>
+      <nav className={s.crumbs} aria-label="Breadcrumb">
+        <Link href="/">Home</Link><span>/</span>
+        <Link href="/finance-prompts">Finance Prompts</Link><span>/</span>
+        <span>{p.title}</span>
       </nav>
 
-      <div className="mx-auto max-w-[900px]">
-        <header className="mt-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">{p.category}</span>
-            <span className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-soft">Best with {p.bestWith.join(" · ")}</span>
+      <header className={s.head}>
+        <div className={s.badges}>
+          <span className={s.cat}>{p.category}</span>
+          <span className={s.best}>Best with {p.bestWith.join(" · ")}</span>
           </div>
-          <h1 className="h1-article mt-4 text-ink">{p.title}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink-soft">{p.description}</p>
+        <h1 className="h1-article">{p.title}</h1>
+        <p className={s.desc}>{p.description}</p>
         </header>
 
-        <div className="mt-8">
-          <PromptBox label={`Prompt — paste into ${p.bestWith[0]}`} prompt={p.prompt} />
-        </div>
+      <div className={s.narrow}>
+        <PromptPanel label={`Prompt: paste into ${p.bestWith[0]}`} prompt={p.prompt} />
 
         <div className="mt-6">
           <FinancialDisclaimer type="general" />
         </div>
 
-        <section className="mt-12">
-          <h2 className="font-display text-2xl text-ink">How to use it</h2>
-          <ol className="mt-5 space-y-3 text-ink-soft">
-            {p.howToUse.map((s, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand/10 text-xs font-bold text-brand">{i + 1}</span>
-                <span>{s}</span>
-              </li>
+        <section className={s.sec}>
+          <h2>How to use it</h2>
+          <ol className={s.steps}>
+            {p.howToUse.map((st, i) => (
+              <li key={i}><b>{i + 1}</b><span>{st}</span></li>
             ))}
           </ol>
         </section>
 
-        <section className="mt-10">
-          <h2 className="font-display text-2xl text-ink">Pro tips</h2>
-          <ul className="mt-5 space-y-2.5 text-ink-soft">
+        <section className={s.sec}>
+          <h2>Pro tips</h2>
+          <ul className={s.tips}>
             {p.tips.map((t, i) => (
-              <li key={i} className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span>{t}</span></li>
+              <li key={i}><span>{t}</span></li>
             ))}
           </ul>
           {p.relatedCalc && (
-            <p className="mt-5 text-sm text-ink-soft">
+            <p className={s.verify}>
               Verify the numbers with CoinMind&rsquo;s{" "}
-              <Link href={p.relatedCalc.href} className="font-semibold text-brand hover:underline">{p.relatedCalc.label}</Link>.
+              <Link href={p.relatedCalc.href}>{p.relatedCalc.label}</Link>.
             </p>
           )}
         </section>
 
-        <section className="mt-14">
-          <h2 className="font-display text-2xl text-ink">More finance prompts</h2>
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <section className={s.sec}>
+          <h2>More finance prompts</h2>
+          <div className={s.more}>
             {more.map((m) => (
-              <Link key={m.slug} href={`/finance-prompts/${m.slug}`} className="group rounded-2xl border border-line bg-card p-5 transition-colors hover:border-brand/40">
-                <p className="text-sm font-bold text-ink">{m.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-ink-faint">{m.tagline}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand group-hover:gap-2 transition-all">Open <ArrowRight className="h-3.5 w-3.5" /></span>
+              <Link key={m.slug} href={`/finance-prompts/${m.slug}`}>
+                <strong>{m.title}</strong>
+                <p>{m.tagline}</p>
+                <em>Open <ArrowRight size={14} aria-hidden="true" /></em>
               </Link>
             ))}
           </div>
-          <Link href="/finance-prompts" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
-            All {FINANCE_PROMPTS.length} finance prompts <ArrowRight className="h-4 w-4" />
+          <Link href="/finance-prompts" className={s.all}>
+            All {FINANCE_PROMPTS.length} finance prompts <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </section>
 
-        <section className="mt-16">
-          <h2 className="font-display text-2xl text-ink">Frequently asked questions</h2>
-          <FaqAccordion items={faqs} className="mt-5" />
+        <section className={s.sec}>
+          <h2>Frequently asked questions</h2>
+          <FaqAccordion items={faqs} />
         </section>
 
-        <div className="mt-16">
+        <div className={s.sec}>
           <AuthorReviewBox />
         </div>
       </div>
 
-      <div className="mb-16" />
+      <div className={s.bottom} />
     </div>
   );
 }

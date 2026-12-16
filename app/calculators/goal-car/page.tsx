@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
 import GoalCalculator from "@/components/calc/GoalCalculator";
+import { Formula, Eq, Frac, Pow } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "goal-car",
@@ -33,9 +34,9 @@ export default function Page() {
         body: (
           <>
             <p>For a 3-year car goal, we use a conservative 7% return - appropriate for liquid funds, ultra-short-term debt funds, or recurring deposits that won't lose value in a short-term market dip.</p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Monthly SIP = Target × r / [(1+r)^n − 1] / (1+r)
-            </p>
+            <Formula>
+              <Eq name="Monthly SIP"><Frac top="Target × r" bottom={<>(1+r)<Pow>n</Pow> − 1</>} /> ÷ (1+r)</Eq>
+            </Formula>
             <p>Car prices in India tend to rise ~5% per year (new models + import costs), so inflation adjustment is on by default. Adjust the goal amount to your specific car budget.</p>
           </>
         ),

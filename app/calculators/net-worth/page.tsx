@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
 import NetWorthCalculator from "@/components/calc/NetWorthCalculator";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "net-worth",
@@ -27,9 +28,9 @@ export default function Page() {
             <p>
               Net worth is straightforward: subtract what you owe from what you own.
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Net Worth = Total Assets − Total Liabilities
-            </p>
+            <Formula>
+              <Eq name="Net Worth">Total Assets − Total Liabilities</Eq>
+            </Formula>
             <p>
               <strong>Assets</strong> include liquid assets (cash, savings accounts, fixed deposits), investment assets (mutual funds, stocks, PPF, NPS, EPF), physical assets (real estate at current market value, gold, vehicles), and any other valuables.
             </p>

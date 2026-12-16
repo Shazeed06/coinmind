@@ -53,7 +53,7 @@ export default function NetWorthCalculator() {
   const netWorthColor = totals.netWorth >= 0 ? "text-forest" : "text-red-500";
 
   return (
-    <div className="grid lg:grid-cols-2 gap-6">
+    <div className="calc-grid grid lg:grid-cols-2 gap-6 items-start">
       {/* Left: inputs */}
       <div className="space-y-6">
         {/* Assets */}
@@ -112,7 +112,7 @@ export default function NetWorthCalculator() {
       </div>
 
       {/* Right: results */}
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7 flex flex-col gap-5">
+      <div className="calc-result rounded-3xl p-6 sm:p-7 flex flex-col gap-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint">Your net worth</p>
           <p className={`mt-1 font-display text-4xl font-600 break-words ${netWorthColor}`}>

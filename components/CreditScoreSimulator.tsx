@@ -66,7 +66,7 @@ export default function CreditScoreSimulator() {
   }, [currentScore, currentUtil, targetUtil, onTimeStreak, disputeError, noNewInquiries, keepOldCards]);
 
   return (
-    <div className="my-8 rounded-2xl border border-brand/25 bg-gradient-to-br from-[#eef6fb] via-white to-white p-5 sm:p-7 shadow-card not-prose">
+    <div className="my-8 rounded-2xl border border-brand/25 bg-gradient-to-br from-[#f5f4f1] via-white to-white p-5 sm:p-7 shadow-card not-prose">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
           <Sparkles className="h-3.5 w-3.5" /> Interactive 90-Day CIBIL Booster Simulator
@@ -247,7 +247,7 @@ export default function CreditScoreSimulator() {
           <div className="mt-5 flex flex-wrap gap-2 pt-3 border-t border-border">
             <Link
               href="/calculators/home-loan-eligibility"
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
             >
               Check Loan Eligibility <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -255,7 +255,7 @@ export default function CreditScoreSimulator() {
               href="/calculators/emi"
               className="inline-flex items-center justify-center gap-1 rounded-xl border border-border bg-bg-alt px-3 py-2 text-xs font-semibold text-text hover:border-brand hover:text-brand"
             >
-              <CheckCircle2 className="h-3.5 w-3.5 text-brand" /> EMI Calc
+              <CheckCircle2 className="h-3.5 w-3.5 text-ink" /> EMI Calc
             </Link>
           </div>
         </div>

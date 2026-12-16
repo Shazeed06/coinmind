@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
 import GoalCalculator from "@/components/calc/GoalCalculator";
+import { Formula, Eq, Frac, Pow } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "goal",
@@ -28,21 +29,21 @@ export default function Page() {
             <p>
               First, if inflation adjustment is on, the goal amount is grown to its future equivalent:
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Adjusted Goal = Goal × (1 + inflation)^years
-            </p>
+            <Formula>
+              <Eq name="Adjusted Goal">Goal × (1 + inflation)<Pow>years</Pow></Eq>
+            </Formula>
             <p>
               Any existing savings towards this goal are compounded at the expected return to get their future value, which is subtracted from the adjusted goal:
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Remaining Target = Adjusted Goal − FV(current savings)
-            </p>
+            <Formula>
+              <Eq name="Remaining Target">Adjusted Goal − FV(current savings)</Eq>
+            </Formula>
             <p>
               Finally, the monthly SIP that accumulates to the remaining target is found using the future value of an annuity formula:
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Monthly SIP = Remaining Target × r / [(1+r)^n − 1] / (1+r)
-            </p>
+            <Formula>
+              <Eq name="Monthly SIP"><Frac top="Remaining Target × r" bottom={<>(1+r)<Pow>n</Pow> − 1</>} /> ÷ (1+r)</Eq>
+            </Formula>
             <p>
               where r is the monthly interest rate and n is the number of months.
             </p>

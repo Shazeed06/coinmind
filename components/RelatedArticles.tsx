@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { Post } from "@/lib/data";
 import { resolveCoverImageUrl } from "@/components/CoverArt";
+import s from "@/app/blog/blog.module.css";
 
-// Sidebar "Related Articles" list with a small cover thumbnail per post.
-// Posts are chosen by the page (topic-scored), so this is purely presentational.
+// "Related Articles": large full-width picture rows with very little text. The
+// picture is shown at its natural 16:9 ratio, never cropped. Posts are chosen by
+// the page (topic-scored), so this is purely presentational.
 export default function RelatedArticles({
   posts,
   heading = "Related Articles",
@@ -15,36 +17,34 @@ export default function RelatedArticles({
 }) {
   if (!posts.length) return null;
   return (
-    <div className="rounded-card border border-border bg-bg p-5 shadow-card">
-      <div className="mb-4 flex items-center justify-between">
-        <p className="text-sm font-semibold text-text">{heading}</p>
-        <Link href={viewAllHref} className="text-xs font-medium text-brand hover:underline">
-          View All &rarr;
-        </Link>
+    <section className={s.relatedSec} aria-label={heading}>
+      <div className="container-main">
+        <div className={s.relatedHead}>
+          <p className={s.relatedTitle}>{heading}</p>
+          <Link href={viewAllHref}>View All &rarr;</Link>
       </div>
-      <div className="space-y-4">
+        <div className={s.relatedList}>
         {posts.map((p) => (
-          <Link key={p.slug} href={`/blog/${p.slug}`} className="group flex gap-3">
+            <Link key={p.slug} href={`/blog/${p.slug}`} className={s.rel}>
+              <div className={s.shotBox}>
             <img
-              src={resolveCoverImageUrl(p.slug, undefined, p.art.variant)}
-              alt=""
-              width={96}
-              height={64}
+                  src={resolveCoverImageUrl(p.slug, p.category, p.art.variant)}
+                  alt={`${p.category} editorial cover`}
+                  width={1200}
+                  height={675}
               loading="lazy"
               decoding="async"
-              className="h-16 w-24 shrink-0 rounded-lg border border-border bg-bg-alt object-cover"
+                  className={s.shot}
             />
-            <span className="min-w-0">
-              <span className="block text-[13px] font-semibold leading-snug text-text line-clamp-2 group-hover:text-brand transition-colors">
-                {p.title}
-              </span>
-              <span className="mt-1 block text-[11px] uppercase tracking-wide text-text-muted">
-                {p.category} · {p.readMinutes} min read
-              </span>
-            </span>
+              </div>
+              <div>
+                <p className={s.cat}>{p.category} · {p.readMinutes} min read</p>
+                <h3>{p.title}</h3>
+              </div>
           </Link>
         ))}
       </div>
     </div>
+    </section>
   );
 }

@@ -1,3 +1,4 @@
+import VsBand from "@/components/VsBand";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
@@ -55,7 +56,7 @@ export default function SipVsLumpsumPage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className="cmp container-main py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mb-2">
         <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← All comparisons</Link>
@@ -64,6 +65,8 @@ export default function SipVsLumpsumPage() {
       <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">SIP vs Lumpsum: Which is Better?</h1>
       <p className="mt-3 text-ink-soft max-w-2xl">Two ways to invest in mutual funds - monthly SIP or a one-time lumpsum. Which one suits your situation?</p>
       <p className="mt-1 text-xs text-ink-faint">Last updated: September 2026</p>
+
+      <VsBand sides={["SIP", "Lumpsum"]} />
 
       <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">
         <p className="text-sm font-semibold text-forest-deep">Quick verdict</p>

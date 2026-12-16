@@ -2,13 +2,14 @@ import Link from "next/link";
 import { ReactNode } from "react";
 import { calculators } from "@/lib/data";
 import { breadcrumb, faqPage, graph, howTo, webApp } from "@/lib/ld";
-import { IconArrow, IconCalculator } from "@/components/icons";
+import { IconArrow } from "@/components/icons";
 import AuthorReviewBox, { type Source } from "@/components/AuthorReviewBox";
 import AffiliateCta from "@/components/AffiliateCta";
 import { FinancialDisclaimer } from "@/components/FinancialDisclaimer";
 import { offerForCategory } from "@/lib/affiliates";
 import CalcActions from "@/components/calc/CalcActions";
 import FaqAccordion from "@/components/FaqAccordion";
+import CalcIcon from "@/components/CalcIcon";
 import { AdSlot } from "@/components/AdSlot";
 import { site } from "@/lib/site";
 
@@ -234,27 +235,26 @@ export default function CalcPage({
       </nav>
 
       {/* Header */}
-      <header className="mt-6 max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-2 rounded-full bg-forest-soft px-3 py-1.5 text-xs font-semibold text-forest">
-            <IconCalculator className="h-3.5 w-3.5" /> Free calculator
+      <header className="mt-6">
+        <div className="flex items-center gap-4">
+          <span className="hidden h-16 w-16 shrink-0 place-items-center rounded-[20px] bg-paper-2 text-ink sm:grid">
+            <CalcIcon slug={slug} size={36} />
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> Verified FY 2026–27
-          </span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl text-ink leading-[1.08]">{title}</h1>
         </div>
-        <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl text-ink leading-[1.08]">
-          {title}
-        </h1>
         {/* 16px, not 12px: the h1 runs up to 48px here, and a subtitle sitting
             12px under it read as a stray line rather than part of the title. */}
         <p className="mt-4 text-base sm:text-lg text-ink-soft">{subtitle}</p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-gold-ink">
+          <span>Free calculator</span>
+          <span className="text-ink-faint font-medium">Verified FY 2026-27</span>
+        </p>
         {quickAnswer && (
-          <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-text max-w-2xl">
-            <p className="font-semibold text-text mb-1">⚡ {quickAnswer.title}</p>
+          <div className="mt-5 border-l-[3px] border-gold pl-4 text-sm text-text max-w-4xl">
+            <p className="font-semibold text-text mb-1">{quickAnswer.title}</p>
             <p className="text-text-muted leading-relaxed">{quickAnswer.text}</p>
             {quickAnswer.formula && (
-              <p className="mt-2 text-xs text-text-muted font-mono">{quickAnswer.formula}</p>
+              <p className="mt-2 text-sm font-medium text-text">{quickAnswer.formula}</p>
             )}
           </div>
         )}
@@ -270,7 +270,7 @@ export default function CalcPage({
           them carried a disclaimer while components/ToolPageLayout.tsx already
           showed one on the PDF and image utilities. It sits directly under the
           result so it is read with the numbers, not after 2000 words of copy. */}
-      <div className="mt-6 max-w-3xl">
+      <div className="mt-6">
         <FinancialDisclaimer type={disclaimerType} />
       </div>
 
@@ -282,10 +282,10 @@ export default function CalcPage({
           sidebar keeps related calculators, comparisons and the topic hub in
           view, which also strengthens internal linking on these high-intent
           pages. On mobile the sidebar stacks below the article. */}
-      <div className="mt-12 sm:mt-16 grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="mt-12 sm:mt-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
         {/* Main article column */}
-        <div className="lg:col-span-8 min-w-0">
-          <p className="max-w-[640px] text-ink-soft leading-relaxed">{intro}</p>
+        <div className="min-w-0">
+          <p className="text-ink-soft leading-relaxed">{intro}</p>
 
           {/* How it works */}
           <section className="mt-12">
@@ -314,11 +314,11 @@ export default function CalcPage({
         </div>
 
         {/* Sticky sidebar */}
-        <aside className="lg:col-span-4">
+        <aside>
           <div className="space-y-6 lg:sticky lg:top-24">
             {/* Related calculators */}
             {related.length > 0 && (
-              <div className="rounded-2xl border border-line bg-card p-5">
+              <div className="border-t-2 border-ink pt-4">
                 <h2 className="font-display text-lg text-ink">
                   More free {sameCategory ? `${category!.toLowerCase()} ` : ""}calculators
                 </h2>
@@ -335,7 +335,7 @@ export default function CalcPage({
                         </span>
                         <span className="mt-0.5 block text-xs text-ink-faint line-clamp-1">{c.blurb}</span>
                       </span>
-                      <IconArrow className="mt-1 h-3.5 w-3.5 shrink-0 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-forest" />
+                      <IconArrow className="mt-1 h-3.5 w-3.5 shrink-0 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
                     </Link>
                   ))}
                 </div>
@@ -350,7 +350,7 @@ export default function CalcPage({
 
             {/* Comparison links */}
             {COMPARISON_LINKS[slug] && COMPARISON_LINKS[slug].length > 0 && (
-              <div className="rounded-2xl border border-line bg-card p-5">
+              <div className="border-t-2 border-ink pt-4">
                 <h2 className="font-display text-lg text-ink">Compare your options</h2>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {COMPARISON_LINKS[slug].map((c) => (
@@ -369,7 +369,7 @@ export default function CalcPage({
 
             {/* Hub crosslink */}
             {HUB_LINKS[slug] && (
-              <div className="rounded-2xl border border-forest/25 bg-forest-soft p-5">
+              <div className="border-t-2 border-gold pt-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-forest">Go deeper</p>
                 <Link
                   href={HUB_LINKS[slug].href}

@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
 import { navMenus, type NavMenu, type NavItem } from "@/lib/site";
 import {
-  Search, X, Menu, ChevronDown, ChevronRight, ArrowRight, Zap,
+  Search, X, Menu, ChevronDown, ChevronRight, ArrowRight,
   TrendingUp, Landmark, Receipt, PiggyBank, ShieldCheck, Umbrella, BookOpen,
   Gauge, Activity, Flame, Rocket, BarChart3, Target, Scale, FileText,
   Image as ImageIcon, Wallet, Star, Bot, Sparkles, type LucideIcon,
@@ -21,15 +21,15 @@ const ICONS: Record<string, LucideIcon> = {
   image: ImageIcon, budget: Wallet, star: Star, bot: Bot, sparkles: Sparkles,
 };
 const COLORS: Record<string, string> = {
-  invest: "#147da8", loan: "#147da8", tax: "#147da8", savings: "#147da8",
-  ppf: "#147da8", retire: "#147da8", book: "#147da8", credit: "#147da8",
-  live: "#147da8", flame: "#147da8", rocket: "#147da8", chart: "#147da8",
-  target: "#147da8", compare: "#147da8", resume: "#147da8", fileText: "#147da8",
-  image: "#147da8", budget: "#147da8", star: "#147da8", bot: "#147da8", sparkles: "#147da8",
+  invest: "#0e0e10", loan: "#0e0e10", tax: "#0e0e10", savings: "#0e0e10",
+  ppf: "#0e0e10", retire: "#0e0e10", book: "#0e0e10", credit: "#0e0e10",
+  live: "#0e0e10", flame: "#0e0e10", rocket: "#0e0e10", chart: "#0e0e10",
+  target: "#0e0e10", compare: "#0e0e10", resume: "#0e0e10", fileText: "#0e0e10",
+  image: "#0e0e10", budget: "#0e0e10", star: "#0e0e10", bot: "#0e0e10", sparkles: "#0e0e10",
 };
 function iconMeta(key?: string): { Icon: LucideIcon; color: string } {
-  if (key && ICONS[key]) return { Icon: ICONS[key], color: COLORS[key] ?? "#147da8" };
-  return { Icon: BarChart3, color: "#64748b" };
+  if (key && ICONS[key]) return { Icon: ICONS[key], color: COLORS[key] ?? "#0e0e10" };
+  return { Icon: BarChart3, color: "#5b5b64" };
 }
 
 export default function Header() {
@@ -74,8 +74,9 @@ export default function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  const menuIsActive = (m: NavMenu) =>
-    isActive(m.href) || m.items.some((i) => isActive(i.href));
+  // Only one menu is lit: the section that owns the page, else the first menu that links to it.
+  const activeMenu =
+    navMenus.find((m) => isActive(m.href)) ?? navMenus.find((m) => m.items.some((i) => isActive(i.href)));
 
   const openNow = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -88,24 +89,24 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[#e9edf3] bg-white/95 backdrop-blur-xl shadow-[0_1px_0_rgba(15,23,42,0.03),0_8px_24px_-18px_rgba(15,23,42,0.25)]">
-        <div className="container-main flex h-[68px] w-full items-center gap-4 sm:h-[74px]">
+      <header className="sticky top-0 z-50 border-b border-line bg-white">
+        <div className="container-main">
+          <div className="flex h-[63px] items-center lg:h-[71px]">
           {/* Logo */}
-          <Link href="/" aria-label="CoinMind home" className="group shrink-0">
-            <span className="inline-flex items-center gap-2.5">
-              <LogoMark className="h-8 w-8 shrink-0" />
-              <span className="text-[1.3rem] font-extrabold lowercase leading-none tracking-tight">
-                <span className="text-[#147da8]">coin</span>
-                <span className="text-[#147da8]">mind</span>{/* blue + rust wordmark */}
+            <Link href="/" aria-label="CoinMind home" className="shrink-0 rounded-md">
+              <span className="inline-flex items-center gap-2">
+                <LogoMark className="h-9 w-9 shrink-0" />
+                <span className="text-[1.35rem] font-extrabold lowercase leading-none tracking-tight text-ink lg:text-[1.5rem]">
+                  coinmind
               </span>
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav ref={navRef} className="ml-6 hidden items-center gap-0.5 md:flex" aria-label="Main navigation">
+            <nav ref={navRef} className="ml-10 hidden items-center gap-1 lg:flex xl:ml-14 xl:gap-3" aria-label="Main navigation">
             {navMenus.map((m) => {
               const open = openMenu === m.label;
-              const active = menuIsActive(m);
+                const active = m === activeMenu;
               return (
                 <div key={m.label} className="relative" onMouseEnter={() => openNow(m.label)} onMouseLeave={closeSoon}>
                   <Link
@@ -114,12 +115,11 @@ export default function Header() {
                     aria-haspopup="true"
                     onFocus={() => openNow(m.label)}
                     data-nav-trigger={m.label}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
-                      active || open ? "bg-[#eef6f9] text-[#147da8]" : "text-[#475569] hover:bg-[#f4f7fb] hover:text-[#147da8]"
-                    }`}
+                      className={`inline-flex h-11 items-center rounded-lg px-2.5 text-[15px] text-ink transition-colors ${
+                        active ? "font-bold" : "font-medium"
+                      } ${open ? "bg-paper-2" : "hover:bg-paper-2"}`}
                   >
                     {m.label}
-                    <ChevronDown className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
                   </Link>
                   {open && <MenuPanel menu={m} isActive={isActive} onEnter={() => openNow(m.label)} onLeave={closeSoon} />}
                 </div>
@@ -128,70 +128,70 @@ export default function Header() {
           </nav>
 
           {/* Desktop right */}
-          <div className="ml-auto hidden items-center gap-2.5 md:flex">
+            <div className="ml-auto hidden items-center gap-4 lg:flex">
             <button
+                type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#e6eaf2] bg-[#f7f9fc] px-3 py-[7px] text-sm text-[#64748b] transition-colors hover:border-[#cbd5e1] hover:text-[#334155]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-paper-2"
               aria-label="Search calculators, guides, tools…"
+                title="Search (Ctrl K)"
             >
-              <Search className="h-3.5 w-3.5" />
-              <span className="hidden lg:inline">Search calculators, guides, tools…</span>
-              <ShortcutHint />
+                <Search className="h-[22px] w-[22px]" />
             </button>
             <Link
               href="/calculators"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2aa7de] to-[#0f0e20] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(24,23,45,0.6)] transition-all hover:from-[#3d68f5] hover:to-[#2558e8]"
+                className="inline-flex h-11 items-center whitespace-nowrap rounded-[10px] bg-ink px-5 text-sm font-bold !text-white transition-opacity hover:opacity-85"
             >
-              <Zap className="h-3.5 w-3.5" />
-              Free Calculators
+                Free calculators
             </Link>
           </div>
 
           {/* Mobile right */}
-          <div className="ml-auto flex items-center gap-1 md:hidden">
-            <button type="button" onClick={() => setSearchOpen(true)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#475569] hover:bg-[#f4f7fb] hover:text-[#147da8]" aria-label="Open search">
-              <Search className="h-5 w-5" />
+            <div className="ml-auto flex items-center gap-1 lg:hidden">
+              <button type="button" onClick={() => setSearchOpen(true)} className="inline-flex h-12 w-12 items-center justify-center rounded-full text-ink hover:bg-paper-2" aria-label="Open search">
+                <Search className="h-[22px] w-[22px]" />
             </button>
-            <button type="button" onClick={() => setMenuOpen((v) => !v)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#334155] hover:bg-[#f4f7fb]" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <button type="button" onClick={() => setMenuOpen((v) => !v)} className="inline-flex h-12 w-12 items-center justify-center rounded-full text-ink hover:bg-paper-2" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
+                {menuOpen ? <X className="h-[26px] w-[26px]" /> : <Menu className="h-[26px] w-[26px]" />}
             </button>
+            </div>
           </div>
         </div>
       </header>
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="fixed inset-0 top-[66px] sm:top-[72px] z-40 overflow-y-auto bg-white md:hidden">
+        <div className="fixed inset-0 top-[64px] z-40 overflow-y-auto bg-white lg:hidden">
           <nav className="container-main flex flex-col gap-2 py-5 pb-20">
             {navMenus.map((m) => {
               const expanded = mobileSection === m.label;
-              const active = menuIsActive(m);
+              const active = m === activeMenu;
               return (
-                <div key={m.label} className={`overflow-hidden rounded-xl border ${active ? "border-[#2aa7de]/40 bg-[#eef6f9]/40" : "border-[#e6eaf2]"}`}>
+                <div key={m.label} className={`overflow-hidden rounded-xl border ${active ? "border-[#8a5c00]/40 bg-[#f5f4f1]/40" : "border-[#e7e5e0]"}`}>
                   <button onClick={() => setMobileSection(expanded ? null : m.label)} aria-expanded={expanded} className="flex w-full items-center justify-between px-4 py-4 text-left">
-                    <span className={`text-[15px] font-semibold ${active ? "text-[#2aa7de]" : "text-[#334155]"}`}>{m.label}</span>
-                    <ChevronDown className={`h-4 w-4 text-[#94a3b8] transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
+                    <span className={`text-[15px] font-semibold ${active ? "text-[#8a5c00]" : "text-[#2b2b30]"}`}>{m.label}</span>
+                    <ChevronDown className={`h-4 w-4 text-[#74747d] transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
                   </button>
                   {expanded && (
-                    <div className="border-t border-[#eef1f6] bg-[#f7f9fc]/60 px-2 py-2">
+                    <div className="border-t border-[#e7e5e0] bg-[#f5f4f1]/60 px-2 py-2">
                       {m.items.map((item, idx) => {
                         const { Icon, color } = iconMeta(item.icon);
                         const showGroup = item.group && item.group !== m.items[idx - 1]?.group;
                         return (
                           <div key={item.href}>
                             {showGroup && (
-                              <p className="px-3 pb-0.5 pt-2 text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8]">
+                              <p className="px-3 pb-0.5 pt-2 text-[11px] font-semibold uppercase tracking-wider text-[#74747d]">
                                 {item.group}
                               </p>
                             )}
-                            <Link href={item.href} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[#334155] hover:bg-white">
+                            <Link href={item.href} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[#2b2b30] hover:bg-white">
                               <Icon className="h-[18px] w-[18px] shrink-0" style={{ color }} />
                               <span className="text-sm font-medium">{item.label}</span>
                             </Link>
                           </div>
                         );
                       })}
-                      <Link href={m.href} className="flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#2aa7de]">
+                      <Link href={m.href} className="flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#8a5c00]">
                         View all <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
@@ -199,8 +199,8 @@ export default function Header() {
                 </div>
               );
             })}
-            <Link href="/calculators" className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2aa7de] to-[#0f0e20] px-4 py-4 font-semibold text-white">
-              <Zap className="h-4 w-4" /> Free Calculators
+            <Link href="/calculators" className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#0e0e10] px-4 py-4 font-semibold text-white">
+              Free Calculators
             </Link>
           </nav>
         </div>
@@ -260,23 +260,23 @@ function MenuPanel({
       ref={wrapRef}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className="fixed z-50"
-      style={{ top: "74px", left: pos.left, width: pos.width }}
+      className="site-menu fixed z-50 text-ink"
+      style={{ top: "72px", left: pos.left, width: pos.width }}
     >
-      <div className="absolute inset-x-0 -top-3 h-3" aria-hidden="true" />
-      <div className="relative rounded-2xl border border-[#e6eaf2] bg-white shadow-[0_24px_70px_-24px_rgba(15,23,42,0.4)]">
-        <span className="absolute -top-2 z-10 h-4 w-4 rotate-45 rounded-[3px] border-l border-t border-[#e6eaf2] bg-white" style={{ left: pos.caret - 8 }} aria-hidden="true" />
+      <div className="absolute inset-x-0 -top-6 h-6" aria-hidden="true" />
+      <div className="relative rounded-3xl border border-[#e7e5e0] bg-white shadow-[0_28px_70px_-24px_rgba(14,14,16,0.45)]">
+        <span className="absolute -top-2 z-10 h-4 w-4 rotate-45 rounded-[3px] border-l border-t border-[#e7e5e0] bg-white" style={{ left: pos.caret - 8 }} aria-hidden="true" />
         <div className="p-3">
           <div className="mb-1.5 flex items-center justify-between px-2.5 py-1">
-            <p className="text-[12px] font-bold uppercase tracking-wider text-[#94a3b8]">{menu.label}</p>
-            <Link href={menu.href} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2aa7de] hover:underline">
+            <p className="text-[12px] font-bold uppercase tracking-wider text-[#74747d]">{menu.label}</p>
+            <Link href={menu.href} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#8a5c00] hover:underline">
               View all <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           {groups.map((grp, gi) => (
-            <div key={grp.name ?? gi} className={gi > 0 ? "mt-1.5 border-t border-[#f1f5f9] pt-1.5" : ""}>
+            <div key={grp.name ?? gi} className={gi > 0 ? "mt-1.5 border-t border-[#f5f4f1] pt-1.5" : ""}>
               {hasGroups && grp.name && (
-                <p className="px-2.5 pb-0.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8]">
+                <p className="px-2.5 pb-0.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-[#74747d]">
                   {grp.name}
                 </p>
               )}
@@ -288,14 +288,14 @@ function MenuPanel({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`group flex items-start gap-3 rounded-xl px-2.5 py-2.5 transition-colors ${active ? "bg-[#eef6f9]" : "hover:bg-[#f4f7fb]"}`}
+                      className={`group flex items-start gap-3 rounded-xl px-2.5 py-2.5 transition-colors ${active ? "bg-[#f5f4f1]" : "hover:bg-[#f5f4f1]"}`}
                     >
-                      <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg" style={{ backgroundColor: `${color}14`, color }}>
+                      <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f5f4f1] transition-colors group-hover:bg-gold" style={{ color }}>
                         <Icon className="h-[18px] w-[18px]" />
                       </span>
                       <span className="min-w-0">
-                        <span className={`block truncate text-[13.5px] font-semibold ${active ? "text-[#2aa7de]" : "text-[#2aa7de]"}`}>{item.label}</span>
-                        {item.desc && <span className="block truncate text-[12px] text-[#64748b]">{item.desc}</span>}
+                        <span className={`block truncate text-[13.5px] font-semibold ${active ? "text-[#8a5c00]" : "text-[#0e0e10]"}`}>{item.label}</span>
+                        {item.desc && <span className="block truncate text-[12px] text-[#5b5b64]">{item.desc}</span>}
                       </span>
                     </Link>
                   );
@@ -306,19 +306,6 @@ function MenuPanel({
         </div>
       </div>
     </div>
-  );
-}
-
-function ShortcutHint() {
-  const [isMac, setIsMac] = useState<boolean | null>(null);
-  useEffect(() => {
-    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
-  }, []);
-  if (isMac === null) return null;
-  return (
-    <span className="hidden rounded border border-[#e6eaf2] bg-white px-1.5 py-0.5 font-mono text-[11px] text-[#64748b] lg:inline">
-      {isMac ? "⌘K" : "Ctrl K"}
-    </span>
   );
 }
 
@@ -366,44 +353,44 @@ function SearchModal({ onClose }: { onClose: () => void }) {
   };
 
   const catColor = (cat: string) =>
-    cat === "Calculator" ? "text-[#2aa7de]" : cat === "Guide" ? "text-[#2aa7de]" : "text-[#64748b]";
+    cat === "Calculator" ? "text-[#8a5c00]" : cat === "Guide" ? "text-[#8a5c00]" : "text-[#5b5b64]";
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 pt-[8vh] backdrop-blur-sm sm:pt-[12vh]" onClick={onClose}>
-      <div className="mx-4 w-full max-w-[600px] overflow-hidden rounded-2xl border border-[#e6eaf2] bg-white shadow-[0_24px_80px_rgba(15,23,42,0.3)] sm:mx-6" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-3 border-b border-[#e6eaf2] px-4 sm:px-5">
-          <Search className="h-4 w-4 shrink-0 text-[#94a3b8]" aria-hidden="true" />
+      <div className="mx-4 w-full max-w-[600px] overflow-hidden rounded-2xl border border-[#e7e5e0] bg-white shadow-[0_24px_80px_rgba(14,14,16,0.3)] sm:mx-6" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-3 border-b border-[#e7e5e0] px-4 sm:px-5">
+          <Search className="h-4 w-4 shrink-0 text-[#74747d]" aria-hidden="true" />
           <input
             type="search" value={query}
             onChange={(e) => { setQuery(e.target.value); setActive(0); }}
             onKeyDown={onKey}
             placeholder="Search calculators, guides, tools…"
             aria-label="Search CoinMind"
-            className="h-14 flex-1 bg-transparent text-sm text-[#2aa7de] outline-none placeholder:text-[#94a3b8]"
+            className="h-14 flex-1 bg-transparent text-sm text-[#8a5c00] outline-none placeholder:text-[#74747d]"
             autoFocus
           />
-          <button type="button" onClick={onClose} className="rounded-lg border border-[#e6eaf2] px-2 py-1 text-xs text-[#94a3b8] transition-colors hover:text-[#475569]">Esc</button>
+          <button type="button" onClick={onClose} className="rounded-lg border border-[#e7e5e0] px-2 py-1 text-xs text-[#74747d] transition-colors hover:text-[#45454d]">Esc</button>
         </div>
         <div className="max-h-[340px] overflow-y-auto py-2">
-          {!query && <p className="px-4 pb-2 pt-1 text-[10px] font-bold uppercase tracking-widest text-[#94a3b8]">Popular</p>}
-          {results.length === 0 && <p className="px-4 py-6 text-center text-sm text-[#94a3b8]">No results for &ldquo;{query}&rdquo;</p>}
+          {!query && <p className="px-4 pb-2 pt-1 text-[10px] font-bold uppercase tracking-widest text-[#74747d]">Popular</p>}
+          {results.length === 0 && <p className="px-4 py-6 text-center text-sm text-[#74747d]">No results for &ldquo;{query}&rdquo;</p>}
           {results.map((item, i) => (
             <button
               key={item.href}
               onClick={() => navigate(item.href)}
               onMouseEnter={() => setActive(i)}
-              className={`flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors ${i === active ? "bg-[#f4f7fb]" : "hover:bg-[#f7f9fc]"}`}
+              className={`flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors ${i === active ? "bg-[#f5f4f1]" : "hover:bg-[#f5f4f1]"}`}
             >
               <span className={`w-16 shrink-0 text-[10px] font-bold uppercase tracking-wider ${catColor(item.cat)}`}>{item.cat}</span>
-              <span className="flex-1 text-sm text-[#334155]">{item.label}</span>
-              <ArrowRight className={`h-3.5 w-3.5 shrink-0 text-[#cbd5e1] transition-opacity ${i === active ? "opacity-100" : "opacity-0"}`} />
+              <span className="flex-1 text-sm text-[#2b2b30]">{item.label}</span>
+              <ArrowRight className={`h-3.5 w-3.5 shrink-0 text-[#d6d3cc] transition-opacity ${i === active ? "opacity-100" : "opacity-0"}`} />
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-4 border-t border-[#e6eaf2] bg-[#f7f9fc] px-4 py-2.5">
-          <span className="text-[11px] text-[#94a3b8]">↑↓ navigate</span>
-          <span className="text-[11px] text-[#94a3b8]">↵ open</span>
-          <span className="text-[11px] text-[#94a3b8]">Esc close</span>
+        <div className="flex items-center gap-4 border-t border-[#e7e5e0] bg-[#f5f4f1] px-4 py-2.5">
+          <span className="text-[11px] text-[#74747d]">↑↓ navigate</span>
+          <span className="text-[11px] text-[#74747d]">↵ open</span>
+          <span className="text-[11px] text-[#74747d]">Esc close</span>
         </div>
       </div>
     </div>

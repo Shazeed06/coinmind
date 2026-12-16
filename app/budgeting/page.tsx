@@ -190,6 +190,7 @@ export default function Page() {
       title="Budgeting & Money Management"
       description="Every rupee needs a job. Learn to budget, track expenses, build an emergency fund, and manage your money so it works for you instead of the other way around."
       badge="Budgeting Hub"
+      kind="budgeting"
       sections={[
         {
           title: "Budgeting Tools",

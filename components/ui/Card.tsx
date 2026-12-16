@@ -27,7 +27,7 @@ export function CardFooter({ children }: { children: React.ReactNode }) {
   return <div className="card-footer">{children}</div>;
 }
 
-// Was a hardcoded #2F5BEA at px-2.5, i.e. the brand blue written out by hand and
+// Was a hardcoded #0e0e10 at px-2.5, i.e. the brand blue written out by hand and
 // a different horizontal padding to <Pill/>, which is the same role. Now both
 // share the .pill class and the brand token.
 export function CardBadge({ children }: { children: React.ReactNode }) {

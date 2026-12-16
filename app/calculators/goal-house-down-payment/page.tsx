@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
 import GoalCalculator from "@/components/calc/GoalCalculator";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "goal-house-down-payment",
@@ -28,15 +29,15 @@ export default function Page() {
         { label: "RBI - Housing Loan Statistics", href: "https://www.rbi.org.in" },
         { label: "AMFI - Mutual Fund Returns", href: "https://www.amfiindia.com" },
       ]}
-      intro="Buying a home in India typically requires a down payment of 20% of the property value (banks generally lend only 80%). For a ₹75 lakh flat, that means saving ₹15 lakh before you can even approach the bank. Add stamp duty (5-7%) and registration, and the actual upfront cash requirement can be ₹18-20 lakh. Starting a dedicated SIP for the down payment is the most disciplined way to build this corpus - and it keeps you from raiding your emergency fund or retirement savings when the time comes."
+      intro="Buying a home in India typically requires a down payment of 20% of the property value (banks generally lend only 80%). For a ₹75 lakh flat, that means saving ₹15 lakh before you can even approach the bank. Add stamp duty (5-7%) and registration, and the actual upfront cash requirement can be ₹18-20 lakh. Starting a dedicated SIP for the down payment is the most disciplined way to build this corpus, and it keeps you from raiding your emergency fund or retirement savings when the time comes."
       how={{
         heading: "How the down payment SIP is calculated",
         body: (
           <>
             <p>For a 5-year home goal, a balanced approach works best - some equity for growth, some debt for stability:</p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Target = Down Payment + Stamp Duty + Registration + Buffer
-            </p>
+            <Formula>
+              <Eq name="Target">Down Payment + Stamp Duty + Registration + Buffer</Eq>
+            </Formula>
             <p>We default to 9% expected return - achievable with a balanced hybrid fund or a 60/40 equity-debt combination over 5 years. Property prices typically rise at 6% p.a. in metro areas, so inflation adjustment is on by default.</p>
           </>
         ),
@@ -87,7 +88,7 @@ export default function Page() {
             </table>
           </div>
           <p className="mt-4 text-sm text-ink-faint">
-            As the purchase nears, shift the corpus from equity to debt — a market fall in year 4 of a 5-year plan can delay your purchase. A common rule: move to pure debt or FDs 12-18 months before you intend to buy. Figures assume a 9% return and start-of-month investing.
+            As the purchase nears, shift the corpus from equity to debt, a market fall in year 4 of a 5-year plan can delay your purchase. A common rule: move to pure debt or FDs 12-18 months before you intend to buy. Figures assume a 9% return and start-of-month investing.
           </p>
         </div>
       }

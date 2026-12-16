@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
 import FireCalculator from "@/components/calc/FireCalculator";
+import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "fire",
@@ -26,17 +27,17 @@ export default function Page() {
         body: (
           <>
             <p>
-              The 4% rule, from William Bengen&apos;s 1994 research on US historical returns, says a retiree can withdraw 4% of their portfolio annually with low risk of running out of money over a 30-year period. The inverse - 25× annual expenses - becomes the target corpus:
+              The 4% rule, from William Bengen&apos;s 1994 research on US historical returns, says a retiree can withdraw 4% of their portfolio annually with low risk of running out of money over a 30-year period. The inverse, 25× annual expenses, becomes the target corpus:
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              FIRE Number = Annual Expenses at FIRE date × 25
-            </p>
+            <Formula>
+              <Eq name="FIRE Number">Annual Expenses at FIRE date × 25</Eq>
+            </Formula>
             <p>
               Annual expenses are first inflation-adjusted to the FIRE date using your specified inflation rate. Then your projected corpus is calculated from current savings growing at the expected return, plus the future value of monthly SIP investments.
             </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Projected Corpus = FV(current savings) + FV(monthly SIP)
-            </p>
+            <Formula>
+              <Eq name="Projected Corpus">FV(current savings) + FV(monthly SIP)</Eq>
+            </Formula>
             <p>
               If the projected corpus falls short, the calculator shows the additional monthly investment needed to close the gap.
             </p>

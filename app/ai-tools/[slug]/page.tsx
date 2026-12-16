@@ -6,7 +6,8 @@ import { aiToolDetails, detailBySlug, detailByName } from "@/lib/aiToolDetails";
 import { site } from "@/lib/site";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
 import FaqAccordion from "@/components/FaqAccordion";
-import { IconArrow, IconStar, IconCheck, IconX, IconBolt, IconSparkle } from "@/components/icons";
+import st from "../aitools.module.css";
+import { IconArrow, IconStar, IconCheck, IconX, IconBolt } from "@/components/icons";
 
 export function generateStaticParams() {
   return aiToolDetails.map((d) => ({ slug: d.slug }));
@@ -48,11 +49,6 @@ export async function generateMetadata({
   };
 }
 
-const tierStyle: Record<string, string> = {
-  Free: "bg-forest-soft text-forest",
-  Freemium: "bg-brass-soft text-brass",
-  Paid: "bg-paper-2 text-ink-soft",
-};
 
 export default async function Page({
   params,
@@ -106,104 +102,100 @@ export default async function Page({
   ];
   const json = { "@context": "https://schema.org", "@graph": graph };
 
+  const pct = Math.max(0, Math.min(1, tool.rating / 5));
+  const R = 80;
+  const LEN = 2 * Math.PI * R;
+
   return (
-    <div className="container-main pb-8">
+    <div className={`container-main ${st.wrap}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
       />
 
-      {/* Breadcrumb */}
-      <nav className="pt-8 text-sm text-ink-faint flex items-center gap-2 flex-wrap">
-        <Link href="/" className="hover:text-forest">Home</Link>
+      <nav className={st.crumbs} aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
         <span>/</span>
-        <Link href="/ai-tools" className="hover:text-forest">AI Tools</Link>
+        <Link href="/ai-tools">AI Tools</Link>
         <span>/</span>
-        <span className="text-ink">{tool.name}</span>
+        <span>{tool.name}</span>
       </nav>
 
-      {/* Header */}
-      <header className="mt-6">
-        <div className="flex items-start justify-between gap-4 flex-wrap">
+      <header className={st.rhero}>
           <div>
             {/* "<Tool> Review" matches the query these pages target; a bare
                 product name competes with the vendor's own homepage. */}
-            <h1 className="font-display text-4xl sm:text-5xl text-ink leading-[1.05]">
-              {tool.name} Review
-            </h1>
-            <p className="mt-2 text-ink-faint font-medium">
+          <h1>{tool.name} Review</h1>
+          <p className={st.by}>
               by {tool.maker} · {tool.category} · {tool.region}
             </p>
-          </div>
-          <div className="flex flex-col items-end gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-paper-2 px-3 py-1.5 text-sm font-semibold text-ink">
-              <IconStar className="h-4 w-4 text-brass" />
-              {tool.rating.toFixed(1)} / 5
+          <p className={st.lede}>{tool.tagline}</p>
+          <div className={st.cta}>
+            <a
+              href={detail.website}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className={st.btn}
+            >
+              Visit {tool.name} <IconArrow className="h-4 w-4" />
+            </a>
+            <span className={st.ctaNote}>
+              Pricing: <strong>{tool.pricing}</strong>
             </span>
-            <span className={`rounded-md px-2.5 py-1 text-xs font-semibold ${tierStyle[tool.tier]}`}>
+          </div>
+        </div>
+        <div className={st.ring} role="img" aria-label={`Score ${tool.rating.toFixed(1)} out of 5, ${tool.tier}`}>
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle className={st.ringBg} cx="100" cy="100" r={R} />
+            <circle
+              className={st.ringFg}
+              cx="100"
+              cy="100"
+              r={R}
+              style={{ ["--len" as string]: LEN, ["--p" as string]: pct }}
+            />
+          </svg>
+          <div className={st.ringNum}>
+            <b>{tool.rating.toFixed(1)}</b>
+            <small>/ 5</small>
+            <span className={`${st.tier} ${tool.tier === "Free" ? st.tierFree : tool.tier === "Freemium" ? st.tierFreemium : st.tierPaid}`}>
               {tool.tier}
             </span>
           </div>
         </div>
-
-        <p className="mt-5 text-lg text-ink-soft leading-relaxed">{tool.tagline}</p>
-
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            href={detail.website}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-deep"
-          >
-            Visit {tool.name} <IconArrow className="h-4 w-4" />
-          </a>
-          <span className="text-sm text-ink-faint">
-            Pricing: <strong className="text-ink font-semibold">{tool.pricing}</strong>
-          </span>
-        </div>
       </header>
 
-      {/* Two-column body: the review reads at a comfortable width in the main
-          column while a sticky sidebar carries the visit CTA, rating/pricing
-          and related tools, so the page uses one full container width. */}
-      <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-8 min-w-0">
-      {/* Overview */}
+      <div className={st.layout}>
+        <div className={st.main}>
       <section>
-        <h2 className="font-display text-2xl text-ink">What is {tool.name}?</h2>
-        <p className="mt-3 text-ink-soft leading-relaxed text-[1.05rem]">
-          {detail.overview}
-        </p>
+            <h2 className="font-display">What is {tool.name}?</h2>
+            <p className={st.txt}>{detail.overview}</p>
       </section>
 
-      {/* Full review body */}
-      <section className="mt-4 article-body">
+          <section className="article-body">
         <ArticleMarkdown markdown={detail.bodyMarkdown} />
       </section>
 
-      {/* Pros & cons */}
-      <section className="mt-12">
-        <h2 className="font-display text-2xl text-ink">
-          {tool.name} pros and cons
-        </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-card p-5">
-            <h3 className="font-display text-base text-forest">Pros</h3>
-            <ul className="mt-3 space-y-2.5">
+          <section>
+            <h2 className="font-display">{tool.name} pros and cons</h2>
+            <div className={st.two}>
+              <div className={`${st.panel} ${st.pro}`}>
+                <h3 className="font-display">Pros</h3>
+                <ul>
               {detail.pros.map((p) => (
-                <li key={p} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                    <li key={p}>
+                      <span className={st.ic}><IconCheck className="h-3.5 w-3.5" /></span>
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-line bg-card p-5">
-            <h3 className="font-display text-base text-berry">Cons</h3>
-            <ul className="mt-3 space-y-2.5">
+              <div className={`${st.panel} ${st.con}`}>
+                <h3 className="font-display">Cons</h3>
+                <ul>
               {detail.cons.map((c) => (
-                <li key={c} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <IconX className="mt-0.5 h-4 w-4 shrink-0 text-berry" />
+                    <li key={c}>
+                      <span className={st.ic}><IconX className="h-3.5 w-3.5" /></span>
                   <span>{c}</span>
                 </li>
               ))}
@@ -212,152 +204,127 @@ export default async function Page({
         </div>
       </section>
 
-      {/* Best for / not for */}
-      <section className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border-l-4 border-forest bg-forest-soft/50 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-forest">
-            Best for
-          </p>
-          <p className="mt-2 text-ink-soft">{detail.bestFor}</p>
+          <section className={st.fit}>
+            <div>
+              <small>Best for</small>
+              <p>{detail.bestFor}</p>
         </div>
-        <div className="rounded-2xl border-l-4 border-brass bg-brass-soft/50 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-brass">
-            Not for
-          </p>
-          <p className="mt-2 text-ink-soft">{detail.notFor}</p>
+            <div>
+              <small>Not for</small>
+              <p>{detail.notFor}</p>
         </div>
       </section>
 
-      {/* Key benefits */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink">Why people like {tool.name}</h2>
-        <ul className="mt-4 grid sm:grid-cols-2 gap-3">
+          <section>
+            <h2 className="font-display">Why people like {tool.name}</h2>
+            <ul className={st.chips}>
           {tool.benefits.map((b) => (
-            <li key={b} className="flex items-start gap-2.5 rounded-xl border border-line bg-card p-4 text-sm text-ink-soft">
-              <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                <li key={b}>
+                  <IconCheck className="h-4 w-4" />
               {b}
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Use cases */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink">Best {tool.name} use cases</h2>
-        <div className="mt-4 space-y-2.5">
+          <section>
+            <h2 className="font-display">Best {tool.name} use cases</h2>
+            <ol className={st.steps}>
           {detail.useCases.map((u, i) => (
-            <div key={u} className="flex items-start gap-3 rounded-xl bg-paper-2 p-4">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest text-white text-xs font-bold">
-                {i + 1}
-              </span>
-              <span className="text-ink-soft">{u}</span>
-            </div>
+                <li key={u}>
+                  <b>{i + 1}</b>
+                  <span>{u}</span>
+                </li>
           ))}
-        </div>
+            </ol>
       </section>
 
-      {/* Hacks / pro tips */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink flex items-center gap-2">
-          <IconBolt className="h-6 w-6 text-brass" /> {tool.name} tips &amp; hacks
-        </h2>
-        <ul className="mt-4 space-y-3">
+          <section>
+            <h2 className="font-display">{tool.name} tips &amp; hacks</h2>
+            <ul className={st.hacks}>
           {detail.hacks.map((h) => (
-            <li key={h} className="flex items-start gap-3 rounded-xl border-l-4 border-brass bg-brass-soft/50 p-4 text-ink-soft">
-              <IconSparkle className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                <li key={h}>
+                  <IconBolt className="h-4 w-4" />
               <span>{h}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Pricing box */}
-      <section className="mt-10 rounded-2xl border border-line bg-card p-6">
-        <h2 className="font-display text-xl text-ink">{tool.name} pricing</h2>
-        <p className="mt-2 text-ink-soft">{tool.pricing}</p>
-        <p className="mt-2 text-xs text-ink-faint">
+          <section>
+            <h2 className="font-display">{tool.name} pricing</h2>
+            <p className={st.txt}>{tool.pricing}</p>
+            <p className={st.txt} style={{ fontSize: "0.85rem" }}>
           Pricing is indicative and can change, so always confirm on the{" "}
-          <a href={detail.website} target="_blank" rel="noopener noreferrer nofollow" className="text-forest underline underline-offset-2">
+              <a href={detail.website} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold underline decoration-gold decoration-2 underline-offset-4">
             official {tool.name} website
           </a>
           .
         </p>
       </section>
 
-      {/* Verdict */}
-      <section className="mt-10 rounded-2xl border border-forest/30 bg-forest-soft/60 p-6">
-        <h2 className="font-display text-xl text-ink flex items-center gap-2">
-          <IconStar className="h-5 w-5 text-brass" /> Our verdict on {tool.name}
+          <section className={st.verdict}>
+            <h2 className="font-display">
+              <IconStar className="h-6 w-6" /> Our verdict on {tool.name}
         </h2>
-        <p className="mt-3 text-ink-soft leading-relaxed">{detail.verdict}</p>
-        <p className="mt-4 text-sm font-semibold text-ink">
+            <p>{detail.verdict}</p>
+            <span className={st.sc}>
           {site.name} score: {tool.rating.toFixed(1)} / 5
-        </p>
+            </span>
       </section>
 
-      {/* FAQ */}
-      <section className="mt-12">
-        <h2 className="font-display text-2xl text-ink">
-          {tool.name} FAQs
-        </h2>
-        <p className="mt-2 text-ink-soft">
+          <section className={st.faqBlock}>
+            <h2 className="font-display">{tool.name} FAQs</h2>
+            <p className={st.txt}>
           The questions people most often ask about {tool.name}, answered for
           Indian users.
         </p>
         <FaqAccordion items={detail.faq} className="mt-5" />
       </section>
 
-          <div className="mt-8 rounded-2xl border border-line bg-paper-2 p-6 text-sm text-ink-soft">
-            <strong className="text-ink">Note:</strong> {site.name} reviews are based
+          <div className={st.note}>
+            <strong>Note:</strong> {site.name} reviews are based
             on hands-on research and publicly available information. We may add
             affiliate links in future; if we do, they will never affect our ratings.
           </div>
         </div>
 
-        <aside className="lg:col-span-4">
-          <div className="sticky top-24 space-y-6">
-            {/* Visit + rating + pricing */}
-            <div className="rounded-2xl border border-forest/25 bg-forest-soft p-5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-card px-2.5 py-1 text-xs font-semibold text-ink shadow-sm">
-                <IconStar className="h-3.5 w-3.5 text-brass" /> {tool.rating.toFixed(1)} / 5
-              </span>
-              <p className="mt-3 text-sm font-semibold text-ink">Try {tool.name}</p>
-              <p className="mt-1 text-xs text-ink-soft">Pricing: {tool.pricing}</p>
+        <aside className={st.rail}>
+          <div className={st.facts}>
+            <p className={`font-display ${st.factsTitle}`}>At a glance</p>
+            <dl>
+              <div><dt>Score</dt><dd>{tool.rating.toFixed(1)} / 5</dd></div>
+              <div><dt>Maker</dt><dd>{tool.maker}</dd></div>
+              <div><dt>Plan</dt><dd>{tool.tier}</dd></div>
+              <div><dt>Pricing</dt><dd>{tool.pricing}</dd></div>
+            </dl>
               <a
                 href={detail.website}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="mt-3 inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-deep"
+              className={st.btn}
               >
                 Visit {tool.name} <IconArrow className="h-4 w-4" />
               </a>
             </div>
 
-            {/* Related tools */}
             {related.length > 0 && (
-              <div className="rounded-2xl border border-line bg-card p-5 shadow-sm">
-                <h2 className="font-display text-base text-ink">More {tool.region} tools</h2>
-                <div className="mt-3 flex flex-col">
+            <div className={st.more}>
+              <h2 className="font-display">More {tool.region} tools</h2>
                   {related.map((t) => {
                     const d = detailByName(t.name);
                     return (
-                      <Link
-                        key={t.name}
-                        href={d ? `/ai-tools/${d.slug}` : "/ai-tools"}
-                        className="group -mx-2 flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-forest-soft/40 hover:text-forest"
-                      >
+                  <Link key={t.name} href={d ? `/ai-tools/${d.slug}` : "/ai-tools"}>
                         <span>
                           {t.name}
-                          <span className="block text-xs text-ink-faint">{t.category}</span>
+                      <small>{t.category}</small>
                         </span>
-                        <IconArrow className="h-3.5 w-3.5 shrink-0 opacity-60 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                    <IconArrow className="h-4 w-4 shrink-0" />
                       </Link>
                     );
                   })}
                 </div>
-              </div>
             )}
-          </div>
         </aside>
       </div>
     </div>

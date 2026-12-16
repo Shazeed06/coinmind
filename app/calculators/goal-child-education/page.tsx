@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
 import GoalCalculator from "@/components/calc/GoalCalculator";
+import { Formula, Eq, Pow } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "goal-child-education",
@@ -34,9 +35,9 @@ export default function Page() {
         body: (
           <>
             <p>The calculator first adjusts the education cost for future inflation:</p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Future Cost = Today's Cost × (1 + 8%)^years
-            </p>
+            <Formula>
+              <Eq name="Future Cost">Today's Cost × (1 + 8%)<Pow>years</Pow></Eq>
+            </Formula>
             <p>Any savings you have already set aside for education are grown at the expected return and subtracted from this future cost. The remaining amount is then converted into a monthly SIP using the annuity formula.</p>
             <p>We default to 8% education inflation (vs 6% general CPI) because college fees, coaching, and living expenses have historically risen faster than the overall price index.</p>
           </>

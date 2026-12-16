@@ -43,7 +43,7 @@ export default function StepUpSipCalculator() {
   const sym = currencyMeta[currency].symbol;
 
   return (
-    <div className="grid lg:grid-cols-[1fr_0.85fr] gap-6">
+    <div className="calc-grid grid lg:grid-cols-[1fr_0.85fr] gap-6">
       {/* Inputs */}
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -95,7 +95,7 @@ export default function StepUpSipCalculator() {
       </div>
 
       {/* Result */}
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7">
+      <div className="calc-result rounded-3xl p-6 sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-wider text-brass">
           Total value
         </p>

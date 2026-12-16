@@ -1,10 +1,10 @@
 type SectionProps = {
   children: React.ReactNode;
-  /** white (default), alt (#F7F9FC), dark (gradient invert) */
+  /** white (default), alt (#f5f4f1), dark (gradient invert) */
   variant?: "white" | "alt" | "dark";
 };
 
-// `alt` used to hardcode #F7F9FC. Same colour, but as a literal it could not
+// `alt` used to hardcode #f5f4f1. Same colour, but as a literal it could not
 // follow the token, so a change to --color-bg-alt would have left section
 // backgrounds behind while every bg-bg-alt panel on the page moved.
 const bg: Record<string, string> = {

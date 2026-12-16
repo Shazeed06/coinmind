@@ -1,6 +1,7 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
 import WhatIfSimulator from "@/components/calc/WhatIfSimulator";
+import { Formula, Eq, Frac } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "what-if-simulator",
@@ -28,12 +29,12 @@ export default function Page() {
             <p>The simulator calculates two scenarios simultaneously:</p>
             <p><strong>Base scenario:</strong> Uses your current income, expenses, portfolio and return assumption to project your corpus and FIRE timeline.</p>
             <p><strong>What-if scenario:</strong> Applies your adjustments - extra monthly savings, expense cuts, or return improvement - on top of the base to show the compounded impact.</p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              FIRE Number = Annual expenses / Safe Withdrawal Rate (4%)
-            </p>
-            <p className="rounded-xl bg-paper-2 px-4 py-3 font-mono text-sm text-ink">
-              Corpus = FV(monthly savings, return, years) + FV(current portfolio, return, years)
-            </p>
+            <Formula>
+              <Eq name="FIRE Number"><Frac top="Annual expenses" bottom="Safe Withdrawal Rate (4%)" /></Eq>
+            </Formula>
+            <Formula>
+              <Eq name="Corpus">FV(monthly savings, return, years) + FV(current portfolio, return, years)</Eq>
+            </Formula>
             <p>The 4% safe withdrawal rate (SWR) is based on the Trinity Study: a portfolio with 4% annual withdrawal has historically lasted 30+ years even through major market downturns.</p>
           </>
         ),

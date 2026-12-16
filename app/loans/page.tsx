@@ -163,6 +163,7 @@ export default function Page() {
       title="Loans & EMI"
       description="Make smart borrowing decisions. Calculate EMIs, compare loan options, check your eligibility, and understand the true cost of borrowing. Free calculators designed for India."
       badge="Loans Hub"
+      kind="loans"
       sections={[
         {
           title: "Loan Calculators",

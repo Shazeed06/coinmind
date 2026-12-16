@@ -182,6 +182,7 @@ export default function Page() {
       title="Investing in India"
       description="Build wealth that lasts. Whether you are a beginner picking your first mutual fund or an experienced investor diversifying into gold and ETFs, find the tools and guides you need."
       badge="Investing Hub"
+      kind="investing"
       sections={[
         {
           title: "By Investment Type",

@@ -106,7 +106,7 @@ export default function FinanceTodayPage() {
                     {s.calc ? (
                       <Link href={s.calc} className="text-xs text-forest hover:underline">Calculate →</Link>
                     ) : (
-                      <span className="text-xs text-ink-faint"> - </span>
+                      <span className="text-xs text-ink-faint">N/A</span>
                     )}
                   </td>
                 </tr>

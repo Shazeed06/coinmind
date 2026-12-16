@@ -1,12 +1,17 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
-import FaqAccordion from "@/components/FaqAccordion";
+import CalcIcon from "@/components/CalcIcon";
+import HubArt, { type HubKind } from "@/components/hub/HubArt";
+import RailArrows from "@/components/hub/RailArrows";
+import { IconArrow, IconCalculator, IconChart, IconSparkle } from "@/components/icons";
 import { breadcrumb, faqPage, graph } from "@/lib/ld";
-import { IconArrow } from "@/components/icons";
+import s from "@/components/hub/hub.module.css";
 
 type HubLink = { title: string; href: string; desc: string };
 
 export type HubFaq = { q: string; a: string };
+export type { HubKind };
 
 type HubSectionDef = {
   title: string;
@@ -14,42 +19,142 @@ type HubSectionDef = {
   columns?: 2 | 3 | 4;
 };
 
-// Section heading with a small colour accent bar, so each group reads as a
-// titled block rather than a loose line of text above some boxes.
-function SectionHeading({ children }: { children: React.ReactNode }) {
+/** Each hub gets its own panel tone; the illustration comes from `kind`. */
+const TONE: Record<HubKind, "ink" | "gold" | "soft"> = {
+  budgeting: "gold",
+  "credit-score": "ink",
+  investing: "soft",
+  loans: "gold",
+  "income-tax": "gold",
+  sip: "ink",
+  savings: "soft",
+  retirement: "soft",
+  gold: "ink",
+};
+
+const slugify = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+type Variant = "tiles" | "rail" | "terms" | "pills";
+
+/** Pick the layout that suits what a section holds. */
+function variantOf(links: HubLink[]): Variant {
+  const n = links.length;
+  const count = (re: RegExp) => links.filter((l) => re.test(l.href)).length;
+  const blog = count(/^\/blog\//);
+  const glossary = count(/^\/glossary\//);
+  const calc = count(/^\/calculators\/[^/]+$/);
+  if (n >= 10 && calc === 0) return "pills";
+  if (glossary * 2 > n) return "terms";
+  if (blog * 2 >= n) return "rail";
+  return "tiles";
+}
+
+function tileIcon(href: string) {
+  const m = href.match(/^\/calculators\/([^/]+)/);
+  if (m) return <CalcIcon slug={m[1]} size={40} />;
+  if (href.startsWith("/tools")) return <IconCalculator className="h-8 w-8" />;
+  if (/^\/(sip|gold|savings|investing|income-tax|loans|retirement)/.test(href)) return <IconChart className="h-8 w-8" />;
+  return <IconSparkle className="h-8 w-8" />;
+}
+
+const GoDot = () => (
+  <span className={s.go} aria-hidden="true">
+    <IconArrow className="h-4 w-4" />
+  </span>
+);
+
+function SectionBody({ links, columns, id }: { links: HubLink[]; columns?: number; id: string }) {
+  const v = variantOf(links);
+
+  if (v === "tiles") {
   return (
-    <h2 className="font-display text-xl sm:text-2xl text-ink mb-5 flex items-center gap-2.5">
-      <span className="h-5 w-1.5 rounded-full bg-gradient-to-b from-forest to-brand" />
-      {children}
-    </h2>
+      <ul className={s.tiles} data-cols={columns ?? 3}>
+        {links.map((l) => (
+          <li key={l.href + l.title}>
+            <Link href={l.href} className={s.tile}>
+              <span className={s.icon}>{tileIcon(l.href)}</span>
+              <h3>{l.title}</h3>
+              {l.desc && <p>{l.desc}</p>}
+              <GoDot />
+            </Link>
+          </li>
+        ))}
+      </ul>
   );
 }
 
-export function HubSection({ title, links, columns = 3 }: HubSectionDef) {
-  const gridCols = {
-    2: "sm:grid-cols-2",
-    3: "sm:grid-cols-2 lg:grid-cols-3",
-    4: "sm:grid-cols-2 lg:grid-cols-4",
-  };
+  if (v === "rail") {
+    const rid = `rail-${id}`;
   return (
-    <section className="mb-12 sm:mb-14">
-      <SectionHeading>{title}</SectionHeading>
-      <div className={`grid gap-4 ${gridCols[columns]}`}>
+      <div className={s.railBox}>
+        <ul className={s.rail} id={rid}>
         {links.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className="group relative flex flex-col rounded-xl border border-line bg-card p-4 shadow-sm transition-all duration-200 hover:border-forest/50 hover:shadow-md hover:-translate-y-0.5"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <h3 className="text-sm font-semibold text-ink leading-snug group-hover:text-forest transition-colors sm:text-base">
-                {l.title}
-              </h3>
-              <IconArrow className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-faint transition-all group-hover:text-forest group-hover:translate-x-0.5" />
+            <li key={l.href + l.title}>
+              <Link href={l.href} className={s.card}>
+                <h3>{l.title}</h3>
+                {l.desc && <p>{l.desc}</p>}
+                <GoDot />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {links.length > 2 && <RailArrows target={rid} />}
             </div>
-            {l.desc && <p className="mt-1.5 text-xs text-ink-soft line-clamp-2 sm:text-sm">{l.desc}</p>}
+    );
+  }
+
+  if (v === "terms") {
+    return (
+      <ul className={s.terms}>
+        {links.map((l) => (
+          <li key={l.href + l.title}>
+            <Link href={l.href} className={s.term}>
+              <span className={s.letter} aria-hidden="true">
+                {l.title.trim().charAt(0).toUpperCase()}
+              </span>
+              <span>
+                <h3>{l.title}</h3>
+                {l.desc && <p>{l.desc}</p>}
+              </span>
           </Link>
+          </li>
         ))}
+      </ul>
+    );
+  }
+
+  return (
+    <ul className={s.pills}>
+      {links.map((l) => (
+        <li key={l.href + l.title}>
+          <Link href={l.href} className={s.pill}>
+            <h3>{l.title}</h3>
+            {l.desc && <p>{l.desc}</p>}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** One stop on the hub's journey: a numbered heading and its links. */
+export function HubSection({ title, links, columns, index = 0 }: HubSectionDef & { index?: number }) {
+  const id = slugify(title);
+  return (
+    <section className={s.step} id={id} aria-labelledby={`${id}-h`}>
+      <div className={s.stepHead}>
+        <span className={s.num} aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h2 id={`${id}-h`}>{title}</h2>
+      </div>
+      <div className={s.stepBody}>
+        <SectionBody links={links} columns={columns} id={id} />
       </div>
     </section>
   );
@@ -61,6 +166,8 @@ type HubPageProps = {
   badge: string;
   sections: HubSectionDef[];
   relatedHubs?: { title: string; href: string }[];
+  /** Picks the hub's illustration and panel tone. */
+  kind?: HubKind;
   /** Short lead paragraph rendered directly under the h1 description. */
   intro?: string;
   /** Long-form markdown body rendered after the link sections. */
@@ -72,28 +179,27 @@ type HubPageProps = {
 // Typography for the long-form markdown body, matched to the hub design tokens.
 const bodyProse = [
   "[&>*:first-child]:mt-0",
-  "[&_h2]:font-display [&_h2]:text-xl sm:[&_h2]:text-2xl [&_h2]:font-600 [&_h2]:text-ink [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:leading-snug",
-  "[&_h3]:font-display [&_h3]:text-base sm:[&_h3]:text-lg [&_h3]:font-600 [&_h3]:text-ink [&_h3]:mt-6 [&_h3]:mb-2",
-  // The body column is max-w-3xl so its tables have room, but at 768px a
-  // paragraph runs about 98 characters per line. Capping the running text at
-  // 600px brings it to roughly 75 while leaving tables and headings full width.
-  "[&_p]:text-ink-soft [&_p]:leading-relaxed [&_p]:mb-4 [&_p]:max-w-[640px] [&_p]:text-justify [&_p]:[hyphens:auto]",
-  "[&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_ul]:space-y-1.5 [&_ul]:text-ink-soft [&_ul]:max-w-[600px]",
-  "[&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4 [&_ol]:space-y-1.5 [&_ol]:text-ink-soft [&_ol]:max-w-[600px]",
+  "[&_h2]:font-display [&_h2]:text-2xl sm:[&_h2]:text-3xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-ink [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:leading-tight",
+  "[&_h3]:font-display [&_h3]:text-lg sm:[&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-ink [&_h3]:mt-7 [&_h3]:mb-2",
+  // The body column is wide so its tables have room, but a paragraph would run
+  // far past a readable line length. Cap running text and keep tables full width.
+  "[&_p]:text-ink-soft [&_p]:leading-relaxed [&_p]:mb-4 [&_p]:max-w-[640px]",
+  "[&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_ul]:space-y-1.5 [&_ul]:text-ink-soft [&_ul]:max-w-[600px] [&_ul]:marker:text-gold-ink",
+  "[&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4 [&_ol]:space-y-1.5 [&_ol]:text-ink-soft [&_ol]:max-w-[600px] [&_ol]:marker:font-bold [&_ol]:marker:text-gold-ink",
   "[&_li]:leading-relaxed",
   // <ArticleMarkdown/> wraps every table in .table-scroll, but the rule that
   // makes that wrapper scroll lives at `.article-body .table-scroll`, and this
-  // column is not .article-body. So the 560px min-width below had nothing to
-  // scroll inside and pushed the whole document to 576px at a 375px viewport:
-  // the entire page scrolled sideways. The wrapper now carries its own
-  // overflow, and the table keeps its min-width and scrolls within it.
-  "[&_.table-scroll]:my-6 [&_.table-scroll]:overflow-x-auto [&_.table-scroll]:rounded-xl [&_.table-scroll]:border [&_.table-scroll]:border-line",
+  // column is not .article-body. The wrapper carries its own overflow here, so
+  // wide tables scroll inside it instead of pushing the page sideways.
+  "[&_.table-scroll]:my-6 [&_.table-scroll]:overflow-x-auto [&_.table-scroll]:rounded-2xl [&_.table-scroll]:border [&_.table-scroll]:border-line",
   "[&_table]:w-full [&_table]:min-w-[560px] [&_table]:border-collapse [&_table]:text-sm [&_table]:my-6",
   "[&_.table-scroll_table]:my-0",
-  "[&_th]:border-b [&_th]:border-line [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold [&_th]:text-ink [&_th]:align-bottom",
-  "[&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-2 [&_td]:text-ink-soft [&_td]:align-top",
+  "[&_th]:border-b [&_th]:border-line [&_th]:bg-paper-2 [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-left [&_th]:font-semibold [&_th]:text-ink [&_th]:align-bottom",
+  "[&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-2.5 [&_td]:text-ink-soft [&_td]:align-top",
   "[&_strong]:text-ink [&_strong]:font-semibold",
 ].join(" ");
+
+const delay = (sec: number) => ({ "--d": `${sec}s` }) as CSSProperties;
 
 export default function HubPage({
   title,
@@ -101,6 +207,7 @@ export default function HubPage({
   badge,
   sections,
   relatedHubs,
+  kind = "budgeting",
   intro,
   bodyMarkdown,
   faqs,
@@ -113,104 +220,116 @@ export default function HubPage({
     breadcrumb([{ name: "Home", path: "/" }, { name: title }]),
     ...(faqs && faqs.length > 0 ? [faqPage(faqs)] : []),
   ]);
+  const hasRead = Boolean(bodyMarkdown) || Boolean(relatedHubs && relatedHubs.length > 0);
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }} />
 
-      {/* Hero band: a soft brand-tinted gradient with a blurred glow gives the
-          top of every hub real presence instead of plain text on white. */}
-      <section className="relative overflow-hidden border-b border-line/70 bg-gradient-to-b from-forest-soft/50 via-forest-soft/10 to-transparent">
-        <div className="pointer-events-none absolute -top-28 left-1/2 h-72 w-[46rem] max-w-[90vw] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl" />
-        <div className="relative container-main py-12 sm:py-16">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-card/80 px-3.5 py-1.5 text-xs font-semibold text-forest shadow-sm backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-forest" />
-              {badge}
-            </span>
-            <h1 className="mt-5 text-3xl text-ink leading-[1.07] sm:text-5xl">
+      <header className={`${s.hero} ${s[TONE[kind]]}`}>
+        <div className={s.inner}>
+          <div>
+            <p className={`${s.badge} ${s.rise}`}>{badge}</p>
+            <h1 className={s.rise} style={delay(0.08)}>
               {title}
             </h1>
-            <p className="mt-5 max-w-[640px] text-base text-ink-soft leading-relaxed sm:text-lg">
+            <p className={`${s.lead} ${s.rise}`} style={delay(0.16)}>
               {description}
             </p>
             {intro && (
-              <p className="mt-4 max-w-[680px] text-sm text-ink-soft leading-relaxed sm:text-base">
+              <p className={`${s.intro} ${s.rise}`} style={delay(0.22)}>
                 {intro}
               </p>
             )}
+            {sections.length > 1 && (
+              <nav aria-label="On this page" className={s.rise} style={delay(0.3)}>
+                <ul className={s.jump}>
+                  {sections.map((sec) => (
+                    <li key={sec.title}>
+                      <a href={`#${slugify(sec.title)}`}>{sec.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
+          <div className={`${s.art} ${s.artIn}`}>
+            <HubArt kind={kind} />
           </div>
         </div>
-      </section>
+      </header>
 
-      {/* Body */}
-      <div className="container-main py-12 sm:py-16">
-        {sections.map((s) => (
-          <HubSection key={s.title} {...s} />
+      <div className={s.wrap}>
+        <div className={s.journey}>
+          {sections.map((sec, i) => (
+            <HubSection key={sec.title} {...sec} index={i} />
         ))}
+        </div>
 
-        {/* Explainer + FAQ in a two-column layout so this block spans the same
-            full width as the card grids above, instead of a narrow centre
-            column. The reading text stays comfortable in the main column while
-            a sticky sidebar carries related topics and a tools CTA. */}
-        {(bodyMarkdown || (faqs && faqs.length > 0)) && (
-          <div className="mt-4 grid gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-8 min-w-0">
+        {hasRead && (
+          <div className={s.read}>
+            <div className={s.prose}>
               {bodyMarkdown && (
                 <div className={bodyProse}>
                   <ArticleMarkdown markdown={bodyMarkdown} />
                 </div>
               )}
-
-              {faqs && faqs.length > 0 && (
-                <section className={bodyMarkdown ? "mt-14" : ""}>
-                  <SectionHeading>Frequently Asked Questions</SectionHeading>
-                  <FaqAccordion items={faqs} />
-                </section>
-              )}
             </div>
 
-            <aside className="lg:col-span-4">
-              <div className="space-y-6 lg:sticky lg:top-24">
+            <aside className={s.side}>
                 {relatedHubs && relatedHubs.length > 0 && (
-                  <div className="rounded-2xl border border-line bg-card p-5 shadow-sm">
-                    <h2 className="font-display text-lg text-ink">Related topics</h2>
-                    <div className="mt-3 flex flex-col">
+                <div className={s.dark}>
+                  <h2>Related topics</h2>
+                  <ul>
                       {relatedHubs.map((r) => (
-                        <Link
-                          key={r.href}
-                          href={r.href}
-                          className="group -mx-2 flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-forest-soft/40 hover:text-forest"
-                        >
+                      <li key={r.href}>
+                        <Link href={r.href}>
                           {r.title}
-                          <IconArrow className="h-3.5 w-3.5 opacity-60 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                          <IconArrow className="h-4 w-4 shrink-0" />
                         </Link>
+                      </li>
                       ))}
-                    </div>
+                  </ul>
                   </div>
                 )}
 
-                <div className="rounded-2xl border border-forest/25 bg-forest-soft p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-forest">Free tools</p>
-                  <p className="mt-1.5 text-sm font-semibold text-ink">
-                    Put the numbers to work
-                  </p>
-                  <p className="mt-1 text-xs text-ink-soft">
-                    CoinMind&apos;s calculators are instant, private and free - no sign-up.
-                  </p>
-                  <Link
-                    href="/calculators"
-                    className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-forest hover:underline"
-                  >
-                    Browse calculators <IconArrow className="h-3.5 w-3.5" />
+              <div className={s.cta}>
+                <p className={s.eyebrow}>Free tools</p>
+                <p className={s.big}>Put the numbers to work</p>
+                <p className={s.small}>CoinMind&apos;s calculators are instant, private and free, no sign-up.</p>
+                <Link href="/calculators">
+                  Browse calculators <IconArrow className="h-4 w-4" />
                   </Link>
-                </div>
               </div>
             </aside>
           </div>
+        )}
+
+        {faqs && faqs.length > 0 && (
+          <section className={s.faq} aria-labelledby="hub-faq">
+            <div className={s.faqHead}>
+              <span className={s.mark} aria-hidden="true">
+                ?
+              </span>
+              <h2 id="hub-faq">Frequently Asked Questions</h2>
+            </div>
+            <div className={s.qs}>
+              {faqs.map((f, i) => (
+                <details key={f.q} name={`faq-${kind}`} className={s.q} open={i === 0}>
+                  <summary>
+                    <span className={s.qn} aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className={s.qt}>{f.q}</span>
+                    <span className={s.plus} aria-hidden="true" />
+                  </summary>
+                  <div className={s.ans}>
+                    <p>{f.a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
         )}
       </div>
     </div>

@@ -197,9 +197,12 @@ export default async function Page({
 
       {/* Header */}
       <header className="mt-6">
-        <span className="inline-flex items-center gap-2 rounded-full bg-forest-soft px-3 py-1.5 text-xs font-semibold text-forest">
-          {term.category} term
+        <div className="flex items-center gap-4">
+          <span aria-hidden="true" className="grid h-16 min-w-16 max-w-[9rem] shrink-0 place-items-center overflow-hidden rounded-2xl bg-gold px-3 text-2xl font-extrabold text-ink">
+            {term.term.length <= 5 ? term.term : term.term.charAt(0)}
         </span>
+          <span className="text-sm font-bold text-gold-ink">{term.category} term</span>
+        </div>
         {/* The H1 mirrors the query. For acronyms that is "<X> Full Form &
             Meaning" ("sip full form" etc. are huge in India); otherwise the
             classic "What is X?" definition shape. */}
@@ -225,8 +228,8 @@ export default async function Page({
       </header>
 
       {/* Quick Answer / definition box: the AEO snippet target */}
-      <section className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-forest">
+      <section className="calc-result mt-8 rounded-3xl p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-wide text-gold-ink">
           Quick answer
         </p>
         <p className="mt-2 text-[1.05rem] leading-relaxed text-ink">
@@ -242,7 +245,7 @@ export default async function Page({
             {term.relatedHref && (
               <Link
                 href={term.relatedHref}
-                className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-forest-deep"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-2 text-xs font-bold !text-[#0e0e10] transition-opacity hover:opacity-85"
               >
                 {term.relatedLabel ?? "Open Tool"} <IconArrow className="h-3.5 w-3.5" />
               </Link>
@@ -321,7 +324,7 @@ export default async function Page({
                       href={`/glossary/${r.slug}`}
                       className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors"
                     >
-                      <IconCheck className="h-3.5 w-3.5 text-forest" />
+                      <IconCheck className="h-3.5 w-3.5 text-ink" />
                       {r.term}
                     </Link>
                   ))}

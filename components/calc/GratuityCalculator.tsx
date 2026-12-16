@@ -16,7 +16,7 @@ export default function GratuityCalculator() {
   }, [salary, years]);
 
   return (
-    <div className="grid lg:grid-cols-[1fr_0.85fr] gap-6">
+    <div className="calc-grid grid lg:grid-cols-[1fr_0.85fr] gap-6">
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <h2 className="font-display text-xl text-ink">Your service</h2>
         <p className="mt-1 text-sm text-ink-faint">For employees covered under the Gratuity Act</p>
@@ -26,14 +26,14 @@ export default function GratuityCalculator() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7">
+      <div className="calc-result rounded-3xl p-6 sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-wider text-brass">Gratuity payable</p>
         <p className="mt-1 font-display text-4xl font-600 text-forest break-words">{formatCurrency(gratuity)}</p>
         {capped && (
           <p className="mt-2 text-sm text-brass">Capped at the ₹20 lakh tax-free limit.</p>
         )}
         <div className="mt-6 rounded-xl bg-card border border-line p-4 text-sm text-ink-soft leading-relaxed">
-          Formula: <span className="font-mono text-ink">(15 ÷ 26) × last salary × years of service</span>. The 26 represents working days in a month, and 15 is half a month&apos;s wages for each completed year.
+          Formula: <span className="font-semibold text-ink">(15 ÷ 26) × last salary × years of service</span>. The 26 represents working days in a month, and 15 is half a month&apos;s wages for each completed year.
         </div>
         <div className="mt-5">
           <Stat label="Monthly salary (basic + DA)" value={formatCurrency(salary)} accent="ink" />

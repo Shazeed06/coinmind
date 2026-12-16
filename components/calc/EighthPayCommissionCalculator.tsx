@@ -51,7 +51,7 @@ export default function EighthPayCommissionCalculator() {
   }, [basic, fitment, cityId]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_0.85fr]">
+    <div className="calc-grid grid gap-6 lg:grid-cols-[1fr_0.85fr]">
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <div className="space-y-5">
           <div>
@@ -127,12 +127,12 @@ export default function EighthPayCommissionCalculator() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7">
+      <div className="calc-result rounded-3xl p-6 sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-wider text-brass">
           Estimated new basic pay
         </p>
         <p className="mt-1 font-display text-4xl font-600 text-forest break-words">
-          {result ? inr.format(Math.round(result.newBasic)) : "-"}
+          {result ? inr.format(Math.round(result.newBasic)) : "N/A"}
         </p>
 
         {result ? (

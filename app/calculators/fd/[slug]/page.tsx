@@ -226,7 +226,7 @@ export default async function Page({
 
       <section className="mt-8 rounded-2xl border border-line bg-card p-6 sm:p-7">
         <h2 className="font-display text-xl text-ink flex items-center gap-2">
-          <IconCalculator className="h-5 w-5 text-brass" />
+          <IconCalculator className="h-5 w-5 text-ink" />
           Maturity at different tenures
         </h2>
         <div className="mt-5 overflow-x-auto">
@@ -339,7 +339,7 @@ export default async function Page({
               href={`/calculators/fd/${fdSlug(a)}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-4 py-2 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors"
             >
-              <IconCheck className="h-3.5 w-3.5 text-forest" />
+              <IconCheck className="h-3.5 w-3.5 text-ink" />
               {fdLabel(a)}
             </Link>
           ))}

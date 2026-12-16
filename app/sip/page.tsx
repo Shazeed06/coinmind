@@ -37,6 +37,7 @@ export default function Page() {
       title="SIP & Systematic Investment Plans"
       description="Everything you need to know about SIP investing in India. Calculate returns, compare strategies, understand taxation, and find the right SIP for your financial goals."
       badge="SIP Hub"
+      kind="sip"
       sections={[
         {
           title: "SIP Calculators",

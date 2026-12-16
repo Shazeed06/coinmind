@@ -395,7 +395,7 @@ export default function SipAmountPage({ slug }: { slug: string }) {
             className="group rounded-2xl border border-line bg-card p-5 hover:border-forest transition-colors"
           >
             <h3 className="font-display text-lg text-ink flex items-center gap-2">
-              <IconCalculator className="h-5 w-5 text-forest" /> Full SIP
+              <IconCalculator className="h-5 w-5 text-ink" /> Full SIP
               Calculator
             </h3>
             <p className="mt-1.5 text-sm text-ink-soft">
@@ -411,7 +411,7 @@ export default function SipAmountPage({ slug }: { slug: string }) {
             className="group rounded-2xl border border-line bg-card p-5 hover:border-forest transition-colors"
           >
             <h3 className="font-display text-lg text-ink flex items-center gap-2">
-              <IconCheck className="h-5 w-5 text-forest" /> Step-up SIP
+              <IconCheck className="h-5 w-5 text-ink" /> Step-up SIP
               Calculator
             </h3>
             <p className="mt-1.5 text-sm text-ink-soft">

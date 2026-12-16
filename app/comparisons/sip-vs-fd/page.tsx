@@ -1,3 +1,4 @@
+import VsBand from "@/components/VsBand";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
@@ -58,7 +59,7 @@ export default function SipVsFdPage() {
   ]);
 
   return (
-    <main className="container-main py-12">
+    <main className="cmp container-main py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mb-2">
         <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← All comparisons</Link>
@@ -69,6 +70,8 @@ export default function SipVsFdPage() {
         A data-driven comparison of Systematic Investment Plans (mutual fund SIPs) and Fixed Deposits - the two most popular savings instruments in India.
       </p>
       <p className="mt-1 text-xs text-ink-faint">Last updated: September 2026 · Sources: AMFI, RBI, Income Tax Dept</p>
+
+      <VsBand sides={["SIP", "FD"]} />
 
       {/* Quick verdict */}
       <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">

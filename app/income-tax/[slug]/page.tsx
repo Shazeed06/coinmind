@@ -677,7 +677,7 @@ export default async function Page({
               href={`/income-tax/${salarySlug(s)}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-4 py-2 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors"
             >
-              <IconCheck className="h-3.5 w-3.5 text-forest" />₹{salaryLabel(s)}
+              <IconCheck className="h-3.5 w-3.5 text-ink" />₹{salaryLabel(s)}
             </Link>
           ))}
         </div>

@@ -40,7 +40,7 @@ const STEPS = [
   {
     step: "4",
     title: "State assumptions and exclusions explicitly",
-    body: "Every calculator page states what the tool assumes and what it deliberately excludes. A SIP calculator assumes constant returns and excludes exit loads. A tax calculator excludes surcharge and cess unless stated. This is not boilerplate - it helps users understand where the estimate may differ from their actual situation.",
+    body: "Every calculator page states what the tool assumes and what it deliberately excludes. A SIP calculator assumes constant returns and excludes exit loads. A tax calculator excludes surcharge and cess unless stated. This is not boilerplate: it helps users understand where the estimate may differ from their actual situation.",
   },
   {
     step: "5",

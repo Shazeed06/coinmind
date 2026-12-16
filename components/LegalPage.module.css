@@ -1,0 +1,78 @@
+.wrap { width: min(1240px, 100% - 36px); margin-inline: auto; }
+@media (min-width: 640px) { .wrap { width: min(1240px, 100% - 48px); } }
+
+/* ---------- top: title, summary strip ---------- */
+.hero { position: relative; overflow: hidden; isolation: isolate; margin-top: 16px; border-radius: 36px; background: var(--color-paper-2); padding: clamp(24px, 4.5vw, 56px); }
+.hero::before { content: ""; position: absolute; z-index: -1; right: -5%; top: -34%; width: clamp(240px, 34vw, 460px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #f8cf6a, var(--color-gold) 52%, rgba(244, 178, 27, 0) 70%); opacity: 0.5; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { translate: -26px 22px; } }
+.kickRow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-gold); }
+.icon svg { color: var(--color-ink) !important; width: 24px; height: 24px; }
+.pill { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 99px; background: var(--color-ink); color: #fff; font-weight: 700; font-size: 0.85rem; }
+.title { margin: 18px 0 0; max-width: 18ch; font-size: clamp(2.4rem, 1rem + 5vw, 4.8rem); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
+.lede { margin: 18px 0 0; max-width: 62ch; font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.3rem); line-height: 1.55; color: #3a3a42; }
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 28px; }
+.updated { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px; border-radius: 99px; background: var(--color-gold-soft); color: var(--color-ink); font-weight: 700; font-size: 0.85rem; }
+.updated i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-gold); box-shadow: 0 0 0 0 rgba(244, 178, 27, 0.6); animation: ping 2.4s ease-out infinite; }
+@keyframes ping { 70%, 100% { box-shadow: 0 0 0 9px rgba(244, 178, 27, 0); } }
+
+/* ---------- document + contents ---------- */
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 0 clamp(56px, 8vw, 96px); }
+.side { position: sticky; top: 64px; z-index: 20; margin-inline: -18px; padding: 10px 18px 8px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-line); }
+.side:empty { display: none; }
+@media (min-width: 640px) { .side { margin-inline: -24px; padding-inline: 24px; } }
+@media (min-width: 1024px) {
+  .body { grid-template-columns: 270px minmax(0, 740px); justify-content: center; gap: clamp(40px, 6vw, 88px); padding-top: 36px; }
+  .side { top: 112px; align-self: start; max-height: calc(100svh - 136px); overflow-y: auto; margin: 0; padding: 0 4px 0 0; background: none; backdrop-filter: none; border: 0; }
+}
+
+.doc { counter-reset: clause; padding-top: 12px; font-size: 1.0625rem; line-height: 1.75; color: #2f2f36; }
+.doc section { counter-increment: clause; scroll-margin-top: 140px; }
+.doc :global(.space-y-10) > section { margin: 0; padding: clamp(26px, 4vw, 42px) 0; border-top: 1px solid var(--color-line); }
+.doc :global(.space-y-10) > section:first-child { border-top: 0; padding-top: 0; }
+
+.doc section > h2 { margin: 0 0 4px; font-size: clamp(1.55rem, 1.1rem + 1.5vw, 2.15rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; color: var(--color-ink); }
+.doc section > h2::before { content: counter(clause, decimal-leading-zero); display: block; margin-bottom: 10px; font-size: 0.82rem; letter-spacing: 0.14em; font-weight: 800; color: var(--color-gold-ink); }
+.plain section > h2::before { content: none; }
+.doc h3 { margin: 1.7em 0 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; color: var(--color-ink); }
+.doc p { margin: 0.9em 0 0; font-size: 1.0625rem; line-height: 1.75; color: #3a3a42; }
+.doc strong { color: var(--color-ink); font-weight: 700; }
+.doc ul { list-style: none; margin: 1em 0 0; padding: 0; display: grid; gap: 10px; }
+.doc li { font-size: 1.0625rem; line-height: 1.7; color: #3a3a42; }
+.doc li > :global(.shrink-0) { color: var(--color-gold-ink); font-weight: 800; min-width: 1.15em; }
+.doc a { color: var(--color-gold-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 2px; text-underline-offset: 4px; border-radius: 4px; transition: background 0.2s; }
+.doc a:hover { background: var(--color-gold-soft); }
+.doc a:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+
+/* the "not a SEBI adviser" box on the disclaimer */
+.doc :global(.bg-amber-50) { margin: 20px 0 6px; padding: clamp(18px, 3vw, 28px); border: 0; border-radius: 26px; background: var(--color-gold-soft); }
+.doc :global(.bg-amber-50) p { margin: 0; color: var(--color-ink); }
+.doc :global(.bg-amber-50) p:first-child { font-size: 1.12rem; font-weight: 800; line-height: 1.45; }
+.doc :global(.bg-amber-50) p + p { margin-top: 8px; font-size: 0.98rem; color: #3a3a42; }
+
+/* cookie table */
+.doc :global(.overflow-x-auto) { margin-top: 18px; border: 1px solid var(--color-line); border-radius: 22px; }
+.doc table { width: 100%; min-width: 520px; font-size: 0.95rem; border-collapse: collapse; }
+.doc th { padding: 14px 16px; text-align: left; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft); background: var(--color-paper-2); }
+.doc td { padding: 13px 16px; color: #3a3a42; border-top: 1px solid var(--color-line); }
+.doc td:first-child { color: var(--color-ink); font-weight: 700; font-family: ui-monospace, monospace; font-size: 0.88rem; }
+
+@media (max-width: 640px) {
+  .hero { border-radius: 26px; }
+  .doc, .doc p, .doc li { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before, .updated i { animation: none; } }
+
+/* Print: the document alone, links spelled out. */
+@media print {
+  :global(header), :global(footer), :global(.scroll-progress), .side { display: none !important; }
+  .wrap { width: 100%; }
+  .hero { background: none; padding: 0; border-radius: 0; margin: 0; }
+  .hero::before { display: none; }
+  .title { font-size: 2.2rem; }
+  .body { display: block; padding: 0; }
+  .doc { font-size: 11pt; }
+  .doc :global(.space-y-10) > section { break-inside: avoid; padding: 14px 0; }
+  .doc a { color: #000; text-decoration: none; }
+  .doc a[href^="http"]::after, .doc a[href^="/"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
+}

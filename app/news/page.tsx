@@ -2,6 +2,7 @@ import Link from "next/link";
 import { newsArticles } from "@/lib/newsArticles";
 import { ArrowRight } from "lucide-react";
 import { Pill, Breadcrumb } from "@/components/ui";
+import s from "./news.module.css";
 import { NEWS } from "@/lib/seo";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
@@ -28,55 +29,36 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJson) }}
       />
 
-      <section className="section-pad bg-white">
-        <div className="container-main">
+      <div className={s.wrap}>
+        <section className={s.top}>
           <Breadcrumb items={[{ label: "News" }]} />
-          <Pill>News</Pill>
-          <h1 className="h1 text-text mt-3">Finance &amp; AI News</h1>
-          <p className="body text-text-muted mt-3 max-w-[640px]">
+          <span className={s.live}><span className={s.dot} aria-hidden="true" /><Pill>News</Pill></span>
+          <h1>Finance &amp; AI News</h1>
+          <p>
             Original, plain-English explainers of the finance and AI news that matters.
             Every story is a full article: what changed, why it matters, and what to do
             about it.
           </p>
-        </div>
       </section>
 
-      <section className="section-pad pt-0 bg-white">
-        <div className="container-main space-y-4">
-          {newsArticles.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/news/${item.slug}`}
-              className="card p-5 block group transition-colors hover:border-brand/40"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`eyebrow ${
-                        item.category === "Finance" ? "text-brand" : "text-accent"
-                      }`}
-                    >
-                      {item.category}
-                    </span>
-                    <span className="text-xs text-text-muted">{item.tag}</span>
+        <ol className={s.line}>
+          {newsArticles.map((item, i) => (
+            <li key={item.slug} className={s.item} style={{ ["--i" as string]: Math.min(i, 8) }}>
+              <span className={s.date}>{item.date}</span>
+              <Link href={`/news/${item.slug}`} className={s.story}>
+                <ArrowRight className={`h-5 w-5 ${s.arrow}`} aria-hidden="true" />
+                <div className={s.chips}>
+                  <span className={s.cat}>{item.category}</span>
+                  <span className={s.tag}>{item.tag}</span>
                   </div>
-                  <h2 className="text-base font-semibold text-text mt-1 group-hover:text-brand transition-colors">
-                    {item.title}
-                  </h2>
-                  <p className="text-sm text-text-muted mt-1 line-clamp-2">
-                    {item.summary}
-                  </p>
-                  <p className="text-xs text-text-muted mt-2">
-                    {item.source} · {item.date} · {item.readMinutes} min read
-                  </p>
-                </div>
-                <ArrowRight className="h-4 w-4 shrink-0 mt-1 text-text-muted group-hover:text-brand transition-colors" />
-              </div>
-            </Link>
+                <h2>{item.title}</h2>
+                <p>{item.summary}</p>
+                <span className={s.src}>{item.source} · {item.readMinutes} min read</span>
+              </Link>
+            </li>
           ))}
-        </div>
-      </section>
+        </ol>
+                </div>
     </div>
   );
 }

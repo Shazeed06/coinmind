@@ -573,41 +573,41 @@ export default function InvoiceGenerator() {
             className="rounded-2xl border border-line bg-white p-8 sm:p-10 shadow-sm"
           >
             {/* Header */}
-            <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[#e5e7f2] pb-6">
+            <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[#e7e5e0] pb-6">
               <div className="min-w-0">
-                <p className="font-display text-[22px] font-700 leading-tight text-[#0f1424]">
+                <p className="font-display text-[22px] font-700 leading-tight text-[#0e0e10]">
                   {data.logoText || data.bizName || "Your Business"}
                 </p>
                 {data.bizEmail && (
-                  <p className="mt-1 text-[12.5px] text-[#3f4661]">
+                  <p className="mt-1 text-[12.5px] text-[#3a3a40]">
                     {data.bizEmail}
                   </p>
                 )}
                 {data.bizAddress && (
-                  <p className="mt-1 max-w-[240px] whitespace-pre-line text-[12.5px] leading-relaxed text-[#3f4661]">
+                  <p className="mt-1 max-w-[240px] whitespace-pre-line text-[12.5px] leading-relaxed text-[#3a3a40]">
                     {data.bizAddress}
                   </p>
                 )}
               </div>
               <div className="text-right">
-                <p className="font-display text-[26px] font-700 uppercase tracking-[0.12em] text-[#2563eb]">
+                <p className="font-display text-[26px] font-700 uppercase tracking-[0.12em] text-[#0e0e10]">
                   Invoice
                 </p>
                 {data.invoiceNumber && (
-                  <p className="mt-1 text-[13px] font-semibold text-[#0f1424]">
+                  <p className="mt-1 text-[13px] font-semibold text-[#0e0e10]">
                     {data.invoiceNumber}
                   </p>
                 )}
-                <div className="mt-3 space-y-0.5 text-[12px] text-[#3f4661]">
+                <div className="mt-3 space-y-0.5 text-[12px] text-[#3a3a40]">
                   {data.invoiceDate && (
                     <p>
-                      <span className="text-[#6b7288]">Issued: </span>
+                      <span className="text-[#5b5b64]">Issued: </span>
                       {formatDate(data.invoiceDate)}
                     </p>
                   )}
                   {data.dueDate && (
                     <p>
-                      <span className="text-[#6b7288]">Due: </span>
+                      <span className="text-[#5b5b64]">Due: </span>
                       {formatDate(data.dueDate)}
                     </p>
                   )}
@@ -618,16 +618,16 @@ export default function InvoiceGenerator() {
             {/* Bill to */}
             {(data.clientName.trim() || data.clientAddress.trim()) && (
               <section className="mt-6">
-                <p className="text-[11px] font-700 uppercase tracking-[0.14em] text-[#2563eb]">
+                <p className="text-[11px] font-700 uppercase tracking-[0.14em] text-[#0e0e10]">
                   Bill to
                 </p>
                 {data.clientName && (
-                  <p className="mt-1.5 text-[14px] font-700 text-[#0f1424]">
+                  <p className="mt-1.5 text-[14px] font-700 text-[#0e0e10]">
                     {data.clientName}
                   </p>
                 )}
                 {data.clientAddress && (
-                  <p className="mt-0.5 whitespace-pre-line text-[12.5px] leading-relaxed text-[#3f4661]">
+                  <p className="mt-0.5 whitespace-pre-line text-[12.5px] leading-relaxed text-[#3a3a40]">
                     {data.clientAddress}
                   </p>
                 )}
@@ -638,17 +638,17 @@ export default function InvoiceGenerator() {
             <section className="mt-6">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b-2 border-[#e5e7f2]">
-                    <th className="pb-2 text-[11px] font-700 uppercase tracking-[0.1em] text-[#6b7288]">
+                  <tr className="border-b-2 border-[#e7e5e0]">
+                    <th className="pb-2 text-[11px] font-700 uppercase tracking-[0.1em] text-[#5b5b64]">
                       Description
                     </th>
-                    <th className="pb-2 text-right text-[11px] font-700 uppercase tracking-[0.1em] text-[#6b7288]">
+                    <th className="pb-2 text-right text-[11px] font-700 uppercase tracking-[0.1em] text-[#5b5b64]">
                       Qty
                     </th>
-                    <th className="pb-2 text-right text-[11px] font-700 uppercase tracking-[0.1em] text-[#6b7288]">
+                    <th className="pb-2 text-right text-[11px] font-700 uppercase tracking-[0.1em] text-[#5b5b64]">
                       Unit price
                     </th>
-                    <th className="pb-2 text-right text-[11px] font-700 uppercase tracking-[0.1em] text-[#6b7288]">
+                    <th className="pb-2 text-right text-[11px] font-700 uppercase tracking-[0.1em] text-[#5b5b64]">
                       Amount
                     </th>
                   </tr>
@@ -664,16 +664,16 @@ export default function InvoiceGenerator() {
                           key={it.id}
                           className="border-b border-[#eef0f7] align-top"
                         >
-                          <td className="py-2.5 pr-3 text-[13px] text-[#0f1424]">
-                            {it.description || "-"}
+                          <td className="py-2.5 pr-3 text-[13px] text-[#0e0e10]">
+                            {it.description || "N/A"}
                           </td>
-                          <td className="py-2.5 text-right text-[13px] tabular-nums text-[#3f4661]">
+                          <td className="py-2.5 text-right text-[13px] tabular-nums text-[#3a3a40]">
                             {num(it.qty)}
                           </td>
-                          <td className="py-2.5 pl-3 text-right text-[13px] tabular-nums text-[#3f4661]">
+                          <td className="py-2.5 pl-3 text-right text-[13px] tabular-nums text-[#3a3a40]">
                             {formatMoney(num(it.price), data.currency)}
                           </td>
-                          <td className="py-2.5 pl-3 text-right text-[13px] font-600 tabular-nums text-[#0f1424]">
+                          <td className="py-2.5 pl-3 text-right text-[13px] font-600 tabular-nums text-[#0e0e10]">
                             {formatMoney(
                               num(it.qty) * num(it.price),
                               data.currency
@@ -685,7 +685,7 @@ export default function InvoiceGenerator() {
                     <tr className="border-b border-[#eef0f7]">
                       <td
                         colSpan={4}
-                        className="py-4 text-center text-[13px] text-[#6b7288]"
+                        className="py-4 text-center text-[13px] text-[#5b5b64]"
                       >
                         Add a line item to see it here.
                       </td>
@@ -697,23 +697,23 @@ export default function InvoiceGenerator() {
               {/* Totals */}
               <div className="mt-4 flex justify-end">
                 <div className="w-full max-w-[260px] space-y-1.5 text-[13px]">
-                  <div className="flex justify-between text-[#3f4661]">
+                  <div className="flex justify-between text-[#3a3a40]">
                     <span>Subtotal</span>
                     <span className="tabular-nums">
                       {formatMoney(subtotal, data.currency)}
                     </span>
                   </div>
                   {taxRate > 0 && (
-                    <div className="flex justify-between text-[#3f4661]">
+                    <div className="flex justify-between text-[#3a3a40]">
                       <span>Tax ({taxRate}%)</span>
                       <span className="tabular-nums">
                         {formatMoney(taxAmount, data.currency)}
                       </span>
                     </div>
                   )}
-                  <div className="mt-1 flex justify-between border-t-2 border-[#e5e7f2] pt-2 text-[15px] font-700 text-[#0f1424]">
+                  <div className="mt-1 flex justify-between border-t-2 border-[#e7e5e0] pt-2 text-[15px] font-700 text-[#0e0e10]">
                     <span>Total</span>
-                    <span className="tabular-nums text-[#2563eb]">
+                    <span className="tabular-nums text-[#0e0e10]">
                       {formatMoney(total, data.currency)}
                     </span>
                   </div>
@@ -723,11 +723,11 @@ export default function InvoiceGenerator() {
 
             {/* Notes */}
             {data.notes.trim() && (
-              <section className="mt-6 border-t border-[#e5e7f2] pt-4">
-                <p className="text-[11px] font-700 uppercase tracking-[0.14em] text-[#2563eb]">
+              <section className="mt-6 border-t border-[#e7e5e0] pt-4">
+                <p className="text-[11px] font-700 uppercase tracking-[0.14em] text-[#0e0e10]">
                   Notes &amp; terms
                 </p>
-                <p className="mt-1.5 whitespace-pre-line text-[12.5px] leading-relaxed text-[#3f4661]">
+                <p className="mt-1.5 whitespace-pre-line text-[12.5px] leading-relaxed text-[#3a3a40]">
                   {data.notes}
                 </p>
               </section>

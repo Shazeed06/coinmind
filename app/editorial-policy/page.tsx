@@ -36,7 +36,7 @@ export default function EditorialPolicyPage() {
         title="Editorial Policy"
         subtitle={`How ${site.name} researches, writes, reviews and updates every calculator and guide. Every formula is documented; every source is cited.`}
         lastUpdated="December 2026"
-        icon={<BookOpen className="h-6 w-6 text-[#5bbce8]" />}
+        icon={<BookOpen className="h-6 w-6 text-[#f4b21b]" />}
       >
         <div className="space-y-10">
           <section>
@@ -60,7 +60,7 @@ export default function EditorialPolicyPage() {
             <h2 className="h3 text-text">How we write</h2>
             <ul className="mt-3 space-y-2 text-text-muted body">
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Content is written to be understood by someone with no finance background, without condescending.</li>
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We avoid jargon where plain English works equally well. Where jargon is unavoidable, we link to our <Link href="/glossary" className="text-brand underline underline-offset-2">glossary</Link>.</li>
+              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> <span>We avoid jargon where plain English works equally well. Where jargon is unavoidable, we link to our <Link href="/glossary" className="text-brand underline underline-offset-2">glossary</Link>.</span></li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We never exaggerate returns, overstate certainty or present projections as guarantees.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Every calculator page states its formula, assumptions and exclusions explicitly.</li>
             </ul>
