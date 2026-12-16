@@ -50,7 +50,7 @@
 .count { margin-left: auto; flex: none; font-size: 0.86rem; color: var(--color-ink-soft); }
 
 .cat { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px 48px; padding-block: 44px; border-bottom: 1px solid var(--color-line); scroll-margin-top: 140px; }
-.cat h2, .cat .catTitle { font-family: var(--font-display), var(--font-sans), sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-size: 1.85rem; margin: 0 0 8px; color: var(--color-ink); }
+.cat h2, .cat .catTitle { font-family: var(--font-display), var(--font-sans), sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; font-size: 1.85rem; margin: 0 0 8px; color: var(--color-ink); }
 .cat header p { margin: 0; font-size: 0.92rem; color: var(--color-ink-soft); }
 .only { margin-top: 14px; min-height: 36px; border: 0; background: none; padding: 0; cursor: pointer; font-weight: 700; font-size: 0.88rem; text-align: left; text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; align-content: start; }

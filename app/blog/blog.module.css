@@ -121,7 +121,7 @@
 
 .relatedSec { background: var(--color-bg-alt); border-radius: 36px 36px 0 0; padding: clamp(40px, 6vw, 80px) 0; }
 .relatedHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 28px; }
-.relatedHead h2, .relatedHead .relatedTitle { font-family: var(--font-display), var(--font-sans), sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 0; font-size: clamp(1.6rem, 1rem + 2vw, 2.6rem); color: var(--color-ink); }
+.relatedHead h2, .relatedHead .relatedTitle { font-family: var(--font-display), var(--font-sans), sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin: 0; font-size: clamp(1.6rem, 1rem + 2vw, 2.6rem); color: var(--color-ink); }
 .relatedHead a { font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .relatedList { display: grid; gap: 28px; }
 .rel { display: grid; gap: 14px; color: inherit; }

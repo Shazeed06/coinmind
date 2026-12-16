@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Onest } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/site";
 import Header from "@/components/Header";
@@ -13,11 +13,22 @@ import ChromeGate from "@/components/ChromeGate";
 import SoftScroll from "@/components/motion/SoftScroll";
 import Clarity from "@/components/Clarity";
 
-const onest = Onest({
-  variable: "--font-onest",
-  subsets: ["latin", "latin-ext"],
+const funnelDisplay = localFont({
+  src: "./fonts/funnel-display-latin-wght-normal.woff2",
+  variable: "--font-funnel-display",
+  weight: "300 800",
+  style: "normal",
   display: "swap",
-  fallback: ["system-ui", "Segoe UI", "Roboto", "sans-serif"],
+  fallback: ["system-ui", "sans-serif"],
+});
+
+const funnelSans = localFont({
+  src: "./fonts/funnel-sans-latin-wght-normal.woff2",
+  variable: "--font-funnel-sans",
+  weight: "300 800",
+  style: "normal",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -97,7 +108,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${onest.variable} h-full`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${funnelSans.variable} ${funnelDisplay.variable} h-full`} data-scroll-behavior="smooth">
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
