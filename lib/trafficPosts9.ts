@@ -1195,12 +1195,12 @@ This article is for educational purposes and does not constitute career or finan
   {
     slug: "youtube-earnings-per-million-views-india",
     title: "YouTube Earnings in India (Dec 2026): 1M Views & Subscriber Salary",
-    metaTitle: "1 Million Views on YouTube Money India (Dec 2026): Niche RPM & Calc",
+    metaTitle: "1 Million Views on YouTube Money India (2026): ₹40K–₹4.5L",
     excerpt:
-      "How much does YouTube pay for 1M, 2M & 1B views in India (2026)? Compare Finance vs Tech vs Vlog RPM rates, Shorts payout, 100K–1Cr subscriber income + 44ADA tax rules.",
+      "1 million long-form views on YouTube in India pay ₹40,000–₹4.5 lakh (Gaming ₹25K–₹75K, Shorts ₹1.5K–₹3.5K). See 1M, 100M views & 1M subscribers payout + calculator.",
     category: "Career",
     readMinutes: 11,
-    date: "Dec 9, 2026",
+    date: "Dec 15, 2026",
     keywords: [
       "youtube earnings india",
       "1 million views on youtube money",
@@ -1265,7 +1265,7 @@ Typically, RPM is 40--60% of CPM for Indian channels.
 | News / Entertainment Clips | ₹30–₹90 | ₹20–₹50 | ₹20,000–₹50,000 |
 | YouTube Shorts (All Niches) | — | ₹1.50–₹3.50 | ₹1,500–₹3,500 |
 
-See our step-by-step companion guide [How to Start & Monetise a YouTube Channel in India](/blog/youtube-channel-earn-money-india) for YPP watch-hour strategy and creator growth checklists.
+See our dedicated guides on [1 Million Subscribers & 100M Views Income in India](/blog/youtube-1-million-subscribers-and-100m-views-income-india) and [How to Start & Monetise a YouTube Channel in India](/blog/youtube-channel-earn-money-india) for subscriber monthly salaries and watch-hour strategy.
 
 **Key insight**: Finance and technology channels earn 5--10x more per view than entertainment or music channels because advertisers in those niches pay significantly higher CPMs.
 

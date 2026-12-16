@@ -7,9 +7,9 @@ import { BookOpen, ArrowRight } from "lucide-react";
 const CATEGORIES = ["Investing", "Tax", "Personal Finance", "Credit", "AI + Money", "AI Tools"];
 
 const FEATURED_SLUGS = [
+  "youtube-1-million-subscribers-and-100m-views-income-india",
   "belated-vs-revised-itr-31-december-2026-deadline",
   "year-end-tax-saving-plan-fy-2026-27",
-  "rbi-repo-rate-december-2026-emi-fd-impact",
   "itr-processing-time-status-2026",
   "sbi-vs-hdfc-vs-icici-comparison",
   "youtube-earnings-per-million-views-india",

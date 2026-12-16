@@ -39,8 +39,8 @@ export async function generateMetadata({
   const { monthly } = computeInHand(lpa);
   const monthlyStr = formatCurrency(monthly);
 
-  const title = `${label} In-Hand Salary (2026-27): Monthly Pay, PF & Tax`;
-  const description = `Find exact take-home pay for a ₹${label} CTC (${monthlyStr}/month approx under FY 2026-27 New Tax Regime). Compare 40%–60% basic structures, PF, gratuity & tax.`;
+  const title = `₹${label} In-Hand Salary: ${monthlyStr}/mo (FY 2026-27 Tax & PF)`;
+  const description = `₹${label} CTC gives approx ${monthlyStr}/month in-hand salary under FY 2026-27 New Tax Regime. Check exact PF, gratuity, 40%–60% basic split & tax deductions.`;
 
   return {
     title: { absolute: title },

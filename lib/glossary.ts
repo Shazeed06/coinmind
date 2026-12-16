@@ -2534,7 +2534,24 @@ This surprises people who assume there is one official score. There are four bur
 
 The practical consequence is that your scores will differ, sometimes by a noticeable margin, and none of them is the wrong one. A lender checking Experian sees a different file from one checking CIBIL. If you are preparing for a large loan, it is worth pulling more than one report, because an error may sit on one file and not another.
 
-## The five things that drive it
+## India Credit Score Scale (300–900) & Approval Tiers
+
+| Credit Score Range | Rating Tier | Loan & Credit Card Approval Impact in India |
+|---|---|---|
+| **750 – 900** | Excellent | Fastest approvals, lowest home loan interest spreads, premium credit card eligibility |
+| **700 – 749** | Good | Standard bank approval odds; slightly higher interest rate than 750+ profiles |
+| **650 – 699** | Fair / Borderline | Higher interest rates or collateral checks; some unsecured cards declined |
+| **300 – 649** | Poor / High Risk | Mainstream bank rejections likely; build score first using a secured FD-backed card |
+
+## The five things that drive it (and approx weights)
+
+| Scoring Factor | Approx Weight | What Lenders Check |
+|---|---|---|
+| **Payment History** | ~35% | On-time EMIs and credit card dues; even one 30+ DPD mark hurts sharply |
+| **Credit Utilisation** | ~30% | Share of total revolving card limit used on statement date (aim under 30%) |
+| **Credit Age / History** | ~15% | Age of your oldest active card or loan account |
+| **Credit Mix** | ~10% | Balance of secured (home/auto/gold) vs unsecured (cards/personal) credit |
+| **New Credit Enquiries** | ~10% | Frequency of recent hard pulls from fresh loan/card applications |
 
 **Payment history** dominates. It is the largest single input at every bureau, and a single default sits on your record far longer than most people expect.
 

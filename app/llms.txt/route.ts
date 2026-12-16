@@ -93,6 +93,7 @@ export async function GET() {
     `  - Year-End Tax Saving Plan FY 2026-27: ${base}/blog/year-end-tax-saving-plan-fy-2026-27`,
     `  - RBI Repo Rate Impact on EMI & FD Rates: ${base}/blog/rbi-repo-rate-december-2026-emi-fd-impact`,
     `  - Section 87A Rebate ₹12L Zero-Tax Guide: ${base}/blog/section-87a-rebate-12-lakh-tax-free-salary-guide`,
+    `  - YouTube 1M Subscribers & 100M Views Income (Dec 2026): ${base}/blog/youtube-1-million-subscribers-and-100m-views-income-india`,
     `  - YouTube Earnings per Million Views India (2026): ${base}/blog/youtube-earnings-per-million-views-india`,
     ``,
     `Original Rate Histories & Research Datasets:`,

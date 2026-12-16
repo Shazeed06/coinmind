@@ -214,7 +214,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const lastModified = entry.lastmod
       ? new Date(entry.lastmod)
       : p === "" || p.startsWith("/ipos")
-        ? new Date("2026-12-09")
+        ? new Date("2026-12-15")
         : undefined;
 
     return {
