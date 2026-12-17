@@ -7,8 +7,8 @@ import { useEffect } from "react";
 // gentle rise for blocks that start below the screen. Nothing is hidden in the
 // HTML itself, so without JavaScript, or with reduced motion, all content shows.
 
-const WHOLE = "table,svg,form,pre,details,figure,a,button,.card,.formula,.calc-grid,[role='tabpanel']";
-const SKIP = "script,style,.sr-only,.article-sidebar,[data-no-reveal]";
+const WHOLE = "table,svg,form,pre,details,figure,a,button,.card,.formula,.calc-grid,.fq,[role='tabpanel']";
+const SKIP = "script,style,.sr-only,.article-sidebar,.fq,.faq-accordion,[data-no-reveal]";
 
 function collect(parent: Element, screen: number, out: HTMLElement[]) {
   for (const el of Array.from(parent.children) as HTMLElement[]) {

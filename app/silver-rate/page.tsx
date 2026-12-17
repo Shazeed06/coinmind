@@ -109,43 +109,43 @@ export default async function SilverRatePage() {
         {/* Header */}
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800 border border-slate-200">
-              <span className="h-2 w-2 rounded-full bg-slate-600 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3.5 py-1 text-xs font-semibold text-gold-ink border border-gold/40">
+              <span className="h-2 w-2 rounded-full bg-gold-ink animate-pulse" />
               Live Bullion Data · Updated {todayStr}
             </span>
-            <span className="text-xs text-text-muted">USD/INR: ₹{rateData.usdInr}</span>
+            <span className="text-xs text-ink-faint">USD/INR: ₹{rateData.usdInr}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-text">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink">
             Silver Rate Today in India (Chandi Ka Bhav)
           </h1>
 
-          <p className="text-base sm:text-lg text-text-muted max-w-3xl leading-relaxed">
+          <p className="text-base sm:text-lg text-ink-soft max-w-3xl leading-relaxed">
             Live prices for 999 Fine Silver and 925 Sterling Silver across India. Check rates per 1 gram, 10 grams, 100 grams, and 1 kilogram with 3% GST calculation and showroom making charges.
           </p>
         </header>
 
         {/* Quick Highlights Summary Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
-            <p className="text-xs font-medium text-text-muted">1 Kg Silver (Base)</p>
-            <p className="mt-1 text-xl font-bold text-text">{fmt(rates["1kg"].base)}</p>
-            <p className="text-[11px] text-text-muted">Without GST</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div className="rounded-[20px] border border-line bg-white p-4">
+            <p className="text-xs font-medium text-ink-faint">1 Kg Silver (Base)</p>
+            <p className="mt-1 text-xl font-bold text-ink tabular-nums">{fmt(rates["1kg"].base)}</p>
+            <p className="text-[11px] text-ink-faint">Without GST</p>
           </div>
-          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
-            <p className="text-xs font-medium text-text-muted">1 Kg with 3% GST</p>
-            <p className="mt-1 text-xl font-bold text-slate-800">{fmt(rates["1kg"].gst)}</p>
-            <p className="text-[11px] text-text-muted">Final Bullion Landing</p>
+          <div className="rounded-[20px] border border-line bg-paper-2 p-4">
+            <p className="text-xs font-medium text-ink-faint">1 Kg with 3% GST</p>
+            <p className="mt-1 text-xl font-bold text-ink tabular-nums">{fmt(rates["1kg"].gst)}</p>
+            <p className="text-[11px] text-ink-faint">Final Bullion Landing</p>
           </div>
-          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
-            <p className="text-xs font-medium text-text-muted">100 Grams Silver</p>
-            <p className="mt-1 text-xl font-bold text-text">{fmt(rates["100g"].base)}</p>
-            <p className="text-[11px] text-text-muted">{fmt(rates["100g"].gst)} with GST</p>
+          <div className="rounded-[20px] border border-line bg-white p-4">
+            <p className="text-xs font-medium text-ink-faint">100 Grams Silver</p>
+            <p className="mt-1 text-xl font-bold text-ink tabular-nums">{fmt(rates["100g"].base)}</p>
+            <p className="text-[11px] text-ink-faint">{fmt(rates["100g"].gst)} with GST</p>
           </div>
-          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
-            <p className="text-xs font-medium text-text-muted">10 Grams (Coins)</p>
-            <p className="mt-1 text-xl font-bold text-brand">{fmt(rates["10g"].base)}</p>
-            <p className="text-[11px] text-text-muted">{fmt(rates["10g"].gst)} with GST</p>
+          <div className="rounded-[20px] border border-line bg-ink p-4 text-white">
+            <p className="text-xs font-medium text-white/70">10 Grams (Coins)</p>
+            <p className="mt-1 text-xl font-bold text-gold tabular-nums">{fmt(rates["10g"].base)}</p>
+            <p className="text-[11px] text-white/70">{fmt(rates["10g"].gst)} with GST</p>
           </div>
         </div>
 

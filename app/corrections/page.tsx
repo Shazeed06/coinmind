@@ -88,7 +88,7 @@ export default function CorrectionsPage() {
         </p>
 
         {/* Policy Section */}
-        <div className="mt-10 p-6 rounded-2xl bg-white border border-border shadow-sm space-y-4">
+        <div className="mt-10 p-6 rounded-[24px] bg-white border border-line space-y-4">
           <h2 className="text-xl font-bold text-text">Our Correction Standards</h2>
           <div className="space-y-3 text-sm text-text-muted leading-relaxed">
             <p>
@@ -107,7 +107,7 @@ export default function CorrectionsPage() {
         </div>
 
         {/* How to Report */}
-        <div className="mt-8 p-6 rounded-2xl bg-slate-50 border border-slate-200">
+        <div className="mt-8 p-6 rounded-[24px] bg-paper-2 border border-line">
           <h2 className="text-lg font-bold text-text mb-2">How to Report an Error</h2>
           <p className="text-sm text-text-muted leading-relaxed">
             If you identify a calculation discrepancy, an outdated regulation, or a broken source link anywhere on {site.name}, please contact our editorial desk at{" "}
@@ -120,7 +120,7 @@ export default function CorrectionsPage() {
         <h2 className="text-2xl font-bold text-text mt-12 mb-6">Chronological Log of Corrections</h2>
         <div className="space-y-4">
           {CORRECTIONS.map((c, i) => (
-            <div key={i} className="card p-6 bg-white border border-border rounded-2xl shadow-sm">
+            <div key={i} className="card p-6 bg-white border border-line rounded-2xl">
               <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
                 <span className="text-xs font-mono font-semibold text-brand bg-brand/10 px-2.5 py-1 rounded-md shrink-0 w-fit">
                   {c.date}

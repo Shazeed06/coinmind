@@ -29,45 +29,45 @@ export default function IpoGmpTracker() {
   return (
     <div className="space-y-6">
       {/* Search and Filters Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center bg-white p-4 rounded-2xl border border-border shadow-sm">
+      <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center bg-white p-4 rounded-[22px] border border-line">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-faint" />
           <input
             type="text"
             placeholder="Search IPO by company name (e.g. Jio, NSE, Zepto)..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-border bg-bg-alt/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 transition-all text-text placeholder:text-text-muted"
+            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-line bg-paper-2/60 focus:bg-white focus:border-ink focus:outline-none focus:ring-2 focus:ring-gold/40 transition-all text-ink placeholder:text-ink-faint"
           />
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
           <button
             onClick={() => setFilterType("ALL")}
-            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
               filterType === "ALL"
-                ? "bg-brand text-white shadow-sm"
-                : "bg-bg-alt text-text-muted hover:text-text"
+                ? "bg-ink text-white"
+                : "bg-paper-2 text-ink-soft hover:text-ink"
             }`}
           >
             All Pipeline ({LIVE_IPOS.length})
           </button>
           <button
             onClick={() => setFilterType("QUOTED")}
-            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all ${
+            className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all ${
               filterType === "QUOTED"
-                ? "bg-emerald-600 text-white shadow-sm"
-                : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                ? "bg-gold text-ink"
+                : "bg-gold-soft text-gold-ink hover:bg-gold/30"
             }`}
           >
             <Clock className="h-3.5 w-3.5" /> Confirmed Price Band
           </button>
           <button
             onClick={() => setFilterType("MAINBOARD")}
-            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
               filterType === "MAINBOARD"
-                ? "bg-brand text-white shadow-sm"
-                : "bg-bg-alt text-text-muted hover:text-text"
+                ? "bg-ink text-white"
+                : "bg-paper-2 text-ink-soft hover:text-ink"
             }`}
           >
             Mainboard
@@ -76,10 +76,10 @@ export default function IpoGmpTracker() {
       </div>
 
       {/* Main IPO Table */}
-      <div className="overflow-x-auto rounded-2xl border border-border bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-[24px] border border-line bg-white">
         <table className="w-full text-sm text-left">
           <thead>
-            <tr className="bg-slate-50/80 border-b border-border text-xs text-text-muted uppercase tracking-wider font-semibold">
+            <tr className="bg-paper-2 border-b border-line text-xs text-ink-soft uppercase tracking-wider font-semibold">
               <th className="px-4 py-3.5">Company Name</th>
               <th className="px-4 py-3.5">Price Band</th>
               <th className="px-4 py-3.5">GMP (₹ / %)</th>
@@ -133,34 +133,34 @@ export default function IpoGmpTracker() {
 
                   <td className="px-4 py-4 whitespace-nowrap">
                     {hasPrice && ipo.gmp > 0 ? (
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-soft border border-gold/40 text-gold-ink font-bold text-xs">
                         <TrendingUp className="h-3.5 w-3.5 text-ink" />
                         +₹{ipo.gmp} ({gainPct}%)
                       </div>
                     ) : (
-                      <span className="text-xs text-text-muted">Not quoted (RHP awaited)</span>
+                      <span className="text-xs text-ink-faint">Not quoted (RHP awaited)</span>
                     )}
                   </td>
 
                   <td className="px-4 py-4 whitespace-nowrap">
                     {hasPrice ? (
                       <>
-                        <span className="font-extrabold text-text">₹{impliedListing}</span>
-                        <span className="block text-xs text-emerald-600 font-semibold">+{gainPct}% gain</span>
+                        <span className="font-bold text-ink">₹{impliedListing}</span>
+                        <span className="block text-xs text-gold-ink font-semibold">+{gainPct}% gain</span>
                       </>
                     ) : (
-                      <span className="text-xs text-text-muted">Awaited</span>
+                      <span className="text-xs text-ink-faint">Awaited</span>
                     )}
                   </td>
 
-                  <td className="px-4 py-4 whitespace-nowrap font-bold text-emerald-700">
+                  <td className="px-4 py-4 whitespace-nowrap font-bold text-gold-ink">
                     {hasPrice ? (
                       <>
                         ₹{estProfit.toLocaleString("en-IN")}
-                        <span className="block text-[11px] font-normal text-text-muted">per 1 lot</span>
+                        <span className="block text-[11px] font-normal text-ink-faint">per 1 lot</span>
                       </>
                     ) : (
-                      <span className="text-xs font-normal text-text-muted">Awaited</span>
+                      <span className="text-xs font-normal text-ink-faint">Awaited</span>
                     )}
                   </td>
 

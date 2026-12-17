@@ -409,7 +409,7 @@ export default function Page() {
               </div>
             </section>
 
-            <section id="faq" style={{ scrollMarginTop: "6rem" }}>
+            <section id="faq" data-no-reveal style={{ scrollMarginTop: "6rem" }}>
               <h2>Frequently Asked Questions</h2>
               <FaqAccordion items={FAQS} openCount={1} className="mt-5" />
             </section>

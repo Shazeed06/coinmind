@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useEffect, useId, useRef } from "react";
+import { ReactNode, useId, useLayoutEffect, useRef } from "react";
 
 export interface FaqAccordionItem {
   q: string;
@@ -24,7 +24,7 @@ export default function FaqAccordion({ items, openFirst = true, openCount, class
   const name = useId();
   const startOpen = (openCount ?? (openFirst ? 1 : 0)) > 0;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const box = ref.current;
     if (!box) return;
     const all = Array.from(box.querySelectorAll<HTMLDetailsElement>(":scope > details"));
@@ -39,6 +39,7 @@ export default function FaqAccordion({ items, openFirst = true, openCount, class
       if (two && !open()) all[0].open = true;
       height();
     };
+    fit();
     // Side by side, one answer always stays open.
     const keepOpen = (e: Event) => {
       const d = (e.target as Element).closest("summary")?.parentElement as HTMLDetailsElement | undefined;
@@ -58,7 +59,7 @@ export default function FaqAccordion({ items, openFirst = true, openCount, class
   if (!items.length) return null;
 
   return (
-    <div ref={ref} className={`fq faq-accordion not-prose ${className}`}>
+    <div ref={ref} data-no-reveal className={`fq faq-accordion not-prose ${className}`}>
       {items.map((item, i) => (
         <details key={`${i}-${item.q}`} name={name} open={startOpen && i === 0}>
           <summary>{item.q}</summary>

@@ -5,12 +5,12 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Sparkles, TrendingUp } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
-function getTier(score: number): { label: string; color: string; bg: string } {
-  if (score >= 780) return { label: "Excellent (Best Loan Rates)", color: "text-emerald-700", bg: "bg-emerald-50 border-emerald-200" };
-  if (score >= 750) return { label: "Very Good (Instant Approvals)", color: "text-emerald-700", bg: "bg-emerald-50 border-emerald-200" };
-  if (score >= 700) return { label: "Good (Approval Ready)", color: "text-brand", bg: "bg-brand/10 border-brand/25" };
-  if (score >= 650) return { label: "Fair (Higher Interest)", color: "text-amber-700", bg: "bg-amber-50 border-amber-200" };
-  return { label: "Needs Rebuild", color: "text-rose-700", bg: "bg-rose-50 border-rose-200" };
+function getTier(score: number): { label: string; badge: string } {
+  if (score >= 780) return { label: "Excellent (Best Loan Rates)", badge: "bg-gold text-ink border-gold" };
+  if (score >= 750) return { label: "Very Good (Instant Approvals)", badge: "bg-gold-soft text-gold-ink border-gold/40" };
+  if (score >= 700) return { label: "Good (Approval Ready)", badge: "bg-paper-2 text-ink border-line-strong" };
+  if (score >= 650) return { label: "Fair (Higher Interest)", badge: "bg-amber-50 text-amber-800 border-amber-200" };
+  return { label: "Needs Rebuild", badge: "bg-rose-50 text-rose-800 border-rose-200" };
 }
 
 export default function CreditScoreSimulator() {
@@ -66,30 +66,30 @@ export default function CreditScoreSimulator() {
   }, [currentScore, currentUtil, targetUtil, onTimeStreak, disputeError, noNewInquiries, keepOldCards]);
 
   return (
-    <div className="my-8 rounded-2xl border border-brand/25 bg-gradient-to-br from-[#f5f4f1] via-white to-white p-5 sm:p-7 shadow-card not-prose">
+    <div className="my-8 rounded-[28px] border border-line bg-white p-5 sm:p-7 not-prose">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3.5 py-1 text-xs font-semibold text-gold-ink">
           <Sparkles className="h-3.5 w-3.5" /> Interactive 90-Day CIBIL Booster Simulator
         </span>
-        <span className="text-xs font-medium text-text-muted">Instant · Private · No PAN needed</span>
+        <span className="text-xs font-medium text-ink-faint">Instant · Private · No PAN needed</span>
       </div>
 
-      <h3 className="mt-3 text-xl sm:text-2xl font-bold text-text">
+      <h3 className="mt-3 text-xl sm:text-2xl font-display text-ink">
         See how many points you can add in 3 months
       </h3>
-      <p className="mt-1 text-sm text-text-muted">
+      <p className="mt-1 text-sm text-ink-soft">
         Slide your current score and credit card usage to estimate your realistic 90-day CIBIL/credit score boost.
       </p>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12" onChange={trackSim}>
         {/* Controls */}
-        <div className="space-y-5 lg:col-span-7">
-          <div>
+        <div className="space-y-4 lg:col-span-7">
+          <div className="rounded-2xl border border-line bg-paper-2/60 p-4">
             <div className="flex items-center justify-between text-sm">
-              <label htmlFor="cibil-current" className="font-semibold text-text">
+              <label htmlFor="cibil-current" className="font-semibold text-ink">
                 Current Credit / CIBIL Score
               </label>
-              <span className="rounded-md bg-bg-alt px-2.5 py-0.5 font-mono font-bold text-text">
+              <span className="rounded-lg border border-line bg-white px-3 py-1 font-bold tabular-nums text-ink">
                 {currentScore}
               </span>
             </div>
@@ -101,9 +101,10 @@ export default function CreditScoreSimulator() {
               step={5}
               value={currentScore}
               onChange={(e) => setCurrentScore(Number(e.target.value))}
-              className="mt-2 w-full accent-brand cursor-pointer"
+              style={{ ["--range-fill" as string]: `${Math.max(0, Math.min(100, ((currentScore - 500) / 320) * 100))}%` }}
+              className="mt-3.5 w-full"
             />
-            <div className="flex justify-between text-[11px] text-text-muted">
+            <div className="mt-2 flex justify-between text-[11px] font-medium text-ink-faint">
               <span>500 (Low)</span>
               <span>650 (Fair)</span>
               <span>750 (Target)</span>
@@ -112,10 +113,10 @@ export default function CreditScoreSimulator() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-text">
+            <div className="rounded-2xl border border-line bg-paper-2/60 p-4">
+              <div className="flex items-center justify-between text-xs font-semibold text-ink">
                 <label htmlFor="cibil-cur-util">Current Card Usage</label>
-                <span className="text-rose-600 font-bold">{currentUtil}%</span>
+                <span className="rounded-md bg-white px-2 py-0.5 font-bold tabular-nums text-ink">{currentUtil}%</span>
               </div>
               <input
                 id="cibil-cur-util"
@@ -129,14 +130,15 @@ export default function CreditScoreSimulator() {
                   setCurrentUtil(v);
                   if (targetUtil > v) setTargetUtil(v);
                 }}
-                className="mt-2 w-full accent-brand cursor-pointer"
+                style={{ ["--range-fill" as string]: `${Math.max(0, Math.min(100, ((currentUtil - 5) / 90) * 100))}%` }}
+                className="mt-3 w-full"
               />
             </div>
 
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-text">
+            <div className="rounded-2xl border border-line bg-paper-2/60 p-4">
+              <div className="flex items-center justify-between text-xs font-semibold text-ink">
                 <label htmlFor="cibil-tgt-util">Target Card Usage</label>
-                <span className="text-emerald-600 font-bold">{targetUtil}%</span>
+                <span className="rounded-md bg-white px-2 py-0.5 font-bold tabular-nums text-gold-ink">{targetUtil}%</span>
               </div>
               <input
                 id="cibil-tgt-util"
@@ -146,7 +148,8 @@ export default function CreditScoreSimulator() {
                 step={1}
                 value={targetUtil}
                 onChange={(e) => setTargetUtil(Number(e.target.value))}
-                className="mt-2 w-full accent-brand cursor-pointer"
+                style={{ ["--range-fill" as string]: `${Math.max(0, Math.min(100, ((targetUtil - 5) / Math.max(1, Math.max(5, currentUtil) - 5)) * 100))}%` }}
+                className="mt-3 w-full"
               />
             </div>
           </div>
@@ -162,15 +165,15 @@ export default function CreditScoreSimulator() {
                 key={item.label}
                 className={`flex items-start gap-2.5 rounded-xl border p-3 text-xs cursor-pointer transition-colors ${
                   item.checked
-                    ? "border-brand/40 bg-brand/5 text-text font-medium"
-                    : "border-border bg-white text-text-muted"
+                    ? "border-ink/40 bg-gold-soft/50 text-ink font-medium"
+                    : "border-line bg-white text-ink-soft hover:border-line-strong"
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={item.checked}
                   onChange={(e) => item.set(e.target.checked)}
-                  className="mt-0.5 accent-brand"
+                  className="mt-0.5 accent-ink"
                 />
                 <span>{item.label}</span>
               </label>
@@ -179,83 +182,83 @@ export default function CreditScoreSimulator() {
         </div>
 
         {/* Live Result Card */}
-        <div className="flex flex-col justify-between rounded-2xl border border-border bg-white p-5 lg:col-span-5">
+        <div className="calc-result flex flex-col justify-between rounded-[24px] p-5 sm:p-6 lg:col-span-5">
           <div>
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+              <span className="text-xs font-semibold uppercase tracking-wider text-ink-faint">
                 Projected 90-Day Score
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-ink">
                 <TrendingUp className="h-3.5 w-3.5" /> +{sim.totalGain} pts
               </span>
             </div>
 
             <div className="mt-3 flex items-baseline gap-3">
-              <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-brand">
+              <span className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-gold tabular-nums">
                 {sim.projected}
               </span>
-              <span className="text-sm text-text-muted">from {currentScore}</span>
+              <span className="text-sm text-ink-soft">from {currentScore}</span>
             </div>
 
-            <div className={`mt-3 inline-block rounded-lg border px-2.5 py-1 text-xs font-semibold ${sim.projectedTier.bg} ${sim.projectedTier.color}`}>
+            <div className={`mt-3 inline-block rounded-full border px-3 py-1 text-xs font-semibold ${sim.projectedTier.badge}`}>
               {sim.projectedTier.label}
             </div>
 
             {/* Visual score bar */}
-            <div className="mt-4">
-              <div className="relative h-3 w-full overflow-hidden rounded-full bg-bg-alt">
+            <div className="mt-5">
+              <div className="relative h-3 w-full overflow-hidden rounded-full bg-white/15">
                 <div
-                  className="absolute inset-y-0 left-0 rounded-full bg-brand/30 transition-all duration-300"
+                  className="absolute inset-y-0 left-0 rounded-full bg-gold/45 transition-all duration-300"
                   style={{ width: `${sim.pctProjected}%` }}
                 />
                 <div
-                  className="absolute inset-y-0 left-0 rounded-full bg-brand transition-all duration-300"
+                  className="absolute inset-y-0 left-0 rounded-full bg-gold transition-all duration-300"
                   style={{ width: `${sim.pctCurrent}%` }}
                 />
               </div>
-              <div className="mt-1 flex justify-between text-[10px] text-text-muted">
+              <div className="mt-1.5 flex justify-between text-[11px] text-ink-faint tabular-nums">
                 <span>300</span>
                 <span>650</span>
-                <span className="font-semibold text-brand">750+ Prime</span>
+                <span className="font-semibold text-gold">750+ Prime</span>
                 <span>900</span>
               </div>
             </div>
 
             {/* Breakdown */}
-            <div className="mt-4 space-y-1.5 border-t border-border pt-3 text-xs">
+            <div className="mt-5 space-y-2 border-t border-white/15 pt-3.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-text-muted">Lowering utilization ({currentUtil}% → {targetUtil}%)</span>
-                <span className="font-semibold text-text">+{sim.utilGain} pts</span>
+                <span className="text-ink-soft">Lowering utilization ({currentUtil}% → {targetUtil}%)</span>
+                <span className="font-semibold text-gold tabular-nums">+{sim.utilGain} pts</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-text-muted">90-day on-time payment streak</span>
-                <span className="font-semibold text-text">+{sim.paymentGain} pts</span>
+                <span className="text-ink-soft">90-day on-time payment streak</span>
+                <span className="font-semibold text-gold tabular-nums">+{sim.paymentGain} pts</span>
               </div>
               {sim.disputeGain > 0 && (
                 <div className="flex justify-between">
-                  <span className="text-text-muted">Disputing report error</span>
-                  <span className="font-semibold text-text">+{sim.disputeGain} pts</span>
+                  <span className="text-ink-soft">Disputing report error</span>
+                  <span className="font-semibold text-gold tabular-nums">+{sim.disputeGain} pts</span>
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-text-muted">Zero inquiries &amp; card age</span>
-                <span className="font-semibold text-text">+{sim.otherGain} pts</span>
+                <span className="text-ink-soft">Zero inquiries &amp; card age</span>
+                <span className="font-semibold text-gold tabular-nums">+{sim.otherGain} pts</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-2 pt-3 border-t border-border">
+          <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-white/15">
             <Link
               href="/calculators/home-loan-eligibility"
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gold px-4 py-2.5 text-xs font-bold text-ink transition-colors hover:bg-white"
             >
               Check Loan Eligibility <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/calculators/emi"
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-border bg-bg-alt px-3 py-2 text-xs font-semibold text-text hover:border-brand hover:text-brand"
+              className="inline-flex items-center justify-center gap-1 rounded-full border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white hover:border-gold"
             >
-              <CheckCircle2 className="h-3.5 w-3.5 text-ink" /> EMI Calc
+              <CheckCircle2 className="h-3.5 w-3.5 text-gold" /> EMI Calc
             </Link>
           </div>
         </div>

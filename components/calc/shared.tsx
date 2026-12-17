@@ -3,7 +3,20 @@
 import { useState } from "react";
 import { Currency, currencyMeta } from "@/lib/format";
 
-/* Slider + number field combined, the core calculator input.
+/* Compact tick label for slider bounds (keeps mobile layouts clean). */
+function formatRangeTick(n: number, prefix?: string, suffix?: string): string {
+  const pre = prefix ?? "";
+  const suf = suffix ? (suffix.startsWith("%") ? suffix : ` ${suffix.trim()}`) : "";
+  if (prefix === "₹") {
+    if (n >= 1e7) return `${pre}${+(n / 1e7).toFixed(2)}Cr`;
+    if (n >= 1e5) return `${pre}${+(n / 1e5).toFixed(1)}L`;
+    if (n >= 1e3) return `${pre}${n.toLocaleString("en-IN")}`;
+    return `${pre}${n}`;
+  }
+  return `${pre}${n.toLocaleString("en-IN")}${suf}`;
+}
+
+/* Slider + number field + tactile steppers combined, the core calculator input.
    The text box lets people clear it and type ANY number freely: no minimum,
    no per-keystroke clamping. While focused we keep a free-text "draft"; when it
    loses focus we fall back to the live value so the slider stays in sync. */
@@ -46,46 +59,81 @@ export function Field({
     setDraft(null); // show the committed live value again
   };
 
+  const bump = (dir: -1 | 1) => {
+    const base = Number.isFinite(value) ? value : min;
+    const dec = step < 1 ? 2 : 0;
+    const next = Number((base + dir * step).toFixed(dec));
+    onChange(Math.min(max, Math.max(min, next)));
+  };
+
   // The slider thumb rests within its range even if the typed value is outside it.
   const sliderValue = Math.min(max, Math.max(min, Number.isFinite(value) ? value : min));
+  const fillPct = max > min ? Math.max(0, Math.min(100, ((sliderValue - min) / (max - min)) * 100)) : 0;
 
   return (
-    <div>
-      <div className="flex items-center justify-between gap-3">
-        <label className="text-sm font-medium text-ink-soft">{label}</label>
-        <div className="flex items-center rounded-lg border border-line-strong bg-card px-2.5 py-1.5 focus-within:border-forest focus-within:ring-2 focus-within:ring-forest/25 transition-colors">
-          {prefix && (
-            <span className="text-sm text-ink-faint mr-1">{prefix}</span>
-          )}
-          <input
-            type="text"
-            inputMode="decimal"
-            value={display}
-            onFocus={(e) => {
-              setDraft(Number.isFinite(value) ? String(value) : "");
-              e.target.select();
-            }}
-            onChange={(e) => handleType(e.target.value)}
-            onBlur={handleBlur}
-            className="w-20 sm:w-28 bg-transparent text-right text-sm font-semibold text-ink outline-none"
-            aria-label={label}
-          />
-          {suffix && (
-            <span className="text-sm text-ink-faint ml-1">{suffix}</span>
-          )}
+    <div className="rounded-2xl border border-line bg-paper-2/60 p-4 sm:p-[18px] transition-all focus-within:border-ink/40 focus-within:bg-white focus-within:shadow-[0_10px_28px_-18px_rgba(14,14,16,0.22)]">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <label className="text-sm font-semibold text-ink leading-snug">{label}</label>
+        <div className="flex items-center gap-1.5 ml-auto">
+          <button
+            type="button"
+            onClick={() => bump(-1)}
+            disabled={sliderValue <= min}
+            aria-label={`Decrease ${label}`}
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-white text-base font-semibold leading-none text-ink-soft transition-all hover:border-ink hover:text-ink active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+          >
+            &minus;
+          </button>
+          <div className="flex items-center rounded-xl border border-line-strong bg-white px-2.5 py-1.5 shadow-[0_1px_2px_rgba(14,14,16,0.04)] focus-within:border-ink focus-within:ring-2 focus-within:ring-gold/45 transition-all">
+            {prefix && (
+              <span className="text-xs font-semibold text-ink-faint mr-1 select-none">{prefix}</span>
+            )}
+            <input
+              type="text"
+              inputMode="decimal"
+              value={display}
+              onFocus={(e) => {
+                setDraft(Number.isFinite(value) ? String(value) : "");
+                e.target.select();
+              }}
+              onChange={(e) => handleType(e.target.value)}
+              onBlur={handleBlur}
+              className="w-20 sm:w-24 bg-transparent text-right text-sm font-bold tabular-nums text-ink outline-none"
+              aria-label={label}
+            />
+            {suffix && (
+              <span className="text-xs font-semibold text-ink-faint ml-1 select-none">{suffix}</span>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => bump(1)}
+            disabled={sliderValue >= max}
+            aria-label={`Increase ${label}`}
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-white text-base font-semibold leading-none text-ink-soft transition-all hover:border-ink hover:text-ink active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+          >
+            +
+          </button>
         </div>
       </div>
-      <input
-        type="range"
-        value={sliderValue}
-        min={min}
-        max={max}
-        step={step}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-3"
-        aria-label={label}
-      />
-      {hint && <p className="mt-1.5 text-xs text-ink-faint">{hint}</p>}
+      <div className="mt-4">
+        <input
+          type="range"
+          value={sliderValue}
+          min={min}
+          max={max}
+          step={step}
+          onChange={(e) => onChange(Number(e.target.value))}
+          style={{ ["--range-fill" as string]: `${fillPct}%` }}
+          className="block w-full"
+          aria-label={label}
+        />
+        <div className="mt-2 flex items-center justify-between text-[11px] font-medium text-ink-faint tabular-nums">
+          <span>{formatRangeTick(min, prefix, suffix)}</span>
+          <span>{formatRangeTick(max, prefix, suffix)}</span>
+        </div>
+      </div>
+      {hint && <p className="mt-2 text-xs text-ink-faint leading-relaxed">{hint}</p>}
     </div>
   );
 }
@@ -165,16 +213,16 @@ export function CurrencyToggle({
 }) {
   const options: Currency[] = ["INR", "USD", "GBP"];
   return (
-    <div role="group" aria-label="Display currency" className="inline-flex rounded-lg border border-line-strong bg-card p-0.5">
+    <div role="group" aria-label="Display currency" className="inline-flex rounded-full border border-line bg-paper-2 p-1">
       {options.map((c) => (
         <button
           key={c}
           type="button"
           aria-pressed={value === c}
           onClick={() => onChange(c)}
-          className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+          className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
             value === c
-              ? "bg-forest text-white"
+              ? "bg-ink text-white shadow-xs"
               : "text-ink-soft hover:text-ink"
           }`}
         >

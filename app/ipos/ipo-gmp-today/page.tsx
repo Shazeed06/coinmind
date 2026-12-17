@@ -112,14 +112,14 @@ export default function IpoGmpTodayPage() {
             <span>IPO GMP Today</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-soft border border-gold/40 text-gold-ink text-xs font-semibold mb-4">
             IPO Pipeline &amp; GMP Reference · Verified 9 Dec 2026
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight leading-tight">
+          <h1 className="font-display text-3xl sm:text-4xl text-ink tracking-tight leading-tight">
             IPO GMP Guide &amp; Pipeline Tracker
           </h1>
-          <p className="mt-3 text-text-muted max-w-[720px] leading-relaxed">
+          <p className="mt-3 text-ink-soft max-w-[720px] leading-relaxed">
             Understand how Grey Market Premium (GMP) works for Indian Mainboard &amp; SME IPOs, calculate implied listing percentages safely, and access official registrar allotment links.
           </p>
         </div>
@@ -135,27 +135,27 @@ export default function IpoGmpTodayPage() {
           <IpoDematCta />
 
           {/* Understanding GMP Guide */}
-          <div className="rounded-2xl border border-border bg-white p-6 shadow-sm space-y-4">
-            <h2 className="text-lg font-bold text-text">How to Read IPO GMP & Calculate Listing Gains</h2>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Grey Market Premium (GMP) is the unofficial rate at which IPO applications and shares are traded prior to their formal stock exchange listing. If an issue has an upper price band of <strong className="text-text">₹500</strong> and a GMP of <strong className="text-emerald-600 font-bold">+₹100</strong>, market participants expect the share to list around <strong className="text-text">₹600 (+20%)</strong>.
+          <div className="rounded-[24px] border border-line bg-white p-6 space-y-4">
+            <h2 className="font-display text-lg text-ink">How to Read IPO GMP & Calculate Listing Gains</h2>
+            <p className="text-sm text-ink-soft leading-relaxed">
+              Grey Market Premium (GMP) is the unofficial rate at which IPO applications and shares are traded prior to their formal stock exchange listing. If an issue has an upper price band of <strong className="text-ink">₹500</strong> and a GMP of <strong className="text-gold-ink font-bold">+₹100</strong>, market participants expect the share to list around <strong className="text-ink">₹600 (+20%)</strong>.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs text-text-muted uppercase font-bold tracking-wider">Formula 1</span>
-                <p className="font-bold text-text text-sm mt-1">Estimated Listing Price</p>
-                <p className="text-xs text-brand font-mono mt-1 font-semibold">Upper Band + Live GMP</p>
+              <div className="p-4 rounded-2xl bg-paper-2 border border-line">
+                <span className="text-xs text-ink-faint uppercase font-bold tracking-wider">Formula 1</span>
+                <p className="font-bold text-ink text-sm mt-1">Estimated Listing Price</p>
+                <p className="text-xs text-gold-ink font-mono mt-1 font-semibold">Upper Band + Live GMP</p>
               </div>
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs text-text-muted uppercase font-bold tracking-wider">Formula 2</span>
-                <p className="font-bold text-text text-sm mt-1">Expected Listing Gain (%)</p>
-                <p className="text-xs text-emerald-600 font-mono mt-1 font-semibold">(GMP ÷ Upper Band) × 100</p>
+              <div className="p-4 rounded-2xl bg-paper-2 border border-line">
+                <span className="text-xs text-ink-faint uppercase font-bold tracking-wider">Formula 2</span>
+                <p className="font-bold text-ink text-sm mt-1">Expected Listing Gain (%)</p>
+                <p className="text-xs text-gold-ink font-mono mt-1 font-semibold">(GMP ÷ Upper Band) × 100</p>
               </div>
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs text-text-muted uppercase font-bold tracking-wider">Formula 3</span>
-                <p className="font-bold text-text text-sm mt-1">Estimated Profit Per Lot</p>
-                <p className="text-xs text-sky-600 font-mono mt-1 font-semibold">Lot Size × Live GMP</p>
+              <div className="p-4 rounded-2xl bg-paper-2 border border-line">
+                <span className="text-xs text-ink-faint uppercase font-bold tracking-wider">Formula 3</span>
+                <p className="font-bold text-ink text-sm mt-1">Estimated Profit Per Lot</p>
+                <p className="text-xs text-gold-ink font-mono mt-1 font-semibold">Lot Size × Live GMP</p>
               </div>
             </div>
           </div>

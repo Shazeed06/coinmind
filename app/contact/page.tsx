@@ -40,7 +40,7 @@ export default function Page() {
         <ContactForm />
 
         <div className="grid gap-6 sm:grid-cols-2 mt-8">
-          <div className="p-6 rounded-2xl bg-white border border-border shadow-sm">
+          <div className="p-6 rounded-[24px] bg-white border border-line">
             <h3 className="text-base font-bold text-text mb-2">Direct Email</h3>
             <p className="text-sm text-text-muted leading-relaxed">
               For direct communication, media inquiries, or formal correspondence, reach our editorial desk at:
@@ -54,7 +54,7 @@ export default function Page() {
             <p className="mt-2 text-xs text-text-muted">Expected response time: Within 24–48 business hours.</p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-border shadow-sm">
+          <div className="p-6 rounded-[24px] bg-white border border-line">
             <h3 className="text-base font-bold text-text mb-2">Location & Editorial Base</h3>
             <p className="text-sm text-text-muted leading-relaxed">
               CoinMind is operated from New Delhi, India. Our editorial operations adhere to Indian Standard Time (IST, UTC+5:30) for research and correspondence.
@@ -63,7 +63,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="p-6 rounded-2xl bg-white border border-border shadow-sm space-y-4">
+        <div className="p-6 rounded-[24px] bg-white border border-line space-y-4">
           <h2 className="text-lg font-bold text-text">How We Handle Inquiries</h2>
           <div className="grid gap-4 sm:grid-cols-2 text-sm text-text-muted">
             <div>

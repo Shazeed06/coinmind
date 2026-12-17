@@ -294,7 +294,7 @@ export default function CalcPage({
           </section>
 
           {/* FAQ */}
-          <section className="mt-12">
+          <section className="mt-12" data-no-reveal>
             {/* Keyword-bearing rather than generic: this single line puts the
                 page's primary keyword into an H2 on every calculator. */}
             <h2 className="font-display text-2xl text-ink">

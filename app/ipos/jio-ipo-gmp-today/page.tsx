@@ -122,20 +122,20 @@ export default function JioIpoGmpTodayPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border bg-white p-5 space-y-4">
-            <h2 className="font-bold text-text">How GMP Listing Math Works (Formula Reference)</h2>
+          <div className="rounded-[24px] border border-line bg-white p-5 space-y-4">
+            <h2 className="font-bold text-ink">How GMP Listing Math Works (Formula Reference)</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs text-text-muted uppercase font-bold">Implied Listing Price</span>
-                <p className="text-sm font-mono font-semibold text-brand mt-1">Upper Band + GMP</p>
+              <div className="p-4 rounded-2xl bg-paper-2 border border-line">
+                <span className="text-xs text-ink-faint uppercase font-bold">Implied Listing Price</span>
+                <p className="text-sm font-mono font-semibold text-gold-ink mt-1">Upper Band + GMP</p>
               </div>
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs text-text-muted uppercase font-bold">Implied Gain %</span>
-                <p className="text-sm font-mono font-semibold text-emerald-700 mt-1">(GMP ÷ Upper Band) × 100</p>
+              <div className="p-4 rounded-2xl bg-paper-2 border border-line">
+                <span className="text-xs text-ink-faint uppercase font-bold">Implied Gain %</span>
+                <p className="text-sm font-mono font-semibold text-gold-ink mt-1">(GMP ÷ Upper Band) × 100</p>
               </div>
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs text-text-muted uppercase font-bold">Indicative Lot Gain</span>
-                <p className="text-sm font-mono font-semibold text-sky-700 mt-1">Lot Size × GMP</p>
+              <div className="p-4 rounded-2xl bg-paper-2 border border-line">
+                <span className="text-xs text-ink-faint uppercase font-bold">Indicative Lot Gain</span>
+                <p className="text-sm font-mono font-semibold text-gold-ink mt-1">Lot Size × GMP</p>
               </div>
             </div>
             <div className="mt-2 flex flex-wrap gap-2 text-sm">

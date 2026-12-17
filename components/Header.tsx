@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
-import { navMenus, type NavMenu, type NavItem } from "@/lib/site";
+import { navMenus, type NavMenu } from "@/lib/site";
 import {
-  Search, X, Menu, ChevronDown, ChevronRight, ArrowRight,
+  Search, X, Menu, ChevronDown, ArrowRight,
   TrendingUp, Landmark, Receipt, PiggyBank, ShieldCheck, Umbrella, BookOpen,
   Gauge, Activity, Flame, Rocket, BarChart3, Target, Scale, FileText,
   Image as ImageIcon, Wallet, Star, Bot, Sparkles, type LucideIcon,
@@ -103,10 +103,10 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav */}
-            <nav ref={navRef} className="ml-10 hidden items-center gap-1 lg:flex xl:ml-14 xl:gap-3" aria-label="Main navigation">
+            <nav ref={navRef} className="ml-8 hidden items-center gap-0.5 lg:flex xl:ml-12 xl:gap-1.5" aria-label="Main navigation">
             {navMenus.map((m) => {
               const open = openMenu === m.label;
-                const active = m === activeMenu;
+              const active = m === activeMenu;
               return (
                 <div key={m.label} className="relative" onMouseEnter={() => openNow(m.label)} onMouseLeave={closeSoon}>
                   <Link
@@ -114,35 +114,45 @@ export default function Header() {
                     aria-expanded={open}
                     aria-haspopup="true"
                     onFocus={() => openNow(m.label)}
+                    onClick={() => setOpenMenu(null)}
                     data-nav-trigger={m.label}
-                      className={`inline-flex h-11 items-center rounded-lg px-2.5 text-[15px] text-ink transition-colors ${
-                        active ? "font-bold" : "font-medium"
-                      } ${open ? "bg-paper-2" : "hover:bg-paper-2"}`}
+                    className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[14.5px] transition-all ${
+                      active
+                        ? "bg-paper-2 font-semibold text-ink"
+                        : "font-medium text-ink-soft hover:bg-paper-2/75 hover:text-ink"
+                    } ${open ? "bg-paper-2 text-ink" : ""}`}
                   >
-                    {m.label}
+                    {active && <span className="h-1.5 w-1.5 rounded-full bg-gold-ink" aria-hidden="true" />}
+                    <span>{m.label}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 text-ink-faint transition-transform duration-200 ${open ? "rotate-180 text-ink" : ""}`}
+                      aria-hidden="true"
+                    />
                   </Link>
-                  {open && <MenuPanel menu={m} isActive={isActive} onEnter={() => openNow(m.label)} onLeave={closeSoon} />}
+                  {open && <MenuPanel menu={m} isActive={isActive} onClose={() => setOpenMenu(null)} onEnter={() => openNow(m.label)} onLeave={closeSoon} />}
                 </div>
               );
             })}
           </nav>
 
           {/* Desktop right */}
-            <div className="ml-auto hidden items-center gap-4 lg:flex">
+            <div className="ml-auto hidden items-center gap-3 lg:flex">
             <button
-                type="button"
+              type="button"
               onClick={() => setSearchOpen(true)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-paper-2"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-paper-2/70 px-3.5 text-xs font-medium text-ink-soft transition-colors hover:border-line-strong hover:bg-paper-2 hover:text-ink"
               aria-label="Search calculators, guides, tools…"
-                title="Search (Ctrl K)"
+              title="Search (Ctrl K)"
             >
-                <Search className="h-[22px] w-[22px]" />
+              <Search className="h-4 w-4 text-ink" />
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="hidden rounded border border-line bg-white px-1.5 py-0.5 text-[10px] font-semibold text-ink-faint xl:inline">⌘K</kbd>
             </button>
             <Link
               href="/calculators"
-                className="inline-flex h-11 items-center whitespace-nowrap rounded-[10px] bg-ink px-5 text-sm font-bold !text-white transition-opacity hover:opacity-85"
+              className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4.5 text-sm font-semibold !text-white transition-all hover:bg-gold hover:!text-ink"
             >
-                Free calculators
+              Free calculators
             </Link>
           </div>
 
@@ -212,22 +222,24 @@ export default function Header() {
 }
 
 function MenuPanel({
-  menu, isActive, onEnter, onLeave,
+  menu, isActive, onClose, onEnter, onLeave,
 }: {
   menu: NavMenu;
   isActive: (h: string) => boolean;
+  onClose: () => void;
   onEnter: () => void;
   onLeave: () => void;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<{ left: number; width: number; caret: number }>({ left: 0, width: 520, caret: 60 });
+  const targetWidth = menu.items.length >= 10 ? 640 : 560;
+  const [pos, setPos] = useState<{ left: number; width: number; caret: number }>({ left: 0, width: targetWidth, caret: 60 });
 
   useLayoutEffect(() => {
     const trigger = document.querySelector<HTMLElement>(`[data-nav-trigger="${menu.label}"]`);
     if (!trigger) return;
     const place = () => {
       const vw = window.innerWidth;
-      const width = Math.min(520, vw - 24);
+      const width = Math.min(targetWidth, vw - 24);
       const tr = trigger.getBoundingClientRect();
       const center = tr.left + tr.width / 2;
       let left = center - width / 2;
@@ -237,12 +249,9 @@ function MenuPanel({
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [menu.label]);
+  }, [menu.label, targetWidth]);
 
-  // Bucket items by their optional `group` label, preserving order. When no
-  // item carries a group the whole menu is one unlabelled bucket (flat, as
-  // before); when some do, each bucket gets a small subheading so the dropdown
-  // reads as clearly separated sections.
+  // Bucket items cleanly by category group.
   const groups: { name: string | null; items: typeof menu.items }[] = [];
   for (const item of menu.items) {
     const g = item.group ?? null;
@@ -261,48 +270,74 @@ function MenuPanel({
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       className="site-menu fixed z-50 text-ink"
-      style={{ top: "72px", left: pos.left, width: pos.width }}
+      style={{ top: "70px", left: pos.left, width: pos.width }}
     >
       <div className="absolute inset-x-0 -top-6 h-6" aria-hidden="true" />
-      <div className="relative rounded-3xl border border-[#e7e5e0] bg-white shadow-[0_28px_70px_-24px_rgba(14,14,16,0.45)]">
-        <span className="absolute -top-2 z-10 h-4 w-4 rotate-45 rounded-[3px] border-l border-t border-[#e7e5e0] bg-white" style={{ left: pos.caret - 8 }} aria-hidden="true" />
-        <div className="p-3">
-          <div className="mb-1.5 flex items-center justify-between px-2.5 py-1">
-            <p className="text-[12px] font-bold uppercase tracking-wider text-[#74747d]">{menu.label}</p>
-            <Link href={menu.href} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#8a5c00] hover:underline">
+      <div className="relative overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_28px_72px_-20px_rgba(14,14,16,0.34)]">
+        <span className="absolute -top-2 z-10 h-4 w-4 rotate-45 rounded-[3px] border-l border-t border-line bg-white" style={{ left: pos.caret - 8 }} aria-hidden="true" />
+        <div className="p-4">
+          <div className="mb-3 flex items-center justify-between gap-4 border-b border-line pb-3 px-1">
+            <div>
+              <p className="font-display text-sm font-semibold text-ink">{menu.label}</p>
+              {menu.tagline && <p className="text-xs text-ink-faint mt-0.5">{menu.tagline}</p>}
+            </div>
+            <Link
+              href={menu.href}
+              onClick={onClose}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-paper-2 px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-gold"
+            >
               View all <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          {groups.map((grp, gi) => (
-            <div key={grp.name ?? gi} className={gi > 0 ? "mt-1.5 border-t border-[#f5f4f1] pt-1.5" : ""}>
-              {hasGroups && grp.name && (
-                <p className="px-2.5 pb-0.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-[#74747d]">
-                  {grp.name}
-                </p>
-              )}
-              <div className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
-                {grp.items.map((item) => {
-                  const { Icon, color } = iconMeta(item.icon);
-                  const active = isActive(item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`group flex items-start gap-3 rounded-xl px-2.5 py-2.5 transition-colors ${active ? "bg-[#f5f4f1]" : "hover:bg-[#f5f4f1]"}`}
-                    >
-                      <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f5f4f1] transition-colors group-hover:bg-gold" style={{ color }}>
-                        <Icon className="h-[18px] w-[18px]" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className={`block truncate text-[13.5px] font-semibold ${active ? "text-[#8a5c00]" : "text-[#0e0e10]"}`}>{item.label}</span>
-                        {item.desc && <span className="block truncate text-[12px] text-[#5b5b64]">{item.desc}</span>}
-                      </span>
-                    </Link>
-                  );
-                })}
+          <div className="space-y-3">
+            {groups.map((grp, gi) => (
+              <div key={grp.name ?? gi} className={gi > 0 ? "border-t border-paper-2 pt-3" : ""}>
+                {hasGroups && grp.name && (
+                  <p className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-gold-ink">
+                    {grp.name}
+                  </p>
+                )}
+                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                  {grp.items.map((item) => {
+                    const { Icon, color } = iconMeta(item.icon);
+                    const active = isActive(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={onClose}
+                        className={`group flex items-center gap-3 rounded-xl px-2.5 py-2 transition-all ${
+                          active ? "bg-paper-2" : "hover:bg-paper-2/85"
+                        }`}
+                      >
+                        <span
+                          className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-colors ${
+                            active ? "bg-gold text-ink" : "bg-paper-2 text-ink group-hover:bg-gold"
+                          }`}
+                          style={{ color }}
+                        >
+                          <Icon className="h-[17px] w-[17px]" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className={`block truncate text-[13.5px] font-semibold ${active ? "text-gold-ink" : "text-ink"}`}>
+                            {item.label}
+                          </span>
+                          {item.desc && <span className="block truncate text-[11.5px] text-ink-soft">{item.desc}</span>}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-faint opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-ink" />
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-4 bg-ink px-5 py-2.5 text-xs text-white">
+          <span className="text-white/75">100% free · Instant results in browser · No sign-up</span>
+          <Link href="/search" onClick={onClose} className="font-semibold text-gold hover:underline shrink-0">
+            Search all pages &rarr;
+          </Link>
         </div>
       </div>
     </div>

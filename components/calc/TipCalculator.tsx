@@ -85,15 +85,15 @@ export default function TipCalculator() {
             </div>
 
             {/* Custom tip % */}
-            <div className="mt-4">
+            <div className="mt-4 rounded-2xl border border-line bg-paper-2/60 p-4">
               <div className="flex items-center justify-between gap-3">
                 <label
                   htmlFor="tip-custom"
-                  className="text-sm font-medium text-ink-soft"
+                  className="text-sm font-semibold text-ink"
                 >
                   Custom tip
                 </label>
-                <div className="flex items-center rounded-lg border border-line-strong bg-card px-2.5 py-1.5 focus-within:border-forest transition-colors">
+                <div className="flex items-center rounded-xl border border-line-strong bg-white px-2.5 py-1.5 focus-within:border-ink focus-within:ring-2 focus-within:ring-gold/45 transition-all">
                   <input
                     id="tip-custom"
                     type="number"
@@ -107,9 +107,9 @@ export default function TipCalculator() {
                         Math.min(100, Math.max(0, Number(e.target.value)))
                       )
                     }
-                    className="w-16 bg-transparent text-right text-sm font-semibold text-ink outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="w-16 bg-transparent text-right text-sm font-bold tabular-nums text-ink outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
-                  <span className="text-sm text-ink-faint ml-1">%</span>
+                  <span className="text-xs font-semibold text-ink-faint ml-1">%</span>
                 </div>
               </div>
               <input
@@ -119,11 +119,16 @@ export default function TipCalculator() {
                 step={1}
                 value={Number.isFinite(tipPct) ? Math.min(tipPct, 30) : 0}
                 onChange={(e) => setTipPct(Number(e.target.value))}
-                className="mt-3 w-full"
+                style={{ ["--range-fill" as string]: `${Math.max(0, Math.min(100, ((Number.isFinite(tipPct) ? Math.min(tipPct, 30) : 0) / 30) * 100))}%` }}
+                className="mt-3.5 w-full"
                 aria-label="Custom tip percentage"
               />
+              <div className="mt-2 flex items-center justify-between text-[11px] font-medium text-ink-faint tabular-nums">
+                <span>0%</span>
+                <span>30%</span>
+              </div>
               {!isPreset && (
-                <p className="mt-1.5 text-xs text-brass font-medium">
+                <p className="mt-1.5 text-xs text-gold-ink font-medium">
                   Custom {tipPct}% tip
                 </p>
               )}

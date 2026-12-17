@@ -182,6 +182,7 @@ export default function GoldBillCalculator({
                     step="1"
                     value={makingPct}
                     onChange={(e) => setMakingPct(parseInt(e.target.value))}
+                    style={{ ["--range-fill" as string]: `${Math.max(0, Math.min(100, ((makingPct - 3) / 22) * 100))}%` }}
                   />
                 </div>
               ) : (

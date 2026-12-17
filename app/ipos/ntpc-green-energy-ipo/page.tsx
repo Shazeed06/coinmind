@@ -129,38 +129,38 @@ export default function NtpcGreenEnergyIpoPage() {
         </header>
 
         {/* Quick Highlights Card */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
-            <p className="text-xs font-medium text-text-muted">Price Band</p>
-            <p className="mt-1 text-xl font-bold text-text">₹102 - ₹108</p>
-            <p className="text-[11px] text-text-muted">Face Value ₹10</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div className="rounded-[20px] border border-line bg-white p-4">
+            <p className="text-xs font-medium text-ink-faint">Price Band</p>
+            <p className="mt-1 text-xl font-bold text-ink">₹102 - ₹108</p>
+            <p className="text-[11px] text-ink-faint">Face Value ₹10</p>
           </div>
-          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
-            <p className="text-xs font-medium text-text-muted">Lot Size</p>
-            <p className="mt-1 text-xl font-bold text-text">138 Shares</p>
-            <p className="text-[11px] text-text-muted">Min ₹14,904</p>
+          <div className="rounded-[20px] border border-line bg-white p-4">
+            <p className="text-xs font-medium text-ink-faint">Lot Size</p>
+            <p className="mt-1 text-xl font-bold text-ink">138 Shares</p>
+            <p className="text-[11px] text-ink-faint">Min ₹14,904</p>
           </div>
-          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
-            <p className="text-xs font-medium text-text-muted">Issue Size</p>
-            <p className="mt-1 text-xl font-bold text-emerald-600">₹10,000 Cr</p>
-            <p className="text-[11px] text-text-muted">100% Fresh Issue</p>
+          <div className="rounded-[20px] border border-line bg-paper-2 p-4">
+            <p className="text-xs font-medium text-ink-faint">Issue Size</p>
+            <p className="mt-1 text-xl font-bold text-gold-ink">₹10,000 Cr</p>
+            <p className="text-[11px] text-ink-faint">100% Fresh Issue</p>
           </div>
-          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
-            <p className="text-xs font-medium text-text-muted">Current GMP</p>
-            <p className="mt-1 text-xl font-bold text-brand">+₹3.00 (+2.8%)</p>
-            <p className="text-[11px] text-text-muted">Est. Listing ₹111</p>
+          <div className="rounded-[20px] border border-line bg-ink p-4 text-white">
+            <p className="text-xs font-medium text-white/70">Current GMP</p>
+            <p className="mt-1 text-xl font-bold text-gold">+₹3.00 (+2.8%)</p>
+            <p className="text-[11px] text-white/70">Est. Listing ₹111</p>
           </div>
         </div>
 
         {/* Live Allotment Registrar Action Bar */}
-        <section className="rounded-2xl border border-brand/20 bg-gradient-to-r from-sky-50 via-white to-emerald-50 p-6 shadow-sm space-y-4">
+        <section className="rounded-[24px] border border-gold/40 bg-gold-soft/55 p-6 space-y-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-bold text-text flex items-center gap-2">
+              <h2 className="text-lg font-bold text-ink flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-ink" />
                 Official Registrar Allotment Status Link
               </h2>
-              <p className="text-xs sm:text-sm text-text-muted mt-1">
+              <p className="text-xs sm:text-sm text-ink-soft mt-1">
                 KFin Technologies is the official registrar for NTPC Green Energy IPO. Allotment finalizes on 25 Nov 2026.
               </p>
             </div>
@@ -168,7 +168,7 @@ export default function NtpcGreenEnergyIpoPage() {
               href="https://ris.kfintech.com/ipostatus/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand text-white text-sm font-semibold hover:bg-brand/90 transition-all shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-ink text-white text-sm font-semibold hover:bg-gold hover:text-ink transition-all"
             >
               Check Allotment on KFintech <ExternalLink className="h-4 w-4" />
             </a>
@@ -177,8 +177,8 @@ export default function NtpcGreenEnergyIpoPage() {
 
         {/* Detailed Issue Table */}
         <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold text-text">NTPC Green Energy IPO Key Specifications</h2>
-          <div className="overflow-x-auto rounded-2xl border border-border bg-white shadow-sm">
+          <h2 className="text-xl sm:text-2xl font-bold text-ink">NTPC Green Energy IPO Key Specifications</h2>
+          <div className="overflow-x-auto rounded-[20px] border border-line bg-white">
             <table className="w-full text-left text-sm">
               <tbody className="divide-y divide-border">
                 {IPO_DETAILS.map((row) => (
@@ -211,9 +211,9 @@ export default function NtpcGreenEnergyIpoPage() {
           <p className="text-sm text-text-muted">
             Grey Market Premium (GMP) indicates unofficial buyer demand prior to NSE/BSE stock exchange debut.
           </p>
-          <div className="overflow-x-auto rounded-2xl border border-border bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-[20px] border border-line bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-bg-alt/50 text-text-muted text-xs font-semibold uppercase tracking-wider">
+              <thead className="bg-paper-2 text-ink-soft text-xs font-semibold uppercase tracking-wider">
                 <tr>
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">GMP (₹)</th>
@@ -222,14 +222,14 @@ export default function NtpcGreenEnergyIpoPage() {
                   <th className="px-4 py-3">Expected Gain %</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-line">
                 {GMP_TREND.map((row) => (
-                  <tr key={row.date} className="hover:bg-bg-alt/30 transition-colors">
-                    <td className="px-4 py-3 font-medium text-text">{row.date}</td>
-                    <td className="px-4 py-3 font-bold text-emerald-600">{row.gmp}</td>
-                    <td className="px-4 py-3 text-text-muted">{row.upperPrice}</td>
-                    <td className="px-4 py-3 text-text font-semibold">{row.expListing}</td>
-                    <td className="px-4 py-3 font-semibold text-emerald-600">{row.gain}</td>
+                  <tr key={row.date} className="hover:bg-paper-2/50 transition-colors">
+                    <td className="px-4 py-3 font-medium text-ink">{row.date}</td>
+                    <td className="px-4 py-3 font-bold text-gold-ink">{row.gmp}</td>
+                    <td className="px-4 py-3 text-ink-soft">{row.upperPrice}</td>
+                    <td className="px-4 py-3 text-ink font-semibold">{row.expListing}</td>
+                    <td className="px-4 py-3 font-semibold text-gold-ink">{row.gain}</td>
                   </tr>
                 ))}
               </tbody>
