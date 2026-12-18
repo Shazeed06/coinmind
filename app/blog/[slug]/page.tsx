@@ -27,19 +27,13 @@ function cleanTitle(t: string, maxLen = 60): string {
   if (!t) return "";
   const cleaned = t.trim();
   if (cleaned.length <= maxLen) return cleaned;
-  const parts = cleaned.split(/\s*[:|–—-]\s*/);
-  for (const part of parts) {
-    const trimmed = part.trim();
-    if (trimmed.length >= 25 && trimmed.length <= maxLen) {
-      return trimmed;
-    }
-  }
-  if (parts[0] && parts[0].trim().length <= maxLen && parts[0].trim().length >= 20) {
-    return parts[0].trim();
-  }
+  // Cut cleanly at the last whole word within maxLen instead of discarding everything after ":".
   const sub = cleaned.slice(0, maxLen);
   const lastSpace = sub.lastIndexOf(" ");
-  return (lastSpace > 25 ? sub.slice(0, lastSpace) : sub).trim();
+  const cut = (lastSpace > 28 ? sub.slice(0, lastSpace) : sub)
+    .replace(/[\s:|–—,&-]+$/, "")
+    .trim();
+  return cut || cleaned.slice(0, maxLen).trim();
 }
 
 function cleanDesc(d: string, maxLen = 155): string {

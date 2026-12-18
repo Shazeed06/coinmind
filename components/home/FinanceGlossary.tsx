@@ -6,7 +6,19 @@ import { GLOSSARY } from "@/lib/glossary";
 import s from "./home.module.css";
 
 const ALPHABETS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-const TERMS = GLOSSARY.slice(0, 8);
+const PINNED_SLUGS = [
+  "credit-score",
+  "cibil-score",
+  "sip",
+  "ipo",
+  "ppf",
+  "nps",
+  "xirr",
+  "token",
+];
+const TERMS = PINNED_SLUGS
+  .map((slug) => GLOSSARY.find((t) => t.slug === slug))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t));
 const starts = (term: string, letter: string) => term.toUpperCase().startsWith(letter);
 
 export default function FinanceGlossary() {

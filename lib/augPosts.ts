@@ -172,6 +172,7 @@ export const augPosts: Post[] = [
   {
     slug: "best-upi-apps-india-2026",
     title: "UPI Payment Apps Compared: Google Pay vs PhonePe vs Paytm vs CRED (2026)",
+    metaTitle: "Best UPI Apps India (2026): GPay vs PhonePe vs Paytm vs CRED",
     excerpt:
       "A practical, side-by-side comparison of the biggest UPI apps in India - features, rewards, investments, bill payments, security and which one to use for what.",
     category: "Personal Finance",

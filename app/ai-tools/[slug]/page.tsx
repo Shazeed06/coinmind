@@ -22,8 +22,10 @@ export async function generateMetadata({
   const detail = detailBySlug(slug);
   const tool = detail && aiTools.find((t) => t.name === detail.name);
   if (!detail || !tool) return {};
-  const title = `${tool.name} AI Review (2026): Free Access, Pricing & Features`;
-  const description = `Complete ${tool.name} AI review (2026): free access guide, features, Indian pricing in INR, benchmarks, pros & cons, and best alternatives.`;
+  const endsWithAi = /\bAI$/i.test(tool.name.trim());
+  const reviewLabel = endsWithAi ? tool.name : `${tool.name} AI`;
+  const title = `${reviewLabel} Review (2026): Free Access, India Pricing & Verdict`;
+  const description = `Complete ${reviewLabel} review (2026): free limits, INR pricing plans, real benchmarks, limitations, and best India alternatives compared.`;
   return {
     title: { absolute: title },
     description,

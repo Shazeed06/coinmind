@@ -6,8 +6,8 @@ import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "youtube-earnings",
-  "YouTube Money Calculator India (2026): 1M Views = ₹40K–₹2.8L | Live RPM",
-  "How much does YouTube pay for 1,000, 1 Lakh, 1 Million & 2 Million views in India? Instant 2026 AdSense RPM, Shorts & sponsorship calculator by Indian niche.",
+  "YouTube Money Calculator India (2026): Views to ₹ Payout & RPM",
+  "How much does YouTube pay for 1K, 1 Lakh, 1M & 10M views in India? Check live 2026 AdSense RPM by niche, Shorts vs Long-Form split & sponsorship rates.",
   "Utility"
 );
 
