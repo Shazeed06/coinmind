@@ -45,12 +45,13 @@ function newRegimeTax(taxable: number): number {
  * which surfaces both whole and half steps from 3 LPA up to 40+ LPA.
  */
 export const INHAND_LPA: number[] = [
-  // Half-steps below 10 LPA. Autocomplete shows heavy demand for 3.5, 4.5,
-  // 6.5 etc., which the round-number-only competitors do not cover.
-  2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5,
-  10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17,
-  17.5, 18, 18.5, 19, 19.5, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 34,
-  35, 36, 38, 40, 42, 45, 48, 50, 55, 60, 65, 70, 75, 80, 90, 100,
+  // Common whole, half, and real Indian offer-letter decimal CTC steps (TCS/Infosys/Wipro/Accenture/product startups).
+  2, 2.5, 3, 3.5, 4, 4.2, 4.5, 4.8, 5, 5.2, 5.5, 5.8, 6, 6.2, 6.5, 6.8,
+  7, 7.2, 7.5, 7.8, 8, 8.2, 8.5, 8.8, 9, 9.2, 9.5, 10, 10.2, 10.5, 10.8,
+  11, 11.2, 11.5, 12, 12.5, 12.8, 13, 13.2, 13.5, 14, 14.2, 14.5, 15, 15.5,
+  16, 16.5, 16.8, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5,
+  23, 23.5, 24, 24.5, 25, 25.5, 26, 27, 27.5, 28, 29, 30, 31, 32, 33, 34, 35,
+  36, 38, 40, 42, 45, 48, 50, 55, 60, 65, 70, 75, 80, 90, 100,
 ];
 
 const LAKH = 100000;
