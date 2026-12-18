@@ -77,12 +77,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/comparisons",
     // IPO tracker
     "/ipos",
+    // Active & Upcoming Dec 2026 IPOs
+    "/ipos/carlsberg-india-ipo",
+    "/ipos/anjali-labtech-ipo",
+    "/ipos/svatantra-microfin-ipo",
+    "/ipos/sagar-defence-engineering-ipo",
+    "/ipos/supreet-chemicals-ipo",
+    "/ipos/krishna-buildspace-ipo",
+    "/ipos/oyo-ipo",
+    // Listed IPO Recaps & Live Share Prices
     "/ipos/nse-ipo",
     "/ipos/reliance-jio-ipo",
     "/ipos/jio-ipo-gmp-today",
     "/ipos/jio-ipo-allotment-status",
+    "/ipos/eaaa-india-alternatives-ipo",
+    "/ipos/sfc-environmental-technologies-ipo",
+    "/ipos/ss-retail-ipo",
+    "/ipos/ntpc-green-energy-ipo",
+    // 2027 Tech Pipeline
     "/ipos/zepto-ipo",
-    "/ipos/oyo-ipo",
     "/ipos/hero-fincorp-ipo",
     "/ipos/phonepe-ipo",
     "/ipos/razorpay-ipo",
@@ -214,7 +227,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const lastModified = entry.lastmod
       ? new Date(entry.lastmod)
       : p === "" || p.startsWith("/ipos")
-        ? new Date("2026-12-15")
+        ? new Date("2026-12-18")
         : undefined;
 
     return {

@@ -4,63 +4,63 @@ import { site } from "@/lib/site";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "Upcoming IPO India: Pipeline, DRHP Status & Dates Guide | CoinMind" },
+  title: { absolute: "Upcoming IPO India 2026–2027: December Calendar & DRHP Pipeline | CoinMind" },
   description:
-    "Upcoming IPO pipeline in India: track SEBI DRHP/RHP milestones for Reliance Jio, NSE, PhonePe, Zepto, OYO, Razorpay, and Hero FinCorp without unverified dates.",
+    "Upcoming IPO list India (Dec 2026 – Q1 2027): Anjali Labtech, Carlsberg India, Sagar Defence Engineering, Supreet Chemicals, Krishna Buildspace, Razorpay & PhonePe.",
   keywords: [
     "upcoming IPO",
-    "upcoming IPO India",
-    "new IPO India",
-    "upcoming IPO list India",
-    "next IPO India",
+    "upcoming IPO India 2026",
+    "upcoming IPO list December 2026",
+    "upcoming IPO 2027 India",
+    "new IPO opening this week",
   ],
   alternates: { canonical: `${site.url}/ipos/upcoming-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Upcoming IPO India: Pipeline & Regulatory Checklist",
+    title: "Upcoming IPO India (Dec 2026 – Early 2027): Open Dates & Pipeline",
     description:
-      "Most-awaited Indian mainboard IPOs in the SEBI pipeline — Jio Platforms, NSE, PhonePe, Zepto, OYO, Hero FinCorp & Razorpay.",
+      "Track confirmed Dec 16–24 mainboard IPOs plus 2027 DRHP/UDRHP pipeline including Razorpay, PhonePe & Zepto.",
     url: `${site.url}/ipos/upcoming-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Upcoming IPO India: Pipeline & Regulatory Checklist",
-    description:
-      "Most-awaited Indian mainboard IPOs in the SEBI pipeline — Jio Platforms, NSE, PhonePe, Zepto, OYO, Hero FinCorp & Razorpay.",
+    title: "Upcoming IPO India: Dec 2026 Calendar & 2027 Pipeline",
+    description: "Confirmed Dec 16–24 dates + 2027 UDRHP/DRHP watchlist.",
     images: ["/opengraph-image"],
   },
 };
 
 export const revalidate = 3600;
 
-const PIPELINE = [
-  { name: "Reliance Jio Platforms", sector: "Telecom & Digital", note: "Expected mainboard debut; official DRHP/RHP & dates awaited.", slug: "reliance-jio-ipo" },
-  { name: "National Stock Exchange (NSE)", sector: "Capital Markets", note: "SEBI clearance & DRHP/RHP filing schedule awaited.", slug: "nse-ipo" },
-  { name: "Zepto", sector: "Quick Commerce", note: "Draft filing in progress; final issue size & dates TBA.", slug: "zepto-ipo" },
-  { name: "PhonePe", sector: "Fintech", note: "UPI payments leader exploring domestic listing; dates TBA.", slug: "phonepe-ipo" },
-  { name: "OYO (Oravel Stays)", sector: "Hospitality Tech", note: "Hospitality-tech pipeline issue; final terms await RHP.", slug: "oyo-ipo" },
-  { name: "Hero FinCorp", sector: "NBFC", note: "DRHP filed for ₹3,668 cr (fresh + OFS); dates TBA.", slug: "hero-fincorp-ipo" },
-  { name: "Razorpay", sector: "Fintech / Payments", note: "Domestic listing preparation post India domicile shift; dates TBA.", slug: "razorpay-ipo" },
-  { name: "Allotment Portals Guide", sector: "Investor Guide", note: "How to check BSE, NSE & registrar allotment status safely.", slug: "ipo-allotment-status" },
+const DECEMBER_CALENDAR = [
+  { name: "Anjali Labtech", band: "₹512 – ₹539", size: "₹1,100 Cr", dates: "18–22 Dec 2026", slug: "anjali-labtech-ipo", note: "MPCVD lab-grown diamonds · GMP ~₹303" },
+  { name: "Carlsberg India", band: "₹404 – ₹425", size: "₹3,672.80 Cr (OFS)", dates: "17–21 Dec 2026", slug: "carlsberg-india-ipo", note: "Tuborg & Carlsberg brewer · GMP ~₹90" },
+  { name: "Svatantra Microfin", band: "₹104 – ₹110", size: "₹2,116.21 Cr", dates: "16–18 Dec 2026", slug: "svatantra-microfin-ipo", note: "Ananya Birla NBFC-MFI · Closes Dec 18" },
+  { name: "Sagar Defence Engineering", band: "₹93 – ₹98", size: "₹3,409.29 Cr", dates: "22–24 Dec 2026", slug: "sagar-defence-engineering-ipo", note: "Unmanned defence tech · GMP ~₹27" },
+  { name: "Supreet Chemicals", band: "₹134 – ₹142", size: "₹400.00 Cr (Fresh)", dates: "22–24 Dec 2026", slug: "supreet-chemicals-ipo", note: "Vapi specialty chemicals · Zero OFS" },
+  { name: "Krishna Buildspace", band: "₹129 – ₹136", size: "₹134.64 Cr", dates: "22–24 Dec 2026", slug: "krishna-buildspace-ipo", note: "Integrated Gujarat EPC contractor" },
+];
+
+const PIPELINE_2027 = [
+  { name: "Razorpay Software", sector: "UDRHP-I Public Dec 2026", note: "₹2,700 Cr fresh + up to 30.64 Cr OFS · Eyeing ~Feb 2027 (~$5B).", slug: "razorpay-ipo" },
+  { name: "PhonePe", sector: "UDRHP Addendum Filed", note: "H1 FY27 group net profit milestone · Eyeing Feb–Mar 2027 ($12B–$15B).", slug: "phonepe-ipo" },
+  { name: "Zepto", sector: "Confidential SEBI Route", note: "Unit-economics scaling ahead of ~₹11,000 Cr ($7–8B) public RHP.", slug: "zepto-ipo" },
+  { name: "Hero FinCorp", sector: "Re-filing Awaited", note: "Previous SEBI observation lapsed 30 Sep 2026; fresh filing awaited.", slug: "hero-fincorp-ipo" },
 ];
 
 const FAQS = [
   {
-    q: "Where do confirmed upcoming IPO dates get published first?",
-    a: "Confirmed open, close, price band, allotment, and listing dates come strictly from the company's Red Herring Prospectus (RHP) and official BSE/NSE issue circulars. Dates circulating prior to RHP filing are unconfirmed.",
+    q: "Which upcoming IPOs open between December 22 and December 24, 2026?",
+    a: "Sagar Defence Engineering (₹93–₹98, ₹3,409.29 Cr), Supreet Chemicals (₹134–₹142, ₹400 Cr 100% fresh), and Krishna Buildspace (₹129–₹136, ₹134.64 Cr) all open from 22 to 24 December 2026.",
   },
   {
-    q: "Which large companies are in the Indian IPO pipeline?",
-    a: "Prominent names tracked by investors include Reliance Jio Platforms, National Stock Exchange (NSE), PhonePe, Zepto, OYO (Oravel Stays), Hero FinCorp, and Razorpay — all awaiting formal RHP timelines.",
+    q: "Which major 2026 pipeline companies have already listed?",
+    a: "Reliance Jio Platforms (NSE: JPL), National Stock Exchange (BSE: 544937), EAAA India Alternatives (NSE: EDELALTS), SFC Environmental (NSE: SFCTECH), and SS Retail (NSE: SSRETAIL) listed between September and November 2026, while OYO (PRISMOYO) lists on 18 December 2026.",
   },
   {
-    q: "How do I apply for an upcoming IPO?",
-    a: "Use an active Demat account and UPI/ASBA mandate during the official RHP bidding window, select at least one lot at cut-off price, and approve the mandate request on your UPI app before the market cut-off.",
-  },
-  {
-    q: "What is the difference between DRHP and RHP?",
-    a: "A DRHP (Draft Red Herring Prospectus) is the preliminary filing submitted for SEBI review without dates or price bands. The RHP (Red Herring Prospectus) carries the final SEBI-cleared disclosures, lot size, price band, and official bidding window.",
+    q: "What big Indian tech IPOs are expected in early 2027?",
+    a: "Razorpay (UDRHP-I published December 2026) and PhonePe (UDRHP addendums reporting H1 FY27 net profit) lead early-2027 expectations, followed by Zepto.",
   },
 ];
 
@@ -68,154 +68,105 @@ export default function UpcomingIpoPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Upcoming IPO India: Pipeline, DRHP Status & How to Apply",
-    description:
-      "Track the upcoming mainboard IPO pipeline in India along with SEBI DRHP-to-RHP milestones and official application steps.",
+    headline: "Upcoming IPO India 2026–2027: December Calendar & DRHP Pipeline",
+    description: "Confirmed Dec 16–24 mainboard IPO dates alongside Q1 2027 fintech & tech pipeline.",
     url: `${site.url}/ipos/upcoming-ipo`,
     author: { "@type": "Person", name: site.author.fullName },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     datePublished: "2026-10-18",
-    dateModified: "2026-12-09",
+    dateModified: "2026-12-18",
     mainEntityOfPage: `${site.url}/ipos/upcoming-ipo`,
   };
 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQS.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-      { "@type": "ListItem", position: 2, name: "IPO Tracker", item: `${site.url}/ipos` },
-      { "@type": "ListItem", position: 3, name: "Upcoming IPO", item: `${site.url}/ipos/upcoming-ipo` },
-    ],
+    mainEntity: FAQS.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
 
   return (
-    <div>
+    <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
-      {/* Hero */}
-      <section className="section-pad bg-white border-b border-border">
-        <div className="container-main max-w-[900px]">
-          <nav className="flex items-center gap-1.5 text-sm text-text-muted mb-6 flex-wrap">
-            <Link href="/" className="hover:text-brand">Home</Link>
+      <section className="py-10 sm:py-12 border-b border-line bg-white">
+        <div className="container-main max-w-[920px]">
+          <nav className="flex items-center gap-1.5 text-xs sm:text-sm text-ink-faint mb-5 flex-wrap">
+            <Link href="/" className="hover:text-gold-ink">Home</Link>
             <span>›</span>
-            <Link href="/ipos" className="hover:text-brand">IPO Tracker</Link>
+            <Link href="/ipos" className="hover:text-gold-ink">IPO Tracker</Link>
             <span>›</span>
-            <span>Upcoming IPO</span>
+            <span className="text-ink-soft font-medium">Upcoming IPOs</span>
           </nav>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight leading-tight">
-            Upcoming IPO Pipeline in India
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <span className="rounded-full bg-gold text-ink px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+              Updated 18 Dec 2026
+            </span>
+          </div>
+
+          <h1 className="font-display text-3xl sm:text-[2.6rem] font-semibold text-ink tracking-tight leading-[1.08]">
+            Upcoming IPO List India: Late Dec 2026 &amp; Q1 2027 Pipeline
           </h1>
-          <p className="mt-3 text-text-muted max-w-[680px] leading-relaxed">
-            Track major Indian companies preparing for mainboard listings, understand how SEBI&apos;s DRHP-to-RHP timeline works, and check verified exchange portals once official dates open.
+          <p className="mt-3 text-base sm:text-lg text-ink-soft leading-relaxed max-w-[66ch]">
+            Every confirmed mainboard IPO open or opening this December 2026 alongside verified SEBI filing statuses for early-2027 contenders.
           </p>
-          <p className="mt-2 text-xs text-text-muted">Last verified: 9 December 2026 · <span className="text-amber-700">Always confirm live issue dates on BSE &amp; NSE.</span></p>
         </div>
       </section>
 
-      <div className="bg-bg-alt">
-        <div className="container-main max-w-[900px] py-10 sm:py-14 space-y-8">
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <p className="text-text font-semibold leading-relaxed">
-              Major private companies in India&apos;s IPO watchlist include Reliance Jio Platforms, National Stock Exchange (NSE), PhonePe, Zepto, OYO, Razorpay, and Hero FinCorp. None of these have active RHP subscription dates declared yet — check official BSE/NSE public-issue circulars for live openings.
-            </p>
+      <section className="py-10 sm:py-12 bg-paper-2/40">
+        <div className="container-main max-w-[920px] space-y-10">
+          <div>
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-ink mb-4">
+              December 2026 Confirmed Mainboard IPOs
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {DECEMBER_CALENDAR.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/ipos/${item.slug}`}
+                  className="rounded-[22px] border border-line bg-white p-5 hover:border-line-strong transition-colors block min-w-0"
+                >
+                  <span className="inline-block rounded-full bg-gold-soft text-gold-ink px-2.5 py-0.5 text-[11px] font-bold">
+                    {item.dates}
+                  </span>
+                  <h3 className="font-display text-lg font-semibold text-ink mt-2">{item.name}</h3>
+                  <p className="text-xs font-semibold text-ink mt-1">
+                    {item.band} · {item.size}
+                  </p>
+                  <p className="text-xs text-ink-soft mt-2 leading-relaxed">{item.note}</p>
+                </Link>
+              ))}
+            </div>
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-text mb-1">Upcoming IPO Watchlist (Official RHP Awaited)</h2>
-            <p className="text-sm text-text-muted mb-4">Click any company below to read its business overview, key risks, and allotment guide. Dates and price bands remain TBA until RHP filing.</p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {PIPELINE.map((co) => (
-                <div key={co.name} className="rounded-2xl border border-border bg-white p-5">
-                  {co.slug ? (
-                    <Link href={`/ipos/${co.slug}`} className="block group">
-                      <p className="font-semibold text-text group-hover:text-brand transition-colors flex items-center justify-between">
-                        {co.name}
-                        <span className="text-xs text-brand">Review →</span>
-                      </p>
-                      <p className="text-xs text-brand mt-1">{co.sector}</p>
-                      <p className="text-xs text-text-muted mt-2">{co.note}</p>
-                    </Link>
-                  ) : (
-                    <div>
-                      <p className="font-semibold text-text">{co.name}</p>
-                      <p className="text-xs text-brand mt-1">{co.sector}</p>
-                      <p className="text-xs text-text-muted mt-2">{co.note}</p>
-                    </div>
-                  )}
-                </div>
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-ink mb-4">
+              Early 2027 Mainboard Watchlist (DRHP / UDRHP)
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {PIPELINE_2027.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/ipos/${item.slug}`}
+                  className="rounded-[22px] border border-line bg-white p-5 hover:border-line-strong transition-colors block min-w-0"
+                >
+                  <span className="inline-block rounded-full bg-paper-2 border border-line px-2.5 py-0.5 text-[11px] font-semibold text-ink-soft">
+                    {item.sector}
+                  </span>
+                  <h3 className="font-display text-lg font-semibold text-ink mt-2">{item.name}</h3>
+                  <p className="text-xs text-ink-soft mt-1.5 leading-relaxed">{item.note}</p>
+                </Link>
               ))}
             </div>
           </div>
 
-          {/* How to apply */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-4">How to apply for an upcoming IPO</h2>
-            <ol className="space-y-3 text-sm text-text-muted">
-              {[
-                { title: "Open a demat + trading account", body: "You need a demat account with a broker such as Zerodha, Groww, Angel One or Upstox before you can apply for any IPO." },
-                { title: "Keep funds ready (UPI / ASBA)", body: "IPO applications block money via UPI or ASBA rather than debiting it. Make sure your linked bank account has enough balance for at least one lot." },
-                { title: "Apply on the open date", body: "On the IPO's open date, go to the IPO section of your broker app, select the IPO, choose at least one lot and bid at the cut-off price, then approve the UPI mandate." },
-                { title: "Wait for allotment", body: "For oversubscribed IPOs, allotment is by lottery. Check your status on BSE or the registrar once the basis of allotment is finalised." },
-                { title: "Listing day", body: "If allotted, shares are credited to your demat one day before listing. You can then hold or sell on listing day based on the listing price." },
-              ].map((item, i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="h-6 w-6 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
-                  <div>
-                    <p className="font-medium text-text">{item.title}</p>
-                    <p className="mt-0.5">{item.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {/* FAQ */}
-          <section className="space-y-4">
-            <h2 className="font-display text-xl sm:text-2xl text-ink">Upcoming IPO - FAQs</h2>
+          <div className="rounded-[24px] bg-white border border-line p-6 sm:p-7">
+            <h2 className="font-display text-xl font-semibold text-ink mb-4">Frequently Asked Questions</h2>
             <FaqAccordion items={FAQS} />
-          </section>
-
-          {/* Related links */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">More IPO resources</h2>
-            <div className="flex flex-wrap gap-2 text-sm">
-              <Link href="/ipos" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">IPO Calendar</Link>
-              <Link href="/ipos/reliance-jio-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">Reliance Jio IPO</Link>
-              <Link href="/ipos/ipo-gmp-today" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">IPO GMP Today</Link>
-              <Link href="/ipos/best-upcoming-ipos-2026" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">Best Upcoming IPOs 2026</Link>
-              <Link href="/ipos/mainboard-vs-sme-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">Mainboard vs SME IPO</Link>
-            </div>
           </div>
-
-          {/* Disclaimer */}
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm text-amber-800">
-              <strong>Disclaimer:</strong> This page is educational and not investment advice. Official IPO dates, lot sizes, and price bands are valid only once published in the Red Herring Prospectus (RHP) on SEBI, BSE, and NSE websites.
-            </p>
-          </div>
-
-          <div className="text-center">
-            <Link href="/ipos" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline underline-offset-2">
-              ← View all IPOs on the CoinMind IPO Calendar
-            </Link>
-          </div>
-
         </div>
-      </div>
+      </section>
     </div>
   );
 }

@@ -1,261 +1,139 @@
 ﻿import type { Metadata } from "next";
-import Link from "next/link";
 import { site } from "@/lib/site";
-import IpoDematCta from "@/components/IpoDematCta";
-import FaqAccordion from "@/components/FaqAccordion";
+import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
+import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: { absolute: "Reliance Jio IPO: Expected Dates, Valuation & Pipeline Guide | CoinMind" },
+  title: { absolute: "Reliance Jio IPO: Listing Price ₹1,358, Current Share Price & Recap | CoinMind" },
   description:
-    "Reliance Jio Platforms IPO guide: DRHP/RHP filing status, business segments (Jio 5G, JioFiber, enterprise), expected issue structure, risks & how to check allotment.",
+    "Jio Platforms (Reliance Jio) IPO listed 28 Oct 2026 on NSE (JPL) & BSE (545004) at ₹1,358 (+21.36% over ₹1,119 issue price). Check Dec 2026 share price (~₹1,360–₹1,380) & details.",
   keywords: [
     "Reliance Jio IPO",
-    "Jio IPO",
     "Jio Platforms IPO",
+    "Jio IPO listing price",
+    "Jio Platforms share price",
     "Jio IPO date",
-    "Jio IPO price band",
-    "Jio IPO lot size",
-    "Jio IPO allotment status",
-    "Jio IPO GMP",
-    "Jio IPO review",
+    "Jio IPO issue price",
+    "JPL NSE share price",
   ],
   alternates: { canonical: `${site.url}/ipos/reliance-jio-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Reliance Jio IPO: Expected Timeline, Business Metrics & Risk Review",
+    title: "Reliance Jio Platforms (JPL) IPO: Listing Gain, Current Share Price & Review",
     description:
-      "What retail investors should know before the Reliance Jio Platforms IPO opens: SEBI filing stages, subscriber scale, valuation debate, and allotment process.",
+      "Reliance Jio listed Oct 28, 2026 at ₹1,358 vs ₹1,119 issue price (~₹30,213 Cr fresh issue). Check Dec 2026 share price & KFintech allotment guide.",
     url: `${site.url}/ipos/reliance-jio-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Reliance Jio IPO: Expected Timeline, Business Metrics & Risk Review",
-    description:
-      "What retail investors should know before the Reliance Jio Platforms IPO opens: SEBI filing stages, subscriber scale, valuation debate, and allotment process.",
+    title: "Reliance Jio IPO: Listed ₹1,358 (+21.4%) · Current Share Price",
+    description: "Jio Platforms (NSE: JPL / BSE: 545004) listing recap, issue price ₹1,119 & Dec 2026 trading range.",
     images: ["/opengraph-image"],
   },
 };
 
-const LAST_UPDATED = "9 December 2026";
-
-const IPO_DETAILS = [
-  { label: "Company", value: "Jio Platforms Limited (Reliance Industries subsidiary)" },
-  { label: "Current Status", value: "Upcoming / Awaited (Official RHP & dates not yet declared)" },
-  { label: "Price Band", value: "TBA (announced in RHP ~5 days before open)" },
-  { label: "Lot Size & Min. Bid", value: "TBA (SEBI mainboard retail lot target ~₹14,000–₹15,000)" },
-  { label: "Issue Size", value: "Awaits SEBI RHP / DRHP disclosure" },
-  { label: "IPO Open / Close Dates", value: "Not yet announced by company or exchanges" },
-  { label: "Listing Exchanges", value: "Expected BSE & NSE (Mainboard)" },
-  { label: "Retail Quota", value: "Up to 35% of issue (or 10% for select large issues under SEBI norms)" },
-  { label: "SEBI Shareholder Quota", value: "Subject to RHP eligibility terms for RIL shareholders" },
-];
-
-const PROS = [
-  "India's largest telecom operator by subscriber base and data traffic across 4G/5G mobility and JioAirFiber",
-  "Full-stack digital ecosystem combining connectivity, broadband, enterprise cloud, and digital platforms",
-  "Strong institutional cap table with global strategic and financial backers already invested at parent level",
-  "Operating leverage upside as tariff rationalisation and fixed-wireless broadband scale up ARPU",
-];
-
-const CONS = [
-  "Final issue size, OFS vs fresh-issue mix, and valuation multiples remain unconfirmed until DRHP/RHP filing",
-  "Large mega-cap telecom valuations can leave modest near-term margin of safety for listing-day traders",
-  "Capital-intensive spectrum renewals, 5G capex amortisation, and TRAI regulatory oversight",
-  "Large public offers often carry heavy institutional allocation rules (check Section 10% vs 35% retail quota in RHP)",
-];
-
-const FAQS = [
-  {
-    q: "Has Reliance Jio Platforms announced its official IPO dates and price band?",
-    a: "No. Official open/close dates, price band, and lot size are only confirmed once Jio Platforms files its Draft Red Herring Prospectus (DRHP) and subsequent Red Herring Prospectus (RHP) with SEBI and exchanges (BSE/NSE). Any specific date or price band circulating prior to the RHP is speculative.",
+const DATA: IpoPageConfig = {
+  companyName: "Reliance Jio Platforms",
+  slug: "reliance-jio-ipo",
+  category: "Mainboard",
+  status: "Listed",
+  statusLabel: "Listed 28 Oct 2026 · NSE: JPL / BSE: 545004",
+  lastUpdated: "18 December 2026",
+  h1: "Reliance Jio Platforms IPO: Listing Price, Current Share Price & Full Recap",
+  subtitle:
+    "India's landmark ~₹30,213 crore 100% fresh issue by Jio Platforms Limited debuted on NSE and BSE on 28 October 2026 at ₹1,358 per share (+21.36% over its ₹1,119 issue price).",
+  quickAnswer:
+    "Jio Platforms Limited (Reliance Jio) completed its IPO on 21–23 October 2026 at a final issue price of ₹1,119 (upper end of ₹1,065–₹1,119) via a ~₹30,213 crore 100% fresh issue. It listed on 28 October 2026 at ₹1,358 on BSE (+21.36%) under NSE symbol JPL / BSE code 545004, and trades around ₹1,360–₹1,380 in mid-December 2026.",
+  heroMetrics: [
+    { label: "Final Issue Price", value: "₹1,119", hint: "Band ₹1,065 – ₹1,119" },
+    { label: "Listing Price (BSE)", value: "₹1,358", hint: "+21.36% on 28 Oct 2026" },
+    { label: "Dec 2026 Price", value: "~₹1,360–₹1,380", hint: "Period high ~₹1,489.70", highlight: true },
+    { label: "Issue Size", value: "~₹30,213 Cr", hint: "100% Fresh · NSE: JPL" },
+  ],
+  liveBanner: {
+    badge: "Post-Listing Update",
+    title: "NSE: JPL · BSE: 545004 · Holding ~22% Above Issue Price",
+    summary:
+      "After surging +21.36% on its 28 October 2026 debut and touching a post-listing high near ₹1,489.70, Jio Platforms shares continue to trade steadily near ₹1,360–₹1,380 in mid-December 2026.",
+    ctaLabel: "Verify KFintech Archive",
+    ctaHref: OFFICIAL_REGISTRARS.kfintech.url,
   },
-  {
-    q: "What will the minimum retail investment likely be?",
-    a: "Under SEBI mainboard IPO guidelines, a minimum retail lot is structured around ₹14,000 to ₹15,000 at the upper price band. The exact number of shares per lot depends on the final RHP price band.",
+  details: [
+    { label: "Company Name", value: "Jio Platforms Limited (Reliance Industries subsidiary)" },
+    { label: "DRHP & SEBI Clearance", value: "DRHP filed 19 June 2026 · SEBI letter 28 August 2026" },
+    { label: "IPO Bidding Window", value: "21 October – 23 October 2026" },
+    { label: "Price Band & Issue Price", value: "₹1,065 – ₹1,119 (Final: ₹1,119 / share, FV ₹10)" },
+    { label: "Issue Structure", value: "~₹30,187–₹30,213 crore (100% Fresh Issue up to 27 Cr shares)" },
+    { label: "Basis of Allotment", value: "26 October 2026 (Registrar: KFintech)" },
+    { label: "Listing Date", value: "28 October 2026 (NSE & BSE)" },
+    { label: "Listing Debut Price", value: "₹1,358.00 (+21.36% listing gain on BSE)" },
+    { label: "Exchange Tickers", value: "NSE: JPL · BSE: 545004" },
+    { label: "Mid-Dec 2026 Trading Range", value: "Approximately ₹1,360 – ₹1,380 per share" },
+  ],
+  timeline: [
+    { stage: "DRHP Filed with SEBI", date: "19 Jun 2026", note: "Formal public filing" },
+    { stage: "SEBI Observation Letter", date: "28 Aug 2026", note: "Regulatory clearance" },
+    { stage: "IPO Bidding Window", date: "21–23 Oct 2026", note: "₹1,065–₹1,119 band" },
+    { stage: "Basis of Allotment", date: "26 Oct 2026", note: "Handled via KFintech" },
+    { stage: "NSE & BSE Listing", date: "28 Oct 2026", note: "Listed at ₹1,358 (+21.36%)" },
+  ],
+  aboutParagraphs: [
+    "Jio Platforms Limited is India's largest telecom and digital connectivity ecosystem, anchored by 4G/5G wireless mobility, JioFiber, JioAirFiber fixed wireless access, enterprise cloud solutions, and digital content platforms.",
+    "Following its June 2026 DRHP filing and August 2026 SEBI clearance, Reliance structured the ~₹30,213 crore public issue purely as a fresh issue of equity shares (zero OFS), reinforcing infrastructure, AI platform, and 5G network growth.",
+    "Since listing at ₹1,358 on 28 October 2026, shares have maintained institutional support above the ₹1,119 issue price across late Q4 2026.",
+  ],
+  strengths: [
+    "India's largest telecom & wireless data market share spanning 5G mobility and JioAirFiber broadband.",
+    "100% Fresh Issue retained all ~₹30,213 crore within the company for network, spectrum, and AI ecosystem scale.",
+    "Resilient post-listing trading performance (~₹1,360–₹1,380 in Dec 2026 vs ₹1,119 IPO issue price).",
+    "Structural tariff-hike and ARPU expansion tailwinds combined with enterprise digital revenue.",
+  ],
+  risks: [
+    "Elevated 5G spectrum obligations, network depreciation, and sustained telecom capex requirements.",
+    "Intense three-player competition with Bharti Airtel and Vodafone Idea under TRAI regulatory oversight.",
+    "Large post-listing market capitalization requires steady quarterly ARPU and JioAirFiber subscriber execution.",
+  ],
+  registrar: {
+    name: "KFin Technologies (KFintech)",
+    url: OFFICIAL_REGISTRARS.kfintech.url,
+    steps: [
+      "Allotment was finalized on 26 October 2026; investors holding shares trade live under NSE: JPL / BSE: 545004.",
+      "Historical allotment lookup records remain queryable via KFintech or BSE India's application portal.",
+      "See our dedicated Jio Allotment Status & Jio GMP Recap guides linked below for full details.",
+    ],
   },
-  {
-    q: "Will existing Reliance Industries (RIL) shareholders get a separate reservation quota?",
-    a: "Companies with listed parent entities sometimes include a Shareholder Reservation Category in the DRHP/RHP. Whether an RIL shareholder quota applies—and the exact cut-off record date—will only be confirmed when the formal offer document is published.",
-  },
-  {
-    q: "How can retail investors prepare and apply when it opens?",
-    a: "Keep an active Demat + Trading account, ensure your bank account supports UPI IPO mandates (up to ₹5 lakh) or NetBanking ASBA, and read the RHP risk factors and peer valuation comparison on BSE/NSE before bidding.",
-  },
-  {
-    q: "How do I check Jio IPO GMP or allotment status safely?",
-    a: "Grey Market Premium (GMP) is informal and does not exist legitimately before a price band is announced. Once an issue closes, always verify allotment strictly on the official registrar portal (KFintech / MUFG Intime) or BSE/NSE application status pages using your PAN.",
-  },
-];
+  faqs: [
+    {
+      q: "Is the Reliance Jio IPO already listed and what is its current share price?",
+      a: "Yes. Jio Platforms Limited listed on NSE (JPL) and BSE (545004) on 28 October 2026 at ₹1,358 (+21.36% over its ₹1,119 issue price) and trades around ₹1,360–₹1,380 in mid-December 2026.",
+    },
+    {
+      q: "What was the Reliance Jio IPO issue price and total size?",
+      a: "The final issue price was ₹1,119 per share (upper end of the ₹1,065–₹1,119 band) for a ~₹30,213 crore 100% fresh issue.",
+    },
+    {
+      q: "Can new investors buy Jio Platforms shares now?",
+      a: "Yes, since Jio Platforms is already listed, investors can buy or sell shares directly on NSE (ticker: JPL) and BSE (scrip code: 545004) through any Demat broker during market hours.",
+    },
+  ],
+  relatedLinks: [
+    { label: "Jio Allotment Guide", href: "/ipos/jio-ipo-allotment-status" },
+    { label: "Jio GMP vs Listing Recap", href: "/ipos/jio-ipo-gmp-today" },
+    { label: "NSE Share Price & Listing", href: "/ipos/nse-ipo" },
+    { label: "All Open & Upcoming IPOs", href: "/ipos" },
+    { label: "Carlsberg India IPO (Open)", href: "/ipos/carlsberg-india-ipo" },
+    { label: "SIP Calculator", href: "/calculators/sip" },
+  ],
+  datePublished: "2026-09-16",
+  dateModified: "2026-12-18",
+  headline: "Reliance Jio Platforms (JPL) IPO: Listing Price ₹1,358 & Dec 2026 Share Price",
+  articleDescription:
+    "Verified Jio Platforms IPO recap: ₹1,119 issue price, ₹1,358 (+21.36%) Oct 28 BSE/NSE debut, NSE ticker JPL, and ~₹1,360–₹1,380 Dec 2026 share price.",
+};
 
 export default function RelianceJioIpoPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "Reliance Jio IPO: Expected Dates, Valuation & Pipeline Guide",
-    description:
-      "Educational overview of the awaited Reliance Jio Platforms IPO — regulatory filing stages, business segments, risks, and how retail allotment works in India.",
-    url: `${site.url}/ipos/reliance-jio-ipo`,
-    author: { "@type": "Person", name: site.author.fullName },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
-    datePublished: "2026-09-20",
-    dateModified: "2026-12-09",
-    mainEntityOfPage: `${site.url}/ipos/reliance-jio-ipo`,
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  };
-
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-
-      <section className="bg-[#0e0e10] py-12 sm:py-16">
-        <div className="container-main">
-          <div className="mb-4 flex items-center gap-2">
-            <Link href="/ipos" className="text-sm text-white/50 hover:text-white/80 transition-colors">
-              ← IPO Calendar
-            </Link>
-          </div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-semibold text-sky-300">
-            UPCOMING PIPELINE · OFFICIAL RHP AWAITED
-          </div>
-          <h1 style={{ color: "#ffffff" }} className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
-            Reliance Jio Platforms IPO Guide
-          </h1>
-          <p className="mt-3 text-white/70 text-base sm:text-lg max-w-2xl">
-            Everything retail investors need to track ahead of a Jio Platforms public issue: regulatory milestones,
-            key business fundamentals, potential RIL shareholder quota rules, and how to evaluate the RHP once filed.
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-4">
-            <div className="rounded-xl bg-white/10 border border-white/10 px-5 py-3 text-center">
-              <p className="text-xs text-white/50 mb-1">Issue Status</p>
-              <p className="text-lg font-bold text-white">Upcoming (TBA)</p>
-            </div>
-            <div className="rounded-xl bg-white/10 border border-white/10 px-5 py-3 text-center">
-              <p className="text-xs text-white/50 mb-1">Price Band</p>
-              <p className="text-lg font-bold text-white">RHP Awaited</p>
-            </div>
-            <div className="rounded-xl bg-white/10 border border-white/10 px-5 py-3 text-center">
-              <p className="text-xs text-white/50 mb-1">Expected Exchanges</p>
-              <p className="text-lg font-bold text-sky-300">BSE &amp; NSE</p>
-            </div>
-          </div>
-          <p className="mt-4 text-xs text-white/60">Last verified: {LAST_UPDATED}. Official dates depend on SEBI prospectus filing.</p>
-        </div>
-      </section>
-
-      <div className="container-main py-10 sm:py-14 space-y-12">
-        <section className="rounded-2xl border border-border bg-surface p-5">
-          <h2 className="text-base font-bold text-text mb-2">Reliance Jio IPO — Quick Summary</h2>
-          <p className="text-sm text-text-muted leading-relaxed">
-            As of <strong className="text-text">{LAST_UPDATED}</strong>, Reliance Jio Platforms has{" "}
-            <strong className="text-text">not yet announced confirmed IPO open/close dates or a final price band</strong>.
-            Until the Red Herring Prospectus (RHP) is filed with SEBI and the exchanges, quoted timelines and grey
-            market numbers in circulation are unverified estimates.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2 text-xs">
-            <Link href="/ipos/jio-ipo-gmp-today" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">
-              → How Jio IPO GMP will work
-            </Link>
-            <Link href="/ipos/jio-ipo-allotment-status" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">
-              → How to check IPO allotment safely
-            </Link>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-text mb-4">Key Facts &amp; Regulatory Checklist</h2>
-          <div className="rounded-2xl border border-border overflow-hidden">
-            <table className="w-full text-sm">
-              <tbody>
-                {IPO_DETAILS.map(({ label, value }, i) => (
-                  <tr key={i} className={i % 2 === 0 ? "bg-surface" : "bg-transparent"}>
-                    <td className="px-4 py-3 text-text-muted font-medium w-1/2">{label}</td>
-                    <td className="px-4 py-3 text-text font-semibold">{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-text mb-4">About Jio Platforms</h2>
-          <div className="prose prose-sm max-w-none text-text-muted space-y-3">
-            <p>
-              Jio Platforms Limited (JPL) is Reliance Industries Limited&apos;s digital services and telecom holding arm,
-              encompassing Reliance Jio Infocomm (5G/4G wireless mobility, JioFiber, and JioAirFiber) alongside software,
-              cloud, media, and enterprise connectivity businesses.
-            </p>
-            <p>
-              Because Jio represents one of India&apos;s most closely watched prospective capital-market debuts,
-              investors evaluating an eventual IPO typically compare EV/EBITDA multiples and ARPU trajectories against
-              listed telecom peers while checking the fresh-issue vs Offer for Sale (OFS) split in the DRHP.
-            </p>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-text mb-4">Key Strengths vs Risks to Evaluate in the RHP</h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-5">
-              <h3 className="text-sm font-bold text-[#0e0e10] mb-3 flex items-center gap-2">
-                <span className="text-base">✓</span> Structural Strengths
-              </h3>
-              <ul className="space-y-2">
-                {PROS.map((p, i) => (
-                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
-                    <span className="shrink-0 mt-0.5">•</span>{p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-5">
-              <h3 className="text-sm font-bold text-rose-700 mb-3 flex items-center gap-2">
-                <span className="text-base">✗</span> Risks &amp; Watchpoints
-              </h3>
-              <ul className="space-y-2">
-                {CONS.map((c, i) => (
-                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
-                    <span className="shrink-0 mt-0.5">•</span>{c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-text mb-6">Frequently Asked Questions</h2>
-          <FaqAccordion items={FAQS} />
-        </section>
-
-        <IpoDematCta />
-
-        <section className="rounded-xl bg-surface border border-border p-4">
-          <p className="text-xs text-text-muted">
-            <strong>Disclaimer:</strong> This guide is strictly educational and not investment advice. CoinMind is not a
-            SEBI-registered adviser. Official IPO terms, dates, and price bands are valid only once published in the
-            company&apos;s Red Herring Prospectus (RHP) on SEBI, BSE, and NSE websites.
-          </p>
-        </section>
-
-        <div className="text-center">
-          <Link href="/ipos" className="inline-flex items-center gap-2 text-brand hover:underline font-medium text-sm">
-            ← Back to CoinMind IPO Calendar
-          </Link>
-        </div>
-      </div>
-    </>
-  );
+  return <IpoDetailPage data={DATA} />;
 }

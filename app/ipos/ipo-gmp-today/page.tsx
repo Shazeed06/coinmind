@@ -71,7 +71,7 @@ export default function IpoGmpTodayPage() {
     author: { "@type": "Person", name: site.author.fullName },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     datePublished: "2026-10-18",
-    dateModified: "2026-12-09",
+    dateModified: "2026-12-18",
     mainEntityOfPage: `${site.url}/ipos/ipo-gmp-today`,
   };
 
@@ -113,7 +113,7 @@ export default function IpoGmpTodayPage() {
           </nav>
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-soft border border-gold/40 text-gold-ink text-xs font-semibold mb-4">
-            IPO Pipeline &amp; GMP Reference · Verified 9 Dec 2026
+            IPO Pipeline &amp; GMP Reference · Verified 18 Dec 2026
           </div>
 
           <h1 className="font-display text-3xl sm:text-4xl text-ink tracking-tight leading-tight">
@@ -125,7 +125,7 @@ export default function IpoGmpTodayPage() {
         </div>
       </section>
 
-      <div className="bg-bg-alt">
+      <div className="bg-paper-2/40">
         <div className="container-main max-w-[960px] py-8 sm:py-12 space-y-8">
 
           {/* Interactive Live GMP Tracker Tool */}
@@ -160,10 +160,23 @@ export default function IpoGmpTodayPage() {
             </div>
           </div>
 
+          {/* Active December 2026 IPO Quick Links */}
+          <div className="rounded-[24px] border border-line bg-white p-6">
+            <h2 className="font-display text-lg text-ink mb-3">Active &amp; Upcoming December 2026 IPO Guides</h2>
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">
+              <Link href="/ipos/anjali-labtech-ipo" className="rounded-full bg-gold-soft border border-gold/40 text-gold-ink px-3.5 py-1.5 hover:bg-gold/25">Anjali Labtech (18–22 Dec)</Link>
+              <Link href="/ipos/carlsberg-india-ipo" className="rounded-full bg-gold-soft border border-gold/40 text-gold-ink px-3.5 py-1.5 hover:bg-gold/25">Carlsberg India (17–21 Dec)</Link>
+              <Link href="/ipos/svatantra-microfin-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 hover:border-line-strong">Svatantra Microfin (16–18 Dec)</Link>
+              <Link href="/ipos/sagar-defence-engineering-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 hover:border-line-strong">Sagar Defence (22–24 Dec)</Link>
+              <Link href="/ipos/supreet-chemicals-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 hover:border-line-strong">Supreet Chemicals (22–24 Dec)</Link>
+              <Link href="/ipos/krishna-buildspace-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 hover:border-line-strong">Krishna Buildspace (22–24 Dec)</Link>
+            </div>
+          </div>
+
           {/* Important Caveat */}
-          <div className="rounded-2xl bg-amber-50/80 border border-amber-200 p-5 text-amber-900 text-xs leading-relaxed space-y-1.5">
-            <h3 className="font-bold text-sm text-amber-950 flex items-center gap-1.5">
-              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />Essential Regulatory Disclaimer on Grey Market Trading
+          <div className="rounded-2xl bg-gold-soft/50 border border-gold/40 p-5 text-ink text-xs leading-relaxed space-y-1.5">
+            <h3 className="font-bold text-sm text-ink flex items-center gap-1.5">
+              <AlertTriangle className="h-4 w-4 text-gold-ink shrink-0" aria-hidden="true" />Essential Regulatory Disclaimer on Grey Market Trading
             </h3>
             <p>
               The grey market is informal and entirely unregulated by the Securities and Exchange Board of India (SEBI), BSE, or NSE. Quoted GMP values reflect dealer sentiment and do not guarantee actual listing returns. Always base investment decisions on company financials in the Red Herring Prospectus (RHP).

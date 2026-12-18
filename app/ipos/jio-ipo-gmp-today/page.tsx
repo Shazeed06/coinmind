@@ -5,52 +5,48 @@ import { site } from "@/lib/site";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "Jio IPO GMP Guide: How Grey Market Premium Works | CoinMind" },
+  title: { absolute: "Jio IPO GMP vs Actual Listing: ₹1,119 Issue to ₹1,358 Debut (+21.4%) | CoinMind" },
   description:
-    "How Jio Platforms IPO GMP is calculated once a price band is announced, why unquoted pre-RHP GMP numbers are unreliable, and official SEBI caveats.",
+    "Reliance Jio Platforms (JPL) listed on 28 Oct 2026 at ₹1,358 (+21.36% vs ₹1,119 issue price). Compare post-listing share price (~₹1,360–₹1,380) and how IPO GMP works.",
   keywords: [
     "Jio IPO GMP today",
-    "Jio IPO GMP",
-    "Jio Platforms IPO GMP",
-    "Jio IPO grey market premium",
-    "Jio IPO expected listing price",
+    "Jio Platforms IPO listing gain",
+    "Jio IPO listing price",
+    "Jio Platforms GMP vs listing",
   ],
   alternates: { canonical: `${site.url}/ipos/jio-ipo-gmp-today` },
   openGraph: {
     locale: "en_IN",
-    title: "Jio IPO GMP Guide: How Grey Market Premium Works",
+    title: "Jio Platforms IPO GMP Recap: ₹1,119 Issue to ₹1,358 Listing Gain",
     description:
-      "Understand how grey market premium (GMP) works for mega IPOs like Reliance Jio once an official RHP price band is declared.",
+      "Jio Platforms delivered +21.36% on its Oct 28 debut and trades around ₹1,360–₹1,380 in Dec 2026. Learn how GMP math works across active IPOs.",
     url: `${site.url}/ipos/jio-ipo-gmp-today`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jio IPO GMP Guide: How Grey Market Premium Works",
-    description:
-      "Understand how grey market premium (GMP) works for mega IPOs like Reliance Jio once an official RHP price band is declared.",
+    title: "Jio IPO GMP vs Actual Listing Recap",
+    description: "Issue ₹1,119, debut ₹1,358 (+21.4%), Dec 2026 price ~₹1,360–₹1,380.",
     images: ["/opengraph-image"],
   },
 };
 
-const LAST_UPDATED = "9 December 2026";
+export const revalidate = 3600;
+
+const LAST_UPDATED = "18 December 2026";
 
 const FAQS = [
   {
-    q: "Is there a live official GMP for the Reliance Jio IPO today?",
-    a: "No official GMP exists. Reliance Jio Platforms has not yet published a Red Herring Prospectus (RHP) or price band with SEBI/exchanges. Without a confirmed upper price band, any quoted grey market premium figure is purely speculative.",
+    q: "Is Jio Platforms IPO still tracking a GMP today?",
+    a: "No—Jio Platforms listed publicly on 28 October 2026 under NSE: JPL and BSE: 545004 at ₹1,358 (+21.36% over ₹1,119). Once a stock lists on NSE/BSE, grey market premium ceases and live exchange trading replaces GMP.",
   },
   {
-    q: "How is implied listing price calculated from GMP once an IPO opens?",
-    a: "Once a company announces its price band in the RHP, traders calculate Implied Listing Price = Upper Price Band + Grey Market Premium (GMP), and Estimated Listing Gain (%) = (GMP ÷ Upper Price Band) × 100.",
+    q: "How did implied GMP formula apply to Jio's ₹1,119 issue price?",
+    a: "Before listing, traders calculate Implied Listing Price = Upper Price Band (₹1,119) + GMP. Jio ultimately debuted at ₹1,358—a ₹239 per share (+21.36%) listing gain.",
   },
   {
-    q: "Is GMP regulated by SEBI or traded on BSE/NSE?",
-    a: "No. The IPO grey market operates completely outside stock exchanges and is not regulated or endorsed by SEBI, BSE, or NSE. Quoted GMP spreads reflect informal sentiment and frequently diverge sharply from actual listing-day prices.",
-  },
-  {
-    q: "What should investors check instead of GMP before applying?",
-    a: "Always review the Red Herring Prospectus (RHP): QIB and NII subscription demand, debt vs growth allocation of IPO proceeds, valuation multiples against listed peers, and company-disclosed risk factors.",
+    q: "Where can I check active December 2026 IPO GMPs now?",
+    a: "See CoinMind's main IPO tracker for active issues including Anjali Labtech (GMP ~₹303), Carlsberg India (GMP ~₹90), and Sagar Defence Engineering (~₹27).",
   },
 ];
 
@@ -58,117 +54,77 @@ export default function JioIpoGmpTodayPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Jio IPO GMP Guide: How Grey Market Premium & Listing Estimates Work",
+    headline: "Jio IPO GMP vs Actual Listing Recap & GMP Pricing Guide",
     description:
-      "Educational breakdown of how GMP works for upcoming mega-cap Indian IPOs like Reliance Jio Platforms once official RHP terms are filed.",
+      "Actual listing performance of Reliance Jio Platforms (₹1,119 issue to ₹1,358 debut) plus how GMP estimation works for active Indian IPOs.",
     url: `${site.url}/ipos/jio-ipo-gmp-today`,
     author: { "@type": "Person", name: site.author.fullName },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     datePublished: "2026-10-18",
-    dateModified: "2026-12-09",
+    dateModified: "2026-12-18",
     mainEntityOfPage: `${site.url}/ipos/jio-ipo-gmp-today`,
   };
 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQS.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
+    mainEntity: FAQS.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
 
   return (
-    <div>
+    <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <section className="section-pad bg-white border-b border-border">
+      <section className="py-10 sm:py-12 border-b border-line bg-white">
         <div className="container-main max-w-[900px]">
-          <nav className="flex items-center gap-1.5 text-sm text-text-muted mb-6 flex-wrap">
-            <Link href="/" className="hover:text-brand">Home</Link>
+          <nav className="flex items-center gap-1.5 text-xs sm:text-sm text-ink-faint mb-5 flex-wrap">
+            <Link href="/" className="hover:text-gold-ink">Home</Link>
             <span>›</span>
-            <Link href="/ipos" className="hover:text-brand">IPO Tracker</Link>
+            <Link href="/ipos" className="hover:text-gold-ink">IPO Tracker</Link>
             <span>›</span>
-            <Link href="/ipos/reliance-jio-ipo" className="hover:text-brand">Jio IPO</Link>
+            <Link href="/ipos/reliance-jio-ipo" className="hover:text-gold-ink">Jio IPO</Link>
             <span>›</span>
-            <span>GMP Guide</span>
+            <span className="text-ink-soft font-medium">GMP Recap</span>
           </nav>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight leading-tight">
-            Jio IPO GMP: Status &amp; How Grey Market Pricing Works
+          <h1 className="font-display text-3xl sm:text-[2.5rem] font-semibold text-ink tracking-tight leading-[1.08]">
+            Jio IPO GMP vs Actual Listing: ₹1,119 Issue to ₹1,358 Debut
           </h1>
-          <p className="mt-3 text-text-muted max-w-[680px] leading-relaxed">
-            How Grey Market Premium (GMP) works for upcoming Indian mainboard IPOs like Reliance Jio Platforms, why
-            confirmed numbers only begin after the RHP price band is declared, and how to calculate listing math accurately.
-          </p>
-          <p className="mt-2 text-xs text-text-muted">
-            Last verified: {LAST_UPDATED} · <span className="text-amber-700 font-medium">GMP is unofficial, unregulated and indicative only.</span>
+          <p className="mt-3 text-base text-ink-soft leading-relaxed">
+            Updated {LAST_UPDATED} · Jio Platforms (NSE: JPL / BSE: 545004) moved from grey market speculation into live trading on 28 October 2026.
           </p>
         </div>
       </section>
 
-      <div className="bg-bg-alt">
-        <div className="container-main max-w-[900px] py-10 sm:py-14 space-y-8">
-          <div className="rounded-2xl border border-sky-200 bg-sky-50 p-6">
-            <p className="text-xs text-sky-700 font-semibold uppercase tracking-wide">Current Price-Band Status</p>
-            <p className="text-2xl sm:text-3xl font-extrabold text-sky-900 mt-1">
-              RHP &amp; Price Band Not Yet Declared
+      <section className="py-10 bg-paper-2/40">
+        <div className="container-main max-w-[900px] space-y-6">
+          <div className="rounded-[24px] bg-ink text-white p-6 sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-wider text-gold mb-1">Verified Listing Outcome</p>
+            <p className="font-display text-2xl sm:text-3xl font-semibold text-white">
+              Listed at ₹1,358 (+21.36% over ₹1,119 Issue)
             </p>
-            <p className="text-sm text-sky-800 mt-2 leading-relaxed">
-              Grey market quotes cannot be benchmarked reliably without an official SEBI Red Herring Prospectus (RHP) price band.
-              This tracker will display official price-band math only after Reliance Jio Platforms announces formal issue terms.
+            <p className="text-sm text-white/75 mt-2 leading-relaxed">
+              GMP applies only prior to listing. In mid-December 2026, JPL shares trade actively around <strong>~₹1,360–₹1,380</strong> on NSE and BSE.
             </p>
-          </div>
-
-          <div className="rounded-[24px] border border-line bg-white p-5 space-y-4">
-            <h2 className="font-bold text-ink">How GMP Listing Math Works (Formula Reference)</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-4 rounded-2xl bg-paper-2 border border-line">
-                <span className="text-xs text-ink-faint uppercase font-bold">Implied Listing Price</span>
-                <p className="text-sm font-mono font-semibold text-gold-ink mt-1">Upper Band + GMP</p>
-              </div>
-              <div className="p-4 rounded-2xl bg-paper-2 border border-line">
-                <span className="text-xs text-ink-faint uppercase font-bold">Implied Gain %</span>
-                <p className="text-sm font-mono font-semibold text-gold-ink mt-1">(GMP ÷ Upper Band) × 100</p>
-              </div>
-              <div className="p-4 rounded-2xl bg-paper-2 border border-line">
-                <span className="text-xs text-ink-faint uppercase font-bold">Indicative Lot Gain</span>
-                <p className="text-sm font-mono font-semibold text-gold-ink mt-1">Lot Size × GMP</p>
-              </div>
-            </div>
-            <div className="mt-2 flex flex-wrap gap-2 text-sm">
-              <Link href="/ipos/reliance-jio-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">
-                Full Jio IPO Guide →
+            <div className="mt-4 flex flex-wrap gap-2 text-xs">
+              <Link href="/ipos/reliance-jio-ipo" className="rounded-full bg-gold text-ink px-4 py-1.5 font-bold">
+                Full Jio Share Recap
               </Link>
-              <Link href="/ipos/jio-ipo-allotment-status" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">
-                How to Check Allotment Status →
+              <Link href="/ipos/ipo-gmp-today" className="rounded-full bg-white/15 text-white px-4 py-1.5 font-semibold">
+                Live Dec 2026 GMP Desk
               </Link>
             </div>
           </div>
-
-          <section className="space-y-4">
-            <h2 className="font-display text-xl sm:text-2xl text-ink">Jio IPO GMP — FAQs</h2>
-            <FaqAccordion items={FAQS} />
-          </section>
 
           <IpoDematCta />
 
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm text-amber-800">
-              <strong>Disclaimer:</strong> Grey Market Premium (GMP) is an informal, unregulated indicator not endorsed by
-              SEBI, BSE, or NSE. Verify all IPO terms exclusively from official SEBI/exchange/registrar documents before applying.
-            </p>
-          </div>
-
-          <div className="text-center">
-            <Link href="/ipos" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline underline-offset-2">
-              ← View CoinMind IPO Calendar
-            </Link>
+          <div className="rounded-[24px] bg-white border border-line p-6 sm:p-7">
+            <h2 className="font-display text-xl font-semibold text-ink mb-4">Frequently Asked Questions</h2>
+            <FaqAccordion items={FAQS} />
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

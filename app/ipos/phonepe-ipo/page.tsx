@@ -1,264 +1,118 @@
 ﻿import type { Metadata } from "next";
-import Link from "next/link";
 import { site } from "@/lib/site";
-import FaqAccordion from "@/components/FaqAccordion";
+import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
+import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: { absolute: "PhonePe IPO: Expected Date, Valuation, GMP & Review (2026)" },
+  title: { absolute: "PhonePe IPO: UDRHP Addendum, H1 FY27 Profit & Feb–Mar 2027 Outlook | CoinMind" },
   description:
-    "PhonePe IPO 2026 guide: UDRHP filed Jan 2026, postponed Mar 2026. 100% OFS ~₹12,000 Cr, valuation $12-15B. Latest updates, expected date & should you wait?",
+    "PhonePe IPO Dec 2026 update: Walmart-backed fintech filed UDRHP addendums reporting milestone H1 FY27 net profit, eyeing a Feb–Mar 2027 debut at $12B–$15B.",
   keywords: [
     "PhonePe IPO",
-    "PhonePe IPO 2026",
-    "PhonePe IPO date",
-    "PhonePe IPO price band",
-    "PhonePe IPO GMP today",
-    "PhonePe IPO review",
-    "PhonePe IPO listing date",
-    "PhonePe IPO postponed",
-    "PhonePe UPI IPO",
+    "PhonePe IPO date 2027",
+    "PhonePe UDRHP addendum",
     "PhonePe IPO valuation",
-    "PhonePe IPO should I apply",
-    "Walmart PhonePe IPO",
+    "PhonePe IPO price band",
   ],
   alternates: { canonical: `${site.url}/ipos/phonepe-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "PhonePe IPO 2026: Status, Expected Price, GMP & Full Review",
+    title: "PhonePe IPO Status (Dec 2026): Active Banker Talks for Early 2027",
     description:
-      "PhonePe IPO postponed Mar 2026. 100% OFS ~₹12,000 Cr, valuation $12-15B. Latest update on expected dates.",
+      "PhonePe filed UDRHP addendums highlighting H1 FY27 group net profit ahead of an expected Feb–Mar 2027 mainboard issue.",
     url: `${site.url}/ipos/phonepe-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PhonePe IPO 2026: Status, Expected Price, GMP & Full Review",
-    description: "PhonePe IPO postponed Mar 2026. 100% OFS ~₹12,000 Cr, valuation $12-15B. Latest update on expected dates.",
+    title: "PhonePe IPO: Dec 2026 Status, H1 FY27 Profit & 2027 Timeline",
+    description: "Targeting $12B–$15B valuation via predominantly OFS in early 2027.",
     images: ["/opengraph-image"],
   },
 };
 
-const IPO_DETAILS = [
-  { label: "Issue Type", value: "100% Offer for Sale (OFS) - no fresh capital to company" },
-  { label: "Total OFS Size", value: "~₹12,000 crore" },
-  { label: "Selling Shareholders", value: "Walmart (majority), early investors" },
-  { label: "Expected Price Band", value: "Not announced (IPO postponed)" },
-  { label: "Expected Valuation", value: "$12-$15 billion" },
-  { label: "UDRHP Filed", value: "January 2026" },
-  { label: "IPO Status", value: "Postponed (March 2026 - geopolitical volatility)" },
-  { label: "Expected Open Date", value: "Uncertain - 2026 or 2027 depending on market conditions" },
-  { label: "Exchange", value: "BSE + NSE (proposed)" },
-  { label: "Category", value: "Mainboard IPO" },
-  { label: "Promoter", value: "Walmart Inc. (majority shareholder)" },
-  { label: "GMP", value: "Not active (IPO not open)" },
-];
-
-const PROS = [
-  "India's #1 UPI payment app - 550+ million registered users, 40%+ UPI transaction market share",
-  "Dominant fintech brand with strong recall in payments, insurance, lending, and mutual funds",
-  "Profitable at operating level - PhonePe achieved operating profitability in FY2024",
-  "Diversified beyond payments: PhonePe Switch (app marketplace), Indus App Store, insurance distribution",
-  "Walmart-backed - world's largest retailer adds credibility and deep pockets for any emergency capital",
-  "Indian financial services market at very early stage - UPI volumes expected to 3x by 2030",
-];
-
-const CONS = [
-  "100% OFS - no proceeds go to PhonePe itself; entirely a Walmart and investor exit",
-  "IPO already postponed once in March 2026 - signals uncertainty about optimal timing",
-  "NPCI (UPI) regulations could limit monetisation pathways for dominant players",
-  "Intense competition from Google Pay, Paytm, Amazon Pay, and bank-backed UPI apps",
-  "Monetisation of UPI transactions heavily restricted by NPCI pricing norms",
-  "Dates remain unclear even after UDRHP - could slip to 2027 based on global markets",
-];
-
-const FAQS = [
-  {
-    q: "Is PhonePe IPO postponed?",
-    a: "Yes. PhonePe postponed its planned IPO in March 2026 citing geopolitical volatility and unfavourable global market conditions. The UDRHP (updated DRHP) had been filed in January 2026. No new date has been announced.",
+const DATA: IpoPageConfig = {
+  companyName: "PhonePe",
+  slug: "phonepe-ipo",
+  category: "Mainboard",
+  status: "Upcoming",
+  statusLabel: "UDRHP Addendum Filed · Early 2027 Target",
+  lastUpdated: "18 December 2026",
+  h1: "PhonePe IPO: UDRHP Update, H1 FY27 Profit & 2027 Launch Outlook",
+  subtitle:
+    "Walmart-backed UPI payments leader PhonePe has revived active banker talks following updated DRHP addendums showing group-level H1 FY27 net profitability ahead of an early-2027 target.",
+  quickAnswer:
+    "After earlier 2026 market pauses, PhonePe filed addendums to its UDRHP reflecting a milestone group-level net profit in H1 FY27 and growing lending distribution traction. The issue is structured predominantly as an Offer for Sale (OFS) targeting a $12B–$15B valuation, with bankers positioning for a potential February–March 2027 debut.",
+  heroMetrics: [
+    { label: "Issue Structure", value: "Predom. OFS", hint: "Walmart & investor exit" },
+    { label: "Target Valuation", value: "$12B – $15B", hint: "Mainboard listing" },
+    { label: "Financial Highlight", value: "H1 FY27 Profit", hint: "Group-level net profit", highlight: true },
+    { label: "Target Window", value: "Feb–Mar 2027", hint: "RHP & price band TBA" },
+  ],
+  liveBanner: {
+    badge: "Pipeline Revived",
+    title: "Active Banker Preparation After H1 FY27 Profit Milestone",
+    summary:
+      "Exact price band, lot size, and open dates remain unconfirmed until PhonePe files its final Red Herring Prospectus (RHP) with SEBI and exchanges.",
+    ctaLabel: "Upcoming IPO Pipeline",
+    ctaHref: "/ipos/upcoming-ipo",
   },
-  {
-    q: "When will PhonePe IPO open?",
-    a: "No official timeline has been shared after the March 2026 postponement. Market watchers expect PhonePe to revisit the IPO in H2 2026 or early 2027 once global markets stabilise. Subscribe to CoinMind alerts for real-time updates.",
-  },
-  {
-    q: "What is PhonePe IPO price band?",
-    a: "No price band has been announced. At a targeted valuation of $12-15 billion, the price per share will depend on the total equity base. Analysts estimate the issue price could range from ₹800-₹1,200 per share, but this is speculative.",
-  },
-  {
-    q: "Why is PhonePe IPO 100% OFS?",
-    a: "100% OFS means all IPO proceeds go to selling shareholders (primarily Walmart and early investors) - not to PhonePe itself. PhonePe management says the company is self-sufficient and doesn't need fresh capital right now. For investors, this means no balance sheet strengthening.",
-  },
-  {
-    q: "What is PhonePe's valuation for IPO?",
-    a: "PhonePe's last known valuation was $12 billion (2023 fundraise). For the IPO, Walmart and bankers are targeting $12-15 billion. This is lower than the $15B peak valuation sought earlier, reflecting market discipline.",
-  },
-  {
-    q: "How is PhonePe different from Paytm (listed)?",
-    a: "PhonePe is purely UPI/payments focused with 40%+ market share vs Paytm's diversified-but-troubled fintech model. PhonePe has no lending book, operates UPI core + insurance + mutual fund distribution. It is considered less risky than Paytm operationally, but also less diversified in revenue.",
-  },
-];
-
-export default function PhonePeIpoPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "PhonePe IPO 2026: Postponed - Latest Status, Expected Date & Review",
-    description:
-      "PhonePe IPO postponed March 2026. UDRHP filed Jan 2026. 100% OFS ~₹12,000 Cr, valuation $12-15B. Latest update and review.",
-    url: `${site.url}/ipos/phonepe-ipo`,
-    author: { "@type": "Person", name: site.author.fullName },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
-    datePublished: "2026-09-20",
-    dateModified: "2026-10-18",
-    mainEntityOfPage: `${site.url}/ipos/phonepe-ipo`,
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-      { "@type": "ListItem", position: 2, name: "IPO Tracker", item: `${site.url}/ipos` },
-      { "@type": "ListItem", position: 3, name: "PhonePe IPO 2026", item: `${site.url}/ipos/phonepe-ipo` },
+  details: [
+    { label: "Company Name", value: "PhonePe Limited" },
+    { label: "Majority Shareholder", value: "Walmart Inc." },
+    { label: "Filing Status", value: "UDRHP + H1 FY27 financial addendums filed" },
+    { label: "Issue Structure", value: "Predominantly Offer for Sale (OFS)" },
+    { label: "Target Valuation", value: "$12 billion – $15 billion" },
+    { label: "Est. Timing", value: "Early 2027 (February – March 2027 tentative)" },
+    { label: "Price Band & Lot Size", value: "Not announced yet (awaits RHP)" },
+  ],
+  aboutParagraphs: [
+    "PhonePe is India's highest-volume UPI payments platform, expanding steadily beyond consumer payments into merchant credit distribution, insurance broking, wealth management (Share.Market), and Indus Appstore.",
+    "During H1 FY27, PhonePe achieved a milestone group-level net profit—strengthening its equity story ahead of a revived early-2027 listing window after postponing earlier in 2026.",
+  ],
+  strengths: [
+    "Dominant #1 UPI market share and deep merchant & rural consumer reach across India.",
+    "Milestone H1 FY27 net profitability with fast-scaling credit & financial-services distribution.",
+    "Strong anchor backing from majority owner Walmart.",
+  ],
+  risks: [
+    "Predominantly OFS structure sends proceeds to exiting holders rather than PhonePe's balance sheet.",
+    "NPCI market-share cap deadlines and zero-MDR UPI policies limit core transaction monetization.",
+    "RHP timeline remains sensitive to global equity volatility.",
+  ],
+  registrar: {
+    name: "BSE / Official RHP Registrar (TBA)",
+    url: OFFICIAL_REGISTRARS.bse.url,
+    steps: [
+      "PhonePe has not yet set bidding dates; registrar assignment confirms in the RHP.",
+      "Track CoinMind or BSE India's upcoming public issues list for confirmed RHP dates.",
     ],
-  };
+  },
+  faqs: [
+    {
+      q: "When is the PhonePe IPO expected to launch now?",
+      a: "Following UDRHP addendums reporting H1 FY27 group profitability, market reports expect PhonePe to target a February–March 2027 launch, pending final RHP filing.",
+    },
+    {
+      q: "Has PhonePe announced a price band or lot size?",
+      a: "No. Official price band and lot size are confirmed only when the Red Herring Prospectus (RHP) is published.",
+    },
+  ],
+  relatedLinks: [
+    { label: "Razorpay IPO (UDRHP-I)", href: "/ipos/razorpay-ipo" },
+    { label: "Zepto IPO Pipeline", href: "/ipos/zepto-ipo" },
+    { label: "All Open & Upcoming IPOs", href: "/ipos" },
+    { label: "Carlsberg India IPO (Open)", href: "/ipos/carlsberg-india-ipo" },
+  ],
+  datePublished: "2026-09-16",
+  dateModified: "2026-12-18",
+  headline: "PhonePe IPO Update: H1 FY27 Net Profit Addendum & Early 2027 Outlook",
+  articleDescription:
+    "PhonePe IPO latest Dec 2026 update: UDRHP financial addendums, H1 FY27 net profit milestone, OFS structure & Feb–Mar 2027 outlook.",
+};
 
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-
-      <section className="bg-[#0e0e10] py-12 sm:py-16">
-        <div className="container-main">
-          <div className="mb-4">
-            <Link href="/ipos" className="text-sm text-white/50 hover:text-white/80 transition-colors">
-              ← IPO Calendar
-            </Link>
-          </div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-400/10 px-3 py-1 text-xs font-semibold text-red-300">
-            IPO POSTPONED · DATE UNCONFIRMED
-          </div>
-          <h1 style={{ color: "#ffffff" }} className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
-            PhonePe IPO 2026
-          </h1>
-          <p className="mt-3 text-white/60 text-base sm:text-lg max-w-2xl">
-            India's #1 UPI app with 550M+ users - IPO postponed in March 2026.
-            UDRHP filed, awaiting favourable market conditions.
-          </p>
-          <p className="mt-4 text-xs text-white/60">Last updated: 18 October 2026 · Dates and figures are unconfirmed until the RHP is filed.</p>
-
-          {/* Status alert */}
-          <div className="mt-6 rounded-xl bg-red-500/10 border border-red-400/20 p-4">
-            <p className="text-sm text-red-300 font-medium">IPO Status Update (Sep 2026)</p>
-            <p className="text-sm text-red-200/70 mt-1">
-              PhonePe postponed its IPO in March 2026 citing geopolitical volatility. No new dates have been announced. The UDRHP filed in January 2026 remains valid. Analysts expect a reattempt in late 2026 or early 2027.
-            </p>
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-4">
-            <div className="rounded-xl bg-white/10 border border-white/10 px-5 py-3 text-center">
-              <p className="text-xs text-white/50 mb-1">Issue Size</p>
-              <p className="text-xl font-bold text-white">~₹12,000 Cr</p>
-            </div>
-            <div className="rounded-xl bg-white/10 border border-white/10 px-5 py-3 text-center">
-              <p className="text-xs text-white/50 mb-1">Issue Type</p>
-              <p className="text-xl font-bold text-white">100% OFS</p>
-            </div>
-            <div className="rounded-xl bg-white/10 border border-white/10 px-5 py-3 text-center">
-              <p className="text-xs text-white/50 mb-1">Valuation</p>
-              <p className="text-xl font-bold text-white">$12-15B</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="container-main py-10 sm:py-14 space-y-12">
-
-        <section>
-          <h2 className="text-xl font-bold text-text mb-4">IPO Key Details</h2>
-          <div className="rounded-2xl border border-border overflow-hidden">
-            <table className="w-full text-sm">
-              <tbody>
-                {IPO_DETAILS.map(({ label, value }, i) => (
-                  <tr key={i} className={i % 2 === 0 ? "bg-surface" : "bg-transparent"}>
-                    <td className="px-4 py-3 text-text-muted font-medium w-1/2">{label}</td>
-                    <td className="px-4 py-3 text-text font-semibold">{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-text mb-4">About PhonePe</h2>
-          <div className="prose prose-sm max-w-none text-text-muted space-y-3">
-            <p>
-              PhonePe Private Limited is India's leading digital payments platform. Founded in 2015 and acquired by Flipkart (then Walmart) in 2016, it has grown to become <strong className="text-text">India's #1 UPI app</strong> with over 550 million registered users and 40%+ market share in UPI transaction volumes.
-            </p>
-            <p>
-              Beyond UPI payments, PhonePe operates: <strong className="text-text">PhonePe Switch</strong> (an app marketplace allowing users to transact on 300+ apps without downloading them), Indus App Store (an alternative Android app store), insurance distribution through PhonePe Insurance Broking, and mutual fund investments.
-            </p>
-            <p>
-              Walmart holds ~85% stake post-Flipkart acquisition. PhonePe raised $100 million at a $12B valuation in Jan 2023 in a bridge round before the planned IPO. The company became operating-profitable in FY2024.
-            </p>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-text mb-4">Pros & Cons - Should You Wait?</h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-5">
-              <h3 className="text-sm font-bold text-[#0e0e10] mb-3">✓ Strengths</h3>
-              <ul className="space-y-2">
-                {PROS.map((p, i) => (
-                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
-                    <span className="shrink-0 mt-0.5">•</span>{p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-5">
-              <h3 className="text-sm font-bold text-rose-700 mb-3">✗ Risks</h3>
-              <ul className="space-y-2">
-                {CONS.map((c, i) => (
-                  <li key={i} className="text-sm text-[#2b2b30] flex gap-2 leading-relaxed">
-                    <span className="shrink-0 mt-0.5">•</span>{c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-text mb-6">Frequently Asked Questions</h2>
-          <FaqAccordion items={FAQS} />
-        </section>
-
-        <section className="rounded-xl bg-surface border border-border p-4">
-          <p className="text-xs text-text-muted">
-            <strong>Disclaimer:</strong> For informational purposes only. Not investment advice. IPO postponed; no official dates confirmed as of September 2026. Verify from official sources before investing.
-          </p>
-        </section>
-
-        <div className="text-center">
-          <Link href="/ipos" className="inline-flex items-center gap-2 text-brand hover:underline font-medium text-sm">
-            ← View all IPOs on the CoinMind IPO Calendar
-          </Link>
-        </div>
-      </div>
-    </>
-  );
+export default function PhonepeIpoPage() {
+  return <IpoDetailPage data={DATA} />;
 }

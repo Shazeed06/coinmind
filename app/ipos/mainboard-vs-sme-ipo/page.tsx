@@ -178,7 +178,7 @@ export default function MainboardVsSmeIpoPage() {
         </div>
       </section>
 
-      <div className="bg-bg-alt">
+      <div className="bg-paper-2/40">
         <div className="container-main max-w-[900px] py-10 sm:py-14 space-y-8">
 
           {/* Quick answer */}
@@ -194,7 +194,7 @@ export default function MainboardVsSmeIpoPage() {
             <div className="overflow-x-auto rounded-xl border border-border">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-bg-alt text-text-muted border-b border-border">
+                  <tr className="bg-paper-2 text-ink-soft border-b border-line">
                     <th className="text-left px-4 py-3 font-semibold">Feature</th>
                     <th className="text-left px-4 py-3 font-semibold">Mainboard IPO</th>
                     <th className="text-left px-4 py-3 font-semibold">SME IPO</th>
@@ -243,8 +243,8 @@ export default function MainboardVsSmeIpoPage() {
               The right choice depends on your capital, risk appetite and how much independent research you are willing to do - not on which category is &quot;better&quot;.
             </p>
             <div className="grid sm:grid-cols-2 gap-4 mt-4">
-              <div className="rounded-xl border border-border bg-bg-alt p-4">
-                <p className="font-semibold text-text text-sm mb-2">A mainboard IPO fits you if…</p>
+              <div className="rounded-xl border border-line bg-paper-2 p-4">
+                <p className="font-semibold text-ink text-sm mb-2">A mainboard IPO fits you if…</p>
                 <ul className="space-y-1.5 text-sm text-text-muted">
                   <li className="flex gap-2"><span>•</span>You want a smaller, ~₹15,000 entry ticket.</li>
                   <li className="flex gap-2"><span>•</span>You value liquidity and the ability to exit easily.</li>
@@ -252,8 +252,8 @@ export default function MainboardVsSmeIpoPage() {
                   <li className="flex gap-2"><span>•</span>You are a first-time or long-term investor.</li>
                 </ul>
               </div>
-              <div className="rounded-xl border border-border bg-bg-alt p-4">
-                <p className="font-semibold text-text text-sm mb-2">An SME IPO fits you if…</p>
+              <div className="rounded-xl border border-line bg-paper-2 p-4">
+                <p className="font-semibold text-ink text-sm mb-2">An SME IPO fits you if…</p>
                 <ul className="space-y-1.5 text-sm text-text-muted">
                   <li className="flex gap-2"><span>•</span>You can commit ₹1 lakh+ per application.</li>
                   <li className="flex gap-2"><span>•</span>You accept higher risk and thin post-listing liquidity.</li>
@@ -268,9 +268,9 @@ export default function MainboardVsSmeIpoPage() {
           </div>
 
           {/* Regulatory note */}
-          <div className="rounded-2xl bg-blue-50 border border-blue-200 p-5">
-            <h2 className="font-bold text-blue-800 mb-2">A Note on Eligibility &amp; Regulation</h2>
-            <p className="text-sm text-blue-700 leading-relaxed">
+          <div className="rounded-2xl bg-paper-2 border border-line border-l-4 border-l-gold p-5">
+            <h2 className="font-bold text-ink mb-2">A Note on Eligibility &amp; Regulation</h2>
+            <p className="text-sm text-ink-soft leading-relaxed">
               Both mainboard and SME IPOs are governed by SEBI&apos;s ICDR (Issue of Capital and Disclosure Requirements) framework, but they sit under different eligibility tracks. Mainboard issuers must meet higher thresholds on parameters such as net tangible assets, operating track record, profitability and post-issue capital, with the full RHP reviewed by the exchanges. SME issuers list under a lighter-touch regime designed for smaller companies, with the exchange platform (NSE Emerge / BSE SME) handling much of the review. The exact numerical thresholds are revised by SEBI and the exchanges from time to time, so always confirm the current criteria from the official SEBI and exchange circulars rather than relying on older figures.
             </p>
           </div>
@@ -282,19 +282,21 @@ export default function MainboardVsSmeIpoPage() {
           </section>
 
           {/* Related links */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">Learn More About IPOs</h2>
-            <div className="flex flex-wrap gap-2 text-sm">
-              <Link href="/ipos/sme-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">SME IPO Guide</Link>
-              <Link href="/ipos/upcoming-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">Upcoming IPOs</Link>
-              <Link href="/glossary" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">Finance Glossary</Link>
-              <Link href="/ipos" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">All IPOs →</Link>
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <h2 className="font-bold text-ink mb-3">Learn More About Active Mainboard &amp; SME IPOs</h2>
+            <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
+              <Link href="/ipos/sme-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">SME IPO Guide</Link>
+              <Link href="/ipos/carlsberg-india-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Carlsberg India (Mainboard)</Link>
+              <Link href="/ipos/anjali-labtech-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Anjali Labtech (Mainboard)</Link>
+              <Link href="/ipos/ss-retail-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">SS Retail (SME Listed)</Link>
+              <Link href="/ipos/upcoming-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Upcoming IPOs</Link>
+              <Link href="/ipos" className="rounded-full bg-ink text-white px-3 py-1 font-medium hover:opacity-90">All IPOs →</Link>
             </div>
           </div>
 
           {/* Disclaimer */}
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm text-amber-800">
+          <div className="rounded-xl border border-line bg-paper-2 p-4">
+            <p className="text-sm text-ink-soft">
               <strong>Disclaimer:</strong> This page is for educational purposes only and is not investment advice. IPO eligibility rules, lot sizes and minimum application values are set per issue and revised by SEBI and the exchanges over time. Always read the RHP and verify the current criteria on the official SEBI, NSE and BSE websites before investing.
             </p>
           </div>

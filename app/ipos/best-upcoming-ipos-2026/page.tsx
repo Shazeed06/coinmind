@@ -4,362 +4,182 @@ import { site } from "@/lib/site";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "Best Upcoming IPOs 2026: Ranked Shortlist | CoinMind" },
+  title: { absolute: "Best Upcoming IPOs (Dec 2026 – Early 2027): Ranked Watchlist | CoinMind" },
   description:
-    "Editorial shortlist of the top upcoming IPOs in India for 2026: Jio, PhonePe, Razorpay, Zepto, OYO. Issue sizes, key risks, and investment analysis.",
+    "Editorial shortlist of standout open and upcoming IPOs in India (Dec 2026 – Q1 2027): Anjali Labtech, Carlsberg India, Sagar Defence Engineering, Supreet Chemicals, Razorpay & PhonePe.",
   keywords: [
     "best upcoming IPO 2026",
-    "best IPO to apply",
-    "upcoming IPO with good GMP",
-    "biggest upcoming IPO India",
-    "most awaited IPO",
-    "upcoming IPO India 2026",
-    "most anticipated IPO 2026",
-    "best IPO 2026 India",
+    "best IPO to apply December 2026",
+    "upcoming IPO with high GMP",
+    "best IPO 2027 India",
   ],
   alternates: { canonical: `${site.url}/ipos/best-upcoming-ipos-2026` },
   openGraph: {
     locale: "en_IN",
-    title: "Best Upcoming IPOs 2026: Our Ranked Shortlist (India)",
+    title: "Best Open & Upcoming IPOs (Dec 2026 – Early 2027): Watchlist",
     description:
-      "A ranked, editorial shortlist of the most notable upcoming IPOs in India for 2026 - what each company does, issue size, why it is notable and the key risk.",
+      "Compare issue size, business moat, GMP context, and core investment risks across top December 2026 & early-2027 Indian IPOs.",
     url: `${site.url}/ipos/best-upcoming-ipos-2026`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Upcoming IPOs 2026: Our Ranked Shortlist (India)",
-    description: "A ranked, editorial shortlist of the most notable upcoming IPOs in India for 2026 - what each company does, issue size, why it is notable and the key risk.",
+    title: "Best Open & Upcoming IPOs in India (Dec 2026 Watchlist)",
+    description: "Anjali Labtech, Carlsberg India, Sagar Defence, Supreet Chemicals, Razorpay & PhonePe.",
     images: ["/opengraph-image"],
   },
 };
 
-export const revalidate = 3600; // 1 hour background revalidation
+export const revalidate = 3600;
 
-type ShortlistItem = {
+type WatchItem = {
   rank: number;
   name: string;
-  sector: string;
-  does: string;
+  slug: string;
+  tag: string;
   issueSize: string;
-  notable: string;
-  sentiment: string;
-  trading: boolean;
+  band: string;
+  highlight: string;
   risk: string;
 };
 
-const SHORTLIST: ShortlistItem[] = [
+const SHORTLIST: WatchItem[] = [
   {
     rank: 1,
-    name: "Reliance Jio Platforms",
-    sector: "Telecom & Digital Services",
-    does: "India's largest telecom and digital-services platform, with 524+ million subscribers and roughly 60% of the country's wireless data traffic, spanning Jio 5G, JioFiber, JioAirFiber and enterprise services.",
-    issueSize: "~₹30,213 cr (100% fresh issue)",
-    notable: "Prospective telecom-and-digital listing that retail investors follow closely for subscriber scale, ARPU progression, and 5G monetization.",
-    sentiment: "No official price band or RHP announced yet — genuine grey market quotes do not exist prior to RHP filing.",
-    trading: false,
-    risk: "Rich reported valuation ($114-146 billion) leaves little margin of safety, and the huge issue size means heavy retail competition and possibly thin allotment odds.",
+    name: "Anjali Labtech",
+    slug: "anjali-labtech-ipo",
+    tag: "Open 18–22 Dec · GMP ~₹303 (+56%)",
+    issueSize: "₹1,100 Cr (₹925 Cr Fresh + ₹175 Cr OFS)",
+    band: "₹512 – ₹539",
+    highlight: "India's largest MPCVD lab-grown diamond equipment maker with vertical retail brand Geer and 84% fresh growth capital.",
+    risk: "Global wholesale lab-grown diamond price compression and Surat facility concentration.",
   },
   {
     rank: 2,
-    name: "PhonePe",
-    sector: "Fintech / Payments",
-    does: "India's largest UPI payments app by transaction volume, expanding into lending distribution, insurance, a payment gateway and stockbroking (Share.Market).",
-    issueSize: "Estimated ₹12,000-15,000 cr (unconfirmed)",
-    notable: "One of India's most-watched fintech listings, with a dominant share of UPI payments and a large merchant and consumer base.",
-    sentiment: "No price band announced yet, so there is no grey market price or GMP to track.",
-    trading: false,
-    risk: "UPI carries zero merchant discount rate, so monetisation depends on cross-selling credit and other products - the path to sustained profitability is still unproven.",
+    name: "Sagar Defence Engineering",
+    slug: "sagar-defence-engineering-ipo",
+    tag: "Opens 22–24 Dec · GMP ~₹27 (+27.6%)",
+    issueSize: "₹3,409.29 Cr (₹1,199.79 Cr Fresh + OFS)",
+    band: "₹93 – ₹98",
+    highlight: "Autonomous maritime/aerial defence-tech maker with ₹254.59 Cr FY26 revenue, ₹87.90 Cr PAT, and ₹890+ Cr order book.",
+    risk: "Large 64.8% OFS mix and sovereign defence procurement cyclicality.",
   },
   {
     rank: 3,
-    name: "Razorpay",
-    sector: "Fintech / Payments",
-    does: "A full-stack payments and business-banking platform for merchants - payment gateway, RazorpayX neobanking, payroll and merchant lending.",
-    issueSize: "~₹5,000 cr (confidential filing, targeting late 2026)",
-    notable: "Redomiciled to India ahead of a listing, with a strong small-business and enterprise payments franchise and a maturing revenue model.",
-    sentiment: "No price band announced yet, so there is no grey market price or GMP to track.",
-    trading: false,
-    risk: "Intense competition from PhonePe, Paytm and banks can pressure take-rates, and the timeline remains unconfirmed until a DRHP is public.",
+    name: "Carlsberg India",
+    slug: "carlsberg-india-ipo",
+    tag: "Open 17–21 Dec · GMP ~₹90 (+21%)",
+    issueSize: "₹3,672.80 Cr (100% OFS)",
+    band: "₹404 – ₹425",
+    highlight: "Marquee Tuborg & Carlsberg consumer brand holding ~21.9% share across 16 states with ₹534.51 Cr FY26 PAT.",
+    risk: "100% Offer for Sale (zero fresh cash into company) plus state excise duty sensitivity.",
   },
   {
     rank: 4,
-    name: "Zepto",
-    sector: "Quick Commerce",
-    does: "A quick-commerce platform delivering groceries and daily essentials in minutes through a network of dark stores across major cities.",
-    issueSize: "~₹8,010 cr (fresh + OFS; U-DRHP filed, timeline pushed back)",
-    notable: "The fastest-scaling quick-commerce challenger to Blinkit and Instamart, with rapid revenue growth and expanding city coverage.",
-    sentiment: "No price band announced yet, so there is no grey market price or GMP to track.",
-    trading: false,
-    risk: "High cash burn, thin or negative margins and aggressive price competition make the route to profitability the central question for investors.",
+    name: "Supreet Chemicals",
+    slug: "supreet-chemicals-ipo",
+    tag: "Opens 22–24 Dec · 100% Fresh Issue",
+    issueSize: "₹400.00 Cr (100% Fresh)",
+    band: "₹134 – ₹142",
+    highlight: "Clean 100% fresh issue for 34-year-old Vapi specialty & pharma chemical intermediate manufacturer.",
+    risk: "Feedstock volatility and global specialty chemical pricing competition.",
   },
   {
     rank: 5,
-    name: "OYO (Oravel Stays)",
-    sector: "Hospitality Tech",
-    does: "A travel-tech and budget-hospitality platform that franchises hotels and homes in India and overseas on an asset-light model.",
-    issueSize: "~₹6,650 cr fresh (SEBI observations in)",
-    notable: "A second IPO attempt after earlier plans were shelved, this time backed by a return to reported profitability.",
-    sentiment: "No price band announced yet, so there is no grey market price or GMP to track.",
-    trading: false,
-    risk: "A history of sharp private valuation cuts, past disclosure scrutiny and cyclical travel demand all weigh on the story.",
+    name: "Svatantra Microfin",
+    slug: "svatantra-microfin-ipo",
+    tag: "Closes 18 Dec · QIB 1.08x",
+    issueSize: "₹2,116.21 Cr",
+    band: "₹104 – ₹110",
+    highlight: "India's #2 NBFC-MFI (₹25,932.67 Cr AUM) founded by Ananya Birla with ₹695.31 Cr PAT in H1 FY27.",
+    risk: "88.1% unsecured JLG microfinance loan mix and muted grey market (₹1–₹6).",
   },
   {
     rank: 6,
-    name: "Hero FinCorp",
-    sector: "NBFC / Lending",
-    does: "A diversified non-banking financial company linked to the Hero group, lending across two-wheeler finance, consumer loans, SME finance and loans against property.",
-    issueSize: "₹3,668 cr (fresh + OFS; DRHP filed)",
-    notable: "An established NBFC with a recognised brand parent and a broad retail lending book across India.",
-    sentiment: "No price band announced yet, so there is no grey market price or GMP to track.",
-    trading: false,
-    risk: "Earnings are sensitive to the credit-cost cycle and interest rates, and unsecured lending exposure can raise asset-quality risk in a downturn.",
+    name: "Razorpay & PhonePe (Early 2027)",
+    slug: "razorpay-ipo",
+    tag: "2027 Fintech Pipeline",
+    issueSize: "UDRHP Stages",
+    band: "RHP Awaited",
+    highlight: "Razorpay published Dec 2026 UDRHP-I (₹2,700 Cr fresh + OFS); PhonePe reported H1 FY27 net profit ahead of early-2027 targets.",
+    risk: "High OFS exits, zero-MDR UPI rules, and RHP valuation multiples yet to be set.",
   },
-  {
-    rank: 7,
-    name: "boAt (Imagine Marketing)",
-    sector: "Consumer Electronics",
-    does: "A consumer-electronics brand best known for audio products - earbuds, headphones and speakers - alongside a growing smartwatch range.",
-    issueSize: "~₹1,500 cr (cut from earlier plans; updated DRHP)",
-    notable: "A leading Indian audio brand making a second attempt at listing after shelving its 2022 plans.",
-    sentiment: "No price band announced yet, so there is no grey market price or GMP to track.",
-    trading: false,
-    risk: "Thin hardware margins, heavy dependence on imported components and fierce price competition make scale-versus-profit a persistent tension.",
-  },
-];
-
-const BIGGEST_BY_SIZE = [
-  { name: "Reliance Jio Platforms", size: "RHP Awaited", note: "Telecom & digital leader · pipeline" },
-  { name: "National Stock Exchange (NSE)", size: "SEBI Clearance Awaited", note: "Capital markets franchise" },
-  { name: "PhonePe", size: "Est. Pipeline", note: "DRHP/RHP unconfirmed" },
-  { name: "Zepto", size: "Draft Filing Stage", note: "Quick commerce · dates TBA" },
-  { name: "OYO (Oravel Stays)", size: "Pipeline", note: "Hospitality tech · dates TBA" },
-  { name: "Razorpay", size: "Pipeline", note: "Post-redomicile · dates TBA" },
-  { name: "Hero FinCorp", size: "₹3,668 cr", note: "DRHP filed · RHP dates TBA" },
 ];
 
 const FAQS = [
   {
-    q: "Do any of these pipeline IPOs have confirmed price bands or official GMP right now?",
-    a: "No. Confirmed price bands, lot sizes, and bidding windows are set only in the Red Herring Prospectus (RHP) a few days before an issue opens. Pre-RHP grey market figures quoted online are speculative.",
+    q: "Which late-December 2026 IPOs have the strongest grey market sentiment?",
+    a: "Based on mid-December 2026 unofficial trackers, Anjali Labtech (~₹303 / +56%), Sagar Defence Engineering (~₹27 / +27.6%), and Carlsberg India (~₹90 / +21%) lead early GMP sentiment—though GMP is unregulated and not investment advice.",
   },
   {
-    q: "What should retail investors look for when an upcoming IPO files its DRHP?",
-    a: "Focus on Fresh Issue vs Offer for Sale (OFS) ratio, debt repayment vs growth capex plans, listed peer P/E or EV/EBITDA comparisons, promoter lock-in periods, and risk factors.",
-  },
-  {
-    q: "Should I apply to an IPO just for listing gains?",
-    a: "Applying purely for listing-day gains carries market and liquidity risk. Grey market sentiment can reverse before listing, and oversubscribed retail quotas allocate by lottery.",
-  },
-  {
-    q: "How do I judge if an IPO is worth applying to?",
-    a: "Read the RHP business overview and financials rather than social headlines, compare valuation multiples with listed peers, and match the investment horizon to your asset allocation.",
+    q: "Which upcoming December IPOs bring fresh capital rather than pure OFS?",
+    a: "Supreet Chemicals is a 100% fresh issue (₹400 Cr), Krishna Buildspace is ~91% fresh (₹122.40 Cr of ₹134.64 Cr), and Anjali Labtech is 84% fresh (₹925 Cr of ₹1,100 Cr), whereas Carlsberg India is 100% OFS.",
   },
 ];
 
 export default function BestUpcomingIposPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "Upcoming IPO Watchlist India — Business Quality & Key Risks",
-    description:
-      "An editorial watchlist of major Indian private companies in the IPO pipeline — business model, disclosure readiness, and key investor risk factors.",
-    url: `${site.url}/ipos/best-upcoming-ipos-2026`,
-    author: { "@type": "Person", name: site.author.fullName },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
-    datePublished: "2026-10-18",
-    dateModified: "2026-12-09",
-    mainEntityOfPage: `${site.url}/ipos/best-upcoming-ipos-2026`,
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "IPO Tracker", item: `${site.url}/ipos` },
-      { "@type": "ListItem", position: 3, name: "Best Upcoming IPOs 2026", item: `${site.url}/ipos/best-upcoming-ipos-2026` },
-    ],
-  };
-
   return (
-    <div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-
-      {/* Hero */}
-      <section className="section-pad bg-white border-b border-border">
-        <div className="container-main max-w-[900px]">
-          <nav className="flex items-center gap-1.5 text-sm text-text-muted mb-6 flex-wrap">
-            <Link href="/" className="hover:text-brand">Home</Link>
+    <div className="bg-white">
+      <section className="py-10 sm:py-12 border-b border-line bg-white">
+        <div className="container-main max-w-[920px]">
+          <nav className="flex items-center gap-1.5 text-xs sm:text-sm text-ink-faint mb-5 flex-wrap">
+            <Link href="/" className="hover:text-gold-ink">Home</Link>
             <span>›</span>
-            <Link href="/ipos" className="hover:text-brand">IPO Tracker</Link>
+            <Link href="/ipos" className="hover:text-gold-ink">IPO Tracker</Link>
             <span>›</span>
-            <span>Best Upcoming IPOs 2026</span>
+            <span className="text-ink-soft font-medium">Top IPO Shortlist</span>
           </nav>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight leading-tight">
-            Best Upcoming IPOs 2026 in India
+          <span className="inline-block rounded-full bg-gold text-ink px-3 py-1 text-[11px] font-bold uppercase tracking-wider mb-3">
+            Verified 18 December 2026
+          </span>
+          <h1 className="font-display text-3xl sm:text-[2.6rem] font-semibold text-ink tracking-tight leading-[1.08]">
+            Top Open &amp; Upcoming IPOs in India (Dec 2026 – Early 2027)
           </h1>
-          <p className="mt-3 text-text-muted max-w-[680px] leading-relaxed">
-            A ranked editorial shortlist of the most notable upcoming IPOs in India for 2026 - what each company does, how big the issue is, why it stands out and the key risk to weigh. This is our analysis, not a recommendation to buy.
+          <p className="mt-3 text-base sm:text-lg text-ink-soft leading-relaxed max-w-[66ch]">
+            A concise editorial shortlist comparing confirmed December 2026 mainboard offerings and Q1 2027 filings by business quality, capital mix, and risk. Not SEBI investment advice.
           </p>
-          <p className="mt-2 text-xs text-text-muted">Last verified: 9 December 2026 · <span className="text-amber-700">Educational watchlist only — verify final terms in official SEBI RHP filings.</span></p>
         </div>
       </section>
 
-      <div className="bg-bg-alt">
-        <div className="container-main max-w-[900px] py-10 sm:py-14 space-y-8">
-
-          {/* Quick answer block */}
-          <div className="rounded-2xl border border-border bg-surface p-5">
-            <h2 className="text-base font-bold text-text mb-2">Pipeline Watchlist Summary</h2>
-            <p className="text-sm text-text leading-relaxed font-semibold">
-              Notable Indian private enterprises in the public-listing pipeline include <strong className="text-brand">Reliance Jio Platforms</strong>, <strong className="text-brand">PhonePe</strong>, and <strong className="text-brand">Razorpay</strong> alongside Zepto, OYO, and Hero FinCorp. None currently have confirmed RHP price bands or dates — always treat pre-RHP numbers as tentative until SEBI filings go live.
-            </p>
-          </div>
-
-          {/* Ranked shortlist */}
-          <section className="space-y-5">
-            <div>
-              <h2 className="text-xl font-bold text-text">Upcoming IPO Watchlist</h2>
-              <p className="text-sm text-text-muted mt-1">
-                Reviewed on business scale, revenue quality, disclosure status, and risk factors. Official RHP timelines and final valuation multiples remain TBA across this pipeline.
-              </p>
-            </div>
-
-            {SHORTLIST.map((item) => (
-              <div key={item.rank} className="rounded-2xl border border-border bg-white p-5">
-                <div className="flex items-start gap-3">
-                  <span className="h-8 w-8 shrink-0 rounded-full bg-brand/10 text-brand font-extrabold text-sm flex items-center justify-center">
+      <section className="py-10 sm:py-12 bg-paper-2/40">
+        <div className="container-main max-w-[920px] space-y-5">
+          {SHORTLIST.map((item) => (
+            <div key={item.rank} className="rounded-[24px] border border-line bg-white p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="h-8 w-8 rounded-full bg-ink text-white font-display font-semibold text-sm flex items-center justify-center shrink-0">
                     {item.rank}
                   </span>
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-bold text-text">{item.name}</h3>
-                      <span className="text-[10px] font-semibold uppercase tracking-wide text-brand bg-brand/10 rounded-full px-2 py-0.5">{item.sector}</span>
-                    </div>
-                    <dl className="mt-3 space-y-2 text-sm">
-                      <div className="sm:flex sm:gap-2">
-                        <dt className="text-text-muted font-medium sm:w-32 sm:shrink-0">What it does</dt>
-                        <dd className="text-text">{item.does}</dd>
-                      </div>
-                      <div className="sm:flex sm:gap-2">
-                        <dt className="text-text-muted font-medium sm:w-32 sm:shrink-0">Issue size</dt>
-                        <dd className="text-text font-medium">{item.issueSize}</dd>
-                      </div>
-                      <div className="sm:flex sm:gap-2">
-                        <dt className="text-text-muted font-medium sm:w-32 sm:shrink-0">Why notable</dt>
-                        <dd className="text-text">{item.notable}</dd>
-                      </div>
-                      <div className="sm:flex sm:gap-2">
-                        <dt className="text-text-muted font-medium sm:w-32 sm:shrink-0">GMP / sentiment</dt>
-                        <dd className={item.trading ? "text-sky-700 font-medium" : "text-text-muted"}>{item.sentiment}</dd>
-                      </div>
-                      <div className="sm:flex sm:gap-2">
-                        <dt className="text-text-muted font-medium sm:w-32 sm:shrink-0">Key risk</dt>
-                        <dd className="text-text">{item.risk}</dd>
-                      </div>
-                    </dl>
-                    {item.rank === 1 && (
-                      <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                        <Link href="/ipos/reliance-jio-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">
-                          → Full Reliance Jio IPO review
-                        </Link>
-                        <Link href="/ipos/ipo-gmp-today" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">
-                          → Live IPO GMP today
-                        </Link>
-                      </div>
-                    )}
-                  </div>
+                  <Link href={`/ipos/${item.slug}`} className="font-display text-xl font-semibold text-ink hover:text-gold-ink">
+                    {item.name}
+                  </Link>
                 </div>
+                <span className="rounded-full bg-gold-soft border border-gold/40 px-3 py-1 text-xs font-bold text-gold-ink">
+                  {item.tag}
+                </span>
               </div>
-            ))}
-          </section>
-
-          {/* How we rank - methodology */}
-          <div className="rounded-2xl bg-blue-50 border border-blue-200 p-5">
-            <h2 className="font-bold text-blue-800 mb-2">How we rank upcoming IPOs</h2>
-            <p className="text-sm text-blue-700 leading-relaxed">
-              This shortlist is an editorial judgement, not a scored buy list. We weigh six things: the durability of the business and its competitive moat; the issue structure (a fresh issue funds the company, while an offer for sale mainly lets existing holders exit); disclosure readiness (a filed DRHP or RHP beats a confidential filing with no public numbers); a credible path to profitability; valuation discipline against listed peers; and how close the IPO is to an actual, dated subscription window. Grey market premium is <strong>not</strong> a ranking input - it is day-to-day sentiment, not a measure of business quality.
-            </p>
-            <p className="text-sm text-blue-700 leading-relaxed mt-2">
-              You can read how CoinMind researches and reviews finance content on our{" "}
-              <Link href="/methodology" className="underline font-medium">methodology page</Link>.
-            </p>
-          </div>
-
-          {/* Biggest by issue size */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">Biggest upcoming IPOs by issue size</h2>
-            <div className="overflow-x-auto rounded-xl border border-border">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="bg-bg-alt text-text-muted border-b border-border">
-                    <th className="text-left px-4 py-3 font-semibold">Company</th>
-                    <th className="text-left px-4 py-3 font-semibold whitespace-nowrap">Issue size</th>
-                    <th className="text-left px-4 py-3 font-semibold">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {BIGGEST_BY_SIZE.map((row) => (
-                    <tr key={row.name} className="border-b border-border last:border-0">
-                      <td className="px-4 py-3 font-medium text-text">{row.name}</td>
-                      <td className="px-4 py-3 text-text font-medium whitespace-nowrap">{row.size}</td>
-                      <td className="px-4 py-3 text-text-muted">{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <p className="text-xs font-semibold text-ink-soft mb-2">
+                Price Band: <span className="text-ink">{item.band}</span> · Issue Size: <span className="text-ink">{item.issueSize}</span>
+              </p>
+              <p className="text-sm text-ink leading-relaxed mb-2">{item.highlight}</p>
+              <p className="text-xs text-ink-soft leading-relaxed">
+                <strong className="text-ink">Key risk:</strong> {item.risk}
+              </p>
+              <div className="mt-4">
+                <Link href={`/ipos/${item.slug}`} className="inline-flex rounded-full bg-paper-2 border border-line px-4 py-1.5 text-xs font-semibold text-ink hover:border-line-strong">
+                  Read Full IPO Breakdown →
+                </Link>
+              </div>
             </div>
-            <p className="text-xs text-text-muted mt-3">
-              Only the Reliance Jio figure is confirmed. Every other size is an unconfirmed estimate based on draft filings and media reports, and can change before the RHP is filed.
-            </p>
-          </div>
+          ))}
 
-          {/* FAQ */}
-          <section className="space-y-4">
-            <h2 className="font-display text-xl sm:text-2xl text-ink">Best upcoming IPOs 2026 - FAQs</h2>
+          <div className="rounded-[24px] bg-white border border-line p-6 sm:p-7">
+            <h2 className="font-display text-xl font-semibold text-ink mb-4">Frequently Asked Questions</h2>
             <FaqAccordion items={FAQS} />
-          </section>
-
-          {/* Keep exploring */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">Keep exploring the IPO pipeline</h2>
-            <div className="flex flex-wrap gap-2 text-sm">
-              <Link href="/ipos" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">IPO calendar &amp; open issues</Link>
-              <Link href="/ipos/upcoming-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">Upcoming IPO list</Link>
-              <Link href="/ipos/ipo-gmp-today" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">IPO GMP today</Link>
-              <Link href="/ipos/reliance-jio-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">Reliance Jio IPO</Link>
-            </div>
           </div>
-
-          {/* Disclaimer */}
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm text-amber-800">
-              <strong>Disclaimer:</strong> This ranking is editorial opinion for educational purposes and is <strong>not investment advice</strong> or a recommendation to apply to any IPO. Grey Market Premium (GMP) is an informal, unregulated indicator of sentiment, not a prediction of the listing price or of returns. Issue sizes and timelines for all companies except Reliance Jio are unconfirmed estimates. Read the DRHP/RHP and verify every figure from official SEBI, BSE/NSE and registrar sources, and consult a SEBI-registered adviser before investing. CoinMind holds no financial interest in the companies mentioned.
-            </p>
-          </div>
-
-          <div className="text-center">
-            <Link href="/ipos" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline underline-offset-2">
-              ← View all IPOs on the CoinMind IPO Calendar
-            </Link>
-          </div>
-
         </div>
-      </div>
+      </section>
     </div>
   );
 }

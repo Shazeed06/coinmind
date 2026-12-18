@@ -101,8 +101,8 @@ const FAQS = [
     a: "The mechanics are similar - oversubscribed issues are allotted by lottery and funds are blocked via ASBA/UPI - but an SME IPO needs a minimum of only 50 allottees versus 1,000 for a mainboard IPO, and the lot sizes are far larger. Because fewer lots are on offer, allotment in a popular SME issue can be very competitive.",
   },
   {
-    q: "Which SME IPOs are open this week?",
-    a: "The SME pipeline changes week to week, so check our live IPO tracker for the current list rather than any fixed names here. Note that the mainboard IPOs open this week - Tonbo Imaging, Bonfiglioli, Sahajanand Medical and Zetwerk - are not SME issues; they list on the main board, not on NSE Emerge or BSE SME.",
+    q: "Which SME and Mainboard IPOs are active in December 2026?",
+    a: "The SME calendar turns over weekly on NSE Emerge and BSE SME, so check our live IPO tracker for current listings. Note that December 2026's major offers—Carlsberg India, Anjali Labtech, Svatantra Microfin, Sagar Defence Engineering, Supreet Chemicals, and Krishna Buildspace—are Mainboard IPOs rather than SME issues.",
   },
 ];
 
@@ -119,7 +119,7 @@ export default function SmeIpoPage() {
     author: { "@type": "Person", name: site.author.fullName },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     datePublished: "2026-10-18",
-    dateModified: "2026-10-18",
+    dateModified: "2026-12-18",
     mainEntityOfPage: `${site.url}/ipos/sme-ipo`,
   };
 
@@ -170,7 +170,7 @@ export default function SmeIpoPage() {
         </div>
       </section>
 
-      <div className="bg-bg-alt">
+      <div className="bg-paper-2/40">
         <div className="container-main max-w-[900px] py-10 sm:py-14 space-y-8">
 
           {/* Quick answer block */}
@@ -190,7 +190,7 @@ export default function SmeIpoPage() {
             <div className="overflow-x-auto rounded-xl border border-border">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-bg-alt text-text-muted border-b border-border">
+                  <tr className="bg-paper-2 text-ink-soft border-b border-line">
                     <th className="text-left px-4 py-3 font-semibold">Feature</th>
                     <th className="text-left px-4 py-3 font-semibold">SME IPO</th>
                     <th className="text-left px-4 py-3 font-semibold">Mainboard IPO</th>
@@ -250,22 +250,29 @@ export default function SmeIpoPage() {
           </div>
 
           {/* Subscription trend context */}
-          <div className="rounded-2xl bg-blue-50 border border-blue-200 p-5">
-            <h2 className="font-bold text-blue-800 mb-2">A note on SME IPO demand in 2024-2025</h2>
-            <p className="text-sm text-blue-700 leading-relaxed">
-              SME IPOs drew frenzied demand during the 2024 bull run, with the average issue reportedly subscribed around <strong>234 times</strong>. As a market-outlook estimate, that average is widely believed to have cooled to roughly <strong>59 times</strong> in 2025 as tighter rules, a few weak listings and more cautious sentiment set in. Treat both figures as directional market commentary rather than precise, audited statistics - the takeaway is simply that red-hot SME subscription levels are not guaranteed to repeat, so do not assume listing-day pops.
+          <div className="rounded-2xl bg-paper-2 border border-line border-l-4 border-l-gold p-5">
+            <h2 className="font-bold text-ink mb-2">SME IPO Demand &amp; Volatility Context</h2>
+            <p className="text-sm text-ink-soft leading-relaxed">
+              While selective high-growth SME debuts such as{" "}
+              <Link href="/ipos/ss-retail-ipo" className="text-gold-ink font-semibold hover:underline">SS Retail (NSE: SSRETAIL)</Link>{" "}
+              drew strong oversubscription in 2026, regulatory tightening and thinner secondary liquidity have also produced sharp post-listing pullbacks across smaller issues. Treat red-hot subscription spikes cautiously and never assume guaranteed listing gains.
             </p>
           </div>
 
           {/* Where to find live SME issues */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-2">Finding SME IPOs open right now</h2>
-            <p className="text-sm text-text-muted leading-relaxed">
-              The SME IPO calendar turns over quickly, so we keep the current, dated list on our main IPO tracker rather than here. A reminder: the mainboard IPOs open this week - Tonbo Imaging, Bonfiglioli, Sahajanand Medical and Zetwerk - are <strong>not</strong> SME issues; they list on the main board of NSE and BSE, not on NSE Emerge or BSE SME. If you see a grey market premium quoted for an SME issue, remember it is unofficial and indicative only.
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <h2 className="font-bold text-ink mb-2">Comparing Active Mainboard Issues in Dec 2026</h2>
+            <p className="text-sm text-ink-soft leading-relaxed">
+              Current high-interest December 2026 offers—including{" "}
+              <Link href="/ipos/carlsberg-india-ipo" className="text-gold-ink font-semibold hover:underline">Carlsberg India</Link>,{" "}
+              <Link href="/ipos/anjali-labtech-ipo" className="text-gold-ink font-semibold hover:underline">Anjali Labtech</Link>,{" "}
+              <Link href="/ipos/svatantra-microfin-ipo" className="text-gold-ink font-semibold hover:underline">Svatantra Microfin</Link>, and{" "}
+              <Link href="/ipos/sagar-defence-engineering-ipo" className="text-gold-ink font-semibold hover:underline">Sagar Defence Engineering</Link>
+              —are <strong>Mainboard IPOs</strong> listing on NSE &amp; BSE mainboards rather than NSE Emerge or BSE SME.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-sm">
-              <Link href="/ipos" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">→ Live IPO tracker &amp; calendar</Link>
-              <Link href="/ipos/ipo-gmp-today" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">→ IPO GMP today</Link>
+            <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">
+              <Link href="/ipos" className="rounded-full bg-ink text-white px-3.5 py-1.5 font-medium hover:opacity-90">Live IPO Calendar →</Link>
+              <Link href="/ipos/ipo-gmp-today" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 font-medium hover:border-line-strong">IPO GMP Guide</Link>
             </div>
           </div>
 
@@ -276,8 +283,8 @@ export default function SmeIpoPage() {
           </section>
 
           {/* Disclaimer */}
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm text-amber-800">
+          <div className="rounded-xl border border-line bg-paper-2 p-4">
+            <p className="text-sm text-ink-soft">
               <strong>Disclaimer:</strong> This page is educational and is <strong>not investment advice</strong>. SME IPOs are high-risk, low-liquidity investments and are not suitable for everyone. Subscription figures are market-outlook estimates, not audited statistics, and grey market premium (GMP) is an informal, unregulated sentiment indicator, not a prediction of returns. Verify all rules, lot sizes and company data from official SEBI, NSE Emerge and BSE SME sources and read the prospectus before applying. Consider consulting a SEBI-registered adviser.
             </p>
           </div>

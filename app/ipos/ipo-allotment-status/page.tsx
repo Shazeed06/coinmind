@@ -176,20 +176,24 @@ export default function IpoAllotmentStatusPage() {
         </div>
       </section>
 
-      <div className="bg-bg-alt">
+      <div className="bg-paper-2/40">
         <div className="container-main max-w-[900px] py-10 sm:py-14 space-y-8">
 
           {/* Quick answer */}
-          <div className="rounded-2xl border border-border bg-surface p-5">
-            <p className="text-text font-bold leading-relaxed">
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <p className="text-ink font-bold leading-relaxed">
               To check IPO allotment status: go to the BSE allotment page (Investors → Status of Issue Application), pick the IPO and enter your PAN or application number. You can also check on the registrar&apos;s site (MUFG Intime/Link Intime or KFintech) or inside your broker app. The status goes live only after the basis of allotment is finalised, usually a day or two after the IPO closes.
             </p>
           </div>
 
-          {/* Jio-specific pointer */}
-          <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5">
-            <p className="text-sm text-blue-700">
-              Looking for a specific IPO? See our dedicated <Link href="/ipos/jio-ipo-allotment-status" className="font-semibold underline hover:no-underline">Jio IPO allotment status guide</Link> with its exact dates and timeline. This page covers the generic process for any Indian IPO.
+          {/* Dec 2026 Active Pointer */}
+          <div className="rounded-2xl border border-line border-l-4 border-l-gold bg-paper-2 p-5">
+            <p className="text-sm text-ink-soft">
+              Checking a specific December 2026 IPO? See{" "}
+              <Link href="/ipos/oyo-ipo" className="text-gold-ink font-semibold underline hover:no-underline">OYO (PRISMOYO)</Link>,{" "}
+              <Link href="/ipos/carlsberg-india-ipo" className="text-gold-ink font-semibold underline hover:no-underline">Carlsberg India</Link>,{" "}
+              <Link href="/ipos/anjali-labtech-ipo" className="text-gold-ink font-semibold underline hover:no-underline">Anjali Labtech</Link>, or{" "}
+              <Link href="/ipos/jio-ipo-allotment-status" className="text-gold-ink font-semibold underline hover:no-underline">Jio Platforms</Link> allotment guides.
             </p>
           </div>
 
@@ -257,7 +261,7 @@ export default function IpoAllotmentStatusPage() {
             <div className="overflow-x-auto rounded-xl border border-border">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-bg-alt text-text-muted border-b border-border">
+                  <tr className="bg-paper-2 text-ink-soft border-b border-line">
                     <th className="text-left px-4 py-3 font-semibold">Registrar</th>
                     <th className="text-left px-4 py-3 font-semibold">Notes</th>
                   </tr>
@@ -292,17 +296,17 @@ export default function IpoAllotmentStatusPage() {
 
           {/* Allotted vs not */}
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-sky-200 bg-sky-50 p-5">
-              <h2 className="font-bold text-sky-800 mb-2"><CheckCircle2 className="mr-1.5 inline h-4 w-4" aria-hidden="true" />If you are allotted</h2>
-              <ul className="space-y-1.5 text-sm text-sky-800">
+            <div className="rounded-2xl border border-gold/40 bg-gold-soft/40 p-5">
+              <h2 className="font-bold text-ink mb-2"><CheckCircle2 className="mr-1.5 inline h-4 w-4 text-gold-ink" aria-hidden="true" />If you are allotted</h2>
+              <ul className="space-y-1.5 text-sm text-ink-soft">
                 <li className="flex gap-2"><span>•</span>The blocked amount is debited only for the shares allotted to you.</li>
                 <li className="flex gap-2"><span>•</span>Shares are credited to your demat a day before listing.</li>
                 <li className="flex gap-2"><span>•</span>On listing day you can hold for the long term or sell at the listing price.</li>
               </ul>
             </div>
-            <div className="rounded-2xl border border-red-200 bg-red-50 p-5">
-              <h2 className="font-bold text-red-800 mb-2"><XCircle className="mr-1.5 inline h-4 w-4" aria-hidden="true" />If you are not allotted</h2>
-              <ul className="space-y-1.5 text-sm text-red-800">
+            <div className="rounded-2xl border border-line bg-paper-2 p-5">
+              <h2 className="font-bold text-ink mb-2"><XCircle className="mr-1.5 inline h-4 w-4 text-ink-faint" aria-hidden="true" />If you are not allotted</h2>
+              <ul className="space-y-1.5 text-sm text-ink-soft">
                 <li className="flex gap-2"><span>•</span>Your ASBA blocked amount is released/unblocked automatically.</li>
                 <li className="flex gap-2"><span>•</span>For UPI applications, the mandate is revoked - no money is debited.</li>
                 <li className="flex gap-2"><span>•</span>You can still buy the shares from the open market after listing.</li>
@@ -317,18 +321,22 @@ export default function IpoAllotmentStatusPage() {
           </section>
 
           {/* Related links */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">More IPO Resources</h2>
-            <div className="flex flex-wrap gap-2 text-sm">
-              <Link href="/ipos/jio-ipo-allotment-status" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">Jio IPO Allotment Status</Link>
-              <Link href="/ipos/upcoming-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">Upcoming IPOs</Link>
-              <Link href="/ipos" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">All IPOs →</Link>
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <h2 className="font-bold text-ink mb-3">December 2026 IPO Allotment Guides</h2>
+            <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
+              <Link href="/ipos/oyo-ipo" className="rounded-full bg-gold-soft border border-gold/40 text-gold-ink px-3 py-1 font-semibold hover:bg-gold/25">OYO (PRISMOYO)</Link>
+              <Link href="/ipos/carlsberg-india-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Carlsberg India</Link>
+              <Link href="/ipos/anjali-labtech-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Anjali Labtech</Link>
+              <Link href="/ipos/svatantra-microfin-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Svatantra Microfin</Link>
+              <Link href="/ipos/sagar-defence-engineering-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Sagar Defence</Link>
+              <Link href="/ipos/jio-ipo-allotment-status" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Jio Platforms</Link>
+              <Link href="/ipos" className="rounded-full bg-ink text-white px-3 py-1 font-medium hover:opacity-90">All IPOs →</Link>
             </div>
           </div>
 
           {/* Disclaimer */}
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm text-amber-800">
+          <div className="rounded-xl border border-line bg-paper-2 p-4">
+            <p className="text-sm text-ink-soft">
               <strong>Disclaimer:</strong> This page is for educational purposes only and is not investment advice. Allotment and listing timelines are tentative and vary per issue. Always check your allotment on the official BSE or registrar website, and never enter your PAN, demat, OTP or banking details on any unofficial or search-ad page.
             </p>
           </div>
