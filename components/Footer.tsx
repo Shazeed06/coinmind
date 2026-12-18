@@ -5,6 +5,7 @@ import { useState } from "react";
 import { site } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowRight } from "lucide-react";
+import { LogoMark } from "./Logo";
 
 // Dark footer: brand column, two link columns, newsletter, then a legal strip.
 
@@ -36,18 +37,7 @@ const LEGAL_LINKS = [
   { label: "Sitemap", href: "/sitemap.xml" },
 ];
 
-// A gold version of the brand mark for the dark footer.
-function FooterLogoMark() {
-  return (
-    <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true" fill="none">
-      <circle cx="20" cy="20" r="15" fill="none" stroke="#f4b21b" strokeWidth="4.4" strokeLinecap="round" strokeDasharray="72 22.2" transform="rotate(-4 20 20)" />
-      <rect x="12.5" y="22" width="3.6" height="8.5" rx="1.6" fill="#f4b21b" />
-      <rect x="18.2" y="18" width="3.6" height="12.5" rx="1.6" fill="#f4b21b" />
-      <rect x="23.9" y="13.5" width="3.6" height="17" rx="1.6" fill="#f4b21b" />
-      <circle cx="25.7" cy="8.6" r="2.7" fill="#f4b21b" />
-    </svg>
-  );
-}
+// Wise Owl dark-surface mark imported from Logo.tsx (Cream brow + Coin Gold eyes & beak).
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -84,9 +74,10 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <FooterLogoMark />
-              <span className="text-[1.5rem] font-bold lowercase leading-none tracking-tight text-white">
-                coinmind
+              <LogoMark onDark className="h-10 w-10 shrink-0" />
+              <span className="font-display text-[1.55rem] font-bold lowercase leading-none tracking-tight">
+                <span className="text-white">coin</span>
+                <span className="text-[#f4b21b]">mind</span>
               </span>
             </Link>
             <p className="mt-5 max-w-[300px] text-sm leading-relaxed text-white/80">

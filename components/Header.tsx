@@ -95,12 +95,13 @@ export default function Header() {
           {/* Logo */}
             <Link href="/" aria-label="CoinMind home" className="shrink-0 rounded-md">
               <span className="inline-flex items-center gap-2">
-                <LogoMark className="h-9 w-9 shrink-0" />
-                <span className="text-[1.35rem] font-extrabold lowercase leading-none tracking-tight text-ink lg:text-[1.5rem]">
-                  coinmind
+                <LogoMark className="h-10 w-10 shrink-0" />
+                <span className="font-display text-[1.4rem] font-bold lowercase leading-none tracking-tight lg:text-[1.55rem]">
+                  <span className="text-ink">coin</span>
+                  <span className="text-[#f4b21b]">mind</span>
+                </span>
               </span>
-            </span>
-          </Link>
+            </Link>
 
           {/* Desktop nav */}
             <nav ref={navRef} className="ml-8 hidden items-center gap-0.5 lg:flex xl:ml-12 xl:gap-1.5" aria-label="Main navigation">

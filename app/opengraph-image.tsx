@@ -1,11 +1,10 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
-export const alt = `${site.name} | ${site.tagline}`;
+export const alt = `${site.name} | Wise with money — Free Finance Calculators`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Dynamic Open Graph image shown when the site is shared on social / in search.
 export default function OgImage() {
   return new ImageResponse(
     (
@@ -16,33 +15,32 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#ffffff",
+          background: "#0e0e10",
           padding: 72,
           fontFamily: "sans-serif",
+          borderTop: "10px solid #f4b21b",
         }}
       >
-        {/* Brand mark + name */}
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="72" height="72" viewBox="0 0 40 40" fill="none">
-            <circle
-              cx="20"
-              cy="20"
-              r="15"
-              fill="none"
-              stroke="#0e0e10"
-              strokeWidth="4.6"
-              strokeLinecap="round"
-              strokeDasharray="72 22.2"
-              transform="rotate(-4 20 20)"
-            />
-            <rect x="12.5" y="22" width="3.6" height="8.5" rx="1.6" fill="#8a5c00" />
-            <rect x="18.2" y="18" width="3.6" height="12.5" rx="1.6" fill="#8a5c00" />
-            <rect x="23.9" y="13.5" width="3.6" height="17" rx="1.6" fill="#8a5c00" />
-            <circle cx="25.7" cy="8.6" r="2.7" fill="#8a5c00" />
+        {/* Wise Owl Brand Lockup */}
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <svg width="84" height="84" viewBox="0 0 100 100" fill="none">
+            <path d="M 19.8 37.3 L 34.7 26.8 L 50 37.3 L 65.3 26.8 L 80.2 37.3" stroke="#fdf1d3" strokeWidth="6.6" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="34.7" cy="53.5" r="15.25" fill="#f4b21b" />
+            <circle cx="34.7" cy="53.5" r="10.8" stroke="#fdf1d3" strokeWidth="1.35" />
+            <circle cx="34.7" cy="53.5" r="5.4" fill="#0e0e10" />
+            <circle cx="65.3" cy="53.5" r="15.25" fill="#f4b21b" />
+            <circle cx="65.3" cy="53.5" r="10.8" stroke="#fdf1d3" strokeWidth="1.35" />
+            <circle cx="65.3" cy="53.5" r="5.4" fill="#0e0e10" />
+            <polygon points="43.8,68.1 56.2,68.1 50,77.2" fill="#f4b21b" />
           </svg>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 700 }}>
-            <span style={{ color: "#0e0e10" }}>coin</span>
-            <span style={{ color: "#8a5c00" }}>mind</span>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", fontSize: 44, fontWeight: 700, lineHeight: 1 }}>
+              <span style={{ color: "#ffffff" }}>coin</span>
+              <span style={{ color: "#f4b21b" }}>mind</span>
+            </div>
+            <div style={{ fontSize: 13, letterSpacing: 4, color: "#fdf1d3", marginTop: 8 }}>
+              FREE FINANCE CALCULATORS
+            </div>
           </div>
         </div>
 
@@ -50,25 +48,24 @@ export default function OgImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
             style={{
-              fontSize: 68,
+              fontSize: 66,
               fontWeight: 700,
-              color: "#0e0e10",
-              lineHeight: 1.1,
+              color: "#ffffff",
+              lineHeight: 1.08,
               letterSpacing: -1,
             }}
           >
-            Smarter money decisions, powered by AI.
+            Wise with money.
           </div>
-          <div style={{ fontSize: 30, color: "#3a3a40", lineHeight: 1.4 }}>
-            46 free calculators · 44 free tools · AI tool reviews
+          <div style={{ fontSize: 30, color: "#d6d3cc", lineHeight: 1.35 }}>
+            57+ free India calculators · Live IPO tracker · AI financial guides
           </div>
         </div>
 
         {/* Footer bar */}
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ height: 8, width: 64, background: "#0e0e10", borderRadius: 999 }} />
-          <div style={{ height: 8, width: 32, background: "#f4b21b", borderRadius: 999 }} />
-          <div style={{ fontSize: 26, color: "#5b5b64", marginLeft: 8 }}>coinmind.in</div>
+          <div style={{ height: 8, width: 72, background: "#f4b21b", borderRadius: 999 }} />
+          <div style={{ fontSize: 26, color: "#fdf1d3", marginLeft: 8 }}>coinmind.in</div>
         </div>
       </div>
     ),

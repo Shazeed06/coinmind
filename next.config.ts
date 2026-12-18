@@ -72,13 +72,21 @@ const nextConfig: NextConfig = {
       {
         source: "/(favicon\\.ico|icon\\.svg|apple-touch-icon\\.png|favicon-48x48\\.png|favicon-96x96\\.png|icon-192\\.png|icon-512\\.png|manifest\\.webmanifest)",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+        ],
+      },
+      {
+        source: "/brand/(.*)",
+        headers: [
+          { key: "Cache-Control", value: assetCache },
           { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
           { key: "Access-Control-Allow-Origin", value: "*" },
         ],
       },
       { source: "/(_next/static)(.*)", headers: [{ key: "Cache-Control", value: assetCache }] },
-      { source: "/(opengraph-image|twitter-image)(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
+      { source: "/(opengraph-image|twitter-image)(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }] },
     ];
   },
   async redirects() {

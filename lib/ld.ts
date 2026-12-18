@@ -9,7 +9,12 @@ export function org(): Thing {
     "@id": `${site.url}/#organization`,
     name: site.name,
     url: site.url,
-    logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` },
+    logo: {
+      "@type": "ImageObject",
+      url: `${site.url}/brand/wise-owl-512.png`,
+      width: 512,
+      height: 512,
+    },
     description: site.description,
     email: site.email,
     address: {
