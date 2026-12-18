@@ -45,6 +45,9 @@ yarn-error.log*
 # cloudflare
 .open-next
 .wrangler
+.dev.vars
+**/.wrangler
+**/.dev.vars
 
 # typescript
 *.tsbuildinfo

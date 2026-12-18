@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "coinmind-gagsc-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-10",
+  "vars": {
+    "GSC_SITE_URL": "https://www.coinmind.in/",
+    "GA4_PROPERTY_ID": "545478220"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
