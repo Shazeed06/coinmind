@@ -164,7 +164,7 @@ function getFallbackDates(): { startDate: string; endDate: string } {
 }
 
 function buildTools(env: Env) {
-  const defaultSite = env.GSC_SITE_URL || "https://www.coinmind.in/";
+  const defaultSite = env.GSC_SITE_URL || "https://coinmind.in/";
   return [
     {
       name: "google_test_connection",
@@ -310,7 +310,7 @@ interface Ga4ReportResponse {
 }
 
 async function callTool(name: string, args: Record<string, unknown>, env: Env) {
-  const defaultSite = env.GSC_SITE_URL || "https://www.coinmind.in/";
+  const defaultSite = env.GSC_SITE_URL || "https://coinmind.in/";
   const defaultProp = env.GA4_PROPERTY_ID || "";
 
   if (name === "google_test_connection") {
@@ -706,7 +706,7 @@ export default {
         transport: "streamable-http",
         mcpEndpoint: `${url.origin}/mcp`,
         configured: {
-          gscSiteUrl: env.GSC_SITE_URL || "https://www.coinmind.in/",
+          gscSiteUrl: env.GSC_SITE_URL || "https://coinmind.in/",
           ga4PropertyId: env.GA4_PROPERTY_ID || "",
           hasGoogleCredentials: Boolean(env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim()),
           authProtected: Boolean(env.MCP_AUTH_TOKEN?.trim()),

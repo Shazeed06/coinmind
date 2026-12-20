@@ -218,7 +218,7 @@ export default function Page() {
       faqs={[
         {
           q: "How much does YouTube pay for 1 million views in India?",
-          a: "In India, YouTube AdSense pays between ₹40,000 and ₹70,000 for 1 million views on entertainment, vlogs, and comedy channels (RPM of ₹40 to ₹70). On tech and tutorial channels, 1 million views generate ₹1,50,000 to ₹2,50,000. In high-paying niches like stock market, investing, and crypto, 1 million views can earn ₹2,50,000 to ₹4,50,000. For YouTube Shorts, 1 million views pay only ₹1,500 to ₹3,500.",
+          a: "In India, YouTube AdSense pays between ₹40,000 and ₹70,000 for 1 million views on entertainment, vlogs, and comedy channels (RPM of ₹40 to ₹70). On tech and tutorial channels, 1 million views generate ₹1,20,000 to ₹2,50,000. In high-paying niches like stock market, investing, and crypto, 1 million views can earn ₹2,50,000 to ₹4,50,000. For YouTube Shorts, 1 million views pay only ₹1,500 to ₹3,500.",
         },
         {
           q: "How much does a YouTuber with 500K, 1M, or 2M subscribers earn per month in India?",

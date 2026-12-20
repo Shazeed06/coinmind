@@ -1217,9 +1217,9 @@ This article is for educational purposes and does not constitute career or finan
 
 | Channel / Niche Category | 1 Million Views Payout (India 2026) | Typical RPM per 1K Views |
 |---|---|---|
-| **Finance, Investing & Credit** | ₹2,50,000 – ₹4,50,000 | ₹70 – ₹200+ |
-| **Technology & Education** | ₹1,20,000 – ₹2,50,000 | ₹40 – ₹150 |
-| **Vlogs, Comedy & Entertainment** | ₹40,000 – ₹70,000 | ₹12 – ₹45 |
+| **Finance, Investing & Credit** | ₹2,50,000 – ₹4,50,000 | ₹250 – ₹450 |
+| **Technology & Education** | ₹1,20,000 – ₹2,50,000 | ₹120 – ₹250 |
+| **Vlogs, Comedy & Entertainment** | ₹40,000 – ₹70,000 | ₹40 – ₹70 |
 | **YouTube Shorts** | ₹1,500 – ₹3,500 | ₹1.5 – ₹3.5 |
 
 YouTube is the most popular platform for content creators in India, with over 500 million monthly active users. This guide breaks down how much YouTube pays per 1M, 2M & 10M views in 2026, monthly income by subscriber tier, and how creators stack sponsorships on top of AdSense.
@@ -1242,11 +1242,11 @@ Two metrics determine your YouTube income:
 - **CPM (Cost Per Mille)**: The amount advertisers pay per 1,000 ad impressions. This is what advertisers spend.
 - **RPM (Revenue Per Mille)**: The amount you actually earn per 1,000 views (after YouTube's 45% cut). This is what you take home.
 
-**RPM is always lower than CPM** because:
+**RPM is usually lower than CPM** because:
 1. Not all views generate ad impressions (some viewers use ad blockers, some videos have limited ads).
 2. YouTube takes its 45% share.
 
-Typically, RPM is 40--60% of CPM for Indian channels.
+In the niche table below, RPM works out to roughly 50--100% of CPM, depending on how many ads each view carries.
 
 ## YouTube CPM and RPM Rates in India 2026
 
@@ -1254,7 +1254,7 @@ Typically, RPM is 40--60% of CPM for Indian channels.
 
 | Niche | CPM (₹) | Long-Form RPM (₹) | Earnings per 1M Views (₹) |
 |---|---|---|---|
-| Finance / Investment / Stock Market | ₹250–₹600+ | ₹150–₹450 | ₹1,50,000–₹4,50,000 |
+| Finance / Investment / Stock Market | ₹250–₹600+ | ₹250–₹450 | ₹2,50,000–₹4,50,000 |
 | Technology / Gadgets / SaaS | ₹180–₹400 | ₹120–₹250 | ₹1,20,000–₹2,50,000 |
 | Education / Exam Prep / Courses | ₹120–₹300 | ₹80–₹180 | ₹80,000–₹1,80,000 |
 | Business / Entrepreneurship | ₹140–₹350 | ₹90–₹200 | ₹90,000–₹2,00,000 |
@@ -1277,7 +1277,7 @@ See our dedicated guides on [1 Million Subscribers & 100M Views Income in India]
 | UK | Rs 400--1,200 |
 | Canada | Rs 400--1,000 |
 | Australia | Rs 350--900 |
-| India | Rs 30--200 |
+| India | Rs 30--600+ (depends on niche) |
 
 Advertisers pay based on the purchasing power of the audience. Indian viewers have lower average purchasing power compared to Western audiences, so advertisers pay less per impression. However, India's massive viewership volume compensates for lower CPMs.
 
@@ -1426,11 +1426,11 @@ This article is for educational purposes and does not constitute financial advic
       },
       {
         q: "How much does YouTube pay for 1 billion views in India?",
-        a: "At typical Indian RPMs, 1 billion (100 crore) long-form views earn roughly ₹4 crore–₹7 crore in general entertainment and ₹15 crore–₹45 crore in tech/finance, while 1 billion Shorts views yield about ₹15 lakh–₹35 lakh in AdSense.",
+        a: "At typical Indian RPMs, 1 billion (100 crore) long-form views earn roughly ₹4 crore–₹7 crore in general entertainment, ₹12 crore–₹25 crore in tech/education and ₹25 crore–₹45 crore in finance, while 1 billion Shorts views yield about ₹15 lakh–₹35 lakh in AdSense.",
       },
       {
         q: "What is the CPM rate in India for YouTube?",
-        a: "YouTube CPM in India ranges from Rs 15--400 depending on the niche. Finance and technology channels have the highest CPMs (Rs 100--400), while gaming and entertainment have lower CPMs (Rs 25--100).",
+        a: "YouTube CPM in India ranges from about Rs 30 to Rs 600+ depending on the niche. Finance and technology channels have the highest CPMs (Rs 180--600+), while gaming and entertainment have lower CPMs (Rs 30--130).",
       },
       {
         q: "Can I earn Rs 1 lakh per month from YouTube in India?",
@@ -1450,7 +1450,7 @@ This article is for educational purposes and does not constitute financial advic
       },
       {
         q: "Which YouTube niche pays the most in India?",
-        a: "Finance, investing, and personal finance channels pay the most in India with CPMs of Rs 150--400. Technology and gadget reviews are second with Rs 100--300 CPM. Education and business channels also have above-average CPMs.",
+        a: "Finance, investing, and personal finance channels pay the most in India with CPMs of Rs 250--600+. Technology and gadget reviews are second with Rs 180--400 CPM. Education and business channels also have above-average CPMs.",
       },
       {
         q: "How do YouTubers earn money apart from ads?",

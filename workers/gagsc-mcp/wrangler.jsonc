@@ -4,7 +4,7 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-11-10",
   "vars": {
-    "GSC_SITE_URL": "https://www.coinmind.in/",
+    "GSC_SITE_URL": "https://coinmind.in/",
     "GA4_PROPERTY_ID": "545478220"
   },
   "observability": {
