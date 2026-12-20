@@ -75,7 +75,7 @@ Fix: join Zerodha/Groww/Upstox, a credit-card network and a loan aggregator, pas
 
 ### P2: quality and trust
 
-**P2-1. Freshness claims vs reality.** `/gold-rate/hyderabad` says "Live Market Data" and "updated every 6 hours", but on 20 Dec it displayed "Updated 18 December 2026" [seen]. Code declares `revalidate = 3600` and the response header is `s-maxage=2` [seen], so whether ISR is actually refreshing data on Cloudflare (OpenNext) is **[unverified]**. A stale "live" page is a trust and E-E-A-T risk.
+**P2-1. Freshness claims vs reality.** `/gold-rate/hyderabad` says "Live Market Data" and "updated every 6 hours", but on 20 Dec it displayed "Updated 18 December 2026" [seen]. **Root cause found [seen]:** `open-next.config.ts` uses `staticAssetsIncrementalCache`, which is read-only after deploy, so `revalidate = 3600` cannot refresh anything. The live response carries `x-nextjs-cache: STALE`, and pages only update when you redeploy (the date on the page is the date it was last built). Fix: configure an R2 incremental cache for OpenNext (create an R2 bucket, add the `NEXT_INC_CACHE_R2_BUCKET` binding in `wrangler.jsonc`, switch `incrementalCache` in `open-next.config.ts`), or redeploy on a schedule. Until then the "Live Market Data" and "updated every 6 hours" wording is untrue and should be softened. This also affects the IPO and any other `revalidate` pages. A stale "live" page is a trust and E-E-A-T risk.
 
 **P2-2. Inconsistent numbers on the YouTube guide.** Finance payout is ₹2.5L-4.5L in one table and ₹1.5L-4.5L in another; the CPM range in the FAQ differs from the table [seen]. Pick one set.
 

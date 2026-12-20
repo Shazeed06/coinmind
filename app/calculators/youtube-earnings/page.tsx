@@ -226,7 +226,7 @@ export default function Page() {
         },
         {
           q: "How much money does YouTube pay for 2 million or 10 million views in India?",
-          a: "For 2 million long-form views in India, AdSense pays ₹80,000 to ₹1,40,000 in entertainment/vlogs and ₹3,00,000 to ₹9,00,000 in tech or finance. For 10 million views (1 crore), creators earn ₹4,00,000 to ₹7,00,000 in entertainment, ₹15L to ₹25L in tech, and up to ₹45L in finance. For 10 million Shorts views, payout is ₹15,000 to ₹35,000.",
+          a: "For 2 million long-form views in India, AdSense pays ₹80,000 to ₹1,40,000 in entertainment/vlogs, ₹2,40,000 to ₹5,00,000 in tech, and ₹5,00,000 to ₹9,00,000 in finance. For 10 million views (1 crore), creators earn ₹4,00,000 to ₹7,00,000 in entertainment, ₹12L to ₹25L in tech, and ₹25L to ₹45L in finance. For 10 million Shorts views, payout is ₹15,000 to ₹35,000.",
         },
         {
           q: "What is the difference between CPM and RPM?",
@@ -234,11 +234,11 @@ export default function Page() {
         },
         {
           q: "How much does YouTube pay for 1,000 views in India?",
-          a: "For 1,000 views in India, long-form videos pay between ₹35 and ₹350 depending on the niche. Tech and finance pay around ₹150 to ₹350 per 1k views, whereas entertainment, music, and vlogs pay around ₹35 to ₹70. YouTube Shorts pay roughly ₹1.50 to ₹3.50 per 1,000 views.",
+          a: "For 1,000 views in India, long-form videos pay between ₹35 and ₹350 depending on the niche. Tech pays around ₹120 to ₹250 and finance around ₹250 to ₹450 per 1k views, whereas entertainment, music, and vlogs pay around ₹35 to ₹70. YouTube Shorts pay roughly ₹1.50 to ₹3.50 per 1,000 views.",
         },
         {
           q: "Which YouTube niches have the highest RPM in India?",
-          a: "The highest paying niches in India are Personal Finance, Stock Trading, Mutual Funds, Cryptocurrencies, Enterprise SaaS, Web Development, and Digital Marketing, with RPMs ranging from ₹200 to over ₹500 per 1,000 views. Educational courses and smartphone reviews follow closely with ₹120 to ₹250 RPM.",
+          a: "The highest paying niches in India are Personal Finance, Stock Trading, Mutual Funds, Cryptocurrencies, Enterprise SaaS, Web Development, and Digital Marketing, with RPMs ranging from ₹250 to ₹450 per 1,000 views. Educational courses and smartphone reviews follow closely with ₹120 to ₹250 RPM.",
         },
         {
           q: "Why do YouTube Shorts pay so much less than long-form videos?",
@@ -254,11 +254,11 @@ export default function Page() {
         },
         {
           q: "How much does YouTube pay for 100 million views in India?",
-          a: "For 100 million (10 crore) long-form views in India, AdSense pays roughly ₹40 lakh to ₹70 lakh on entertainment/vlogs, ₹1.5 crore to ₹2.5 crore on tech/education, and ₹2.5 crore to ₹4.5 crore in personal finance niches. For 100 million YouTube Shorts views, AdSense pays around ₹1.5 lakh to ₹3.5 lakh.",
+          a: "For 100 million (10 crore) long-form views in India, AdSense pays roughly ₹40 lakh to ₹70 lakh on entertainment/vlogs, ₹1.2 crore to ₹2.5 crore on tech/education, and ₹2.5 crore to ₹4.5 crore in personal finance niches. For 100 million YouTube Shorts views, AdSense pays around ₹1.5 lakh to ₹3.5 lakh.",
         },
         {
           q: "How much does YouTube pay for 1 billion views in India in rupees?",
-          a: "For 1 billion (100 crore) long-form views in India, Google AdSense typically pays ₹4 crore to ₹7 crore for general entertainment/vlogs channels, ₹15 crore to ₹25 crore for tech/educational channels, and ₹25 crore to ₹45 crore in personal finance or with Western audience mix. For 1 billion YouTube Shorts views, AdSense pays roughly ₹15 lakh to ₹35 lakh.",
+          a: "For 1 billion (100 crore) long-form views in India, Google AdSense typically pays ₹4 crore to ₹7 crore for general entertainment/vlogs channels, ₹12 crore to ₹25 crore for tech/educational channels, and ₹25 crore to ₹45 crore in personal finance or with Western audience mix. For 1 billion YouTube Shorts views, AdSense pays roughly ₹15 lakh to ₹35 lakh.",
         },
         {
           q: "How much can Indian YouTubers earn from brand sponsorships?",

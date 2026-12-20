@@ -1,3 +1,5 @@
+> **Note (20 Dec 2026):** this September report is historical. Its `https://www.coinmind.in` canonical references are out of date: the canonical host is now the apex `https://coinmind.in` and www 301-redirects to it. See `HEALTH-REPORT-2026-12-20.md` for current findings.
+
 # CoinMind GSC Indexing Recovery - Final Audit Report
 **Date:** 2026-09-20  
 **Auditor:** Claude Code (Sonnet 4.6)  
