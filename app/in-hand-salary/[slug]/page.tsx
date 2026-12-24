@@ -7,6 +7,7 @@ import { formatCurrency } from "@/lib/format";
 import {
   INHAND_LPA,
   INHAND_SLUGS,
+  NOINDEX_INHAND_SLUGS,
   lpaSlug,
   lpaLabel,
   parseLpaSlug,
@@ -45,7 +46,7 @@ export async function generateMetadata({
   return {
     title: { absolute: title },
     description,
-    robots: { index: true, follow: true },
+    robots: { index: !NOINDEX_INHAND_SLUGS.has(slug), follow: true },
     alternates: { canonical: `/in-hand-salary/${slug}` },
     openGraph: {
       type: "article",

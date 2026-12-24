@@ -2,11 +2,14 @@
 
 Sources: Search Console and GA4 in the local Chrome, live Google results, Google's Search Status feed, and this repo.
 
-## The 20 Dec "drop" is probably not real
+## The 20 Dec drop is real
 
-- Search Console shows impressions falling from 3,536 on 19 Dec to about 400 on 20 Dec and near zero on 21-22 Dec, on both the apex and the www property.
-- GA4 organic search stayed level at about 8-11 sessions a day over 20-23 Dec. GA4 counts visits independently, so incomplete Search Console data is the likelier explanation.
-- Re-check around 28 Dec. If those days are still near zero and GA4 organic falls too, treat it as a real loss. Google's December core update finished on 18 Dec, so that stays possible.
+An earlier version of this file called the drop a likely reporting fault. That was wrong: it relied on GA4's total organic figure, where steady Bing traffic hid the Google loss.
+
+- Search Console: impressions fell from 3,536 on 19 Dec to about 400 on 20 Dec and near zero on 21-22 Dec. The hourly view on 24 Dec shows 8 impressions in 24 hours.
+- GA4, google / organic only: 11 sessions on 16-19 Dec, 4 on 20-23 Dec (-64%).
+- Search Console messages: no penalty notice.
+- Timing: Google's December core update finished on 18 Dec, and a deploy late on 18 Dec added 27 near-duplicate salary pages. Either or both could have contributed; neither is proven.
 
 The long-standing problem is real: average position about 40, CTR 0.1%, 61 Google clicks in 28 days.
 

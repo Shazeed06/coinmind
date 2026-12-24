@@ -3,7 +3,7 @@ import { calculators, posts, NOINDEX_POST_SLUGS } from "@/lib/data";
 import { aiToolDetails } from "@/lib/aiToolDetails";
 import { FINANCE_PROMPTS } from "@/lib/financePrompts";
 import { GLOSSARY } from "@/lib/glossary";
-import { INHAND_SLUGS } from "@/lib/pseo-inhand";
+import { INHAND_SLUGS, NOINDEX_INHAND_SLUGS } from "@/lib/pseo-inhand";
 
 // GET /api/indexnow: submits every public URL to IndexNow (Bing, Yandex, Naver,
 // Seznam). Bing's index feeds ChatGPT Search, so this gets pages discovered in
@@ -55,7 +55,7 @@ function allUrls(): string[] {
     ...aiToolDetails.map((d) => `/ai-tools/${d.slug}`),
     "/finance-prompts",
     ...FINANCE_PROMPTS.map((p) => `/finance-prompts/${p.slug}`),
-    ...INHAND_SLUGS.map((s) => `/in-hand-salary/${s}`),
+    ...INHAND_SLUGS.filter((s) => !NOINDEX_INHAND_SLUGS.has(s)).map((s) => `/in-hand-salary/${s}`),
     "/research",
     "/research/ppf-rate-history",
     "/research/epf-rate-history",

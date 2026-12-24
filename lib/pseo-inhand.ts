@@ -143,3 +143,16 @@ export function basicPctScenarios(
 
 /** Slugs for every generated page, consumed by the sitemap and IndexNow. */
 export const INHAND_SLUGS: string[] = INHAND_LPA.map(lpaSlug);
+
+/**
+ * Bands that work for visitors but stay out of the index and the sitemap.
+ * They were added on 18 Dec 2026 and share about 96% of their text with the
+ * neighbouring band. Take a band out of this set once its page says something
+ * the neighbouring page does not.
+ */
+export const NOINDEX_INHAND_SLUGS: ReadonlySet<string> = new Set(
+  [
+    4.2, 4.8, 5.2, 5.8, 6.2, 6.8, 7.2, 7.8, 8.2, 8.8, 9.2, 10.2, 10.8, 11.2,
+    12.8, 13.2, 14.2, 16.8, 20.5, 21.5, 22.5, 23.5, 24.5, 25.5, 27.5, 31, 33,
+  ].map(lpaSlug),
+);

@@ -32,6 +32,9 @@ export async function generateMetadata({
   return {
     title: { absolute: `Gold Rate Today in ${name}: 22K & 24K Price` },
     description: `Today's 22K and 24K gold rates in ${name} per gram and 10g, with and without 3% GST. How the rate is calculated, plus a buying guide.`,
+    // The city premium in gold-data.ts has no published source and is the only
+    // thing that differs between these pages, so only the /gold-rate hub is indexed.
+    robots: { index: false, follow: true },
     alternates: { canonical: `/gold-rate/${city}` },
     openGraph: {
       type: "article",

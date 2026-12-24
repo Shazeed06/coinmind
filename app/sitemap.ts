@@ -2,8 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { calculators, posts, NOINDEX_POST_SLUGS } from "@/lib/data";
 import { newsArticles } from "@/lib/newsArticles";
-import { INHAND_SLUGS, parseLpaSlug } from "@/lib/pseo-inhand";
-import { GOLD_CITY_SLUGS } from "@/lib/gold-data";
+import { INHAND_SLUGS, NOINDEX_INHAND_SLUGS, parseLpaSlug } from "@/lib/pseo-inhand";
 import { GLOSSARY } from "@/lib/glossary";
 import { aiToolDetails } from "@/lib/aiToolDetails";
 
@@ -16,6 +15,7 @@ const NOINDEX_SECTIONS = [
   "/diesel-price/",
   "/petrol-price/",
   "/finance-prompts/",
+  "/gold-rate/", // city pages; the /gold-rate hub stays indexed
 ];
 
 const FINANCE_TOOLS = new Set([
@@ -150,10 +150,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   FINANCE_TOOLS.forEach((t) => entries.push({ path: `/tools/${t}` }));
 
   // In-hand salary calculation pages (all salary bands)
-  INHAND_SLUGS.forEach((s) => entries.push({ path: `/in-hand-salary/${s}` }));
-
-  // Gold rates by city
-  GOLD_CITY_SLUGS.forEach((s) => entries.push({ path: `/gold-rate/${s}` }));
+  INHAND_SLUGS.filter((s) => !NOINDEX_INHAND_SLUGS.has(s)).forEach((s) => entries.push({ path: `/in-hand-salary/${s}` }));
 
   // Personal finance glossary terms (Crypto terms excluded from sitemap to prevent dilution)
   GLOSSARY.filter((g) => g.category !== "Crypto").forEach((g) =>
