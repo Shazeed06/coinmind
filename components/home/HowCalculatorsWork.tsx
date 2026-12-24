@@ -6,13 +6,13 @@ const CALC_COUNT = calculators.filter((c) => c.live).length;
 const STATS = [
   { n: `${CALC_COUNT}+`, l: "Free calculators" },
   { n: `${posts.length}+`, l: "In-depth guides" },
-  { n: "RBI · SEBI", l: "Verified formulas" },
+  { n: "FY 2026-27", l: "Tax rules in use" },
 ];
 
 const STEPS = [
-  { n: "01", title: "Pick a calculator", desc: "Choose from 54+ tools: SIP, income tax, EMI, FD, PPF and more." },
-  { n: "02", title: "Enter your numbers", desc: "Type your amounts, rates and timeframes. Every input is clearly labelled." },
-  { n: "03", title: "See instant results", desc: "A full breakdown with charts, year-wise tables and the formula shown." },
+  { n: "01", title: "Pick a calculator", desc: "Choose salary, income tax, SIP, EMI, FD, PPF and more." },
+  { n: "02", title: "Enter your numbers", desc: "Type your amounts, rates and years. Common Indian values are filled in for you." },
+  { n: "03", title: "See the working", desc: "Get the answer with a breakup and the formula, so you can check it yourself." },
 ];
 
 export default function HowCalculatorsWork() {
@@ -20,7 +20,7 @@ export default function HowCalculatorsWork() {
     <>
       <section className={`${s.wrap} ${s.sec}`}>
         <div className={s.split}>
-          <p className={s.say}>Private by design: every calculation stays in your browser.</p>
+          <p className={s.say}>The numbers you type into a calculator stay in your browser.</p>
           <Coin small />
           </div>
         <ul className={s.nums}>
@@ -31,7 +31,7 @@ export default function HowCalculatorsWork() {
         <div className={s.mid}>
           <p className={s.kicker}>How it works</p>
           <h2 className={s.h2}>Three steps to an answer</h2>
-          <p className={s.sub}>No finance background needed: from your numbers to a clear result in seconds.</p>
+          <p className={s.sub}>You do not need to know finance to use them.</p>
         </div>
         <ol className={s.stack}>
           {STEPS.map((step, i) => (

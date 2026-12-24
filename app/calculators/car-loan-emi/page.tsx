@@ -1,21 +1,27 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import Link from "next/link";
 import EmiCalculator from "@/components/calc/EmiCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import { Formula, Eq, Frac, Pow } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "car-loan-emi")!;
-export const metadata = calcMeta("car-loan-emi", CALC.title + " - Monthly Car Loan EMI", CALC.blurb);
+export const metadata = calcMeta(
+  "car-loan-emi",
+  "Car Loan EMI Calculator: Monthly EMI and Interest",
+  "Find your car loan EMI and total interest. ₹8 lakh at 9.5% for 5 years is ₹16,801 a month with about ₹2.08 lakh interest. Compare 5 and 7 years."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="car-loan-emi"
       title="Car Loan EMI Calculator"
-      subtitle="Work out the monthly EMI on a new or used car loan and see exactly how much interest the car adds to its price."
-      calculator={<EmiCalculator />}
-      intro="A car loan EMI is the fixed monthly instalment you repay on an auto loan until the vehicle is fully paid off. Each payment covers the interest plus a slice of the principal. In India car loans are secured against the car itself, so rates stay relatively low, typically 8-12% a year, over tenures of 5 to 7 years. This car loan EMI calculator turns the on-road price, your interest rate and tenure into an exact monthly EMI, total interest and total payment, so you can size an affordable car before you set foot in the showroom."
+      subtitle="See the monthly EMI on a new or used car loan and how much interest it adds to the price."
+      calculator={<EmiCalculator initialPrincipal={800000} initialRate={9.5} initialYears={5} />}
+      quickAnswer={{
+        title: "What is the EMI on an ₹8 lakh car loan?",
+        text: "At 9.5% a year for 5 years, the EMI on ₹8 lakh is ₹16,801 a month and the interest comes to about ₹2.08 lakh. Over 7 years the EMI falls to ₹13,075, but the interest rises to about ₹2.98 lakh. Rates differ by lender, so enter the one you are quoted.",
+      }}
+      intro="Enter the amount you will borrow, not the price of the car. That is usually the on-road price minus your down payment. The yearly schedule under the result shows how the balance falls."
       how={{
         heading: "How your car loan EMI is calculated",
         body: (
@@ -32,50 +38,66 @@ export default function Page() {
               the loan amount (car price minus your down payment),{" "}
               <strong>r</strong> is the monthly interest rate (annual rate ÷ 12 ÷
               100) and <strong>n</strong> is the number of monthly instalments.
-              Because the loan is secured by the vehicle, a car loan usually
-              carries a lower rate than an unsecured{" "}
-              <Link href="/calculators/personal-loan-emi" className="text-forest font-medium hover:underline">
-                personal loan
-              </Link>
-              . A bigger down payment shrinks <strong>P</strong> and your EMI,
-              while a longer tenure lowers the monthly EMI but raises the total
-              interest you hand over on the car.
+              A bigger down payment lowers <strong>P</strong>, the EMI and the
+              interest. A longer period lowers the EMI but raises the interest.
+            </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">Car loan EMI at 9.5% by amount and period</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">Loan amount</th>
+                    <th className="px-3 py-2.5 font-semibold">3 years</th>
+                    <th className="px-3 py-2.5 font-semibold">5 years</th>
+                    <th className="px-3 py-2.5 font-semibold">7 years</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹5 lakh</td><td className="px-3 py-2.5">₹16,016</td><td className="px-3 py-2.5">₹10,501</td><td className="px-3 py-2.5">₹8,172</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹8 lakh</td><td className="px-3 py-2.5">₹25,626</td><td className="px-3 py-2.5">₹16,801</td><td className="px-3 py-2.5">₹13,075</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹10 lakh</td><td className="px-3 py-2.5">₹32,033</td><td className="px-3 py-2.5">₹21,002</td><td className="px-3 py-2.5">₹16,344</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹15 lakh</td><td className="px-3 py-2.5">₹48,049</td><td className="px-3 py-2.5">₹31,503</td><td className="px-3 py-2.5">₹24,516</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              If you can wait before buying, the <Link href="/calculators/goal-car" className="font-semibold text-forest hover:underline">car savings calculator</Link> shows what to save each month instead.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "What is a typical car loan interest rate in India?",
-          a: "New car loans in India usually carry interest of about 8% to 12% a year, because the loan is secured against the vehicle. Your exact rate depends on your credit score, income, the lender and whether the car is new or used. Used-car loans are riskier for the lender and often price 1-4% higher. Enter the rate your bank quotes into the car loan EMI calculator to see the real monthly EMI.",
+          q: "What interest rate will I get on a car loan?",
+          a: "It depends on the lender, your credit score and whether the car is new or used. Used-car loans usually cost more. The RBI repo rate went up to 6.00% on 4 December 2026, so ask for a fresh quote and compare the annual percentage rate (APR), which includes fees.",
         },
         {
-          q: "What car loan tenure should I choose?",
-          a: "Most car loans run for 5 to 7 years. A shorter tenure means a higher monthly EMI but far less total interest and quicker ownership, while a longer tenure lowers the EMI at the cost of paying interest for more years on a depreciating asset. As a rule, pick the shortest tenure whose EMI fits comfortably within your monthly budget so the car does not cost far more than its sticker price.",
+          q: "Is a 5-year or 7-year car loan better?",
+          a: "Pick the shortest period whose EMI you can pay comfortably. On ₹8 lakh at 9.5%, 7 years instead of 5 lowers the EMI by about ₹3,700 but adds about ₹90,000 in interest. A long loan can also leave you owing more than the car is worth.",
         },
         {
           q: "Does a bigger down payment lower my car loan EMI?",
-          a: "Yes. The EMI is charged on the loan amount, which is the on-road price minus your down payment. Putting down 20-30% upfront reduces the principal, so both your monthly EMI and the total interest fall, and it lowers the risk of owing more than the car is worth. Try different down payments in the calculator to see how much each one trims from your monthly car loan EMI.",
+          a: "Yes. At 9.5% for 5 years, every extra ₹1 lakh you pay upfront cuts the EMI by about ₹2,100 and saves about ₹26,000 in interest.",
         },
         {
           q: "Can I prepay or foreclose a car loan to save interest?",
-          a: "Usually yes. Prepaying reduces your outstanding principal, which cuts the interest charged over the rest of the tenure, most effective in the early years when the interest share of each EMI is highest. Fixed-rate car loans may levy a foreclosure charge of around 3-6% of the outstanding amount, so weigh that fee against the interest you would save before closing the loan early.",
+          a: "Usually yes. Many car loans have a fixed rate, and the lender may charge a fee for closing them early. For floating-rate loans to individuals that are not for business, lenders cannot charge a prepayment fee if the loan was sanctioned or renewed on or after 1 January 2026, under RBI directions. Compare any fee with the interest you would save, which the prepayment field above shows.",
         },
         {
           q: "How much car loan can I get on my salary?",
-          a: "Lenders cap your total EMIs at a share of net income, commonly 40% to 55%, and subtract the EMIs you already pay. On a net salary of Rs 60,000 with no other loans and a 50% cap, roughly Rs 30,000 a month is available for EMIs, which at about 9.5% over 7 years supports a car loan in the region of Rs 21 lakh. Many lenders also apply an internal multiple of your annual income, so confirm the figure with your bank.",
+          a: "Lenders often keep all your EMIs within 40% to 50% of take-home pay. On ₹60,000 a month with no other loans, a 50% limit leaves ₹30,000. At 9.5% that supports about ₹14.3 lakh over 5 years or ₹18.4 lakh over 7 years. That is the most a lender may allow, not a comfortable target.",
         },
         {
           q: "Is the loan on the ex-showroom price or the on-road price?",
-          a: "Banks usually sanction against the ex-showroom price, funding roughly 80% to 90% of it, and expect you to pay registration, road tax and insurance from your own pocket. Some lenders do finance the full on-road price for salaried borrowers with strong profiles, but that raises your principal and EMI. Enter the amount actually being borrowed, not the on-road price, to get a realistic car loan EMI here.",
+          a: "It varies. Some lenders fund part of the showroom price and leave registration, road tax and insurance to you. Others fund most of the on-road price. Ask for the loan amount in writing, then enter that figure.",
         },
         {
           q: "Is car loan interest tax deductible in India?",
-          a: "For a salaried person buying a car for personal use, no deduction is available on either the interest or the principal. If the car is genuinely used for your business or profession, the interest and depreciation can be claimed as business expenses. Separately, Section 80EEB allows a deduction on interest paid on a loan for an electric vehicle, subject to the sanction window and ceiling in the Act, so verify eligibility on incometax.gov.in.",
+          a: "Not for a salaried person's own car. If the car is used for business or a profession, the interest for that use can be claimed as an expense. The separate deduction for electric vehicle loans covers only loans sanctioned from 1 April 2019 to 31 March 2023, so a new loan does not qualify.",
         },
         {
           q: "What credit score and documents do I need for a car loan?",
-          a: "Most lenders look for a credit score of about 750 or above for their best rates, and a score in the 650 to 750 range usually means approval at a higher rate. Expect to submit PAN, Aadhaar or another address proof, three to six months of bank statements, and recent salary slips or Form 16 (income tax returns if you are self-employed), plus the vehicle quotation from the dealer.",
+          a: "A score of about 750 or more usually gets better offers. Lenders ask for PAN, address proof, recent bank statements, salary slips or income tax returns, and the dealer's quotation. Each lender sets its own list.",
         },
       ]}
       sources={[{ label: "Reserve Bank of India", href: "https://www.rbi.org.in" }]}

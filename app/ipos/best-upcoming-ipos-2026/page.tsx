@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { authorRef, publisherRef } from "@/lib/ld";
 import FaqAccordion from "@/components/FaqAccordion";
 import IpoCardGrid from "@/components/IpoCardGrid";
 import { getLiveIpos, groupIpos } from "@/lib/ipo-live";
 
 export const metadata: Metadata = {
-  title: { absolute: "Best Upcoming IPOs Compared: Valuation, Profit, Debt & Risk | CoinMind" },
+  title: { absolute: "Best Upcoming IPOs Compared: Price, Profit, Debt | CoinMind" },
   description:
-    "Transline, Oswal Cables and Shriram Food side by side: valuation, profit growth, debt, where the money goes and the main risk. Facts to help you choose, no tips.",
+    "Transline, Oswal Cables and Shriram Food IPOs side by side: price against profit, debt, where the money goes and the main risk of each. No recommendations.",
   keywords: ["best upcoming IPO", "best IPO to apply", "best IPO", "which IPO to apply", "upcoming IPO review"],
   alternates: { canonical: `${site.url}/ipos/best-upcoming-ipos-2026` },
   openGraph: {
     locale: "en_IN",
-    title: "Best Upcoming IPOs Compared: Valuation, Profit, Debt & Risk",
+    title: "Best Upcoming IPOs Compared: Price, Profit, Debt",
     description:
-      "Transline, Oswal Cables and Shriram Food side by side: valuation, profit growth, debt, where the money goes and the main risk. Facts to help you choose, no tips.",
+      "Transline, Oswal Cables and Shriram Food IPOs side by side: price against profit, debt, where the money goes and the main risk of each. No recommendations.",
     url: `${site.url}/ipos/best-upcoming-ipos-2026`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Upcoming IPOs Compared: Valuation, Profit, Debt & Risk",
+    title: "Best Upcoming IPOs Compared: Price, Profit, Debt",
     description:
-      "Transline, Oswal Cables and Shriram Food side by side: valuation, profit growth, debt, where the money goes and the main risk. Facts to help you choose, no tips.",
+      "Transline, Oswal Cables and Shriram Food IPOs side by side: price against profit, debt, where the money goes and the main risk of each. No recommendations.",
     images: ["/opengraph-image"],
   },
 };
@@ -44,30 +45,40 @@ const ROWS: { label: string; values: [string, string, string] }[] = [
   { label: "Change from FY25", values: ["+45%", "−3%", "−24%"] },
   { label: "Value ÷ FY26 profit", values: ["33.8 times", "79.6 times", "18.5 times"] },
   { label: "Profit per ₹100 of income", values: ["₹14.35", "₹4.62", "₹2.35"] },
-  { label: "Latest borrowings", values: ["₹110.71 Cr", "₹314.13 Cr", "₹254.51 Cr"] },
-  { label: "Biggest risk", values: ["93% of orders come from government", "Rising debt and negative cash flow in FY26", "China suspended its export registration"] },
+  { label: "Latest results", values: ["₹2.27 Cr loss, Apr–Jun 2026", "₹44.23 Cr profit, Apr–Sep 2026", "₹13.76 Cr profit, Apr–Jun 2026"] },
+  { label: "Latest borrowings", values: ["₹113.72 Cr (Jun 2026)", "₹314.13 Cr (Sep 2026)", "₹325.80 Cr, fund-based (Oct 2026)"] },
+  { label: "Main risk", values: ["Loss in the latest quarter; 93% of June orders from government", "Rising debt and negative cash flow in FY26", "China suspended its export registration"] },
 ];
 
 const faqs = [
-  { q: "Which is the best IPO to apply for now?", a: "There is no single answer, and we do not give recommendations. Transline has the strongest profit growth but none of the money reaches the company. Oswal Cables raises money for expansion and had a very strong half-year, but it is expensive on FY26 profit. Shriram Food is the cheapest on FY26 profit but has thin margins and lost access to China." },
-  { q: "How do I judge whether an IPO is good?", a: "Check four things in the prospectus: where the money goes, whether profit turns into cash, how much debt there is, and how the price compares with similar listed companies." },
-  { q: "Is a high GMP a sign of a good IPO?", a: "Not by itself. GMP is an unofficial quote that shows short-term demand. It says nothing about the business and can change within hours." },
-  { q: "Should I sell on listing day?", a: "That depends on why you applied. Profit on listed shares sold within 12 months is taxed at 20% plus cess. If you applied because you like the business, the listing-day price matters less than its results over the next few years." },
+  { q: "Which of these three IPOs is the best?", a: "We do not rank or recommend IPOs. Transline grew profit fastest in FY26 but made a loss in the June 2026 quarter, and none of the money reaches the company. Oswal Cables is raising money for a new plant but has the highest price against FY26 profit. Shriram Food has the lowest price against FY26 profit, thin margins and a suspended registration in China." },
+  { q: "What should I read in an IPO prospectus?", a: "Four things tell you most: where the money goes, whether profit turns into cash, how much debt there is, and how the price compares with similar listed companies." },
+  { q: "Is a high GMP a sign of a good IPO?", a: "Not by itself. GMP is an unofficial quote that shows short-term demand. It says nothing about the business, and SEBI told regulated entities in December 2026 not to publish it." },
+  { q: "What tax applies if I sell on listing day?", a: "Profit on listed shares sold within 12 months is a short-term capital gain, taxed at 20% plus cess. After 12 months the rate is 12.5% on gains above ₹1.25 lakh a year." },
 ];
 
 export default async function BestUpcomingIposPage() {
-  const { awaiting } = groupIpos(await getLiveIpos());
+  const ipos = await getLiveIpos();
+  const { awaiting } = groupIpos(ipos);
+  // The three issues share one timetable, so the first one sets the wording.
+  const status = ipos.find((i) => i.slug === COLUMNS[0].slug)?.status;
+  const timing =
+    status === "Upcoming"
+      ? "are due to open on 28 December 2026 and close on 30 December"
+      : status === "Open"
+        ? "are open for bids until 30 December 2026"
+        : "closed on 30 December 2026";
 
   const url = `${site.url}/ipos/best-upcoming-ipos-2026`;
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: "Best Upcoming IPOs Compared: Valuation, Profit, Debt & Risk",
-      description: "Transline, Oswal Cables and Shriram Food side by side: valuation, profit growth, debt, where the money goes and the main risk. Facts to help you choose, no tips.",
+      headline: "Best Upcoming IPOs Compared: Price, Profit, Debt",
+      description: "Transline, Oswal Cables and Shriram Food IPOs side by side: price against profit, debt, where the money goes and the main risk of each. No recommendations.",
       url,
-      author: { "@type": "Person", name: site.author.fullName, url: `${site.url}/authors/${site.author.slug}` },
-      publisher: { "@type": "Organization", name: site.name, url: site.url },
+      author: authorRef(),
+      publisher: publisherRef(),
       datePublished: "2026-10-18",
       dateModified: "2026-12-24",
       mainEntityOfPage: url,
@@ -102,9 +113,9 @@ export default async function BestUpcomingIposPage() {
             <span className="text-ink-soft font-medium">IPOs compared</span>
           </nav>
           <h1 className="font-display text-3xl sm:text-[2.6rem] font-semibold text-ink tracking-tight leading-[1.08]">
-            Best Upcoming IPOs: How the Current Issues Compare
+            Best upcoming IPOs: three issues compared
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-ink-soft leading-relaxed max-w-[68ch]">Three mainboard IPOs run from 28 to 30 December 2026. Transline Technologies has the fastest profit growth, Oswal Cables puts the most new money into its business, and Shriram Food Industry has the lowest price for its FY26 profit. Here is how they compare on the facts.</p>
+          <p className="mt-3 text-base sm:text-lg text-ink-soft leading-relaxed max-w-[68ch]">Transline Technologies, Oswal Cables and Shriram Food Industry {timing}. Transline grew profit fastest in FY26 but then made a quarterly loss. Oswal puts the most new money into its business. Shriram has the lowest price against FY26 profit, but that profit fell. This is a comparison of facts, not a ranking.</p>
         </div>
       </section>
 
@@ -136,10 +147,10 @@ export default async function BestUpcomingIposPage() {
           </div>
 
           <div className="rounded-[24px] border border-line bg-white p-6 sm:p-7 text-sm text-ink-soft leading-relaxed space-y-3">
-            <h2 className="font-display text-xl font-semibold text-ink">What the numbers say</h2>
-            <p><strong className="text-ink">Transline Technologies</strong> keeps the most profit from each rupee it earns, but customers pay slowly. Its free cash flow was negative in both FY25 and FY26.</p>
-            <p><strong className="text-ink">Oswal Cables</strong> made ₹44.23 crore in the six months to September 2026, more than in all of FY26. If that pace lasts, the price is about 26 times yearly profit instead of 80. If it does not, the issue looks costly.</p>
-            <p><strong className="text-ink">Shriram Food Industry</strong> looks cheap for a reason. Profit fell in FY26, borrowings rose after March 2026, and it earns a small margin on a product whose exports the government sometimes restricts.</p>
+            <h2 className="font-display text-xl font-semibold text-ink">What the figures show for each IPO</h2>
+            <p><strong className="text-ink">Transline Technologies</strong> kept the most profit from each rupee of FY26 income. It then lost ₹2.27 crore in the June 2026 quarter, when fewer projects were carried out. Its free cash flow was negative in both FY25 and FY26.</p>
+            <p><strong className="text-ink">Oswal Cables</strong> made ₹44.23 crore in the six months to September 2026, more than in all of FY26. At that pace the price is about 26 times yearly profit. On FY26 profit alone it is about 80 times.</p>
+            <p><strong className="text-ink">Shriram Food Industry</strong> has the lowest multiple of the three. Profit fell 24% in FY26, and borrowings rose after March 2026. China, 16.59% of FY26 revenue, has suspended its registration, and India sometimes restricts rice exports.</p>
           </div>
 
           {awaiting.length > 0 && (

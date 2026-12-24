@@ -1,16 +1,21 @@
-import { BarChart3, Wallet, Landmark, TrendingUp, Target } from "lucide-react";
+import { BarChart3, Wallet, Landmark } from "lucide-react";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { graph, breadcrumb, collectionPage } from "@/lib/ld";
 import Link from "next/link";
 
+const TITLE = "India Interest Rate and Tax Slab History (Official Data)";
+const DESC =
+  "Year-by-year tables of India's PPF rate, EPF rate, RBI repo rate and income tax slabs, checked against official sources in December 2026. Free to use.";
+
 export const metadata: Metadata = {
-  title: { absolute: "Historical Financial Data India: Tax Slabs & Rates" },
-  description: "Free access to India's historical finance data: income tax slab history, PPF/EPF/NPS rate history, RBI repo rate timeline, inflation series, and more.",
+  title: { absolute: TITLE },
+  description: DESC,
   alternates: { canonical: `${site.url}/research` },
   openGraph: {
     locale: "en_IN",
-    title: "Historical Finance Data India | CoinMind Research",
-    description: "India's historical tax slabs, PPF rate history, RBI repo rates, inflation data, all free, sourced from official government records.",
+    title: TITLE,
+    description: DESC,
     url: `${site.url}/research`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
@@ -18,69 +23,58 @@ export const metadata: Metadata = {
 
 const RESEARCH_SECTIONS = [
   {
-    title: "Income Tax History",
-    icon: BarChart3,
-    desc: "How India's tax slabs have changed since 2014 - both old and new regimes.",
-    items: [
-      { label: "New Regime Tax Slabs: FY 2020-21 to FY 2026-27", href: "/research/income-tax-slabs-history", live: true },
-      { label: "Old Regime Tax Slabs History", href: "/research/old-regime-slabs-history", live: false },
-      { label: "Section 80C Limit History", href: "/research/80c-limit-history", live: false },
-      { label: "Standard Deduction History", href: "/research/standard-deduction-history", live: false },
-    ],
-  },
-  {
-    title: "Savings Scheme Rates",
+    title: "Savings scheme rates",
     icon: Wallet,
-    desc: "Government-declared interest rates for PPF, EPF, NSC, SCSS, and Post Office schemes over the years.",
+    desc: "PPF and EPF interest rates from the first year of each scheme.",
     items: [
-      { label: "PPF Interest Rate History (2000-2026)", href: "/research/ppf-rate-history", live: true },
-      { label: "EPF Interest Rate History", href: "/research/epf-rate-history", live: true },
-      { label: "NSC Interest Rate History", href: "/research/nsc-rate-history", live: false },
-      { label: "SCSS Interest Rate History", href: "/research/scss-rate-history", live: false },
-      { label: "Post Office MIS Rate History", href: "/research/post-office-mis-rate-history", live: false },
-      { label: "Sukanya Samriddhi Rate History", href: "/research/sukanya-samriddhi-rate-history", live: false },
+      { label: "PPF interest rate history (1968–2026)", fact: "Now 7.1%, unchanged since April 2020", href: "/research/ppf-rate-history" },
+      { label: "EPF interest rate history (1952–2026)", fact: "8.25% for FY 2025-26", href: "/research/epf-rate-history" },
     ],
   },
   {
-    title: "RBI & Monetary Policy",
+    title: "RBI policy rates",
     icon: Landmark,
-    desc: "Reserve Bank of India repo rate decisions, CRR/SLR history, and policy timelines.",
+    desc: "Every repo rate change, with its date and size.",
     items: [
-      { label: "RBI Repo Rate History (2000-2026)", href: "/research/rbi-repo-rate-history", live: true },
-      { label: "RBI Reverse Repo Rate History", href: "/research/reverse-repo-rate-history", live: false },
-      { label: "CRR & SLR History", href: "/research/crr-slr-history", live: false },
+      { label: "RBI repo rate history (2008–2026)", fact: "Now 6.00%, raised on 4 December 2026", href: "/research/rbi-repo-rate-history" },
     ],
   },
   {
-    title: "Inflation Data",
-    icon: TrendingUp,
-    desc: "India CPI and WPI inflation series, year-by-year.",
+    title: "Income tax",
+    icon: BarChart3,
+    desc: "How slabs, the standard deduction and the rebate have changed.",
     items: [
-      { label: "India CPI Inflation History (2013-2026)", href: "/research/cpi-inflation-history", live: false },
-      { label: "India WPI Inflation History", href: "/research/wpi-inflation-history", live: false },
-      { label: "Food Inflation vs. Headline CPI", href: "/research/food-vs-headline-inflation", live: false },
-    ],
-  },
-  {
-    title: "NPS & Pension",
-    icon: Target,
-    desc: "NPS scheme returns, annuity rates, and historical performance data.",
-    items: [
-      { label: "NPS Tier-I Returns by Fund Manager (5-year)", href: "/research/nps-returns-history", live: false },
-      { label: "Annuity Rates in India", href: "/research/annuity-rates", live: false },
+      { label: "Income tax slab history (FY 2014-15 to FY 2026-27)", fact: "Salary up to ₹12.75 lakh is tax-free in the new regime", href: "/research/income-tax-slabs-history" },
     ],
   },
 ];
 
+const SOURCES = [
+  { name: "National Savings Institute (PPF rates)", href: "https://www.nsiindia.gov.in/" },
+  { name: "Reserve Bank of India (repo rate)", href: "https://www.rbi.org.in/" },
+  { name: "EPFO (EPF rates)", href: "https://www.epfo.gov.in/" },
+  { name: "Income Tax Department (tax slabs)", href: "https://www.incometax.gov.in/" },
+];
+
 export default function ResearchPage() {
+  const schema = graph([
+    breadcrumb([{ name: "Home", path: "/" }, { name: "Research Hub", path: "/research" }]),
+    collectionPage(
+      TITLE,
+      DESC,
+      RESEARCH_SECTIONS.flatMap((sec) => sec.items.map((i) => ({ name: i.label, url: i.href }))),
+    ),
+  ]);
+
   return (
     <main className="container-main py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       {/* Header */}
       <div className="mb-10">
         <p className="text-xs font-semibold uppercase tracking-wider text-brass mb-2">CoinMind Research</p>
-        <h1 className="font-display text-3xl sm:text-4xl text-ink">Historical Finance Data Hub</h1>
+        <h1 className="font-display text-3xl sm:text-4xl text-ink">India interest rate and tax slab history</h1>
         <p className="mt-3 text-ink-soft max-w-2xl">
-          Free access to India&apos;s official financial data, tax slab history, savings scheme rates, RBI policy decisions, and inflation series, all sourced from government records.
+          This page links to four year-by-year tables: PPF rates since 1968, EPF rates since 1952, RBI repo rate changes since 2008 and income tax slabs since FY 2014-15. Each table names its source and the date it was last checked.
         </p>
       </div>
 
@@ -97,53 +91,38 @@ export default function ResearchPage() {
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
               {section.items.map((item) => (
-                item.live ? (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="rounded-xl border border-line bg-card px-4 py-3 text-sm font-medium text-ink hover:border-forest hover:text-forest transition-colors"
-                  >
-                    {item.label}
-                    <span className="ml-2 text-ink-faint">→</span>
-                  </Link>
-                ) : (
-                  <span
-                    key={item.href}
-                    className="rounded-xl border border-line bg-card px-4 py-3 text-sm font-medium text-ink-faint cursor-default flex items-center justify-between"
-                  >
-                    <span>{item.label}</span>
-                    <span className="ml-2 text-xs bg-line text-ink-faint px-2 py-0.5 rounded-full">Coming soon</span>
-                  </span>
-                )
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-xl border border-line bg-card px-4 py-3 text-sm font-medium text-ink hover:border-forest hover:text-forest transition-colors"
+                >
+                  {item.label}
+                  <span className="ml-2 text-ink-faint">→</span>
+                  <span className="mt-1 block text-xs font-normal text-ink-faint">{item.fact}</span>
+                </Link>
               ))}
             </div>
           </section>
         ))}
       </div>
 
+      <p className="mt-10 text-sm text-ink-soft">
+        Need only today&apos;s numbers? See <Link href="/finance-today" className="text-forest underline">current rates in India</Link>. For daily prices, see <Link href="/gold-rate" className="text-forest underline">today&apos;s gold rate</Link>.
+      </p>
+
       {/* Data sources note */}
-      <div className="mt-12 rounded-2xl border border-line bg-paper-2 p-6">
-        <h2 className="font-display text-lg text-ink mb-3">Data sources</h2>
+      <div className="mt-8 rounded-2xl border border-line bg-paper-2 p-6">
+        <h2 className="font-display text-lg text-ink mb-3">Where the data comes from</h2>
         <p className="text-sm text-ink-soft mb-4">
-          All data on CoinMind Research is sourced from official Indian government and regulatory bodies. We do not modify or estimate historical data, figures are transcribed directly from official notifications and press releases.
+          The rates come from the government bodies below. Where an official file could not be opened directly, we used published copies of it and say so on the page. Found an error? <Link href="/corrections" className="text-forest underline">Tell us and we will correct it</Link>.
         </p>
-        <div className="grid sm:grid-cols-2 gap-2 text-sm text-ink-faint">
-          {[
-            "Income Tax Department - incometaxindia.gov.in",
-            "Reserve Bank of India - rbi.org.in",
-            "Ministry of Finance - finmin.nic.in",
-            "EPFO - epfindia.gov.in",
-            "PFRDA / NPS Trust - npstrust.org.in",
-            "National Savings Institute - nsiindia.gov.in",
-            "MOSPI (Inflation data) - mospi.gov.in",
-            "Finance Ministry Budget documents",
-          ].map((s) => (
-            <div key={s} className="flex items-start gap-1.5">
-              <span className="text-forest mt-0.5">✓</span>
-              <span>{s}</span>
-            </div>
+        <ul className="grid sm:grid-cols-2 gap-2 text-sm">
+          {SOURCES.map((src) => (
+            <li key={src.href}>
+              <a href={src.href} rel="noopener" target="_blank" className="text-forest hover:underline">{src.name}</a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </main>
   );

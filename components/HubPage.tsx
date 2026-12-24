@@ -5,7 +5,8 @@ import CalcIcon from "@/components/CalcIcon";
 import HubArt, { type HubKind } from "@/components/hub/HubArt";
 import RailArrows from "@/components/hub/RailArrows";
 import { IconArrow, IconCalculator, IconChart, IconSparkle } from "@/components/icons";
-import { breadcrumb, faqPage, graph } from "@/lib/ld";
+import { WEBSITE_ID, authorRef, breadcrumb, collectionPage, faqPage, graph, publisherRef } from "@/lib/ld";
+import { site } from "@/lib/site";
 import s from "@/components/hub/hub.module.css";
 
 type HubLink = { title: string; href: string; desc: string };
@@ -212,11 +213,20 @@ export default function HubPage({
   bodyMarkdown,
   faqs,
 }: HubPageProps) {
-  // Hub pages own their structured data now that the root layout no longer
-  // reads the request path. A hub does not receive its own href, so the final
-  // breadcrumb item carries the title with no url: Google reads a trailing
-  // ListItem without `item` as the current page.
+  // Hub pages own their structured data. Every hub lives at /<kind>, so the
+  // kind gives the page its url.
+  const url = `${site.url}/${kind}`;
+  const hubLinks = [...new Map(sections.flatMap((sec) => sec.links).map((l) => [l.href, l])).values()];
   const schemaGraph = graph([
+    {
+      ...collectionPage(title, description, hubLinks.map((l) => ({ name: l.title, url: l.href }))),
+      "@id": `${url}#webpage`,
+      url,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": WEBSITE_ID },
+      author: authorRef(),
+      publisher: publisherRef(),
+    },
     breadcrumb([{ name: "Home", path: "/" }, { name: title }]),
     ...(faqs && faqs.length > 0 ? [faqPage(faqs)] : []),
   ]);
@@ -296,7 +306,7 @@ export default function HubPage({
               <div className={s.cta}>
                 <p className={s.eyebrow}>Free tools</p>
                 <p className={s.big}>Put the numbers to work</p>
-                <p className={s.small}>CoinMind&apos;s calculators are instant, private and free, no sign-up.</p>
+                <p className={s.small}>CoinMind&apos;s calculators are free and need no sign-up.</p>
                 <Link href="/calculators">
                   Browse calculators <IconArrow className="h-4 w-4" />
                   </Link>
@@ -311,7 +321,7 @@ export default function HubPage({
               <span className={s.mark} aria-hidden="true">
                 ?
               </span>
-              <h2 id="hub-faq">Frequently Asked Questions</h2>
+              <h2 id="hub-faq">Frequently asked questions</h2>
             </div>
             <div className={s.qs}>
               {faqs.map((f, i) => (

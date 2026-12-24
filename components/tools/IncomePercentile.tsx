@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { formatCurrency, type Currency } from "@/lib/format";
 
-type CountryId = "IN" | "US" | "UK";
+type CountryId = "IN" | "UK";
 type Basis = "annual" | "monthly";
 
 interface Country {
@@ -11,10 +11,12 @@ interface Country {
   name: string;
   currency: Currency;
   symbol: string;
-  /* [approx. annual income in local currency, percentile of earners].
-     These are ROUGH, round estimates loosely based on public income data
-     (individual pre-tax income), not precise figures. They exist to give a
-     fun ballpark, not a statistically exact ranking. */
+  /** Who the percentiles count, used in the result sentence. */
+  population: string;
+  /** Shown under the result: where the figures come from and their year. */
+  source: { label: string; href: string; note: string };
+  /* [annual income in local currency, share of the population below it], copied
+     from the published table in `source`. Points in between are estimated. */
   anchors: [number, number][];
 }
 
@@ -24,34 +26,19 @@ const COUNTRIES: Country[] = [
     name: "India",
     currency: "INR",
     symbol: "₹",
+    population: "adults in India",
+    source: {
+      label: "World Inequality Lab working paper 2024/09, Table 2",
+      href: "https://wid.world/www-site/uploads/2024/03/WorldInequalityLab_WP2024_09_Income-and-Wealth-Inequality-in-India-1922-2023_Final.pdf",
+      note: "Income before tax for each adult aged 20 or above in 2022-23, in 2022 prices.",
+    },
     anchors: [
       [0, 0],
-      [40_000, 10],
-      [90_000, 25],
-      [200_000, 40],
-      [350_000, 50],
-      [700_000, 75],
-      [1_300_000, 90],
-      [2_200_000, 95],
-      [5_500_000, 99],
-      [12_000_000, 99.9],
-    ],
-  },
-  {
-    id: "US",
-    name: "United States",
-    currency: "USD",
-    symbol: "$",
-    anchors: [
-      [0, 0],
-      [8_000, 10],
-      [22_000, 25],
-      [40_000, 50],
-      [70_000, 75],
-      [120_000, 90],
-      [180_000, 95],
-      [400_000, 99],
-      [1_000_000, 99.9],
+      [105_413, 50],
+      [290_848, 90],
+      [2_073_846, 99],
+      [8_220_379, 99.9],
+      [34_606_044, 99.99],
     ],
   },
   {
@@ -59,32 +46,44 @@ const COUNTRIES: Country[] = [
     name: "United Kingdom",
     currency: "GBP",
     symbol: "£",
+    population: "income tax payers in the United Kingdom",
+    source: {
+      label: "HMRC percentile points for total income, Table 3.1a",
+      href: "https://www.gov.uk/government/statistics/percentile-points-from-1-to-99-for-total-income-before-and-after-tax",
+      note: "Total income before tax in 2023-24. It counts only people who pay income tax.",
+    },
     anchors: [
       [0, 0],
-      [8_000, 10],
-      [16_000, 25],
-      [30_000, 50],
+      [12_800, 1],
+      [15_700, 10],
+      [20_800, 25],
+      [29_700, 50],
       [45_000, 75],
-      [62_000, 90],
-      [80_000, 95],
-      [180_000, 99],
-      [450_000, 99.9],
+      [67_400, 90],
+      [93_600, 95],
+      [207_000, 99],
     ],
   },
 ];
 
-/* Piecewise-linear lookup: given an annual income, find the approximate
-   percentile of earners below it. Monotonic, clamped, and never NaN. */
+/* Estimates the share of people below an income. High incomes thin out by a
+   constant ratio, not in a straight line, so between two published points the
+   share ABOVE is interpolated on log scales. The first band starts at zero and
+   uses a straight line. Clamped to the highest published point. */
 function percentileForIncome(annual: number, anchors: [number, number][]): number {
   if (!Number.isFinite(annual) || annual <= 0) return 0;
   const top = anchors[anchors.length - 1];
-  if (annual >= top[0]) return top[1]; // cap at the highest anchor (never claims 100%)
+  if (annual >= top[0]) return top[1];
   for (let i = 0; i < anchors.length - 1; i++) {
     const [x0, p0] = anchors[i];
     const [x1, p1] = anchors[i + 1];
-    if (annual >= x0 && annual <= x1) {
-      const t = x1 === x0 ? 0 : (annual - x0) / (x1 - x0);
-      return p0 + t * (p1 - p0);
+    if (annual <= x1) {
+      if (x0 <= 0) return p0 + (annual / x1) * (p1 - p0);
+      const t = Math.log(annual / x0) / Math.log(x1 / x0);
+      const above = Math.exp(
+        Math.log(100 - p0) + t * (Math.log(100 - p1) - Math.log(100 - p0)),
+      );
+      return 100 - above;
     }
   }
   return 0;
@@ -93,37 +92,22 @@ function percentileForIncome(annual: number, anchors: [number, number][]): numbe
 function verdict(pct: number): { title: string; note: string } {
   if (pct >= 99)
     return {
-      title: "The 1% club",
-      note: "You out-earn almost everyone in the country by income. Genuinely rare air, though whether you feel rich still depends on savings, assets and where you live.",
-    };
-  if (pct >= 95)
-    return {
-      title: "Top-tier earner",
-      note: "You're in roughly the top 5% by income. Comfortably high. Just remember income isn't the same thing as wealth.",
+      title: "Top 1% by income",
+      note: "Your income is above that of at least 99 in 100 people in this group. Being rich also depends on what you own and owe, which this tool does not count.",
     };
   if (pct >= 90)
     return {
-      title: "High earner",
-      note: "You're around the top 10%. You out-earn the vast majority of people in the country.",
-    };
-  if (pct >= 75)
-    return {
-      title: "Well above average",
-      note: "You out-earn about three in four people. Solidly comfortable on income alone.",
+      title: "Top 10% by income",
+      note: "Your income is above that of at least 9 in 10 people in this group. In a costly city or with a large loan, it may not feel that way.",
     };
   if (pct >= 50)
     return {
-      title: "Above the median",
-      note: "You earn more than most people in the country, a healthy place to be.",
-    };
-  if (pct >= 25)
-    return {
-      title: "Middle of the pack",
-      note: "You're around the middle of the income range. Plenty of room to grow, and your local cost of living matters a lot.",
+      title: "Above the middle",
+      note: "Your income is higher than that of at least half the people in this group.",
     };
   return {
-    title: "Just getting started",
-    note: "You're near the start of the income range here. Early-career, part-time and student incomes often sit around this level.",
+    title: "Below the middle",
+    note: "More than half the people in this group have a higher income. The estimate is least exact at this end, because the source gives fewer points.",
   };
 }
 
@@ -133,7 +117,7 @@ const selectClass =
 export default function IncomePercentile() {
   const [countryId, setCountryId] = useState<CountryId>("IN");
   const [basis, setBasis] = useState<Basis>("annual");
-  const [amount, setAmount] = useState("350000");
+  const [amount, setAmount] = useState("600000");
 
   const country = useMemo(
     () => COUNTRIES.find((c) => c.id === countryId) ?? COUNTRIES[0],
@@ -175,11 +159,13 @@ export default function IncomePercentile() {
   );
 
   const hasResult = Number.isFinite(annualIncome) && annualIncome > 0;
-  const topPct = Math.max(0.1, 100 - pct);
+  const topPct = Math.max(0.01, 100 - pct);
 
-  // Big "more than X%" number: one decimal at the very top so it never rounds to 100.
-  const pctLabel = pct >= 99 ? pct.toFixed(1) : String(Math.round(pct));
-  const topLabel = topPct < 1 ? topPct.toFixed(1) : String(Math.round(topPct));
+  // Big "more than X%" number: decimals at the very top so it never rounds to 100.
+  const pctLabel =
+    pct >= 99.9 ? pct.toFixed(2) : pct >= 99 ? pct.toFixed(1) : String(Math.round(pct));
+  const topLabel =
+    topPct <= 0.1 ? topPct.toFixed(2) : topPct <= 1 ? topPct.toFixed(1) : String(Math.round(topPct));
   const gaugeFill = Math.max(1, Math.min(100, pct));
 
   const monthly = basis === "monthly" ? amountNum : annualIncome / 12;
@@ -300,10 +286,16 @@ export default function IncomePercentile() {
         </div>
 
         <div className="mt-6 rounded-xl bg-paper-2 border border-line p-4 text-xs text-ink-soft leading-relaxed">
-          These reference figures are{" "}
-          <strong className="text-ink">rough estimates</strong> of individual
-          pre-tax income based on public data. Real distributions vary by source
-          and year, so treat the result as a fun ballpark, not an exact ranking.
+          {country.source.note} Source:{" "}
+          <a
+            href={country.source.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand hover:underline"
+          >
+            {country.source.label}
+          </a>
+          .
         </div>
       </div>
 
@@ -321,8 +313,8 @@ export default function IncomePercentile() {
             </p>
             <p className="mt-3 text-sm text-ink-soft">
               You earn more than about{" "}
-              <strong className="text-ink">{pctLabel}%</strong> of earners in{" "}
-              {country.name}, putting you in the{" "}
+              <strong className="text-ink">{pctLabel}%</strong> of{" "}
+              {country.population}, which puts you in the{" "}
               <strong className="text-ink">top {topLabel}%</strong>.
             </p>
 
@@ -349,9 +341,9 @@ export default function IncomePercentile() {
                 />
               </div>
               <div className="mt-2 flex justify-between text-[11px] text-ink-faint">
-                <span>Lowest</span>
-                <span>Median</span>
-                <span>Top earners</span>
+                <span>Lowest income</span>
+                <span>Middle</span>
+                <span>Highest income</span>
               </div>
             </div>
 
@@ -371,16 +363,15 @@ export default function IncomePercentile() {
               N/A
             </p>
             <p className="mt-3 text-sm text-ink-faint">
-              Enter an income on the left and we&apos;ll estimate your income
-              percentile.
+              Enter an income to see where it ranks.
             </p>
           </>
         )}
 
         <p className="mt-6 text-[11px] text-ink-faint leading-relaxed">
-          Rough estimate from approximate public income data, not financial
-          advice, and not a precise or official statistic. Income is only one
-          part of being &ldquo;rich&rdquo;.
+          Incomes between the published points are estimated. The figures are not
+          adjusted for inflation since then, so a salary earned today ranks a
+          little lower than shown.
         </p>
       </div>
     </div>

@@ -1,12 +1,13 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import GoalCalculator from "@/components/calc/GoalCalculator";
 import { Formula, Eq, Frac, Pow } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "goal-car",
-  "Car Savings Calculator - Monthly SIP to Buy a Car Without Loan",
-  "Calculate how much to save monthly to buy a car in India without a loan. Compare the cost of saving vs taking an auto loan."
+  "Car Savings Calculator: Save Monthly, Skip the Loan",
+  "See how much to save each month to buy a car without a loan. A ₹10 lakh car in 3 years needs about ₹24,900 a month at 7%, before price rises."
 );
 
 export default function Page() {
@@ -14,7 +15,7 @@ export default function Page() {
     <CalcPage
       slug="goal-car"
       title="Car Savings Calculator"
-      subtitle="Find the monthly investment needed to buy a car without a loan - and save on interest."
+      subtitle="Work out the monthly saving for a car, and compare it with the cost of a car loan."
       calculator={
         <GoalCalculator
           initialGoal={1000000}
@@ -25,65 +26,91 @@ export default function Page() {
         />
       }
       sources={[
-        { label: "AMFI - Mutual Fund Returns Data", href: "https://www.amfiindia.com" },
-        { label: "RBI - Consumer Loans Data", href: "https://www.rbi.org.in" },
+        { label: "RBI - Reserve Bank of India", href: "https://www.rbi.org.in" },
+        { label: "Parivahan - Vehicle registration and road tax", href: "https://parivahan.gov.in" },
       ]}
-      intro="A car is a depreciating asset - it loses value the moment you drive it out of the showroom. Taking a car loan at 9-12% interest to buy something that depreciates 15-20% in the first year is one of the most expensive financial decisions most Indians make. The better approach: save aggressively for 2-3 years in a short-term debt fund or liquid fund, then buy the car outright. This calculator shows you exactly how much to invest monthly to hit your car budget - and you avoid paying ₹1.5-3 lakh in interest."
+      quickAnswer={{
+        title: "How much should I save each month to buy a car?",
+        text: "For a ₹10 lakh car in 3 years, save about ₹24,900 a month at a 7% return. If car prices rise 5% a year, the same car costs about ₹11.58 lakh by then and you need about ₹28,820 a month. A 5-year plan at 7% needs about ₹13,890.",
+      }}
+      intro="Enter the on-road price of the car, not the showroom price. The calculator assumes 7% a year on your savings and a 5% yearly rise in car prices. Both are assumptions, so change them to match your bank's rate and the model you want."
       how={{
         heading: "How the car savings plan is calculated",
         body: (
           <>
-            <p>For a 3-year car goal, we use a conservative 7% return - appropriate for liquid funds, ultra-short-term debt funds, or recurring deposits that won't lose value in a short-term market dip.</p>
+            <p>The calculator first raises today&apos;s price by the inflation rate. It then finds the monthly amount that grows to that figure at the return you enter.</p>
             <Formula>
               <Eq name="Monthly SIP"><Frac top="Target × r" bottom={<>(1+r)<Pow>n</Pow> − 1</>} /> ÷ (1+r)</Eq>
             </Formula>
-            <p>Car prices in India tend to rise ~5% per year (new models + import costs), so inflation adjustment is on by default. Adjust the goal amount to your specific car budget.</p>
+            <p>
+              Here r is the monthly return and n is the number of months. For a goal under 3 years, use the rate your bank pays on a deposit. Shares can fall just before you need the money.
+            </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">Saving first or taking a loan: ₹10 lakh car</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">What to compare</th>
+                    <th className="px-3 py-2.5 font-semibold">Save for 5 years, then buy</th>
+                    <th className="px-3 py-2.5 font-semibold">Loan at 9.5% for 5 years</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">Monthly amount</td><td className="px-3 py-2.5">₹13,887</td><td className="px-3 py-2.5">₹21,002</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">Total you pay</td><td className="px-3 py-2.5">₹8.33 lakh</td><td className="px-3 py-2.5">₹12.60 lakh</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">When you get the car</td><td className="px-3 py-2.5">After 5 years</td><td className="px-3 py-2.5">Now</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              The loan costs about ₹2.60 lakh in interest. Saving earns interest instead, but the car may cost more by the time you buy. Check your own loan in the <Link href="/calculators/car-loan-emi" className="font-semibold text-forest hover:underline">car loan EMI calculator</Link>, or plan another goal with the <Link href="/calculators/goal" className="font-semibold text-forest hover:underline">financial goal calculator</Link>.
+            </p>
           </>
         ),
       }}
       faqs={[
         {
           q: "Is it better to save for a car or take a car loan?",
-          a: "Saving is almost always better. A ₹10L car loan at 10% for 5 years costs ₹2.75L in interest - plus you pay insurance on a depreciating asset throughout. If you can delay 3 years and save ₹22,000/month at 7%, you'll have ₹10L to buy the same car without any interest cost. The only exception: if you genuinely need the car immediately for work or family needs.",
+          a: "Saving costs less if you can wait. A ₹10 lakh loan at 9.5% for 5 years costs about ₹2.60 lakh in interest. A middle path is to save a larger down payment first, which cuts both the EMI and the interest. If you need the car now for work, a shorter loan keeps the interest down.",
         },
         {
           q: "What if I want a car in 1-2 years?",
-          a: "For a 1-2 year horizon, use only liquid funds or FDs (6-7%). Equity is too volatile for a 1-year goal - a 20% market drop would reduce your corpus significantly right when you need it. Set the expected return to 6-7% in the calculator.",
+          a: "Keep the money somewhere its value does not swing, such as a fixed or recurring deposit. Enter the rate your bank offers. ₹10 lakh in 2 years at 7% needs about ₹38,710 a month.",
         },
         {
           q: "Should I save for the full on-road price?",
-          a: "Yes - save for the on-road price, which includes ex-showroom price + registration + insurance + accessories. On-road price is typically 15-20% higher than the ex-showroom sticker price. For a ₹10L ex-showroom car, budget ₹11.5-12L.",
+          a: "Yes. The on-road price adds registration, road tax and insurance to the showroom price. Road tax differs by state, fuel type and price, so ask the dealer for a written on-road quote and enter that figure.",
         },
         {
           q: "Can I use a recurring deposit (RD) instead of a mutual fund?",
-          a: "Yes - an RD at a bank or post office is completely safe and gives ~6.5-7% returns. The downside: RD interest is taxable as per your income slab. A liquid mutual fund (which also targets ~7%) is more tax-efficient if you are in the 30% bracket, since you control when you redeem.",
+          a: "Yes. An RD pays a fixed rate and suits a goal of 1 to 5 years. The interest is added to your income and taxed at your slab rate. Gains on debt and liquid funds bought since 1 April 2023 are also taxed at slab rate, so they have no tax-rate advantage over an RD, though fund tax is due only when you sell.",
         },
       ]}
       extra={
         <div className="max-w-3xl">
           <h2 className="font-display text-2xl text-ink">Monthly savings to buy a car without a loan</h2>
           <p className="mt-4 text-ink-soft leading-relaxed">
-            These are the monthly amounts needed to reach a car budget at a conservative 7% return (liquid or ultra-short-term debt funds, which won&apos;t lose value in a short-term dip), before price inflation. Save the on-road price, not just the ex-showroom sticker — it runs 15-20% higher.
+            Monthly saving needed at an assumed 7% a year, before any rise in car prices. Use the on-road price as your budget.
           </p>
-          <div className="mt-5 overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-y border-line bg-paper-2 text-left text-ink">
-                  <th className="px-3 py-2.5 font-semibold">Car budget</th>
-                  <th className="px-3 py-2.5 font-semibold">In 2 years</th>
-                  <th className="px-3 py-2.5 font-semibold">In 3 years</th>
-                  <th className="px-3 py-2.5 font-semibold">In 5 years</th>
-                </tr>
-              </thead>
-              <tbody className="text-ink-soft">
-                <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹8 lakh</td><td className="px-3 py-2.5">₹30,971</td><td className="px-3 py-2.5">₹19,919</td><td className="px-3 py-2.5">₹11,109</td></tr>
-                <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹12 lakh</td><td className="px-3 py-2.5">₹46,456</td><td className="px-3 py-2.5">₹29,878</td><td className="px-3 py-2.5">₹16,664</td></tr>
-                <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹20 lakh</td><td className="px-3 py-2.5">₹77,427</td><td className="px-3 py-2.5">₹49,797</td><td className="px-3 py-2.5">₹27,774</td></tr>
-              </tbody>
-            </table>
-          </div>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">Car budget</th>
+                    <th className="px-3 py-2.5 font-semibold">In 2 years</th>
+                    <th className="px-3 py-2.5 font-semibold">In 3 years</th>
+                    <th className="px-3 py-2.5 font-semibold">In 5 years</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹8 lakh</td><td className="px-3 py-2.5">₹30,971</td><td className="px-3 py-2.5">₹19,919</td><td className="px-3 py-2.5">₹11,109</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹12 lakh</td><td className="px-3 py-2.5">₹46,456</td><td className="px-3 py-2.5">₹29,878</td><td className="px-3 py-2.5">₹16,664</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹20 lakh</td><td className="px-3 py-2.5">₹77,427</td><td className="px-3 py-2.5">₹49,797</td><td className="px-3 py-2.5">₹27,774</td></tr>
+                </tbody>
+              </table>
+            </div>
           <p className="mt-4 text-sm text-ink-faint">
-            Compare this with a loan: a ₹12 lakh car financed at 10% over 5 years costs roughly ₹3.3 lakh in interest. Saving ₹16,664 a month for 5 years instead buys the same car outright with zero interest. Figures assume a 7% return and start-of-month investing.
+            For comparison, a ₹12 lakh loan at 10% for 5 years costs about ₹3.30 lakh in interest. Each saving is assumed to be paid at the start of the month.
           </p>
         </div>
       }

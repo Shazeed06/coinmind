@@ -1,30 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { authorRef, publisherRef } from "@/lib/ld";
 import FaqAccordion from "@/components/FaqAccordion";
 import { getLiveIpos, groupIpos } from "@/lib/ipo-live";
 import IpoCardGrid from "@/components/IpoCardGrid";
 import { IPO_PIPELINE, PIPELINE_CHECKED } from "@/lib/ipo-pipeline";
 
 export const metadata: Metadata = {
-  title: { absolute: "Upcoming IPO 2027 List: Expected Dates, Sizes & SEBI Status | CoinMind" },
+  title: { absolute: "Upcoming IPO 2027: Expected Dates, Size & Status | CoinMind" },
   description:
-    "Biggest IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and how far each one has got with SEBI.",
+    "Upcoming IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and SEBI status for each.",
   keywords: ["upcoming IPO 2027", "IPO 2027", "upcoming IPO 2027 list India", "biggest IPO 2027", "Razorpay IPO", "PhonePe IPO", "Zepto IPO"],
   alternates: { canonical: `${site.url}/ipos/upcoming-ipo-2027` },
   openGraph: {
     locale: "en_IN",
-    title: "Upcoming IPO 2027 List: Expected Dates, Sizes & SEBI Status",
+    title: "Upcoming IPO 2027: Expected Dates, Size & Status",
     description:
-      "Biggest IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and how far each one has got with SEBI.",
+      "Upcoming IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and SEBI status for each.",
     url: `${site.url}/ipos/upcoming-ipo-2027`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Upcoming IPO 2027 List: Expected Dates, Sizes & SEBI Status",
+    title: "Upcoming IPO 2027: Expected Dates, Size & Status",
     description:
-      "Biggest IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and how far each one has got with SEBI.",
+      "Upcoming IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and SEBI status for each.",
     images: ["/opengraph-image"],
   },
 };
@@ -33,8 +34,8 @@ const faqs = [
   { q: "Which big IPOs are coming in 2027?", a: "Razorpay, PhonePe, Zepto, Acko and Cult.fit are the best-known companies working towards a 2027 listing. Tata Sons could also list in 2027, but its largest shareholder is contesting that in court." },
   { q: "Which will be the first big IPO of 2027?", a: "Razorpay looks furthest ahead, with a reported target of February 2027. No date is confirmed until it files a red herring prospectus." },
   { q: "Will the PhonePe IPO come in 2027?", a: "Reports point to February or March 2027. PhonePe paused its plan in March 2026 and is expected to file updated papers first. The issue would be an offer for sale, so existing shareholders would get the money." },
-  { q: "How long does an IPO take after SEBI approval?", a: "A company has 12 months from SEBI’s final comments to launch, or 18 months if it used the confidential route. Many launch within a few months, some let the approval lapse, as Hero FinCorp did in September 2026." },
-  { q: "Can I apply for a 2027 IPO now?", a: "No. You can only apply between the opening and closing dates, which are announced a few days ahead. Be careful with anyone offering an early allotment or guaranteed shares." },
+  { q: "How long does an IPO take after SEBI approval?", a: "A company has 12 months from SEBI’s final comments to launch, or 18 months if it used the confidential route. Some let the approval lapse, as Hero FinCorp did in September 2026, and have to file again." },
+  { q: "Can I apply for a 2027 IPO now?", a: "No. You can only apply between the opening and closing dates in the red herring prospectus. Be careful with anyone offering an early allotment or guaranteed shares." },
 ];
 
 export default async function UpcomingIpo2027Page() {
@@ -46,11 +47,11 @@ export default async function UpcomingIpo2027Page() {
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: "Upcoming IPO 2027 List: Expected Dates, Sizes & SEBI Status",
-      description: "Biggest IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and how far each one has got with SEBI.",
+      headline: "Upcoming IPO 2027: Expected Dates, Size & Status",
+      description: "Upcoming IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and SEBI status for each.",
       url,
-      author: { "@type": "Person", name: site.author.fullName, url: `${site.url}/authors/${site.author.slug}` },
-      publisher: { "@type": "Organization", name: site.name, url: site.url },
+      author: authorRef(),
+      publisher: publisherRef(),
       datePublished: "2026-12-24",
       dateModified: "2026-12-24",
       mainEntityOfPage: url,
@@ -85,9 +86,9 @@ export default async function UpcomingIpo2027Page() {
             <span className="text-ink-soft font-medium">Upcoming IPO 2027</span>
           </nav>
           <h1 className="font-display text-3xl sm:text-[2.6rem] font-semibold text-ink tracking-tight leading-[1.08]">
-            Upcoming IPO 2027: Expected List, Dates and Sizes
+            Upcoming IPO 2027 list: expected dates, sizes and status
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-ink-soft leading-relaxed max-w-[68ch]">Razorpay, PhonePe, Zepto, Acko and possibly Tata Sons are among the largest IPOs expected in India in 2027. None has a confirmed opening date yet. The months below come from press reports and company filings, and they often slip.</p>
+          <p className="mt-3 text-base sm:text-lg text-ink-soft leading-relaxed max-w-[68ch]">Razorpay, PhonePe, Zepto, Acko and possibly Tata Sons are among the largest IPOs expected in India in 2027. None had a confirmed opening date on 24 December 2026. Razorpay is reported first, in February. The months below come from press reports and company filings, and they often slip.</p>
         </div>
       </section>
 
@@ -137,13 +138,13 @@ export default async function UpcomingIpo2027Page() {
             <h2 className="font-display text-xl font-semibold text-ink">How to read the status column</h2>
             <p><strong className="text-ink">Draft filed.</strong> The company has sent its papers to SEBI. Review usually takes a few months, and the company may be asked for changes.</p>
             <p><strong className="text-ink">SEBI comments received.</strong> The company may launch once it answers them. It then has 12 months, or 18 months if it filed confidentially.</p>
-            <p><strong className="text-ink">Red herring prospectus filed.</strong> This is the real signal. Opening and closing dates are now fixed, and the price band follows within days.</p>
+            <p><strong className="text-ink">Red herring prospectus filed.</strong> The opening and closing dates are now set, and the price band follows at least two working days before the issue opens.</p>
           </div>
 
           <div className="rounded-[24px] border border-line bg-white p-6 sm:p-7 text-sm text-ink-soft leading-relaxed space-y-3">
             <h2 className="font-display text-xl font-semibold text-ink">What to check before you apply</h2>
             <p><strong className="text-ink">Where the money goes.</strong> In a pure offer for sale, such as PhonePe’s, the company gets nothing.</p>
-            <p><strong className="text-ink">Profit or loss.</strong> Razorpay, PhonePe, Zepto, Acko and Cult.fit all reported a loss for FY26. Loss-making companies usually reserve only 10% of the offer for retail investors, so allotment is harder.</p>
+            <p><strong className="text-ink">Profit or loss.</strong> Zepto lost ₹5,905.19 crore and Acko ₹225.93 crore in FY26. A company without the profit record SEBI asks for must give at least 75% of the offer to institutions, which leaves at most 10% for retail investors.</p>
             <p><strong className="text-ink">Price against listed rivals.</strong> Compare the valuation with similar companies already trading, not with the size of the brand.</p>
           </div>
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
+import { WEBSITE_ID, publisherRef } from "@/lib/ld";
 import {
   GLOSSARY,
   GLOSSARY_SLUGS,
@@ -23,40 +24,131 @@ export function generateStaticParams() {
   return GLOSSARY_SLUGS.map((slug) => ({ slug }));
 }
 
-const GLOSSARY_TITLE_OVERRIDES: Record<string, { title: string; desc?: string }> = {
-  "new-tax-regime": {
-    title: "New Tax Regime Slabs (FY 2026-27): ₹12L Zero-Tax & Rules",
-    desc: "FY 2026-27 New Tax Regime slabs: ₹0 tax up to ₹12 lakh (₹12.75L salaried with ₹75K standard deduction). Compare vs Old Regime & check exemptions.",
-  },
-  hallmark: {
-    title: "Gold Hallmark & 6-Digit HUID: Verify Gold Purity (2026)",
-    desc: "What is BIS Gold Hallmark & 6-digit HUID code? How to verify 22K/24K gold purity on BIS Care app + today's live gold rate & making charges guide.",
-  },
-  ulip: {
-    title: "ULIP Full Form & Meaning: Returns vs Mutual Funds (2026)",
-    desc: "ULIP (Unit Linked Insurance Plan) full form, 5-year lock-in, charges, Section 10(10D) tax rules & why term plan + SIP often beats ULIPs.",
-  },
-  "sip-full-form": {
-    title: "SIP Full Form: Systematic Investment Plan & Calculator (2026)",
-    desc: "SIP stands for Systematic Investment Plan. Learn how monthly mutual fund SIPs work in India, compounding power & calculate 15-year returns.",
-  },
-  "fixed-deposit": {
-    title: "Fixed Deposit (FD) Meaning, 2026 Bank Rates & TDS Rules",
-    desc: "What is a Fixed Deposit (FD)? Check SBI/HDFC 2026 FD interest rates, senior citizen extra rates, ₹40K–₹50K TDS limit & maturity calculator.",
-  },
-  "demat-account": {
-    title: "Demat Account Meaning, AMC Charges & How to Open (2026)",
-    desc: "What is a Demat account? Learn NSDL/CDSL storage, zero-brokerage apps, AMC charges & step-by-step online opening in 15 minutes.",
-  },
-  "recurring-deposit": {
-    title: "Recurring Deposit (RD) Meaning, 2026 Interest Rates & Tax",
-    desc: "What is a Recurring Deposit (RD)? Monthly savings rates (6.5%–7.5%), premature withdrawal rules, TDS & instant RD maturity calculation.",
+/** Terms whose search or grammar needs more than the default title and H1. */
+const HEADINGS: Record<string, { title: string; h1: string; desc?: string }> = {
+  "form-16": {
+    title: "Form 16 Sample: Part A and Part B Explained",
+    h1: "Form 16 sample: Part A and Part B explained",
+    desc: "Form 16 sample with made-up figures for FY 2025-26. See what each line in Part A and Part B means, how to check it, and when Form 130 replaces it.",
   },
   "credit-score": {
-    title: "Credit Score Meaning, 300–900 Scale & Free Simulator (2026)",
-    desc: "What is a good credit score in India? Check the 300–900 CIBIL scale (750+ = Excellent), 5 scoring weights, interactive 90-day simulator & 750+ roadmap.",
+    title: "Credit Score Meaning, Range and What a Check Means",
+    h1: "Credit score: meaning, range and what a check means",
+  },
+  "cibil-score": {
+    title: "CIBIL Score Meaning, Range and How It Works",
+    h1: "CIBIL score: meaning, range and how it works",
+  },
+  sip: {
+    title: "SIP Meaning in Mutual Funds, With an Example",
+    h1: "SIP meaning in mutual funds",
+  },
+  "sip-full-form": {
+    title: "SIP Full Form: Systematic Investment Plan",
+    h1: "SIP full form: Systematic Investment Plan",
+  },
+  "new-tax-regime": {
+    title: "New Tax Regime Meaning: Slabs and Rules, FY 2026-27",
+    h1: "New tax regime: meaning, slabs and rules for FY 2026-27",
+  },
+  hallmark: {
+    title: "Gold Hallmark Meaning: HUID, 916 and How to Check",
+    h1: "Gold hallmark: meaning, HUID and how to check it",
+  },
+  ulip: {
+    title: "ULIP Full Form and Meaning: Charges, Lock-in, Tax",
+    h1: "ULIP full form and meaning",
+  },
+  "fixed-deposit": {
+    title: "Fixed Deposit (FD) Meaning, Interest and TDS Rules",
+    h1: "Fixed deposit (FD): meaning, interest and TDS",
+  },
+  "recurring-deposit": {
+    title: "Recurring Deposit (RD) Meaning, Interest and TDS",
+    h1: "Recurring deposit (RD): meaning, interest and TDS",
+  },
+  "demat-account": {
+    title: "Demat Account Meaning, Charges and How to Open One",
+    h1: "Demat account: meaning, charges and how to open one",
+  },
+  "capital-gains": {
+    title: "Capital Gains Meaning and Tax Rates in India",
+    h1: "Capital gains: meaning and tax rates in India",
+  },
+  itr: {
+    title: "ITR Full Form and Meaning: Income Tax Return",
+    h1: "ITR full form and meaning: Income Tax Return",
+  },
+  stp: {
+    title: "STP Full Form in Mutual Funds: Systematic Transfer Plan",
+    h1: "STP: Systematic Transfer Plan meaning and example",
+  },
+  "senior-citizen-savings": {
+    title: "SCSS Full Form: Senior Citizens Savings Scheme",
+    h1: "SCSS: Senior Citizens Savings Scheme explained",
+  },
+  "secured-vs-unsecured-loan": {
+    title: "Secured vs Unsecured Loan: Meaning and Differences",
+    h1: "Secured vs unsecured loan: meaning and differences",
+  },
+  lumpsum: {
+    title: "Lumpsum Investment Meaning, With an Example",
+    h1: "Lumpsum investment: meaning and example",
+  },
+  "gas-fees": {
+    title: "What Are Gas Fees in Crypto? Meaning & Example",
+    h1: "What are gas fees in crypto?",
+  },
+  token: {
+    title: "What Is a Token in AI? Meaning and Example",
+    h1: "What is a token in AI?",
+  },
+  prompt: {
+    title: "What Is a Prompt in AI? Meaning and Examples",
+    h1: "What is a prompt in AI?",
+  },
+  hallucination: {
+    title: "What Is an AI Hallucination? Meaning and Examples",
+    h1: "What is an AI hallucination?",
   },
 };
+
+/** Countable terms, so the question reads "What is an index fund?". */
+const ARTICLES: Record<string, "a" | "an" | "the"> = {
+  "mutual-fund": "a",
+  "index-fund": "an",
+  dividend: "a",
+  "expense-ratio": "an",
+  "emergency-fund": "an",
+  "large-language-model": "a",
+  "neural-network": "a",
+  "ai-agent": "an",
+  "credit-report": "a",
+  "loan-default": "a",
+  "sovereign-gold-bond": "a",
+  "gold-etf": "a",
+  annuity: "an",
+  "4-percent-rule": "the",
+  "liquid-fund": "a",
+  "debt-fund": "a",
+  "balanced-advantage-fund": "a",
+  "direct-plan": "a",
+  "gilt-fund": "a",
+  "pan-card": "a",
+  "standard-deduction": "the",
+  "trading-account": "a",
+  altcoin: "an",
+  stablecoin: "a",
+  nft: "an",
+  "crypto-wallet": "a",
+  "smart-contract": "a",
+  "decentralized-exchange": "a",
+  "crypto-token": "a",
+  "liquidity-pool": "a",
+};
+
+const nameWithArticle = (term: GlossaryTerm) =>
+  ARTICLES[term.slug] ? `${ARTICLES[term.slug]} ${term.term}` : term.term;
 
 export async function generateMetadata({
   params,
@@ -67,21 +159,21 @@ export async function generateMetadata({
   const term = getGlossaryTerm(slug);
   if (!term) return {};
 
-  const override = GLOSSARY_TITLE_OVERRIDES[slug];
+  const heading = HEADINGS[slug];
   const fullForm = FULL_FORMS[slug];
   let title =
-    override?.title ??
+    heading?.title ??
     (fullForm
       ? `${term.term} Full Form: ${fullForm}`
-      : `What Is ${term.term}? Meaning & Definition`);
-  if (!override && title.length > 60) {
+      : `What Is ${nameWithArticle(term)}? Meaning & Example`);
+  if (title.length > 60) {
     title = fullForm
       ? `${term.term} Full Form & Meaning`
-      : `${term.term} Meaning & Definition`;
+      : `${term.term}: Meaning & Example`;
   }
-  const rawDesc = override?.desc ?? term.short;
+  const rawDesc = heading?.desc ?? term.short;
   const description =
-    rawDesc.length > 155 ? rawDesc.slice(0, 152) + "…" : rawDesc;
+    rawDesc.length > 155 ? rawDesc.slice(0, 152).trimEnd() + "…" : rawDesc;
 
   const isCrypto = term.category === "Crypto";
 
@@ -124,19 +216,34 @@ export default async function Page({
   const term = getGlossaryTerm(slug);
   if (!term) notFound();
 
+  const heading = HEADINGS[slug];
   const fullForm = FULL_FORMS[slug];
 
   const relatedTerms = term.related
     .map((s) => getGlossaryTerm(s))
     .filter((t): t is GlossaryTerm => Boolean(t));
 
+  const pageUrl = `${site.url}/glossary/${slug}`;
   const graph: Record<string, unknown>[] = [
     {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: heading?.h1 ?? term.term,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: publisherRef(),
+      mainEntity: { "@id": `${pageUrl}#term` },
+    },
+    {
       "@type": "DefinedTerm",
+      "@id": `${pageUrl}#term`,
       name: term.term,
+      ...(fullForm ? { alternateName: fullForm } : {}),
       description: term.short,
       inDefinedTermSet: {
         "@type": "DefinedTermSet",
+        "@id": `${site.url}/glossary#terms`,
         name: "CoinMind Finance & AI Glossary",
         url: `${site.url}/glossary`,
       },
@@ -203,28 +310,14 @@ export default async function Page({
         </span>
           <span className="text-sm font-bold text-gold-ink">{term.category} term</span>
         </div>
-        {/* The H1 mirrors the query. For acronyms that is "<X> Full Form &
-            Meaning" ("sip full form" etc. are huge in India); otherwise the
-            classic "What is X?" definition shape. */}
+        {/* The H1 mirrors the query: "<X> Full Form & Meaning" for acronyms,
+            "What is X?" otherwise, or the wording set in HEADINGS. */}
         <h1 className="mt-4 text-4xl sm:text-5xl text-ink leading-[1.05]">
-          {fullForm
-            ? <>{term.term} Full Form &amp; Meaning</>
-            : <>What Is {term.term}? Meaning &amp; Example</>}
+          {heading?.h1 ??
+            (fullForm
+              ? `${term.term} Full Form & Meaning`
+              : `What Is ${nameWithArticle(term)}? Meaning & Example`)}
         </h1>
-        <p className="mt-3 text-lg text-ink-soft leading-relaxed">
-          {fullForm ? (
-            <>
-              <strong className="text-ink">{term.term}</strong> stands for{" "}
-              <strong className="text-ink">{fullForm}</strong>. Here&apos;s what it
-              means, how it works, and a simple example.
-            </>
-          ) : (
-            <>
-              A plain-English definition of {term.term}: what it means, how it
-              works, and a simple example.
-            </>
-          )}
-        </p>
       </header>
 
       {/* Quick Answer / definition box: the AEO snippet target */}
@@ -282,10 +375,6 @@ export default async function Page({
           {term.faq && term.faq.length > 0 && (
             <section className="mt-12">
               <h2 className="font-display text-2xl text-ink">{term.term} FAQs</h2>
-              <p className="mt-2 text-ink-soft">
-                The questions people most often ask about {term.term}, answered
-                for Indian readers.
-              </p>
               <FaqAccordion items={term.faq} className="mt-5" />
             </section>
           )}

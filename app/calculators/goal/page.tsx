@@ -1,12 +1,13 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import GoalCalculator from "@/components/calc/GoalCalculator";
 import { Formula, Eq, Frac, Pow } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "goal",
-  "Goal SIP Calculator India - How Much to Save for Any Goal",
-  "Calculate the monthly SIP needed to reach any financial goal - ₹25L, ₹50L, ₹1 Crore, child education, home, car - adjusted for inflation."
+  "Financial Goal Calculator: Monthly SIP With Inflation",
+  "Find the monthly SIP for a house, education or any goal after inflation and money already saved. ₹20 lakh today is about ₹48 lakh in 15 years at 6%."
 );
 
 export default function Page() {
@@ -14,14 +15,19 @@ export default function Page() {
     <CalcPage
       slug="goal"
       title="Financial Goal Calculator"
-      subtitle="Find the monthly investment needed to reach any goal - house, education, car, or any target amount."
+      subtitle="Work out the monthly SIP for any goal, after inflation and the money you already have."
       calculator={<GoalCalculator />}
       sources={[
-        { label: "SEBI - Investor Education and Protection Fund", href: "https://investor.sebi.gov.in" },
-        { label: "Reserve Bank of India - Inflation Series", href: "https://www.rbi.org.in" },
-        { label: "AMFI - Mutual Fund SIP Data", href: "https://www.amfiindia.com" },
+        { label: "RBI - Monetary policy and inflation target", href: "https://www.rbi.org.in" },
+        { label: "AMFI - Mutual fund investor information", href: "https://www.amfiindia.com" },
+        { label: "SEBI - Investor education", href: "https://investor.sebi.gov.in" },
       ]}
-      intro="Every financial goal - whether it is a house down payment, a child's college education, a wedding, a dream car, or simply building ₹1 crore - can be broken down into a specific monthly investment. This goal-based SIP calculator does exactly that: you tell it the target amount and time horizon, and it tells you the monthly SIP needed, adjusted for inflation if you want. It also accounts for what you have already saved towards the goal, so you only need to invest the remaining amount."
+      quickAnswer={{
+        title: "How much should I save each month for a goal?",
+        text: "Take today's cost, add inflation up to the year you need it, subtract what your current savings will grow to, then divide the rest into monthly SIPs. A ₹20 lakh goal 15 years away costs about ₹47.9 lakh at 6% inflation and needs about ₹9,500 a month at 12%.",
+        formula: "Future cost = today's cost × (1 + inflation)^years",
+      }}
+      intro="Use this calculator when prices will change before you need the money, or when you have already saved part of it. Enter the cost in today's rupees and leave the inflation switch on. Turn it off only when the amount is fixed."
       how={{
         heading: "How the goal SIP is calculated",
         body: (
@@ -45,7 +51,10 @@ export default function Page() {
               <Eq name="Monthly SIP"><Frac top="Remaining Target × r" bottom={<>(1+r)<Pow>n</Pow> − 1</>} /> ÷ (1+r)</Eq>
             </Formula>
             <p>
-              where r is the monthly interest rate and n is the number of months.
+              Here r is the monthly return (yearly return ÷ 12) and n is the number of months.
+            </p>
+            <p>
+              Some goals have their own page with the right defaults: a <Link href="/calculators/goal-child-education" className="font-semibold text-forest hover:underline">child&apos;s education</Link>, a <Link href="/calculators/goal-house-down-payment" className="font-semibold text-forest hover:underline">house down payment</Link>, a <Link href="/calculators/goal-car" className="font-semibold text-forest hover:underline">car</Link>, a <Link href="/calculators/goal-marriage" className="font-semibold text-forest hover:underline">wedding</Link> and an <Link href="/calculators/goal-emergency-fund" className="font-semibold text-forest hover:underline">emergency fund</Link>. If you have the full amount today, the <Link href="/calculators/lumpsum" className="font-semibold text-forest hover:underline">lumpsum calculator</Link> shows what it could grow to.
             </p>
           </>
         ),
@@ -53,30 +62,22 @@ export default function Page() {
       faqs={[
         {
           q: "Should I turn on inflation adjustment?",
-          a: "Yes, for goals more than 2-3 years away. If you are saving for a college education in 15 years that costs ₹20 lakh today, at 6% inflation it will cost ₹48 lakh. Without adjusting for inflation, your savings target is too low. Leave it off only for goals where the cost is fixed today (e.g. a fixed-price booking deposit).",
+          a: "Yes, for most goals more than 2 or 3 years away. At 6% inflation, something that costs ₹20 lakh today costs about ₹48 lakh in 15 years. Turn it off only when the amount is fixed, such as a loan you plan to repay.",
         },
         {
           q: "What return should I expect?",
-          a: "For short goals (1-3 years), use 6-7% (FD/debt fund returns). For medium goals (3-7 years), use 8-10% (balanced hybrid funds). For long goals (7+ years), use 10-12% (equity mutual funds, SIP average). Never use equity for goals under 3 years due to short-term volatility.",
-        },
-        {
-          q: "Can this calculator be used for child education planning?",
-          a: "Yes - enter the estimated education cost today, set the time horizon to when your child will start college, and turn on inflation adjustment with 8-10% (education inflation is higher than CPI). This gives you the monthly SIP to start today.",
-        },
-        {
-          q: "What if my goal amount itself keeps changing?",
-          a: "That is normal - particularly for real estate. The inflation adjustment feature handles this: it grows your nominal goal at the inflation rate you specify, which approximates how the goal's cost grows over time.",
+          a: "It depends on where the money is kept. For a goal within 3 years, use the rate on a fixed deposit, because shares can fall just before you need the money. For goals more than 7 years away, people often test 10% to 12% for equity funds. No market return is guaranteed.",
         },
         {
           q: "Can I use a step-up SIP instead of a fixed SIP?",
-          a: "This calculator uses a fixed monthly SIP. For a step-up SIP (where you increase the amount each year), use our Step-Up SIP Calculator - the required starting SIP amount will be lower.",
+          a: "This calculator uses the same SIP every month. If you plan to raise it every year, the first-year amount is lower. The step-up SIP calculator shows how a rising SIP grows.",
         },
       ]}
       extra={
         <div className="max-w-3xl">
           <h2 className="font-display text-2xl text-ink">Monthly SIP needed for common goal amounts</h2>
           <p className="mt-4 text-ink-soft leading-relaxed">
-            These are the monthly SIP amounts needed to reach a target at a 12% annualised return (the long-run average for diversified equity funds), before inflation. The calculator above adds inflation and your existing savings; this table is a quick reference for how much the time horizon matters.
+            Monthly SIP needed at an assumed 12% a year, before inflation. The calculator above adds inflation and your existing savings.
           </p>
           <div className="mt-5 overflow-x-auto">
             <table className="w-full border-collapse text-sm">
@@ -96,7 +97,7 @@ export default function Page() {
             </table>
           </div>
           <p className="mt-4 text-sm text-ink-faint">
-            Notice how time does the heavy lifting: reaching ₹1 crore needs about ₹43,000 a month over 10 years but only ₹10,000 a month over 20 years — roughly a quarter as much — because compounding has longer to work. Figures assume investing at the start of each month; equity returns are not guaranteed, so treat 12% as a planning assumption, not a promise.
+            ₹1 crore needs about ₹43,000 a month over 10 years and about ₹10,000 a month over 20 years. The SIP is paid at the start of each month. Equity returns are not guaranteed.
           </p>
         </div>
       }

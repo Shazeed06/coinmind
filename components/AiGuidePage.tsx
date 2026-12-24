@@ -100,7 +100,7 @@ export function PromptBox({ label, prompt }: { label?: string; prompt: string })
       <div className={s.promptHead}>
         <figcaption>
           <span className={s.dot} aria-hidden="true" />
-        {label ?? "Prompt — paste into Claude"}
+        {label ?? "Prompt to paste into Claude"}
       </figcaption>
         <AiGuideCopy text={prompt} className={s.copy} />
       </div>

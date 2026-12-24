@@ -1,35 +1,35 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
-import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
 import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 
-export const revalidate = 3600;
+const KFINTECH_STATUS_URL = "https://ipostatus.kfintech.com/";
+
+const TITLE = "Razorpay IPO Date, Size and Price Band (2027)";
+const DESCRIPTION =
+  "Razorpay IPO date and price band are not announced. Reports point to February 2027. See the ₹2,700 crore fresh issue, who is selling, and its results.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Razorpay IPO: UDRHP-I Filed Dec 2026, ₹2,700 Cr Fresh Issue & Timeline | CoinMind" },
-  description:
-    "Razorpay IPO update (Dec 2026): Updated Draft Red Herring Prospectus (UDRHP-I) made public for ₹2,700 Cr fresh issue + up to 30.64 Cr OFS shares, eyeing ~Feb 2027 (~$5B).",
+  title: { absolute: `${TITLE} | CoinMind` },
+  description: DESCRIPTION,
   keywords: [
     "Razorpay IPO",
-    "Razorpay UDRHP",
     "Razorpay IPO date",
     "Razorpay IPO price band",
-    "Razorpay IPO issue size",
-    "Razorpay IPO GMP",
+    "Razorpay IPO size",
+    "Razorpay DRHP",
   ],
   alternates: { canonical: `${site.url}/ipos/razorpay-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Razorpay IPO: Public UDRHP-I Filed Dec 2026, Eyeing ~Feb 2027 Launch",
-    description:
-      "₹2,700 Cr fresh issue + up to 30.64 Cr shares OFS in Razorpay's public Dec 2026 UDRHP-I filing at ~$5B target valuation.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${site.url}/ipos/razorpay-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Razorpay IPO: Dec 2026 UDRHP-I Details & Expected Timeline",
-    description: "Check Razorpay's public UDRHP-I issue structure, fresh issue vs OFS, and key fintech risks.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
 };
@@ -39,82 +39,97 @@ const DATA: IpoPageConfig = {
   slug: "razorpay-ipo",
   category: "Mainboard",
   status: "Upcoming",
-  statusLabel: "UDRHP-I Public Dec 2026 · Feb 2027 Est.",
-  lastUpdated: "18 December 2026",
-  h1: "Razorpay IPO: Dec 2026 UDRHP-I Filing, ₹2,700 Cr Fresh Issue & Timeline",
+  statusLabel: "Date not announced",
+  lastUpdated: "24 December 2026",
+  h1: "Razorpay IPO: Date, Size, Price Band and Latest Status",
   subtitle:
-    "Fintech payments major Razorpay Software made its Updated Draft Red Herring Prospectus (UDRHP-I) public in December 2026, lining up a ₹2,700 crore fresh issue alongside investor OFS.",
+    "Razorpay, the online payments company, made its updated draft papers public in December 2026.",
   quickAnswer:
-    "In December 2026, Razorpay published its UDRHP-I following earlier confidential SEBI observations. The issue comprises a ₹2,700 crore fresh issue (for cloud infra, AI tools, and expansion) plus an Offer for Sale of up to 30.64 crore shares by founders and backers like Tiger Global, targeting a launch around February 2027 near a $5 billion valuation. Price band and exact bidding dates await RHP.",
+    "Razorpay has not announced an IPO date or price band. News reports point to February 2027. The plan is to raise up to ₹2,700 crore by issuing new shares, while existing shareholders sell up to 30.64 crore shares. SEBI has given its comments, so the final offer document is next.",
   heroMetrics: [
-    { label: "Fresh Issue", value: "₹2,700 Cr", hint: "Cloud, AI & brand capex" },
-    { label: "OFS Component", value: "Up to 30.64 Cr sh", hint: "Tiger Global & founders" },
-    { label: "Filing Stage", value: "UDRHP-I Public", hint: "Published Dec 2026", highlight: true },
-    { label: "Est. Window / Val.", value: "~Feb 2027", hint: "Target ~$5B valuation" },
+    { label: "IPO date", value: "Not announced", hint: "Reports say Feb 2027", highlight: true },
+    { label: "New shares", value: "₹2,700 Cr", hint: "Money goes to Razorpay" },
+    { label: "Offer for sale", value: "30.64 Cr shares", hint: "Money goes to sellers" },
+    { label: "Price band", value: "Not announced", hint: "Lot size also not set" },
   ],
   liveBanner: {
-    badge: "Dec 2026 Update",
-    title: "Public UDRHP-I Live · Final RHP & Price Band Next",
+    badge: "No date yet",
+    title: "What has to happen next",
     summary:
-      "Publishing UDRHP-I moves Razorpay out of confidential review into final RHP pricing preparation. Final lot size, upper/lower price band, and bidding dates will be declared in the RHP shortly before opening.",
-    ctaLabel: "BSE Upcoming Issues",
-    ctaHref: "https://www.bseindia.com/publicissue.html",
+      "Razorpay got SEBI's comments on 3 November 2026 and made its updated draft public on 3 December. The next step is the final offer document (RHP), which gives the dates, price band and lot size.",
+    ctaLabel: "IPOs expected in 2027",
+    ctaHref: "/ipos/upcoming-ipo-2027",
   },
   details: [
-    { label: "Issuer Name", value: "Razorpay Software Limited" },
-    { label: "Current Filing Milestone", value: "UDRHP-I made public in December 2026" },
-    { label: "Fresh Issue Size", value: "₹2,700 crore" },
-    { label: "Offer for Sale (OFS)", value: "Up to 30.64 crore equity shares" },
-    { label: "Target Launch Window", value: "February 2027 (market-dependent estimate)" },
-    { label: "Reported Target Valuation", value: "~$5 billion (vs $7.5B 2021 private round)" },
-    { label: "Price Band & Lot Size", value: "TBA (declared at RHP stage)" },
-    { label: "Proposed Exchanges", value: "BSE & NSE (Mainboard)" },
+    { label: "Company", value: "Razorpay Software Limited" },
+    { label: "Founders and promoters", value: "Harshil Mathur and Shashank Kumar" },
+    { label: "New shares", value: "Up to ₹2,700 crore" },
+    { label: "Offer for sale", value: "Up to 30.64 crore shares" },
+    { label: "Possible private sale before the IPO", value: "Up to ₹540 crore, which would reduce the new-share part" },
+    { label: "Largest seller", value: "Tiger Global, up to 11.45 crore shares" },
+    { label: "Reported value of Razorpay", value: "About $5 billion (media reports, not confirmed)" },
+    { label: "Face value", value: "₹2 a share" },
+    { label: "Registrar", value: "KFin Technologies (KFintech)" },
+    { label: "Price band and lot size", value: "Not announced" },
   ],
+  financials: [
+    { metric: "Revenue from operations (₹ crore)", fy24: "2,296", fy25: "3,764", fy26: "4,401", h1fy27: "2,408" },
+    { metric: "Net loss (₹ crore)", fy25: "1,225", fy26: "392", h1fy27: "159" },
+  ],
+  aboutTitle: "What Razorpay does and how it will use the money",
   aboutParagraphs: [
-    "Founded by Harshil Mathur and Shashank Kumar in Bengaluru, Razorpay builds full-stack online payment gateway APIs, RazorpayX business neobanking, POS hardware, payroll, and merchant tools across India.",
-    "After shifting its domicile back to India and clearing confidential SEBI observations, Razorpay released its UDRHP-I in December 2026—detailing a ₹2,700 crore fresh capital raise alongside up to 30.64 crore shares in OFS.",
-    "Proceeds from the fresh issue are earmarked for cloud infrastructure, AI payment tooling, international growth, and brand building.",
+    "Razorpay lets businesses accept payments online and in shops by card, UPI, net banking and wallets. It also handles salary and supplier payments. It had signed up 22.7 lakh online merchants by 30 September 2026, and about 4.3 lakh of them had taken a payment in the past year.",
+    "Razorpay plans to spend ₹530 crore on cloud services, ₹440 crore on AI and technology tools, ₹375 crore on staff for its overseas business and ₹350 crore on brand building. The rest is for acquisitions and general use.",
+    "The two founders plan to sell up to 60 lakh Razorpay shares each. Tiger Global, Ribbit Capital, Matrix Partners, GIC, Lightspeed and Mastercard are among the other sellers.",
   ],
   strengths: [
-    "Market-leading digital merchant payment gateway & RazorpayX business banking ecosystem.",
-    "Substantial ₹2,700 crore fresh capital component dedicated to cloud & AI infrastructure rather than OFS alone.",
-    "India reverse-flip completed cleanly with UDRHP-I disclosures now public ahead of ~Feb 2027 launch.",
+    "Razorpay was India's largest online payment gateway by payment value, according to the Redseer report in its draft papers.",
+    "Razorpay's net loss fell from ₹1,225 crore in FY25 to ₹392 crore in FY26.",
+    "Part of the money raised goes into the business.",
   ],
   risks: [
-    "Large OFS overhang (up to 30.64 crore shares by early investors like Tiger Global).",
-    "Zero-MDR rules on UPI and competitive pressure from PhonePe, Pine Labs, Cashfree, and banks.",
-    "RBI payment aggregator oversight and margin pressure on high-volume merchant acquiring.",
+    "Razorpay still makes a loss: ₹159 crore in the six months to September 2026.",
+    "Razorpay's growth has slowed. Revenue rose 9.8% in that half-year, against 17% in FY26.",
+    "The Reserve Bank of India regulates payment companies, and a rule change can stop or slow new business.",
   ],
   registrar: {
-    name: "BSE / Official RHP Registrar (TBA)",
-    url: OFFICIAL_REGISTRARS.bse.url,
+    name: "KFintech",
+    url: KFINTECH_STATUS_URL,
     steps: [
-      "Wait for Razorpay Software Limited's final RHP announcement confirming price band and official registrar.",
-      "Once bidding closes, verify allotment strictly via the RHP registrar or BSE India's application status page.",
+      "There is no Razorpay allotment to check yet, because bidding has not opened.",
+      "The draft papers name KFintech as registrar. Confirm it in the final offer document (RHP).",
+      "After bidding closes, check with your PAN on KFintech's site, BSE or NSE.",
     ],
   },
   faqs: [
     {
-      q: "What is the latest update on the Razorpay IPO as of December 2026?",
-      a: "Razorpay made its Updated Draft Red Herring Prospectus (UDRHP-I) public in December 2026, detailing a ₹2,700 crore fresh issue plus an OFS of up to 30.64 crore shares, targeting a potential ~February 2027 debut.",
+      q: "Is there a Razorpay share price or GMP now?",
+      a: "No. Razorpay is not listed and has no price band, so there is no official share price. Any grey market premium shown for it has no real issue price to be measured against.",
     },
     {
-      q: "Have Razorpay IPO dates and price band been announced?",
-      a: "Not yet. The exact price band, lot size, and open/close bidding dates will only become official in the Red Herring Prospectus (RHP).",
+      q: "How does the Razorpay IPO differ from the PhonePe IPO?",
+      a: "Razorpay will issue new shares worth up to ₹2,700 crore, so part of the money goes into the business. The PhonePe IPO is only a sale by existing shareholders, and PhonePe receives nothing.",
+    },
+    {
+      q: "Who can apply for the Razorpay IPO?",
+      a: "Anyone with a demat account, a PAN and a bank account or UPI ID in their own name can apply once bidding opens. The draft also has a reserved portion for Razorpay employees.",
     },
   ],
+  sources: [
+    { label: "Business Today: Razorpay updated draft papers", href: "https://www.businesstoday.in/markets/ipo-corner/story/razorpay-ipo-updated-drhp-sebi-fresh-issue-ofs-570936-2026-12-03" },
+    { label: "YourStory: Razorpay to raise ₹2,700 crore", href: "https://yourstory.com/2026/12/razorpay-updated-drhp-to-raise-rs-2700-cr-fresh-issue" },
+  ],
   relatedLinks: [
-    { label: "PhonePe IPO Update", href: "/ipos/phonepe-ipo" },
-    { label: "Zepto IPO Pipeline", href: "/ipos/zepto-ipo" },
-    { label: "Reliance Jio Listing Recap", href: "/ipos/reliance-jio-ipo" },
-    { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo" },
+    { label: "IPOs expected in 2027", href: "/ipos/upcoming-ipo-2027" },
+    { label: "PhonePe IPO", href: "/ipos/phonepe-ipo" },
+    { label: "Zepto IPO", href: "/ipos/zepto-ipo" },
+    { label: "IPO calendar", href: "/ipos" },
+    { label: "How to open a demat account", href: "/blog/how-to-open-demat-account" },
   ],
   datePublished: "2026-10-29",
-  dateModified: "2026-12-18",
-  headline: "Razorpay IPO: Dec 2026 Public UDRHP-I, ₹2,700 Cr Fresh Issue & Timeline",
-  articleDescription:
-    "Latest Razorpay IPO status as of Dec 2026: UDRHP-I public filing, ₹2,700 Cr fresh issue, OFS share count, ~$5B valuation & ~Feb 2027 target window.",
+  dateModified: "2026-12-24",
+  headline: "Razorpay IPO: Date, Size, Price Band and Latest Status",
+  articleDescription: DESCRIPTION,
 };
 
 export default function RazorpayIpoPage() {

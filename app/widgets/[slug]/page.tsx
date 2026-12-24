@@ -11,8 +11,8 @@ import LumpsumCalculator from "@/components/calc/LumpsumCalculator";
 import RetirementCalculator from "@/components/calc/RetirementCalculator";
 
 // Bare, iframe-friendly calculators for embedding on third-party sites. Each
-// renders just the tool plus a "by CoinMind" attribution link back to the full
-// calculator page — the backlink every embed creates. Site chrome (header,
+// renders just the tool plus a "by CoinMind" link to the full calculator page,
+// inside the iframe. Site chrome (header,
 // footer, ads, cookie banner) is hidden on these routes via ChromeGate, and
 // cross-origin framing is allowed for /widgets/* in next.config.ts.
 
@@ -48,8 +48,8 @@ export async function generateMetadata({
   const w = WIDGETS[slug];
   if (!w) return {};
   return {
-    title: { absolute: `${w.title} — Free Embeddable Widget · ${site.name}` },
-    description: `Free embeddable ${w.title} for India. Add it to your website with one line of code.`,
+    title: { absolute: `${w.title} Widget · ${site.name}` },
+    description: `${w.title} for embedding on another website. The full version is on ${site.name}.`,
     // The embed is a bare copy of the real calculator page: keep it out of the
     // index and point the canonical at the full page so link signals consolidate.
     robots: { index: false, follow: true },

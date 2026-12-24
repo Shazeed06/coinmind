@@ -6,10 +6,11 @@ import { Field, Donut, CurrencyToggle, Stat } from "./shared";
 
 export default function SukanyaSamriddhiCalculator() {
   const [currency, setCurrency] = useState<Currency>("INR");
-  const [yearly, setYearly] = useState(50000);
+  const [deposit, setDeposit] = useState(50000);
   const [age, setAge] = useState(5);
   const [rate, setRate] = useState(8.2);
 
+  const yearly = Math.min(deposit, 150000); // yearly limit per account
   const valid = yearly > 0;
 
   const { maturity, invested, interest } = useMemo(() => {
@@ -43,8 +44,8 @@ export default function SukanyaSamriddhiCalculator() {
               1.5 lakh cap: at 1000 it capped out at 149,250. */}
           <Field
             label="Yearly deposit"
-            value={yearly}
-            onChange={setYearly}
+            value={deposit}
+            onChange={setDeposit}
             min={250}
             max={150000}
             step={250}

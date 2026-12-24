@@ -11,15 +11,16 @@ import {
   sipFutureValue,
   sipSlug,
 } from "@/lib/pseo-sip";
+import { sipYearSlug } from "@/lib/pseo-sip-years";
 import { IconArrow, IconCalculator, IconCheck } from "@/components/icons";
 
 // Rendered by app/sip/[slug]/page.tsx for the "<amount>-per-month" slugs.
 // Not a route itself, colocated in the route folder alongside SipYearsPage.
 
-// Assumptions used across the copy, the table and the structured data.
-const BASE_RATE = 12; // base-case annual return (%)
-const LOW_RATE = 10; // conservative
-const HIGH_RATE = 14; // optimistic
+// Assumed annual returns (%) used in the copy, the table and the structured data.
+const BASE_RATE = 12;
+const LOW_RATE = 10;
+const HIGH_RATE = 14;
 const DURATIONS = [5, 10, 15, 20, 25, 30]; // years shown in the table
 
 // Present a rupee figure in natural "lakh"/"crore" words for prose and AEO
@@ -44,6 +45,24 @@ function yearsToOneCrore(monthly: number): number | null {
   return null;
 }
 
+// Same SIP with the instalment raised by a fixed percentage after every 12
+// months. Mirrors components/calc/StepUpSipCalculator.tsx.
+function stepUpFutureValue(
+  monthly: number,
+  stepUpPct: number,
+  annualRatePct: number,
+  years: number
+): number {
+  const i = annualRatePct / 100 / 12;
+  let balance = 0;
+  let instalment = monthly;
+  for (let m = 1; m <= years * 12; m++) {
+    balance = (balance + instalment) * (1 + i);
+    if (m % 12 === 0) instalment *= 1 + stepUpPct / 100;
+  }
+  return balance;
+}
+
 export function amountMetadata(slug: string): Metadata {
   const monthly = parseSipSlug(slug);
   if (monthly === null) return {};
@@ -53,12 +72,12 @@ export function amountMetadata(slug: string): Metadata {
   const c20 = sipFutureValue(monthly, BASE_RATE, 20);
 
   return {
-    title: { absolute: `SIP of ${amt} per Month - Returns & Corpus` },
-    description: `A ${amt}/month SIP at 12% grows to about ${lakhCrore(
+    title: { absolute: `${amt} per Month SIP: Returns Over 5 to 30 Years` },
+    description: `A ${amt} a month SIP at 12% a year grows to about ${lakhCrore(
       c15
     )} in 15 years and ${lakhCrore(
       c20
-    )} in 20. Full 5-30 year returns table plus a free SIP calculator.`,
+    )} in 20 years. See 5 to 30 years at 10%, 12% and 14%.`,
     robots: { index: false, follow: true },
     alternates: { canonical: `/sip/${slug}` },
     openGraph: {
@@ -66,8 +85,8 @@ export function amountMetadata(slug: string): Metadata {
       url: `${site.url}/sip/${slug}`,
       siteName: site.name,
       locale: "en_IN",
-      title: `SIP of ${amt} per Month - Returns & Corpus`,
-      description: `See the projected corpus of a ${amt} monthly SIP at 10%, 12% and 14% over 5 to 30 years.`,
+      title: `${amt} per Month SIP: Returns Over 5 to 30 Years`,
+      description: `What a ${amt} monthly SIP grows to at 10%, 12% and 14% over 5 to 30 years.`,
       images: [
         {
           url: "/opengraph-image",
@@ -98,74 +117,34 @@ export default function SipAmountPage({ slug }: { slug: string }) {
   const c15 = sipFutureValue(monthly, BASE_RATE, 15);
   const c20 = sipFutureValue(monthly, BASE_RATE, 20);
   const inv15 = monthly * 12 * 15;
+  const low20 = sipFutureValue(monthly, LOW_RATE, 20);
+  const stepUp20 = stepUpFutureValue(monthly, 10, BASE_RATE, 20);
   const inv20 = monthly * 12 * 20;
   const growth20 = c20 - inv20;
   const croreYear = yearsToOneCrore(monthly);
 
   const faqs = [
     {
-      q: `How much will a ${amt} SIP be in 20 years?`,
-      a: `At an assumed 12% annual return, a ${amt} monthly SIP for 20 years grows to about ${lakhCrore(
-        c20
-      )} (${formatCurrency(
-        c20
-      )}). Over those 20 years you actually invest ${formatCurrency(
-        inv20
-      )}, so roughly ${formatCurrency(
-        growth20
-      )} of the corpus is estimated growth from compounding. Actual returns vary and are not guaranteed.`,
-    },
-    {
-      q: `Is a ${amt} monthly SIP enough?`,
-      a: `It depends entirely on your goal. A ${amt} SIP is a strong, consistent habit. At 12% it can build about ${lakhCrore(
-        c15
-      )} in 15 years and ${lakhCrore(
-        c20
-      )} in 20 years. For a large target like ₹1 crore you may need a longer horizon, a higher amount, or a yearly step-up. Match the amount to a specific goal and timeline rather than to a round number.`,
-    },
-    {
       q: `How long does a ${amt} SIP take to reach ₹1 crore?`,
       a: croreYear
-        ? `At an assumed 12% annual return, a ${amt} monthly SIP crosses ₹1 crore in roughly ${croreYear} years if left invested. Increasing the amount each year with a step-up SIP can get you there noticeably sooner.`
-        : `At an assumed 12% annual return, a ${amt} monthly SIP takes longer than 40 years to reach ₹1 crore on its own. Raising the amount or adding a yearly step-up makes ₹1 crore far more achievable.`,
+        ? `About ${croreYear} years at 12% a year. At a lower return it takes longer, and raising the instalment each year makes it shorter.`
+        : `More than 40 years at 12% a year. To reach ₹1 crore in a shorter time you would need a larger instalment or a yearly increase.`,
     },
     {
-      q: `What return should I assume for a ${amt} SIP?`,
-      a: `A common long-term assumption for diversified equity mutual funds is 10-12%. This page also shows a conservative 10% and an optimistic 14% column so you can see a realistic range. Returns are never guaranteed and depend on the funds you choose and how markets perform.`,
-    },
-    {
-      q: `What happens if I miss a ${amt} SIP instalment?`,
-      a: `The SIP itself is not cancelled by one missed instalment and mutual funds do not charge a penalty for it, though your bank may levy a mandate bounce fee if the debit fails for want of balance. The real cost is arithmetic: that month's ${amt} is simply never invested, so it never compounds. Miss a full year and ${formatCurrency(
-        monthly * 12
-      )} of contributions drops out of every projection on this page. Most AMCs cancel a SIP after several consecutive failed debits, so pause it deliberately rather than letting it lapse.`,
-    },
-    {
-      q: `Is a ${amt} SIP better than investing a lump sum?`,
-      a: `They answer different situations. A SIP suits money that arrives monthly, which is how salaries work, and it spreads your purchase price across high and low markets instead of committing everything at one price. A lump sum invested earlier is exposed to growth for longer, so if you already hold the money it usually wins on paper: the ${formatCurrency(
-        inv20
-      )} you would contribute over 20 years through a ${amt} SIP would grow to about ${lakhCrore(
-        inv20 * Math.pow(1 + BASE_RATE / 100, 20)
-      )} at ${BASE_RATE}% if you could invest all of it today, against about ${lakhCrore(
+      q: `What if I raise the ${amt} SIP by 10% every year?`,
+      a: `At 12% a year, a SIP that starts at ${amt} and rises by 10% each year reaches about ${lakhCrore(
+        stepUp20
+      )} in 20 years, against ${lakhCrore(
         c20
-      )} through the SIP. Almost nobody has that choice, which is why the SIP number is the realistic one.`,
+      )} if the instalment never changes. You also pay in more, because the instalment keeps growing. The step-up SIP calculator shows both amounts.`,
     },
     {
-      q: `How is a ${amt} SIP taxed when I redeem?`,
-      a: `You are taxed on the gain, not on the amount you withdraw, and only when you actually redeem. Every monthly instalment counts as a separate purchase with its own holding period, so a redemption after 20 years still contains recent units that may be treated as short-term. Equity and debt funds are taxed differently, and the rates and exemption limits are revised in budgets, so check the current rules on the Income Tax Department website or run your own figures through our capital gains calculator rather than assuming a single rate applies to the whole corpus.`,
+      q: `How is a ${amt} SIP taxed?`,
+      a: `You pay tax only when you sell, and only on the gain. Each instalment has its own purchase date. For equity funds, units held over 12 months are taxed at 12.5% on gains above ₹1.25 lakh a year, and units held for less are taxed at 20%. Cess of 4% is added.`,
     },
     {
-      q: `Can I pause or stop a ${amt} SIP?`,
-      a: `Yes, and there is no exit charge for stopping the instalments. Most fund houses allow a pause of a few months online, and you can cancel the mandate at any time. Stopping the SIP does not redeem anything: the units you already bought stay invested and keep compounding. If money is tight, reducing the ${amt} to a smaller amount usually beats stopping altogether, because restarting a lapsed SIP tends to take longer than people expect.`,
-    },
-    {
-      q: `Should I increase my ${amt} SIP every year?`,
-      a: `If your income rises, yes, and it changes the outcome more than switching funds usually does. A step-up SIP raises the instalment by a set percentage each year, so the increase comes out of a raise rather than your current budget. Against the flat ${lakhCrore(
-        c20
-      )} projected here over 20 years, even a modest annual step-up on the same ${amt} starting point lands materially higher. Our step-up SIP calculator shows the difference for your own increment.`,
-    },
-    {
-      q: `How many funds should a ${amt} monthly SIP be split across?`,
-      a: `Fewer than most people assume. Splitting ${amt} across many funds usually buys overlapping holdings rather than diversification, since large diversified equity funds hold many of the same companies. What actually changes your outcome is the cost you pay and whether you keep investing through bad years, not the number of schemes. Check each fund's expense ratio, since it is deducted before the return you see. This is general information, not a recommendation of any particular fund.`,
+      q: `What happens if I miss a ${amt} instalment?`,
+      a: `The fund does not charge a penalty, but your bank may charge a fee for the failed debit. Fund houses cancel a SIP after a few failed debits in a row, so pause it yourself if you expect to be short of money.`,
     },
   ];
 
@@ -229,42 +208,25 @@ export default function SipAmountPage({ slug }: { slug: string }) {
           <IconCalculator className="h-3.5 w-3.5" /> SIP projection
         </span>
         <h1 className="mt-4 text-4xl sm:text-5xl text-ink leading-[1.05]">
-          SIP of {amt} per Month
+          {amt} per month SIP
         </h1>
         <p className="mt-3 text-lg text-ink-soft">
-          What a {amt} monthly SIP could grow into over 5 to 30 years, with the
-          exact projected corpus at conservative, base and optimistic returns.
+          A {amt} monthly SIP grows to about {lakhCrore(c15)} in 15 years at 12%
+          a year, on {formatCurrency(inv15)} invested. In 20 years it reaches
+          about {lakhCrore(c20)}, on {formatCurrency(inv20)} invested. At 10% a
+          year the 20-year figure is {lakhCrore(low20)}. Fund returns are not
+          guaranteed.
         </p>
       </header>
 
-      {/* Quick Answer: AEO / AI-overview target */}
-      <section className="mt-8 max-w-3xl">
-        <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-7">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brass">
-            Quick answer
-          </p>
-          <p className="mt-2 text-ink leading-relaxed text-[1.05rem]">
-            A {amt} monthly SIP at an assumed 12% annual return grows to about{" "}
-            <strong className="font-600 text-forest">{lakhCrore(c15)}</strong> in
-            15 years, from just {formatCurrency(inv15)} invested. Stretch it to
-            20 years and the same SIP could reach about{" "}
-            <strong className="font-600 text-forest">{lakhCrore(c20)}</strong> (on{" "}
-            {formatCurrency(inv20)} invested). Returns are illustrative and not
-            guaranteed.
-          </p>
-        </div>
-      </section>
-
-      {/* Returns table: unique, extractable, great for AI Overviews */}
+      {/* Returns table */}
       <section className="mt-12 max-w-3xl">
         <h2 className="font-display text-2xl text-ink">
           {amt} SIP returns by duration
         </h2>
         <p className="mt-2 text-ink-soft leading-relaxed">
-          Projected maturity value of a {amt} monthly SIP at three return
-          assumptions. The 12% column is the common base case for long-term
-          equity mutual funds; 10% is a cautious estimate and 14% an optimistic
-          one.
+          What a {amt} monthly SIP is worth at the end of each period, at three
+          assumed yearly returns. None of the three is a forecast.
         </p>
         <div className="mt-5 overflow-x-auto rounded-2xl border border-line">
           <table className="w-full min-w-[600px] border-collapse text-sm">
@@ -328,13 +290,8 @@ export default function SipAmountPage({ slug }: { slug: string }) {
       <section className="mt-14">
         <div className="max-w-3xl">
           <h2 className="font-display text-2xl text-ink">
-            Adjust it yourself
+            Try another amount, rate or period
           </h2>
-          <p className="mt-2 text-ink-soft leading-relaxed">
-            Change the monthly amount, expected return or time period below to
-            see how the projected corpus for your own plan changes. The maths is
-            identical to the numbers above.
-          </p>
         </div>
         <div className="mt-6">
           <SipCalculator />
@@ -344,42 +301,44 @@ export default function SipAmountPage({ slug }: { slug: string }) {
       {/* Explainer */}
       <section className="mt-14 max-w-3xl">
         <h2 className="font-display text-2xl text-ink">
-          What a {amt} SIP really means
+          Where the growth in a {amt} SIP comes from
         </h2>
         <div className="mt-4 space-y-4 text-ink-soft leading-relaxed">
           <p>
-            A Systematic Investment Plan (SIP) lets you invest a fixed {amt} in a
-            mutual fund every month. Because you invest the same amount whether
-            markets are up or down, you buy more units when prices are low and
-            fewer when they are high, a habit known as rupee-cost averaging that
-            smooths out your average purchase price over time.
+            Over 20 years you pay in {formatCurrency(inv20)}. At 12% a year the
+            SIP is worth about {lakhCrore(c20)}, so {formatCurrency(growth20)} is
+            growth. Most of that growth comes in the later years, because each
+            year&rsquo;s return is earned on a larger balance.
           </p>
           <p>
-            The reason the later years in the table above jump so sharply is
-            compounding: your returns start earning returns of their own. Over 20
-            years a {amt} SIP means you contribute {formatCurrency(inv20)} of your
-            own money, yet at 12% the projected corpus is about {lakhCrore(c20)},
-            roughly {formatCurrency(growth20)} of that is growth stacked on top of
-            what you put in. This is exactly why starting a few years earlier
-            usually matters more than investing a larger amount later.
+            For a single period, see{" "}
+            {[10, 15, 20].map((y, i) => (
+              <span key={y}>
+                {i > 0 ? (i === 2 ? " and " : ", ") : ""}
+                <Link
+                  href={`/sip/${sipYearSlug(monthly, y)}`}
+                  className="text-forest underline underline-offset-2"
+                >
+                  {amt} for {y} years
+                </Link>
+              </span>
+            ))}
+            .
           </p>
         </div>
 
         <div className="mt-6 rounded-2xl border border-line bg-paper-2 p-6 text-sm text-ink-soft leading-relaxed">
           <strong className="text-ink">Returns are not guaranteed.</strong> The
-          figures on this page assume a constant annual return purely for
-          illustration. Real mutual funds are subject to market risk and their
-          returns vary from year to year: some years are strongly positive,
-          others negative. This page is educational information, not investment
-          advice. Consider your own goals and risk appetite, or speak to a
-          SEBI-registered adviser, before investing.
+          figures on this page assume the same return every year. Real fund
+          returns change from year to year and can be negative. This is general
+          information, not investment advice.
         </div>
       </section>
 
       {/* FAQ */}
       <section className="mt-12 max-w-3xl">
         <h2 className="font-display text-2xl text-ink">
-          Frequently asked questions
+          More questions about a {amt} SIP
         </h2>
         <FaqAccordion items={faqs} className="mt-5" />
       </section>
@@ -387,7 +346,7 @@ export default function SipAmountPage({ slug }: { slug: string }) {
       {/* Related tools */}
       <section className="mt-16 mb-8 max-w-3xl">
         <h2 className="font-display text-2xl text-ink">
-          Keep planning
+          Related calculators
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <Link
@@ -399,8 +358,7 @@ export default function SipAmountPage({ slug }: { slug: string }) {
               Calculator
             </h3>
             <p className="mt-1.5 text-sm text-ink-soft">
-              Try any amount, return and duration in ₹, $ or £ with a full
-              breakdown.
+              Any amount, return and period, with a yearly breakdown.
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-forest">
               Open <IconArrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -415,8 +373,7 @@ export default function SipAmountPage({ slug }: { slug: string }) {
               Calculator
             </h3>
             <p className="mt-1.5 text-sm text-ink-soft">
-              See how raising your {amt} SIP a little every year grows the corpus
-              even faster.
+              What happens if you raise the {amt} instalment every year.
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-forest">
               Open <IconArrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -428,7 +385,7 @@ export default function SipAmountPage({ slug }: { slug: string }) {
             incoming links (no orphan pages) and shares link equity. */}
         <div className="mt-8">
           <h3 className="font-display text-lg text-ink">
-            Other popular SIP amounts
+            Other SIP amounts
           </h3>
           <div className="mt-4 flex flex-wrap gap-2.5">
             {SIP_AMOUNTS.filter((a) => a !== monthly).map((a) => (

@@ -34,7 +34,7 @@ export type IpoItem = {
 export const OFFICIAL_REGISTRARS = {
   kfintech: {
     name: "KFin Technologies (KFintech)",
-    url: "https://ris.kfintech.com/ipostatus/",
+    url: "https://ipostatus.kfintech.com/",
   },
   linkintime: {
     name: "MUFG Intime India (formerly Link Intime)",
@@ -50,7 +50,7 @@ export const OFFICIAL_REGISTRARS = {
   },
   nse: {
     name: "NSE India IPO Bid Verification",
-    url: "https://www.nseindia.com/products/content/equities/ipos/ipo_bid_details.htm",
+    url: "https://www.nseindia.com/invest/check-trades-bids-verify-ipo-bids",
   },
 } as const;
 
@@ -72,7 +72,7 @@ export const ALL_IPOS: IpoItem[] = [
     registrar: "Bigshare",
     registrarUrl: OFFICIAL_REGISTRARS.bigshare.url,
     description:
-      "Video surveillance, biometrics and AI video analytics company; FY26 profit rose 45% to ₹70.28 Cr, but the whole issue is an offer for sale.",
+      "Video surveillance and biometrics company; FY26 profit rose 45% to ₹70.28 Cr, then the June 2026 quarter showed a ₹2.27 Cr loss. The whole issue is an offer for sale.",
     dates: { open: "2026-12-28", close: "2026-12-30", allot: "2026-12-31", list: "2027-01-04" },
   },
   {
@@ -113,7 +113,7 @@ export const ALL_IPOS: IpoItem[] = [
       "Non-basmati rice exporter with plants in Nagpur and Kachchh; FY26 profit fell 24% to ₹32.35 Cr.",
     dates: { open: "2026-12-28", close: "2026-12-30", allot: "2026-12-31", list: "2027-01-04" },
   },
-  // Open Now / Opening Mid-Dec 2026
+  // Bidding closed 18–22 Dec 2026
   {
     name: "Anjali Labtech",
     slug: "anjali-labtech-ipo",
@@ -130,9 +130,9 @@ export const ALL_IPOS: IpoItem[] = [
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "India's largest MPCVD lab-grown diamond equipment manufacturer and Surat diamond/jewellery platform; ₹925 Cr fresh issue + ₹175 Cr OFS.",
+      "Surat maker of machines that grow lab-grown diamonds, with its own diamond and jewellery business; ₹925 Cr fresh issue and ₹175 Cr offer for sale.",
     dates: { open: "2026-12-18", close: "2026-12-22", allot: "2026-12-23", list: "2026-12-28" },
-    subscription: "108.72x overall (QIB 238.53x, NII 127.41x, retail 26.53x)",
+    subscription: "103.25x overall (QIB 226.58x, NII 121.02x, retail 25.16x)",
   },
   {
     name: "Carlsberg India",
@@ -152,7 +152,7 @@ export const ALL_IPOS: IpoItem[] = [
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "Brewing subsidiary of Carlsberg Group selling Carlsberg, Tuborg, and 1664 Blanc across India with ~21.9% key-market share.",
+      "Indian arm of the Carlsberg Group, selling Tuborg, Carlsberg and 1664 Blanc; about 21.9% share across 16 states and union territories.",
     dates: { open: "2026-12-17", close: "2026-12-21", allot: "2026-12-22", list: "2026-12-24" },
     listedAt: 509,
     subscription: "64.75x overall (QIB 178.00x, NII 46.57x, retail 7.84x)",
@@ -176,13 +176,13 @@ export const ALL_IPOS: IpoItem[] = [
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "India's 2nd largest NBFC-MFI founded by Ananya Birla with ₹25,932.67 Cr consolidated AUM as of Sept 2026.",
+      "Microfinance lender founded by Ananya Birla, with ₹25,932.67 Cr of consolidated loans under management in September 2026.",
     dates: { open: "2026-12-16", close: "2026-12-18", allot: "2026-12-21", list: "2026-12-23" },
     listedAt: 112,
-    subscription: "about 2.3x overall (QIB 5.06x, NII 1.59x, retail 1.07x)",
+    subscription: "2.31x overall (QIB 5.06x, NII 1.59x, retail 1.06x)",
     symbol: "SVATANTRA.NS",
   },
-  // Upcoming Late Dec 2026 (22–24 Dec)
+  // Bidding closed 24 Dec 2026
   {
     name: "Sagar Defence Engineering",
     slug: "sagar-defence-engineering-ipo",
@@ -199,9 +199,9 @@ export const ALL_IPOS: IpoItem[] = [
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "Indian defence-tech innovator building autonomous unmanned maritime, aerial, and land systems backed by an ₹890+ Cr order book.",
+      "Maker of unmanned boats, underwater vehicles, drones and land robots, with orders of ₹890.05 Cr; most revenue comes from the Government of India.",
     dates: { open: "2026-12-22", close: "2026-12-24", allot: "2026-12-28", list: "2026-12-30" },
-    subscription: "1.84x overall",
+    subscription: "1.74x overall (QIB 1.40x, NII 1.73x, retail 2.81x)",
   },
   {
     name: "Supreet Chemicals",
@@ -219,9 +219,9 @@ export const ALL_IPOS: IpoItem[] = [
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "Vapi, Gujarat specialty and pharmaceutical chemical intermediates maker raising 100% fresh growth capital via IIFL Capital.",
+      "Vapi maker of speciality chemicals and pharmaceutical intermediates; all ₹400 Cr is a fresh issue, mostly for a fourth plant.",
     dates: { open: "2026-12-22", close: "2026-12-24", allot: "2026-12-28", list: "2026-12-30" },
-    subscription: "45.24x overall (QIB 29.01x, NII 125.59x, retail 20.07x)",
+    subscription: "42.68x overall (QIB 27.38x, NII 118.51x, retail 18.93x)",
   },
   {
     name: "Krishna Buildspace",
@@ -239,11 +239,11 @@ export const ALL_IPOS: IpoItem[] = [
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "Gujarat-based integrated infrastructure, engineering, and construction company; ₹122.40 Cr fresh issue + ₹12.24 Cr OFS.",
+      "Gujarat construction contractor with orders of ₹703.83 Cr, mostly in Uttar Pradesh and Gujarat; ₹122.40 Cr fresh issue and ₹12.24 Cr offer for sale.",
     dates: { open: "2026-12-22", close: "2026-12-24", allot: "2026-12-28", list: "2026-12-30" },
     subscription: "6.52x overall (QIB 1.90x, NII 10.03x, retail 7.65x)",
   },
-  // Allotment Out / Listing Dec 18, 2026
+  // Listed 18 Dec 2026
   {
     name: "OYO (Oravel Stays / PRISM)",
     slug: "oyo-ipo",
@@ -265,9 +265,10 @@ export const ALL_IPOS: IpoItem[] = [
       "Listed 18 Dec 2026 at ₹13.50 on NSE and BSE, 3.85% above the ₹13 issue price.",
     dates: { open: "2026-12-11", close: "2026-12-15", allot: "2026-12-16", list: "2026-12-18" },
     listedAt: 13.5,
+    subscription: "1.74x overall (QIB 1.58x, NII 1.46x, retail 2.63x)",
     symbol: "PRISMOYO.NS",
   },
-  // Recently Listed / Benchmark Mainboard & SME IPOs
+  // Listed earlier
   {
     name: "Reliance Jio Platforms",
     slug: "reliance-jio-ipo",
@@ -275,7 +276,7 @@ export const ALL_IPOS: IpoItem[] = [
     type: "Mainboard",
     priceBand: "₹1,065 – ₹1,119",
     upperPrice: 1119,
-    lotSize: 0,
+    lotSize: 12,
     gmp: 0,
     status: "Listed",
     openDate: "21 Oct 2026",
@@ -297,17 +298,17 @@ export const ALL_IPOS: IpoItem[] = [
     type: "Mainboard",
     priceBand: "₹1,700 – ₹1,785",
     upperPrice: 1785,
-    lotSize: 0,
+    lotSize: 8,
     gmp: 0,
     status: "Listed",
-    openDate: "Sep 2026",
-    closeDate: "Sep 2026",
+    openDate: "17 Sep 2026",
+    closeDate: "21 Sep 2026",
     listingDate: "24 Sep 2026",
     listingPrice: "₹1,800.00 (+0.8%)",
     ticker: "BSE: 544937",
-    issueSize: "100% Offer for Sale",
+    issueSize: "₹22,562.71 Cr (100% OFS)",
     registrar: "Link Intime",
-    registrarUrl: OFFICIAL_REGISTRARS.bse.url,
+    registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
       "Listed on BSE on 24 Sep 2026 at ₹1,800, against a ₹1,785 issue price.",
     listedAt: 1800,
@@ -353,14 +354,14 @@ export const ALL_IPOS: IpoItem[] = [
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "Wastewater treatment leader listed 3 Nov 2026 at ₹355.10, against a ₹330 issue price.",
+      "Wastewater treatment company listed 3 Nov 2026 at ₹355.10, against a ₹330 issue price.",
     listedAt: 355.1,
     symbol: "SFCTECH.NS",
   },
   {
     name: "SS Retail",
     slug: "ss-retail-ipo",
-    type: "SME",
+    type: "Mainboard",
     priceBand: "₹403 – ₹424",
     upperPrice: 424,
     lotSize: 35,
@@ -369,14 +370,14 @@ export const ALL_IPOS: IpoItem[] = [
     openDate: "16 Sep 2026",
     closeDate: "18 Sep 2026",
     listingDate: "23 Sep 2026",
-    listingPrice: "₹639.10 (+50.7%)",
+    listingPrice: "₹624.00 (+47.2%)",
     ticker: "NSE: SSRETAIL · BSE: 544934",
-    issueSize: "~₹148 Cr",
+    issueSize: "₹500.00 Cr",
     registrar: "KFintech",
     registrarUrl: OFFICIAL_REGISTRARS.kfintech.url,
     description:
-      "Listed 23 Sep 2026 at ₹639.10, 50.7% over the ₹424 issue price.",
-    listedAt: 639.1,
+      "Listed 23 Sep 2026 at ₹624 on NSE and ₹639.10 on BSE, against a ₹424 issue price.",
+    listedAt: 624,
     symbol: "SSRETAIL.NS",
   },
   {
@@ -401,7 +402,7 @@ export const ALL_IPOS: IpoItem[] = [
     listedAt: 111.5,
     symbol: "NTPCGREEN.NS",
   },
-  // 2027 Watchlist Pipeline
+  // No confirmed dates
   {
     name: "Tata Sons",
     slug: "tata-sons-ipo",
@@ -431,8 +432,8 @@ export const ALL_IPOS: IpoItem[] = [
     openDate: "DRHP filed 21 Dec 2026",
     closeDate: "RHP Awaited",
     issueSize: "₹1,250 Cr fresh + OFS",
-    registrar: "Other",
-    registrarUrl: OFFICIAL_REGISTRARS.bse.url,
+    registrar: "Link Intime",
+    registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
       "Digital insurer backed by General Atlantic and Amazon; draft papers filed 21 Dec 2026 for a ₹1,250 Cr fresh issue plus up to 1.9 Cr shares for sale.",
   },
@@ -448,10 +449,10 @@ export const ALL_IPOS: IpoItem[] = [
     openDate: "Feb 2027 (Est.)",
     closeDate: "RHP Awaited",
     issueSize: "₹2,700 Cr Fresh + OFS",
-    registrar: "Other",
-    registrarUrl: OFFICIAL_REGISTRARS.bse.url,
+    registrar: "KFintech",
+    registrarUrl: OFFICIAL_REGISTRARS.kfintech.url,
     description:
-      "Public UDRHP-I filed Dec 2026 for ₹2,700 Cr fresh issue + up to 30.64 Cr OFS shares at ~$5B target valuation.",
+      "Public UDRHP-I filed Dec 2026 for ₹2,700 Cr fresh issue + an offer for sale of up to 30.64 Cr shares.",
   },
   {
     name: "PhonePe",
@@ -464,28 +465,28 @@ export const ALL_IPOS: IpoItem[] = [
     status: "Upcoming",
     openDate: "Feb–Mar 2027 (Est.)",
     closeDate: "RHP Awaited",
-    issueSize: "Predominantly OFS ($12B–$15B)",
+    issueSize: "Offer for sale of up to 5.07 Cr shares",
     registrar: "Other",
     registrarUrl: OFFICIAL_REGISTRARS.bse.url,
     description:
-      "Filed UDRHP addendums reporting H1 FY27 group net profit; targeting early 2027 mainboard launch.",
+      "UPI payments app; the plan is an offer for sale only, so the company would receive nothing. Press reports point to early 2027.",
   },
   {
     name: "Zepto",
     slug: "zepto-ipo",
     type: "Mainboard",
-    priceBand: "TBA (Confidential DRHP)",
+    priceBand: "TBA (UDRHP-I Jun 2026)",
     upperPrice: 0,
     lotSize: 0,
     gmp: 0,
     status: "Upcoming",
-    openDate: "2027 Pipeline",
+    openDate: "2027 (reported)",
     closeDate: "RHP Awaited",
-    issueSize: "~₹11,000 Cr ($7B–$8B val.)",
-    registrar: "Other",
-    registrarUrl: OFFICIAL_REGISTRARS.bse.url,
+    issueSize: "₹8,010 Cr fresh + OFS",
+    registrar: "KFintech",
+    registrarUrl: OFFICIAL_REGISTRARS.kfintech.url,
     description:
-      "Quick-commerce leader refining unit economics ahead of public RHP launch over coming quarters.",
+      "Quick-commerce company; updated draft filed June 2026 for ₹8,010 Cr of new shares plus up to 11.35 Cr existing shares.",
   },
   {
     name: "Hero FinCorp",
@@ -497,11 +498,11 @@ export const ALL_IPOS: IpoItem[] = [
     gmp: 0,
     status: "Upcoming",
     openDate: "Re-filing Awaited",
-    closeDate: "SEBI Obs. Expired",
-    issueSize: "~₹3,358 – ₹3,668 Cr",
+    closeDate: "SEBI approval lapsed",
+    issueSize: "₹3,358.14 Cr (lapsed plan)",
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "Earlier SEBI observation validity expired on 30 Sep 2026 without issue launch; fresh filing awaited.",
+      "SEBI approval lapsed on 30 Sep 2026 before the issue was launched, so the company has to file again.",
   },
 ];

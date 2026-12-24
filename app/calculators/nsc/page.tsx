@@ -1,79 +1,141 @@
+import Link from "next/link";
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import NscCalculator from "@/components/calc/NscCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import { Formula, Eq, Pow } from "@/components/calc/Formula";
+import { DataTable } from "@/components/ui/DataTable";
 
-const CALC = calculators.find((c) => c.slug === "nsc")!;
-export const metadata = calcMeta("nsc", CALC.title + " - National Savings Certificate", CALC.blurb);
+export const metadata = calcMeta(
+  "nsc",
+  "NSC Calculator 2026-27: Maturity Value at 7.7% Interest",
+  "Calculate National Savings Certificate maturity at 7.7%. ₹1 lakh becomes ₹1,44,903 in 5 years. See year-wise interest and tax rules."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="nsc"
-      title="NSC Calculator"
-      subtitle="See what your National Savings Certificate grows to over its fixed 5-year term."
+      title="NSC calculator"
+      subtitle="See what a National Savings Certificate is worth after 5 years."
+      quickAnswer={{
+        title: "Quick answer",
+        text: "The National Savings Certificate (NSC) pays 7.7% a year for certificates bought in October to December 2026. ₹1,00,000 becomes ₹1,44,903 after 5 years, which is ₹44,903 of interest. Interest is added once a year and paid with your deposit at the end. The rate does not change after you buy.",
+      }}
       calculator={<NscCalculator />}
-      sources={[
-        { label: "National Savings Institute / India Post", href: "https://www.nsiindia.gov.in" },
-      ]}
-      intro="The National Savings Certificate (NSC) is a government-backed, fixed-income savings scheme sold at post offices across India. It has a fixed 5-year term, with interest compounded annually and paid out in full at maturity along with your principal. Because it is a small savings scheme, the interest rate is set by the government and revised each quarter. This NSC calculator turns your investment amount and the current interest rate into a clear maturity value and total interest, so you can see exactly what your national savings certificate will be worth after five years."
+      intro="The NSC calculator uses yearly compounding over the fixed 5-year term. You can invest from ₹1,000 with no upper limit. Certificates are sold at post offices."
       how={{
-        heading: "How NSC maturity is calculated",
+        heading: "NSC maturity value at 7.7%",
         body: (
           <>
-            <p>
-              NSC interest is compounded once a year and paid, together with the
-              principal, at the end of the 5-year term. The nsc maturity
-              calculator uses the standard compound-interest formula:
-            </p>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>You invest</th>
+                    <th>Interest</th>
+                    <th>You get after 5 years</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>₹10,000</td>
+                    <td>₹4,490</td>
+                    <td>₹14,490</td>
+                  </tr>
+                  <tr>
+                    <td>₹50,000</td>
+                    <td>₹22,452</td>
+                    <td>₹72,452</td>
+                  </tr>
+                  <tr>
+                    <td>₹1,00,000</td>
+                    <td>₹44,903</td>
+                    <td>₹1,44,903</td>
+                  </tr>
+                  <tr>
+                    <td>₹5,00,000</td>
+                    <td>₹2,24,517</td>
+                    <td>₹7,24,517</td>
+                  </tr>
+                  <tr>
+                    <td>₹10,00,000</td>
+                    <td>₹4,49,034</td>
+                    <td>₹14,49,034</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
             <Formula>
-              <Eq name="Maturity">P × (1 + r/100)<Pow>5</Pow></Eq>
+              <Eq name="Maturity">Investment × (1 + rate)<Pow>5</Pow></Eq>
             </Formula>
+            <h3 className="pt-3 font-display text-xl text-ink">Year-wise NSC interest on ₹1 lakh</h3>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Interest added</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>₹7,700</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>₹8,293</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>₹8,931</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>₹9,619</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>₹10,360</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
+            <h3 className="pt-3 font-display text-xl text-ink">Tax on NSC</h3>
             <p>
-              Where <strong>P</strong> is your investment amount and{" "}
-              <strong>r</strong> is the annual interest rate (a current rate, set
-              and revised by the government each quarter; you can edit it
-              to match today&apos;s figure). For example, &#8377;100,000 at 7.7%
-              grows to about &#8377;144,900 after five years. This nsc interest
-              calculator also shows the total interest earned over the term.
+              NSC interest is taxed at your slab rate. You can report it each year as it is added, or all at once at maturity, but use the same method every year. In the old regime your investment counts under Section 80C, up to ₹1.5 lakh a year. The interest of the first four years also counts, because it is treated as invested again. The new regime gives no deduction.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Can you close NSC early?</h3>
+            <p>
+              You cannot cash an NSC before 5 years in normal cases. Early closure is allowed only if the holder dies, if a court orders it, or if a lender to whom it was pledged claims it. If you may need the money sooner, an <Link href="/calculators/fd" className="text-forest font-medium hover:underline">FD</Link> is easier to break.
+            </p>
+            <p>
+              Related pages: <Link href="/calculators/ppf" className="text-forest font-medium hover:underline">PPF calculator</Link>, <Link href="/calculators/post-office-mis" className="text-forest font-medium hover:underline">Post Office MIS calculator</Link>, <Link href="/calculators/scss" className="text-forest font-medium hover:underline">SCSS calculator</Link> and <Link href="/calculators/income-tax" className="text-forest font-medium hover:underline">income tax calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "What is an NSC and how does this NSC calculator work?",
-          a: "The National Savings Certificate is a fixed 5-year small savings scheme sold at post offices in India. This national savings certificate calculator multiplies your investment by the annually compounded rate over five years to show the maturity value and total interest, so you know what you will receive at the end of the term.",
+          q: "NSC or tax-saving FD: what is the difference?",
+          a: "Both have a 5-year lock-in and count under Section 80C in the old regime. NSC is backed by the central government and has one rate everywhere. A tax-saving FD has a rate set by the bank and is insured up to ₹5 lakh.",
         },
         {
-          q: "What is the current NSC interest rate?",
-          a: "The NSC interest rate is a current rate that is set and revised by the government each quarter, so there is no permanently fixed figure. Rather than hard-code a number, this nsc interest calculator lets you enter the latest government-notified rate, which you can verify on the National Savings Institute / India Post source below.",
+          q: "Can I get a loan against NSC?",
+          a: "Yes. Banks and some other lenders accept NSC as security. The post office records the pledge, and the lender can claim the money if you do not repay.",
         },
         {
-          q: "Is NSC eligible for a Section 80C tax deduction?",
-          a: "Yes. Investments in NSC qualify for a deduction under Section 80C, up to the ₹1.5 lakh annual limit. The interest accrued each year (except the final year) is also treated as reinvested and can be claimed under 80C, which is why NSC is popular for tax-saving.",
+          q: "Can I buy NSC for a child?",
+          a: "Yes. An adult can buy it for a minor. A child aged 10 or above can hold one in their own name.",
         },
         {
-          q: "Can I withdraw my NSC before 5 years?",
-          a: "NSC has a fixed 5-year lock-in, so premature withdrawal is allowed only in limited cases such as the holder's death, forfeiture by a pledgee, or a court order. This nsc maturity calculator assumes you hold the certificate for the full term, when interest is compounded annually and paid out with the principal.",
+          q: "Does NSC interest have TDS?",
+          a: "The post office does not deduct TDS on NSC interest. You still have to report the interest in your return and pay the tax.",
         },
-        {
-          q: "Is NSC interest taxable?",
-          a: "Yes. NSC interest is fully taxable at your slab rate, unlike PPF. The saving grace is timing: interest accrues each year but is only paid at maturity, and the accrued interest for years one to four is treated as reinvested, so it can be claimed afresh under Section 80C. Only the final year's interest has no matching deduction. No TDS is deducted at the post office, so declare the accrued interest yourself each year in your return.",
-        },
-        {
-          q: "NSC or PPF: which is better?",
-          a: "They solve different problems. NSC locks money for 5 years and the interest is taxable, but the shorter term suits a medium-term goal. PPF runs 15 years and is EEE, so its interest and maturity value are entirely tax-free, which usually wins for anyone in a higher slab who can wait. Both qualify under the ₹1.5 lakh Section 80C ceiling. Compare the two using this calculator and our PPF calculator with the current notified rates.",
-        },
-        {
-          q: "Can I take a loan against my NSC?",
-          a: "You cannot borrow from the certificate itself, but most banks accept NSC as collateral for a secured loan because it is a government-backed instrument. The certificate is pledged to the lender through the post office, and you keep earning interest on it while the loan runs. Terms, margin and the interest charged vary by bank, so ask your branch. This is the usual route when you need cash but do not want to break the 5-year lock-in.",
-        },
-        {
-          q: "What happens to NSC if I do not withdraw it at maturity?",
-          a: "The certificate stops being a growing NSC. After the 5-year term ends, the maturity proceeds do not keep earning the NSC rate indefinitely; unclaimed amounts earn only a plain savings-account style rate for a limited period under post office rules. There is no automatic renewal into a fresh certificate, so if you want the money to keep compounding at the NSC rate you have to reinvest it in a new certificate at the rate notified on that date.",
-        },
+      ]}
+      sources={[
+        { label: "National Savings Institute: NSC interest rates", href: "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=182" },
+        { label: "Indian Overseas Bank: small savings scheme rules", href: "https://www.iob.bank.in/en/small-savings-schemes" },
       ]}
     />
   );

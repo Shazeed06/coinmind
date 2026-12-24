@@ -1,181 +1,91 @@
-import VsBand from "@/components/VsBand";
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
-import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
-import Link from "next/link";
-import FaqAccordion from "@/components/FaqAccordion";
+import ComparePage, { compareMetadata, CompareSection, InlineLink, type CompareMeta } from "@/components/compare/ComparePage";
 
-export const metadata: Metadata = {
-  title: { absolute: "Family Floater vs Individual Health Insurance: Which Is Better?" },
-  description: "Family floater vs individual health insurance: premium comparison, coverage gaps and which to buy for yourself, parents and kids in India.",
+const META: CompareMeta = {
+  path: "/comparisons/floater-vs-individual-health-insurance",
+  title: "Family Floater vs Individual Health Insurance",
+  desc: "Family floater or individual health insurance? See how each pays when one or two people fall ill in a year, and why parents usually need their own policy.",
   keywords: ["family floater vs individual health insurance", "health insurance for parents separate policy", "super top up health insurance india"],
-  alternates: { canonical: `${site.url}/comparisons/floater-vs-individual-health-insurance` },
-  openGraph: {
-    locale: "en_IN",
-    title: "Family Floater vs Individual Health Insurance - Which is Better?",
-    description: "Family floater vs individual health insurance: premium comparison, coverage gaps and which to buy for yourself, parents and kids in India.",
-    url: `${site.url}/comparisons/floater-vs-individual-health-insurance`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Family Floater vs Individual Health Insurance - Which is Better?",
-    description: "Family floater vs individual health insurance: premium comparison, coverage gaps and which to buy for yourself, parents and kids in India.",
-    images: ["/opengraph-image"],
-  },
 };
 
-const TABLE = [
-  { param: "Cover type", floater: "One shared pool for the whole family", individual: "Separate cover per person" },
-  { param: "Typical sum insured", floater: "₹5-25 lakh shared across family", individual: "₹5-25 lakh per person" },
-  { param: "Premium (example: ₹10L cover)", floater: "~₹12,000-18,000/year (family of 4)", individual: "~₹6,000-10,000/year per adult" },
-  { param: "Risk of exhaustion", floater: "High if multiple family members claim in same year", individual: "Zero - each person's cover is independent" },
-  { param: "Adding members", floater: "Easy - spouse, children added at renewal", individual: "Separate policy per member" },
-  { param: "Parents inclusion", floater: "Many insurers exclude parents (or heavily load premium)", individual: "Separate senior citizen policy recommended" },
-  { param: "Pre-existing disease waiting", floater: "Applies to each member individually", individual: "Same" },
-  { param: "No-claim bonus (NCB)", floater: "Bonus applies to shared pool; one claim can reset it", individual: "Each person's NCB is independent" },
-  { param: "Best for", floater: "Young family, healthy members, budget-conscious", individual: "High-risk individuals, senior parents, top-up planning" },
-];
+export const metadata = compareMetadata(META);
 
-const HEALTH_INSURANCE_FAQS = [
+const FAQS = [
   {
-    q: "Should I include my parents in my family floater health insurance policy?",
-    a: "No. Adding a 55+ parent spikes a ₹10L family floater premium to ~₹35,000–55,000/year. Keeping a ₹10L floater for your young family (~₹14,000–18,000) and buying a separate senior policy for parents (~₹18,000–30,000) protects your cover and No Claim Bonus.",
+    q: "Is there GST on health insurance premiums?",
+    a: "No GST is charged on individual health policies, including family floaters, since 22 September 2025. Group policies bought by employers still carry 18% GST.",
   },
   {
-    q: "How can I increase health cover beyond ₹10 lakh affordably?",
-    a: "Pair your core ₹10–15L family floater with a super top-up policy (for example ₹45L cover above a ₹5L deductible), which typically adds only ~₹5,000–7,000/year.",
+    q: "What happens to a floater when a child grows up?",
+    a: "Most floaters cover dependent children up to about 25. After that the child needs a separate policy. Ask the insurer to carry over the waiting periods already served.",
   },
   {
-    q: "When is an individual health plan better than a family floater?",
-    a: "Choose individual plans when any family member is 50+, has chronic conditions like diabetes or hypertension, or when you want separate sum insured and independent no-claim bonuses per person.",
+    q: "Is employer health cover enough?",
+    a: "It ends when you leave the job, and any waiting period starts afresh if you buy a policy later. That is why many people hold their own policy as well.",
   },
 ];
 
 export default function FloaterVsIndividualHealthPage() {
-  const schema = graph([
-    article(
-      "Family Floater vs Individual Health Insurance: Which Is Better?",
-      "Premium and coverage comparison between family floater, individual health plans, and super top-ups in India.",
-      "2026-11-25"
-    ),
-    breadcrumb([
-      { name: "Home", path: "/" },
-      { name: "Comparisons", path: "/comparisons" },
-      { name: "Floater vs Individual Health Insurance", path: "/comparisons/floater-vs-individual-health-insurance" },
-    ]),
-    faqPage(HEALTH_INSURANCE_FAQS),
-  ]);
-
   return (
-    <main className="cmp container-main py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mb-2">
-        <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← Comparison Engine</Link>
-      </div>
-      <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">Family Floater vs Individual Health Insurance</h1>
-      <p className="mt-3 text-ink-soft">Should you buy one family floater for everyone, or separate individual policies? The answer depends heavily on your family's age and health history.</p>
-
-      <VsBand sides={["Floater", "Individual"]} />
-
-      {/* Quick verdict */}
-      <div className="mt-8 grid sm:grid-cols-2 gap-4">
-        <div className="rounded-2xl border-2 border-forest bg-forest-soft p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-forest-deep mb-2">Choose Family Floater when…</p>
-          <ul className="text-sm text-forest-deep space-y-1.5">
-            <li>✓ Young couple with children (under 45)</li>
-            <li>✓ All members are healthy with no pre-existing conditions</li>
-            <li>✓ Budget is the primary concern</li>
-            <li>✓ Members unlikely to all fall ill in the same year</li>
-            <li>✓ Looking for a simple, single-policy solution</li>
-          </ul>
-        </div>
-        <div className="rounded-2xl border-2 border-brass bg-brass/10 p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-brass mb-2">Choose Individual when…</p>
-          <ul className="text-sm text-ink-soft space-y-1.5">
-            <li>✓ Any member is 50+ (floater premium spikes)</li>
-            <li>✓ Covering parents (always individual/senior plan)</li>
-            <li>✓ Any member has a chronic condition (diabetes, BP)</li>
-            <li>✓ You want higher individual sum insured</li>
-            <li>✓ You want independent no-claim bonuses</li>
-          </ul>
-        </div>
-      </div>
-
-      {/* Premium example */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-3">Premium comparison: ₹10 lakh cover (non-metro)</h2>
-        <div className="rounded-xl border border-line overflow-hidden">
-          <table className="w-full text-sm">
-            <thead><tr className="bg-paper-2">
-              <th className="text-left px-4 py-3 text-ink-soft">Scenario</th>
-              <th className="text-right px-4 py-3 text-ink">Annual Premium</th>
-              <th className="text-right px-4 py-3 text-ink">Effective cover</th>
-            </tr></thead>
-            <tbody>
-              {[
-                { s: "Floater (35+33 yr couple + 2 kids)", p: "~₹14,000-18,000", c: "₹10L shared" },
-                { s: "Individual (35 yr adult)", p: "~₹6,000-8,000", c: "₹10L each" },
-                { s: "Individual (55 yr parent)", p: "~₹18,000-30,000", c: "₹10L - separate" },
-                { s: "Family floater incl. 55yr parent", p: "~₹35,000-55,000", c: "₹10L shared - not recommended" },
-                { s: "Super top-up (₹45L above ₹5L deductible)", p: "~₹5,000-7,000/year", c: "₹45L top-up (excellent value)" },
-              ].map((r, i) => (
-                <tr key={r.s} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft">{r.s}</td>
-                  <td className="px-4 py-2.5 text-right font-semibold text-ink">{r.p}</td>
-                  <td className="px-4 py-2.5 text-right text-ink-soft text-xs">{r.c}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-xs text-ink-faint mt-2">Premiums are indicative (2026). Actual premiums depend on age, city, insurer and pre-existing conditions. Get quotes from at least 3 insurers.</p>
-      </section>
-
-      {/* Full comparison */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-4">Full comparison</h2>
-        <div className="rounded-xl border border-line overflow-hidden">
-          <table className="w-full text-sm">
-            <thead><tr className="bg-paper-2">
-              <th className="text-left px-4 py-3 text-ink-soft w-1/3">Parameter</th>
-              <th className="text-left px-4 py-3 text-forest font-semibold w-1/3">Family Floater</th>
-              <th className="text-left px-4 py-3 text-brass font-semibold w-1/3">Individual</th>
-            </tr></thead>
-            <tbody>
-              {TABLE.map((r, i) => (
-                <tr key={r.param} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft font-medium">{r.param}</td>
-                  <td className="px-4 py-2.5 text-ink">{r.floater}</td>
-                  <td className="px-4 py-2.5 text-ink">{r.individual}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="mt-8 rounded-xl bg-paper-2 border border-line p-5">
-        <p className="font-semibold text-ink mb-2">The optimal structure for most Indian families</p>
-        <p className="text-sm text-ink-soft">
-          <strong>Core:</strong> Family floater (₹10-15L) for self + spouse + children. <strong>Add:</strong> Super top-up (₹45-50L over ₹5L deductible) at very low premium. <strong>Separately:</strong> Individual senior citizen policies for parents - never include them in a family floater.
-        </p>
-      </section>
-
-      <section className="mt-10 space-y-3">
-        <h2 className="font-display text-xl text-ink">Health Insurance Structure FAQs</h2>
-        <FaqAccordion items={HEALTH_INSURANCE_FAQS} />
-      </section>
-
-      <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">
-        {[
-          { label: "Term vs ULIP vs Endowment", href: "/comparisons/term-vs-ulip-vs-endowment" },
-          { label: "Financial Health Score", href: "/calculators/financial-health" },
-          { label: "All Comparisons", href: "/comparisons" },
-        ].map((l) => (
-          <Link key={l.href} href={l.href} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors">{l.label}</Link>
-        ))}
-      </div>
-    </main>
+    <ComparePage
+      meta={META}
+      crumb="Floater vs Individual Health Insurance"
+      h1="Family floater vs individual health insurance: which is better?"
+      lead="A family floater is one amount of cover shared by everyone on the policy. It usually suits a young couple with children, because it costs less than separate policies. Individual cover suits older parents or anyone with a long-term illness, because one person's claims do not use up the cover of others."
+      sides={["Floater", "Individual"]}
+      sources="IRDAI health insurance rules, Income Tax Department"
+      verdict={
+        <>
+          A <strong>floater</strong> suits a young, healthy family that wants a large cover at a lower price. <strong>Individual policies</strong> suit parents and people with an existing illness. A common setup is one floater for the couple and children, and a separate policy for each parent.
+        </>
+      }
+      example={{
+        heading: "How each policy pays the same hospital bills",
+        intro: "A family of four compares three setups. The table shows what the insurer pays in one year, before any co-payment, room rent limit or restored cover.",
+        head: ["Bills in one year", "₹10 lakh floater", "₹5 lakh for each person", "₹10 lakh for each person"],
+        rows: [
+          ["One person, ₹9 lakh", "Pays ₹9 lakh", "Pays ₹5 lakh", "Pays ₹9 lakh"],
+          ["Two people, ₹4 lakh each", "Pays ₹8 lakh", "Pays ₹8 lakh", "Pays ₹8 lakh"],
+          ["Two people, ₹7 lakh and ₹6 lakh", "Pays ₹10 lakh", "Pays ₹10 lakh", "Pays ₹13 lakh"],
+        ],
+        note: "A floater handles one large bill better than small individual covers. It falls short when two people have large bills in the same year. Many policies restore the cover once it is used, so read when that applies.",
+      }}
+      table={{
+        heading: "Family floater vs individual cover: main differences",
+        head: ["Point", "Family floater", "Individual"],
+        rows: [
+          ["Cover", "One amount shared by all members", "A separate amount for each person"],
+          ["Premium depends on", "Age of the oldest member and family size", "Each person's own age and health"],
+          ["Cost for a young family", "Usually lower", "Usually higher for the same amount per person"],
+          ["If one person claims", "Less cover is left for the others that year", "Others are not affected"],
+          ["No-claim bonus", "One claim can affect it for everyone", "Each person has their own"],
+          ["Existing illness", "Waiting period of up to 3 years, counted for each member", "Same limit of 3 years"],
+          ["Old-regime tax deduction", "Section 80D", "Section 80D"],
+        ],
+        note: "Section 80D allows up to ₹25,000 for yourself, your spouse and children, plus ₹25,000 for parents, or ₹50,000 if they are 60 or above. It applies only in the old regime.",
+      }}
+      chooseHeading="When to choose a floater and when to choose individual cover"
+      choose={[
+        { title: "A floater fits when", items: ["all members are young and healthy", "you want one policy and one renewal date", "you want a large cover for a single serious illness"] },
+        { title: "Individual cover fits when", items: ["a member is above 50 or has a long-term illness", "you are covering parents", "ages in the family are far apart", "you want one person's claims kept separate"] },
+      ]}
+      faqHeading="Family floater vs individual: common questions"
+      faqs={FAQS}
+      links={[
+        { label: "Term vs ULIP vs endowment", href: "/comparisons/term-vs-ulip-vs-endowment" },
+        { label: "Health insurance guide", href: "/blog/health-insurance-guide-india-2026" },
+        { label: "Health insurance for families", href: "/blog/best-health-insurance-family-2026" },
+        { label: "Emergency fund calculator", href: "/calculators/goal-emergency-fund" },
+      ]}
+      note="Policy terms differ between insurers, so read the policy wording before you buy."
+    >
+      <CompareSection heading="Should parents be on the same floater?">
+        <p>Usually not. A floater is priced on the age of its oldest member, so adding a parent of 60 raises the premium for the whole family. Parents are also more likely to claim, which leaves less cover for everyone else.</p>
+        <p>A separate policy for each parent avoids both problems. Ask for quotes both ways, with the same cover, and compare the total cost.</p>
+      </CompareSection>
+      <CompareSection heading="Where a super top-up policy helps">
+        <p>A super top-up adds cover above an amount you choose, called the deductible. With a ₹10 lakh deductible and a ₹40 lakh super top-up, bills above ₹10 lakh in a year are paid by the top-up. Your ₹10 lakh floater can pay the first part.</p>
+        <p>It normally costs much less than raising the main policy by the same amount. A super top-up adds up all bills in the year, while a plain top-up looks at each bill on its own. To set money aside for the parts insurance does not pay, use the <InlineLink href="/calculators/goal-emergency-fund">emergency fund calculator</InlineLink>.</p>
+      </CompareSection>
+    </ComparePage>
   );
 }

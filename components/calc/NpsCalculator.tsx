@@ -4,6 +4,13 @@ import { useMemo, useState } from "react";
 import { Currency, currencyMeta, formatCurrency } from "@/lib/format";
 import { Field, Donut, CurrencyToggle, Stat } from "./shared";
 
+// Exit rules at 60 for private-sector and self-employed subscribers since the
+// PFRDA amendment of December 2025: up to 80% can be taken as a lump sum and at
+// least 20% must buy an annuity. Central and state government staff stay at 60:40.
+// The income-tax exemption still covers only 60% of the corpus (Schedule II, Sl. 6
+// of the Income-tax Act, 2025).
+const TAX_FREE_SHARE = 0.6;
+
 export default function NpsCalculator() {
   const [currency, setCurrency] = useState<Currency>("INR");
   const [monthly, setMonthly] = useState(10000);
@@ -20,6 +27,7 @@ export default function NpsCalculator() {
     lumpSum,
     annuityCorpus,
     pension,
+    taxFree,
     valid,
   } = useMemo(() => {
     const n = Math.round((retireAge - currentAge) * 12);
@@ -32,6 +40,7 @@ export default function NpsCalculator() {
         lumpSum: 0,
         annuityCorpus: 0,
         pension: 0,
+        taxFree: 0,
         valid: false,
       };
     }
@@ -53,6 +62,7 @@ export default function NpsCalculator() {
       lumpSum: lump,
       annuityCorpus: annuityCorp,
       pension: pen,
+      taxFree: Math.min(lump, fv * TAX_FREE_SHARE),
       valid: true,
     };
   }, [monthly, currentAge, retireAge, rate, annuityPct, annuityRate]);
@@ -107,11 +117,11 @@ export default function NpsCalculator() {
             label="Annuity portion at retirement"
             value={annuityPct}
             onChange={setAnnuityPct}
-            min={40}
+            min={20}
             max={100}
             step={5}
             suffix="%"
-            hint="NPS rules require at least 40% of the corpus to buy an annuity."
+            hint="Minimum 20% for private-sector and self-employed subscribers, 40% for government staff. A corpus of ₹8 lakh or less can be withdrawn in full."
           />
           <Field
             label="Expected annuity return (p.a.)"
@@ -156,8 +166,13 @@ export default function NpsCalculator() {
             accent="forest"
           />
           <Stat
-            label="Lump sum (tax-free portion)"
+            label="Lump sum at exit"
             value={formatCurrency(lumpSum, currency)}
+            accent="brass"
+          />
+          <Stat
+            label="Of which tax-free (up to 60%)"
+            value={formatCurrency(taxFree, currency)}
             accent="brass"
           />
           <Stat

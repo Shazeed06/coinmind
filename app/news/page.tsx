@@ -33,11 +33,10 @@ export default function Page() {
         <section className={s.top}>
           <Breadcrumb items={[{ label: "News" }]} />
           <span className={s.live}><span className={s.dot} aria-hidden="true" /><Pill>News</Pill></span>
-          <h1>Finance &amp; AI News</h1>
+          <h1>Money news, explained</h1>
           <p>
-            Original, plain-English explainers of the finance and AI news that matters.
-            Every story is a full article: what changed, why it matters, and what to do
-            about it.
+            What the latest RBI, tax, SEBI and UPI changes mean for your money. Each
+            article says what changed, who it affects and what to do next.
           </p>
       </section>
 

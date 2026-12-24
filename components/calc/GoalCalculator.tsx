@@ -1,5 +1,6 @@
 "use client";
 
+import { setShareState, takeSharedInputs } from "@/lib/shareState";
 import { useMemo, useState, useEffect } from "react";
 import { formatCurrency, formatCompact } from "@/lib/format";
 import { Field, Stat } from "./shared";
@@ -41,7 +42,7 @@ export default function GoalCalculator({
   const [inflationAdjust, setInflationAdjust] = useState(initialInflationAdjust);
 
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
+    const sp = takeSharedInputs(["g", "y", "r", "inf", "cs", "ia"]);
     const g = sp.get("g"); if (g && !isNaN(+g)) setGoalAmount(+g);
     const y = sp.get("y"); if (y && !isNaN(+y)) setYears(+y);
     const r = sp.get("r"); if (r && !isNaN(+r)) setExpectedReturn(+r);
@@ -58,7 +59,7 @@ export default function GoalCalculator({
     sp.set("inf", String(inflation));
     if (currentSavings > 0) sp.set("cs", String(currentSavings));
     sp.set("ia", inflationAdjust ? "1" : "0");
-    window.history.replaceState(null, "", `${window.location.pathname}?${sp}`);
+    setShareState(sp);
   }, [goalAmount, years, expectedReturn, inflation, currentSavings, inflationAdjust]);
 
   const result = useMemo(() => {
@@ -175,7 +176,7 @@ export default function GoalCalculator({
           />
 
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-ink-soft">Adjust goal for inflation</label>
+            <span className="text-sm font-medium text-ink-soft">Adjust goal for inflation</span>
             <div className="flex items-center gap-2">
               {inflationAdjust && (
                 <span className="text-xs text-ink-faint">{inflation}%</span>
@@ -185,6 +186,7 @@ export default function GoalCalculator({
                 onClick={() => setInflationAdjust(!inflationAdjust)}
                 role="switch"
                 aria-checked={inflationAdjust}
+                aria-label="Adjust goal for inflation"
                 className={`relative inline-flex h-6 w-11 rounded-full transition-colors ${
                   inflationAdjust ? "bg-forest" : "bg-line-strong"
                 }`}
@@ -229,7 +231,7 @@ export default function GoalCalculator({
             accent="brass"
           />
           <Stat label="Total amount invested" value={formatCompact(result.totalInvested)} accent="ink" />
-          <Stat label="Wealth gained (returns)" value={formatCompact(result.wealthGained)} accent="forest" />
+          <Stat label="Est. returns" value={formatCompact(result.wealthGained)} accent="forest" />
           {currentSavings > 0 && (
             <Stat label="Current savings will grow to" value={formatCompact(result.fvCurrentSavings)} accent="ink" />
           )}
@@ -237,7 +239,7 @@ export default function GoalCalculator({
 
         {inflationAdjust && (
           <div className="rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 p-3 text-xs text-amber-800 dark:text-amber-200">
-            Inflation adjustment: ₹{(goalAmount / 100000).toFixed(0)}L today becomes{" "}
+            Inflation adjustment: {formatCompact(goalAmount)} today becomes{" "}
             {formatCompact(result.adjustedGoal)} in {years} years at {inflation}% inflation.
           </div>
         )}

@@ -142,15 +142,15 @@ export default function CurrencyConverter({
       <div className="mt-6 rounded-xl bg-paper-2 p-5">
         {error ? (
           <p className="text-sm text-ink-soft">
-            Live rates are unavailable right now. This converter reads the same
+            Rates are unavailable right now. This converter reads the same
             feed ({SOURCE_NAME}) as the rest of the page, so when that feed is
-            down neither can show a live figure. Please try again shortly.
+            down neither can show a figure. Please try again shortly.
           </p>
         ) : result !== null ? (
           <>
             {stale && (
               <p className="mb-3 rounded-lg border border-line bg-card px-3 py-2 text-xs text-ink leading-relaxed">
-                <strong className="font-600">Not a live rate.</strong>{" "}
+                <strong className="font-600">Not the latest rate.</strong>{" "}
                 {SOURCE_NAME} cannot be reached, so this is the last rate
                 retrieved
                 {stamp ? (
@@ -180,7 +180,7 @@ export default function CurrencyConverter({
             </p>
           </>
         ) : (
-          <p className="text-sm text-ink-faint">Loading live rates…</p>
+          <p className="text-sm text-ink-faint">Loading rates…</p>
         )}
       </div>
     </div>

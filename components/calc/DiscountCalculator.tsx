@@ -1,12 +1,24 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Currency, currencyMeta, formatCurrency } from "@/lib/format";
+import { Currency, currencyMeta } from "@/lib/format";
 import { Field, Donut, CurrencyToggle, Stat } from "./shared";
 
+/* Shop and restaurant bills need paise and cents, so show two decimals when the
+   amount is not a whole number. */
+function money(value: number, currency: Currency): string {
+  const rounded = Math.round((value + Number.EPSILON) * 100) / 100;
+  return new Intl.NumberFormat(currencyMeta[currency].locale, {
+    style: "currency",
+    currency,
+    minimumFractionDigits: Number.isInteger(rounded) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(rounded);
+}
+
 export default function DiscountCalculator() {
-  const [currency, setCurrency] = useState<Currency>("USD");
-  const [price, setPrice] = useState(100);
+  const [currency, setCurrency] = useState<Currency>("INR");
+  const [price, setPrice] = useState(2000);
   const [discount, setDiscount] = useState(25);
 
   const { finalPrice, saved, pct } = useMemo(() => {
@@ -37,8 +49,8 @@ export default function DiscountCalculator() {
             value={price}
             onChange={setPrice}
             min={0}
-            max={10000}
-            step={5}
+            max={100000}
+            step={50}
             prefix={sym}
           />
           <Field
@@ -58,7 +70,7 @@ export default function DiscountCalculator() {
           Final price
         </p>
         <p className="mt-1 font-display text-4xl font-600 text-forest break-words">
-          {valid ? formatCurrency(finalPrice, currency) : "N/A"}
+          {valid ? money(finalPrice, currency) : "N/A"}
         </p>
         <p className="mt-1 text-sm text-ink-faint">after {pct}% off</p>
 
@@ -77,12 +89,12 @@ export default function DiscountCalculator() {
         <div className="mt-6">
           <Stat
             label="You save"
-            value={valid ? formatCurrency(saved, currency) : "N/A"}
+            value={valid ? money(saved, currency) : "N/A"}
             accent="brass"
           />
           <Stat
             label="Final price"
-            value={valid ? formatCurrency(finalPrice, currency) : "N/A"}
+            value={valid ? money(finalPrice, currency) : "N/A"}
             accent="forest"
           />
           <Stat label="Discount applied" value={`${pct}%`} accent="ink" />
@@ -91,11 +103,11 @@ export default function DiscountCalculator() {
         {valid ? (
           <p className="mt-6 text-sm text-ink-soft leading-relaxed">
             A <strong className="text-ink">{pct}% discount</strong> on{" "}
-            {formatCurrency(price, currency)} saves you{" "}
+            {money(price, currency)} saves you{" "}
             <strong className="text-ink">
-              {formatCurrency(saved, currency)}
+              {money(saved, currency)}
             </strong>
-            , bringing the price down to {formatCurrency(finalPrice, currency)}.
+            , bringing the price down to {money(finalPrice, currency)}.
           </p>
         ) : (
           <p className="mt-6 text-sm text-ink-soft leading-relaxed">

@@ -1,8 +1,6 @@
-// Premium, "skill-grade" finance prompts for Claude, ChatGPT and Gemini.
-// These are deliberately NOT one-liners: each assigns an expert role, takes
-// structured inputs, runs a multi-step analysis and returns a structured
-// output — the kind of result people pay a tool or an adviser for. India- and
-// globally-aware. Add a new one by appending an object to FINANCE_PROMPTS.
+// Finance prompts for Claude, ChatGPT and Gemini. Each one takes the reader's
+// own numbers and asks for a structured answer they can check. Describe what a
+// prompt asks for; do not promise how good the AI's answer will be.
 
 export type FinancePrompt = {
   slug: string;
@@ -17,7 +15,7 @@ export type FinancePrompt = {
     | "Decisions"
     | "Income";
   tagline: string;
-  /** What it does and why it's more than a basic prompt. */
+  /** What the prompt asks the AI to do. */
   description: string;
   bestWith: ("Claude" | "ChatGPT" | "Gemini")[];
   /** The full, paste-ready mega-prompt. Users fill the [bracketed] slots. */
@@ -31,11 +29,11 @@ export type FinancePrompt = {
 export const FINANCE_PROMPTS: FinancePrompt[] = [
   {
     slug: "complete-financial-plan",
-    title: "The Complete Financial Plan",
+    title: "Complete financial plan prompt",
     category: "Planning",
-    tagline: "A full, adviser-grade financial plan from one prompt.",
+    tagline: "One prompt for a full look at your money.",
     description:
-      "Most prompts give a budget. This builds a complete plan: a financial health score, cash-flow analysis, debt strategy, emergency-fund and insurance gaps, a retirement projection and a prioritised 90-day action list — the nine-section plan a fee-only adviser would charge for.",
+      "This prompt asks an AI to go through your income, spending, debts, insurance and goals in one pass. It returns a savings rate, an emergency fund target, a debt order and a 90-day to-do list.",
     bestWith: ["Claude", "ChatGPT", "Gemini"],
     prompt: `You are a fee-only fiduciary financial planner with 20 years' experience. Build me a complete personal financial plan. Work only from the facts I give, state every assumption, and never recommend specific products.
 
@@ -75,11 +73,11 @@ Show the maths for anything numeric. End with one paragraph on what you'd want t
   },
   {
     slug: "portfolio-x-ray",
-    title: "Portfolio X-Ray & Rebalance",
+    title: "Portfolio review prompt",
     category: "Investing",
-    tagline: "Find hidden overlap, concentration and fee drag in your portfolio.",
+    tagline: "Check overlap, concentration and fees in what you hold.",
     description:
-      "Paste your holdings and this x-rays them: overlap between funds, single-stock or sector concentration, the drag from expense ratios, and whether your risk matches your age and goal — then proposes specific rebalancing moves. Far beyond 'is my portfolio good?'.",
+      "List your holdings and this prompt asks for the split between equity, debt and gold, funds that may hold the same shares, and the yearly cost of expense ratios in rupees.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are a portfolio analyst. X-ray my portfolio for structural problems. Don't recommend specific funds to buy; critique what I hold and show me the fixes.
 
@@ -112,11 +110,11 @@ State your assumptions. This is analysis, not investment advice.`,
   },
   {
     slug: "debt-payoff-war-plan",
-    title: "Debt Payoff War Plan",
+    title: "Debt payoff plan prompt",
     category: "Debt & Loans",
-    tagline: "The fastest, cheapest order to clear every debt — with the exact date.",
+    tagline: "Compare two payoff orders on your own debts.",
     description:
-      "Compares avalanche vs snowball on your actual debts, finds the optimal payoff order, the debt-free date, total interest saved, and whether consolidation or a balance transfer helps. A real plan with numbers, not 'pay high-interest first'.",
+      "This prompt compares paying the highest-rate debt first with paying the smallest debt first. It asks for the payoff order, the debt-free month and the total interest for each.",
     bestWith: ["Claude", "ChatGPT", "Gemini"],
     prompt: `You are a debt-payoff strategist. Build me a complete plan to become debt-free as fast and cheaply as possible.
 
@@ -146,13 +144,18 @@ Show the maths. Flag any debt whose rate is so high it should be the absolute pr
   },
   {
     slug: "tax-regime-optimizer",
-    title: "Tax Optimizer (India): Regime + Restructure",
+    title: "Tax regime prompt for salaried people (India)",
     category: "Tax",
-    tagline: "Not just new vs old — how to legally pay less, step by step.",
+    tagline: "Compare new and old regime tax on your salary.",
     description:
-      "Compares the new and old regime on your exact numbers, finds unused 80C/80D headroom, and suggests a salary restructure (HRA, NPS, LTA, reimbursements) that lowers tax — the kind of optimisation a CA does, explained with the maths.",
+      "This prompt gives the AI the FY 2026-27 new regime slabs, then asks for your tax under both regimes, unused 80C and 80D room, and salary parts worth asking HR about.",
     bestWith: ["Claude", "ChatGPT"],
-    prompt: `You are a chartered accountant who specialises in salaried tax planning in India, FY 2026-27. Help me legally minimise my tax. Be precise and show every step.
+    prompt: `Act as a tax tutor for salaried people in India. Compare my tax for FY 2026-27 and show every step. Use the new regime rules below, not older ones.
+
+NEW REGIME, FY 2026-27
+- 0 to ₹4 lakh: nil; ₹4-8 lakh: 5%; ₹8-12 lakh: 10%; ₹12-16 lakh: 15%; ₹16-20 lakh: 20%; ₹20-24 lakh: 25%; above ₹24 lakh: 30%
+- Standard deduction ₹75,000 for salary; 4% cess
+- No tax up to ₹12 lakh taxable income because of the rebate, with marginal relief just above it
 
 MY DETAILS
 - Annual CTC / gross salary: [amount]
@@ -174,17 +177,17 @@ Show the maths at every step. Tell me to confirm the final figure on an official
       "Paste into Claude or ChatGPT; it compares regimes and finds savings.",
       "Confirm the final number on CoinMind's income-tax calculator before filing.",
     ],
-    tips: ["Give it today's slabs if you're unsure it has them.", "Ask for the restructure 'as a table my HR can action'."],
+    tips: ["HRA, LTA, 80C and 80D only reduce tax under the old regime. Employer NPS contributions can help under both.", "Ask for the restructure 'as a table my HR can action'."],
     relatedCalc: { label: "Income Tax Calculator", href: "/calculators/income-tax" },
     keywords: ["tax saving prompt india", "chatgpt tax optimization", "new vs old regime ai", "salary restructure tax prompt"],
   },
   {
     slug: "rent-vs-buy-model",
-    title: "Rent vs Buy: 10-Year Model",
+    title: "Rent vs buy prompt: 10-year model",
     category: "Decisions",
-    tagline: "The full opportunity-cost model, not a gut feeling.",
+    tagline: "Compare 10 years of owning and renting.",
     description:
-      "Builds a proper 10-year model: total cost of buying (EMI, interest, maintenance, stamp duty, opportunity cost of the down payment) vs renting and investing the difference — with the break-even year and what would flip the decision.",
+      "This prompt sets the cost of buying, including EMI, stamp duty and upkeep, against renting and investing the difference. It asks for a yearly table and the year buying moves ahead.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are a financial modeller. Build a rigorous rent-vs-buy comparison for my situation over 10 years. Don't give a generic answer — model it.
 
@@ -218,11 +221,11 @@ Show the yearly table. State assumptions.`,
   },
   {
     slug: "prepay-vs-invest-optimizer",
-    title: "Prepay vs Invest Optimizer",
+    title: "Prepay loan or invest prompt",
     category: "Debt & Loans",
-    tagline: "The after-tax, break-even answer to the surplus-cash question.",
+    tagline: "Find the return at which investing beats prepaying.",
     description:
-      "Works out whether your surplus should prepay the loan or go into investments — after tax, after the interest deduction, with the exact break-even return above which investing wins. The nuanced answer, not 'depends'.",
+      "This prompt compares using spare money to prepay a loan with investing it. It asks for the interest saved, the value after tax and the return at which the two are equal.",
     bestWith: ["Claude", "ChatGPT", "Gemini"],
     prompt: `You are a financial analyst. Tell me whether to prepay my loan or invest my surplus, with the maths.
 
@@ -246,17 +249,17 @@ Show the maths. Note this is educational.`,
       "Paste into any AI; it gives the break-even and a recommendation.",
       "Verify with CoinMind's prepay-vs-investing comparison.",
     ],
-    tips: ["Use a realistic equity return (10–12%), not a best case.", "High-rate personal/card debt almost always wins by prepaying."],
+    tips: ["Use a realistic equity return (10–12%), not a best case.", "A card charging 36% to 42% a year costs more than any return you can count on."],
     relatedCalc: { label: "Prepay vs Investing", href: "/comparisons/loan-prepayment-vs-investing" },
     keywords: ["prepay vs invest prompt", "should i prepay home loan ai", "chatgpt prepay or invest", "loan prepayment ai"],
   },
   {
     slug: "insurance-gap-audit",
-    title: "Insurance Gap & Cover Audit",
+    title: "Insurance cover check prompt",
     category: "Protection",
-    tagline: "How much life and health cover you're really short of.",
+    tagline: "Estimate how much life and health cover you need.",
     description:
-      "Uses the Human Life Value method to size the term cover your family needs, checks your health cover against real hospital costs, and reviews whether your existing policies are the right type — exposing the gaps most people don't see.",
+      "This prompt estimates life cover from your income, loans and savings, then compares it with what you have. It also asks whether your health cover is enough for your city.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are an insurance adviser who sells nothing and earns no commission. Audit my protection and tell me exactly where I'm under- or over-covered. Recommend cover amounts and types, never specific companies or products.
 
@@ -287,11 +290,11 @@ Show your working. This is educational, not advice.`,
   },
   {
     slug: "lic-ulip-surrender-decision",
-    title: "LIC / ULIP Surrender Decision",
+    title: "LIC or ULIP surrender prompt",
     category: "Protection",
-    tagline: "Keep it or surrender it? The IRR answer, not an opinion.",
+    tagline: "Compare keeping a policy with surrendering it.",
     description:
-      "Calculates the real return (IRR) your endowment or ULIP is giving, compares continuing vs surrendering and investing the proceeds, and factors in the surrender loss — so you decide on maths, not sunk-cost guilt.",
+      "This prompt works out the yearly return if you keep an endowment policy or ULIP, and the return if you surrender it and invest instead. It also asks how you would replace the life cover.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are an actuary-minded financial analyst. Help me decide whether to continue or surrender my traditional/ULIP insurance policy. Be objective and show the maths.
 
@@ -321,11 +324,11 @@ Ignore sunk cost — decide on what's best from today. Show all working. Educati
   },
   {
     slug: "fire-number-roadmap",
-    title: "FIRE Number & Roadmap",
+    title: "FIRE number prompt",
     category: "Planning",
-    tagline: "Your real early-retirement number and the years to get there.",
+    tagline: "Estimate your early retirement amount and date.",
     description:
-      "Computes your FIRE corpus (lean/regular/fat), the safe withdrawal it supports, the years to reach it at your savings rate, and plans for sequence-of-returns risk — a full early-retirement model, not a 25x rule of thumb.",
+      "This prompt estimates the amount you need to stop working, the year you may reach it and what a poor first few years would do to the plan.",
     bestWith: ["Claude", "ChatGPT", "Gemini"],
     prompt: `You are a FIRE (Financial Independence, Retire Early) planner. Build my personalised FIRE roadmap with the maths.
 
@@ -357,11 +360,11 @@ Show the maths and state your return and withdrawal assumptions.`,
   },
   {
     slug: "goal-investment-roadmap",
-    title: "Goal-Based Investment Roadmap",
+    title: "Goal-based investing prompt",
     category: "Investing",
-    tagline: "Fund every life goal — prioritised, inflation-adjusted, with trade-offs.",
+    tagline: "Plan several goals from one monthly amount.",
     description:
-      "Takes all your goals at once (house, education, car, retirement), inflation-adjusts each, works out the monthly investment and suitable asset mix per goal, and — if you can't fund them all — prioritises them honestly. A multi-goal plan, not a single SIP number.",
+      "List your goals with today's cost and the years left. This prompt adds inflation, gives a monthly amount for each goal and shows what to delay if you cannot fund them all.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are a goal-based financial planner. Build a roadmap that funds all my goals from my available savings, and tell me honestly if I can't.
 
@@ -393,11 +396,11 @@ Show the maths. Educational, not advice.`,
   },
   {
     slug: "budget-autopsy",
-    title: "Budget Autopsy & Behavioural Audit",
+    title: "Spending review prompt",
     category: "Budgeting",
-    tagline: "Find the leaks and the habits behind them.",
+    tagline: "See where last month's money went.",
     description:
-      "Analyses a month of spending to find not just where money goes, but the behavioural patterns causing the leaks (lifestyle creep, subscription stacking, convenience spending) and builds a system to fix them. The 'why', not just the 'what'.",
+      "Paste a month of expenses and this prompt groups them, shows each as a share of income and suggests three automatic rules to cut the ones you do not value.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are a behavioural finance coach. Do an autopsy on my spending — find the leaks and the habits behind them, then give me a system to fix it.
 
@@ -425,11 +428,11 @@ Be direct but kind. Don't moralise.`,
   },
   {
     slug: "fund-stock-due-diligence",
-    title: "Mutual Fund / Stock Due Diligence",
+    title: "Mutual fund or share research prompt",
     category: "Investing",
-    tagline: "A rigorous checklist to vet an investment before you buy.",
+    tagline: "A checklist to work through before you invest.",
     description:
-      "Runs a fund or stock through a structured due-diligence checklist — the right questions on quality, valuation, risk and fit — so you make an informed decision instead of chasing past returns. It frames the analysis; it does not tell you to buy.",
+      "This prompt turns your question about a fund or share into a checklist: what it holds, costs, risk, past falls and overlap with what you own. It does not tell you to buy or sell.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are an investment analyst who teaches due diligence. I'm considering [fund or stock name]. Don't tell me to buy or sell — walk me through a rigorous checklist and help me reason, using the facts I provide (paste any data you have; ask me for what's missing).
 
@@ -448,16 +451,16 @@ Be objective and educational. This is not a recommendation.`,
       "Paste into Claude or ChatGPT; it runs the checklist and asks for gaps.",
       "Use its questions to research the official factsheet or filings yourself.",
     ],
-    tips: ["Give it the latest factsheet numbers — don't rely on its memory.", "Great for learning HOW to evaluate, not for a hot tip."],
+    tips: ["Give it the latest factsheet numbers — don't rely on its memory.", "Ask it to say which figures it could not find."],
     keywords: ["mutual fund analysis prompt", "stock due diligence ai", "how to analyse a fund chatgpt", "investment research prompt"],
   },
   {
     slug: "retirement-withdrawal-strategy",
-    title: "Retirement Withdrawal (SWP) Strategy",
+    title: "Retirement withdrawal (SWP) prompt",
     category: "Planning",
-    tagline: "Make your retirement corpus last — tax-efficiently.",
+    tagline: "Plan monthly withdrawals from your savings.",
     description:
-      "Designs a drawdown plan: a safe monthly withdrawal, a bucket strategy to survive bad markets (sequence-of-returns risk), and a tax-efficient order to pull from different accounts — the hard part of retirement most calculators skip.",
+      "This prompt estimates a monthly withdrawal your savings may support, how much to keep in safer assets and what to cut in a bad year.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are a retirement-income planner. Design a withdrawal strategy so my corpus lasts through retirement without running out.
 
@@ -487,11 +490,11 @@ Show the maths and state assumptions. Educational, not advice.`,
   },
   {
     slug: "salary-ctc-restructure",
-    title: "Salary Negotiation & CTC Restructure",
+    title: "Salary negotiation and CTC prompt",
     category: "Income",
-    tagline: "Negotiate more — and structure the CTC to keep more.",
+    tagline: "Prepare for a pay talk and check the CTC split.",
     description:
-      "Gives you a negotiation script backed by your value, plus a tax-efficient way to structure the offered CTC (HRA, NPS, LTA, reimbursements) so your in-hand rises even if the headline number doesn't. Two levers most people leave on the table.",
+      "This prompt drafts what to say in a salary discussion, then compares in-hand pay under two CTC structures. HRA and LTA only help under the old tax regime.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are a compensation strategist and a tax-aware CA. Help me (a) negotiate a better offer and (b) structure the CTC to maximise in-hand, legally.
 
@@ -519,17 +522,17 @@ Keep it practical and declarable — no grey-area tricks. Educational.`,
       "Paste into Claude or ChatGPT for a script + a CTC structure.",
       "Take the structure table to HR to action.",
     ],
-    tips: ["Lead with quantified achievements, not needs.", "A higher Basic helps some allowances but raises your PF — ask it to balance."],
-    relatedCalc: { label: "Take-Home Salary Calculator", href: "/calculators/take-home-salary" },
+    tips: ["Lead with quantified achievements, not needs.", "A higher basic pay can raise your PF contribution, which lowers in-hand pay."],
+    relatedCalc: { label: "In-Hand Salary Calculator", href: "/calculators/take-home-salary" },
     keywords: ["salary negotiation prompt", "ctc restructure tax prompt", "negotiate salary ai", "increase in-hand salary ai"],
   },
   {
     slug: "freelancer-money-system",
-    title: "Freelancer & Business-Owner Money System",
+    title: "Freelancer budget and tax prompt",
     category: "Income",
-    tagline: "Budget irregular income, plan tax, and never run dry.",
+    tagline: "Plan for income that changes every month.",
     description:
-      "Builds a money system for variable income: a buffer-and-salary approach so irregular pay feels steady, a tax plan (India 44ADA presumptive, advance tax, GST), and a runway tracker. The stuff salaried-focused advice ignores.",
+      "This prompt sets a fixed monthly draw, a buffer and a share to put aside for tax. It covers section 44ADA presumptive tax, advance tax dates and GST for freelancers in India.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are a financial planner for freelancers and small-business owners in India. Build me a money system that handles irregular income.
 
@@ -560,11 +563,11 @@ Keep it concrete and India-aware. Educational, not tax advice.`,
   },
   {
     slug: "net-worth-growth-engine",
-    title: "Net Worth Growth Engine",
+    title: "Net worth review prompt",
     category: "Planning",
-    tagline: "A monthly system to grow net worth, with milestones.",
+    tagline: "Set up a monthly net worth check.",
     description:
-      "Sets up a repeatable monthly net-worth review, computes your current net worth and savings rate, projects your trajectory, and sets milestone targets (first ₹10L, ₹1 crore) with the specific levers to hit them faster.",
+      "This prompt adds up what you own and owe, works out your savings rate and projects both for 5 and 10 years at your current pace and at a higher one.",
     bestWith: ["Claude", "ChatGPT", "Gemini"],
     prompt: `You are a wealth coach. Set up a net-worth growth engine for me — a system I run every month.
 
@@ -588,17 +591,17 @@ Show the maths. Keep it motivating and concrete.`,
       "Paste into any AI for a net-worth read + projection + milestones.",
       "Save the monthly template and re-run it each month.",
     ],
-    tips: ["Track net worth monthly — it's the single best scoreboard.", "Focus on savings rate early; returns matter more later."],
+    tips: ["Use the same date each month so the figures compare.", "Value property and gold cautiously, because a sale price is not certain."],
     relatedCalc: { label: "Net Worth Calculator", href: "/calculators/net-worth" },
     keywords: ["net worth tracker prompt", "grow net worth ai", "net worth milestones prompt", "wealth building system ai"],
   },
   {
     slug: "emergency-sinking-funds",
-    title: "Emergency Fund + Sinking Funds System",
+    title: "Emergency fund and sinking fund prompt",
     category: "Budgeting",
-    tagline: "Stop 'surprise' expenses from wrecking your month.",
+    tagline: "Plan for emergencies and yearly bills.",
     description:
-      "Right-sizes your emergency fund for your situation, then builds sinking funds for the predictable-but-irregular costs (insurance renewals, festivals, repairs, school fees) so they never feel like emergencies — a system most budgets miss.",
+      "This prompt sizes an emergency fund for your job and family, then splits yearly costs such as insurance, school fees and festivals into monthly amounts.",
     bestWith: ["Claude", "ChatGPT", "Gemini"],
     prompt: `You are a cash-flow planner. Design my safety-net system: the right emergency fund plus sinking funds for irregular expenses.
 
@@ -621,17 +624,17 @@ Keep it practical. Show the monthly numbers.`,
       "Paste into any AI for the right fund sizes + a sinking-funds table.",
       "Automate a monthly transfer for each fund.",
     ],
-    tips: ["Self-employed? Aim for 9–12 months.", "Sinking funds turn 'surprises' into planned, boring expenses."],
+    tips: ["Self-employed? Aim for 9–12 months.", "Keep yearly-bill money apart from the emergency fund."],
     relatedCalc: { label: "Emergency Fund Calculator", href: "/calculators/goal-emergency-fund" },
     keywords: ["emergency fund prompt", "sinking funds system ai", "how much emergency fund ai", "irregular expenses planning"],
   },
   {
     slug: "real-estate-deal-analyzer",
-    title: "Real Estate Investment Analyzer",
+    title: "Rental property check prompt",
     category: "Investing",
-    tagline: "Is this property a good investment? Run the numbers.",
+    tagline: "Work out rental yield and cash flow.",
     description:
-      "Analyses a rental property like an investor: rental yield, cash-on-cash return, the real cost after all expenses and loan, and the total return vs simply investing the same money in equity — so you buy on numbers, not emotion.",
+      "This prompt works out gross and net rental yield, the monthly shortfall after EMI and costs, and the 10-year return compared with investing the same money elsewhere.",
     bestWith: ["Claude", "ChatGPT"],
     prompt: `You are a real-estate investment analyst. Tell me whether this property makes sense as an investment, with the maths. Be sceptical, not a cheerleader.
 
@@ -657,16 +660,16 @@ Show the maths and state assumptions. Educational, not advice.`,
       "Paste into Claude or ChatGPT for yield, cash flow and total return.",
       "Compare the 10-year number against an equity SIP.",
     ],
-    tips: ["Always include vacancy and maintenance — they kill thin yields.", "Factor in how illiquid property is vs funds."],
+    tips: ["Include empty months and upkeep, which lower the yield.", "Factor in how illiquid property is vs funds."],
     keywords: ["real estate investment prompt", "rental yield ai", "is this property a good investment", "property roi prompt"],
   },
   {
     slug: "child-education-funding",
-    title: "Children's Education Funding Plan",
+    title: "Child education fund prompt",
     category: "Planning",
-    tagline: "Fund their degree without raiding your retirement.",
+    tagline: "Plan a monthly amount for college costs.",
     description:
-      "Projects the real future cost of education at 8–10% education inflation, builds the monthly plan to fund it, and compares vehicles (equity SIP, Sukanya Samriddhi for a daughter) with a glide-path to safety as the goal nears.",
+      "This prompt raises today's course fee by education inflation, takes off what you have saved and gives the monthly amount needed. It also asks where Sukanya Samriddhi fits for a daughter.",
     bestWith: ["Claude", "ChatGPT", "Gemini"],
     prompt: `You are a financial planner specialising in education funding in India. Build a plan to fully fund my child's higher education.
 
@@ -691,17 +694,17 @@ Show the maths. Educational, not advice.`,
       "Paste into any AI for the inflation-adjusted plan and vehicle mix.",
       "Verify the SIP on CoinMind's child-education calculator.",
     ],
-    tips: ["Use 8–10% inflation for education, higher than general CPI.", "Start early — the cost-of-delay is brutal here."],
+    tips: ["Use 8–10% inflation for education, higher than general CPI.", "Ask for the monthly amount if you start two years later, to see the cost of waiting."],
     relatedCalc: { label: "Child Education Calculator", href: "/calculators/goal-child-education" },
     keywords: ["child education planning prompt", "education cost ai", "sukanya samriddhi vs sip prompt", "fund child education ai"],
   },
   {
     slug: "money-decision-framework",
-    title: "The Money Decision Framework",
+    title: "Money decision prompt",
     category: "Decisions",
-    tagline: "A reusable engine for any 'should I…?' money question.",
+    tagline: "Work through any 'should I' money question.",
     description:
-      "A framework prompt that turns any money decision into a structured analysis — the real options, the numbers, the risks, the reversibility, and a recommendation — so you stop agonising and decide well. Works for decisions a specific calculator can't cover.",
+      "This prompt lists your options, their cost, the worst case and how easily you could undo each one. Use it for a choice that no single calculator covers.",
     bestWith: ["Claude", "ChatGPT", "Gemini"],
     prompt: `You are a sharp, unbiased financial decision coach. I have a money decision to make. Don't just answer — run it through a rigorous framework and then give a clear recommendation.
 
@@ -722,7 +725,7 @@ Be direct. Tell me if I'm missing information you'd need. Educational, not advic
       "Paste into any AI; it structures the options, numbers and risks.",
       "Push back and add facts — it sharpens with each follow-up.",
     ],
-    tips: ["Great for decisions no single calculator covers.", "Ask it to 'stress-test the recommendation' before you act."],
+    tips: ["Give it the option of doing nothing as well.", "Ask it to 'stress-test the recommendation' before you act."],
     keywords: ["financial decision prompt", "should i money decision ai", "decision framework chatgpt", "money decision ai"],
   },
 ];

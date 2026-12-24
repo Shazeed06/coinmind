@@ -4,6 +4,7 @@ import StructuredData from "@/components/home/StructuredData";
 import HeroSection from "@/components/home/HeroSection";
 import MoneyStory from "@/components/home/MoneyStory";
 import FeaturedCalculators from "@/components/home/FeaturedCalculators";
+import SalaryTable from "@/components/home/SalaryTable";
 import FinanceCategories from "@/components/home/FinanceCategories";
 import HowCalculatorsWork from "@/components/home/HowCalculatorsWork";
 import AiAssistant from "@/components/home/AiAssistant";
@@ -24,6 +25,7 @@ export default function Home() {
       <HeroSection />
       <MoneyStory />
       <FeaturedCalculators />
+      <SalaryTable />
       <FinanceCategories />
       <HowCalculatorsWork />
       <AiAssistant />

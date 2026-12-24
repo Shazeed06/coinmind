@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { authorRef, publisherRef } from "@/lib/ld";
 import FaqAccordion from "@/components/FaqAccordion";
 import IpoCardGrid from "@/components/IpoCardGrid";
 import { describeCalendar, getLiveIpos, groupIpos } from "@/lib/ipo-live";
@@ -8,24 +9,24 @@ import { shortDate } from "@/lib/ipo-status";
 import { IPO_PIPELINE } from "@/lib/ipo-pipeline";
 
 export const metadata: Metadata = {
-  title: { absolute: "Upcoming IPO List: This Week’s Dates, Price Bands & Lot Sizes | CoinMind" },
+  title: { absolute: "Upcoming IPO List: Dates, Price Bands & Lot Size | CoinMind" },
   description:
-    "Upcoming IPOs in India with confirmed open and close dates, price bands, lot sizes, allotment and listing dates. Updated daily, plus how to apply.",
+    "Upcoming IPOs in India with dates, price bands, lot sizes and minimum amounts, plus allotment and listing dates, IPOs expected in 2027 and how to apply.",
   keywords: ["upcoming IPO", "upcoming IPO this week", "upcoming IPO list", "new IPO", "IPO calendar", "upcoming IPO 2027"],
   alternates: { canonical: `${site.url}/ipos/upcoming-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Upcoming IPO List: This Week’s Dates, Price Bands & Lot Sizes",
+    title: "Upcoming IPO List: Dates, Price Bands & Lot Size",
     description:
-      "Upcoming IPOs in India with confirmed open and close dates, price bands, lot sizes, allotment and listing dates. Updated daily, plus how to apply.",
+      "Upcoming IPOs in India with dates, price bands, lot sizes and minimum amounts, plus allotment and listing dates, IPOs expected in 2027 and how to apply.",
     url: `${site.url}/ipos/upcoming-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Upcoming IPO List: This Week’s Dates, Price Bands & Lot Sizes",
+    title: "Upcoming IPO List: Dates, Price Bands & Lot Size",
     description:
-      "Upcoming IPOs in India with confirmed open and close dates, price bands, lot sizes, allotment and listing dates. Updated daily, plus how to apply.",
+      "Upcoming IPOs in India with dates, price bands, lot sizes and minimum amounts, plus allotment and listing dates, IPOs expected in 2027 and how to apply.",
     images: ["/opengraph-image"],
   },
 };
@@ -44,10 +45,10 @@ export default async function UpcomingIpoPage() {
   const current = [...groups.open, ...groups.upcoming];
   const faqs = [
     { q: "Which IPOs are opening this week?", a: calendar },
-    { q: "Where are IPO dates announced first?", a: "In the company’s red herring prospectus (RHP) and in notices on the BSE and NSE websites, usually three to five days before the issue opens. Dates published before the RHP are estimates." },
-    { q: "What is the difference between a DRHP and an RHP?", a: "The DRHP is the draft a company files with SEBI for review. It has no dates or price. The RHP comes after SEBI’s comments and carries the opening date, closing date and other final details." },
-    { q: "How much money do I need to apply for an IPO?", a: "About ₹14,000 to ₹15,000 for one lot of a mainboard IPO. SME IPOs need much more, usually over ₹2 lakh." },
-    { q: "Can I apply for more than one lot to improve my chances?", a: "Not in a heavily subscribed IPO. When retail demand is higher than the shares available, allotment is by lottery and each successful applicant gets one lot. Applying from separate family members’ PANs and demat accounts does count as separate applications." },
+    { q: "Where are IPO dates announced first?", a: "In the company’s red herring prospectus (RHP), which you can read on the SEBI, BSE and NSE websites. Dates published before the RHP are estimates." },
+    { q: "What is the difference between a DRHP and an RHP?", a: "The DRHP is the draft a company files with SEBI for review. It has no dates or price. The RHP comes after SEBI’s comments and carries the opening and closing dates." },
+    { q: "How much money do I need to apply for an IPO?", a: "A little under ₹15,000 for one lot of most mainboard IPOs. SME IPOs need more than ₹2 lakh, because individuals must apply for at least two lots. SEBI’s board approved cutting that to ₹1 lakh on 22 December 2026, but the change had not taken effect by 24 December." },
+    { q: "Can I apply for more than one lot to improve my chances?", a: "Not in a heavily subscribed IPO. When retail demand is higher than the shares available, allotment is by lottery and each successful applicant gets one lot. Two applications on the same PAN are rejected." },
   ];
 
   const url = `${site.url}/ipos/upcoming-ipo`;
@@ -55,11 +56,11 @@ export default async function UpcomingIpoPage() {
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: "Upcoming IPO List: This Week’s Dates, Price Bands & Lot Sizes",
-      description: "Upcoming IPOs in India with confirmed open and close dates, price bands, lot sizes, allotment and listing dates. Updated daily, plus how to apply.",
+      headline: "Upcoming IPO List: Dates, Price Bands & Lot Size",
+      description: "Upcoming IPOs in India with dates, price bands, lot sizes and minimum amounts, plus allotment and listing dates, IPOs expected in 2027 and how to apply.",
       url,
-      author: { "@type": "Person", name: site.author.fullName, url: `${site.url}/authors/${site.author.slug}` },
-      publisher: { "@type": "Organization", name: site.name, url: site.url },
+      author: authorRef(),
+      publisher: publisherRef(),
       datePublished: "2026-10-18",
       dateModified: "2026-12-24",
       mainEntityOfPage: url,
@@ -94,7 +95,7 @@ export default async function UpcomingIpoPage() {
             <span className="text-ink-soft font-medium">Upcoming IPOs</span>
           </nav>
           <h1 className="font-display text-3xl sm:text-[2.6rem] font-semibold text-ink tracking-tight leading-[1.08]">
-            Upcoming IPOs in India This Week and Next
+            Upcoming IPOs in India: this week and next
           </h1>
           <p className="mt-3 text-base sm:text-lg text-ink-soft leading-relaxed max-w-[68ch]">{calendar}</p>
         </div>
@@ -107,10 +108,10 @@ export default async function UpcomingIpoPage() {
               <h2 className="font-display text-xl sm:text-2xl font-semibold text-ink mb-4">IPO dates, price bands and lot sizes</h2>
               <IpoCardGrid ipos={current} />
               <div className="mt-4 overflow-x-auto rounded-[20px] border border-line bg-white">
-                <table className="w-full min-w-[560px] text-sm">
+                <table className="w-full min-w-[860px] text-sm">
                   <thead>
                     <tr className="text-left text-xs text-ink-faint border-b border-line">
-                      {["IPO", "Opens", "Closes", "Allotment", "Listing"].map((h) => (
+                      {["IPO", "Price band", "One lot", "Minimum amount", "Opens", "Closes", "Allotment", "Listing"].map((h) => (
                         <th key={h} className="px-4 py-3 font-medium">{h}</th>
                       ))}
                     </tr>
@@ -118,7 +119,12 @@ export default async function UpcomingIpoPage() {
                   <tbody>
                     {current.map((i) => (
                       <tr key={i.slug} className="border-b border-line last:border-0">
-                        <td className="px-4 py-3 font-medium text-ink">{i.name}</td>
+                        <td className="px-4 py-3 font-medium text-ink">
+                          <Link href={`/ipos/${i.slug}`} className="underline decoration-line-strong underline-offset-2 hover:text-gold-ink">{i.name}</Link>
+                        </td>
+                        <td className="px-4 py-3 whitespace-nowrap">{i.priceBand}</td>
+                        <td className="px-4 py-3 whitespace-nowrap">{i.lotSize} shares</td>
+                        <td className="px-4 py-3 whitespace-nowrap">₹{(i.lotSize * i.upperPrice * (i.type === "SME" ? 2 : 1)).toLocaleString("en-IN")}</td>
                         {(["open", "close", "allot", "list"] as const).map((k) => (
                           <td key={k} className="px-4 py-3 whitespace-nowrap">{i.dates ? shortDate(i.dates[k]) : "—"}</td>
                         ))}

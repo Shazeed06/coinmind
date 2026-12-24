@@ -8,6 +8,7 @@ const FREQ = [
   { label: "Yearly", n: 1 },
   { label: "Quarterly", n: 4 },
   { label: "Monthly", n: 12 },
+  { label: "Daily", n: 365 },
 ];
 
 export default function CompoundInterestCalculator() {

@@ -1,80 +1,124 @@
+import Link from "next/link";
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import HourlyToSalaryCalculator from "@/components/calc/HourlyToSalaryCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import { Formula, Eq } from "@/components/calc/Formula";
+import { DataTable } from "@/components/ui/DataTable";
 
-const CALC = calculators.find((c) => c.slug === "hourly-to-salary")!;
 export const metadata = calcMeta(
   "hourly-to-salary",
-  "Hourly to Salary Calculator - Annual & Monthly Pay",
-  "Free hourly to salary calculator: convert an hourly wage into annual, monthly, weekly and daily pay from your hours and weeks worked."
+  "Hourly to Salary Calculator: Monthly and Yearly Pay",
+  "Turn an hourly rate into daily, weekly, monthly and yearly pay in ₹, $ or £. ₹500 an hour is ₹86,667 a month at 40 hours a week."
 );
 
 export default function Page() {
   return (
     <CalcPage
       slug="hourly-to-salary"
-      title="Hourly to Salary Calculator"
-      subtitle="This free hourly to salary calculator turns an hourly wage into annual, monthly, weekly and daily pay in seconds."
+      title="Hourly to salary calculator"
+      subtitle="Turn an hourly rate into monthly and yearly pay."
+      quickAnswer={{
+        title: "Quick answer",
+        text: "To turn an hourly rate into a yearly salary, multiply it by the hours you work a week and by 52 weeks. ₹500 an hour for 40 hours a week is ₹10,40,000 a year, or ₹86,667 a month. $25 an hour is $52,000 a year. These amounts are before tax.",
+      }}
       calculator={<HourlyToSalaryCalculator />}
-      intro="An hourly to salary calculator converts an hourly wage into a full-year salary and everything in between. Enter your hourly rate, the hours you work each week, and the number of weeks you work per year, and it shows your annual, monthly, weekly and daily pay. It is the fast way to compare an hourly job offer against a salaried one, size up a contract or freelance rate, or check how a pay rise flows through to your yearly income."
+      intro="The hourly to salary calculator lets you change the hours in a week and the weeks you are paid for in a year. Use 52 weeks if your leave is paid. If you are a freelancer or on a contract without paid leave, use 46 to 48 weeks for a more honest figure."
       how={{
-        heading: "How hourly pay converts to a salary",
+        heading: "Hourly rate to monthly and yearly pay",
         body: (
           <>
             <p>
-              We build up from weekly earnings. Multiply your wage by hours per
-              week to get weekly pay, then multiply by the weeks you work to get
-              the annual salary:
+              This table assumes 40 hours a week for 52 weeks, which is 2,080 hours a year.
             </p>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Hourly rate</th>
+                    <th>Weekly</th>
+                    <th>Monthly</th>
+                    <th>Yearly</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>₹100</td>
+                    <td>₹4,000</td>
+                    <td>₹17,333</td>
+                    <td>₹2,08,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹200</td>
+                    <td>₹8,000</td>
+                    <td>₹34,667</td>
+                    <td>₹4,16,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹300</td>
+                    <td>₹12,000</td>
+                    <td>₹52,000</td>
+                    <td>₹6,24,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹500</td>
+                    <td>₹20,000</td>
+                    <td>₹86,667</td>
+                    <td>₹10,40,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹1,000</td>
+                    <td>₹40,000</td>
+                    <td>₹1,73,333</td>
+                    <td>₹20,80,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
             <Formula>
-              <Eq name="annual">hourly wage × hours per week × weeks per year</Eq>
-              <Eq name="monthly">annual ÷ 12</Eq>
+              <Eq name="Yearly pay">Hourly rate × hours a week × weeks a year</Eq>
+              <Eq name="Monthly pay">Yearly pay ÷ 12</Eq>
             </Formula>
             <p>
-              For example, $25 an hour at 40 hours a week over 52 weeks is
-              $52,000 a year, or about $4,333 a month. Using 52 weeks assumes you
-              are paid for holidays; drop it to 48 or 50 weeks to allow for
-              unpaid time off. These are gross figures. Your take-home pay
-              is lower once tax and other deductions come out.
+              Monthly pay is not weekly pay times four. A year has 52 weeks, so an average month has 4.33 weeks.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Turn a monthly salary into an hourly rate</h3>
+            <p>
+              Multiply the monthly salary by 12 and divide by the hours you work in a year. A salary of ₹50,000 a month is ₹6,00,000 a year. Divided by 2,080 hours, that is about ₹288 an hour.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Freelance rate and salary are not equal</h3>
+            <p>
+              An employee also gets paid leave, the employer&apos;s PF share, gratuity and often health insurance. A freelancer pays for these. A freelancer who wants to match a ₹10 lakh salary therefore needs a higher hourly rate than ₹10,00,000 ÷ 2,080 = ₹481.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Working hours and overtime in India</h3>
+            <p>
+              India&apos;s labour codes, in force since 21 November 2025, set normal work at 8 hours a day and 48 hours a week. Overtime has to be paid at not less than twice the normal rate. States can set some of the details.
+            </p>
+            <p>
+              Related pages: <Link href="/calculators/take-home-salary" className="text-forest font-medium hover:underline">take-home salary calculator</Link>, <Link href="/calculators/income-tax" className="text-forest font-medium hover:underline">income tax calculator</Link>, <Link href="/calculators/gratuity" className="text-forest font-medium hover:underline">gratuity calculator</Link> and <Link href="/calculators/epf" className="text-forest font-medium hover:underline">EPF calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "How do I convert my hourly wage to an annual salary?",
-          a: "Multiply your hourly wage by the hours you work per week, then by the number of weeks you work per year. At $20 an hour, 40 hours a week for 52 weeks, that's 20 × 40 × 52 = $41,600 a year. This wage calculator does the maths and also breaks it down to monthly, weekly and daily pay.",
+          q: "How many working hours are there in a year?",
+          a: "At 40 hours a week there are 2,080 hours in 52 weeks. At 48 hours a week, which is common in India, there are 2,496 hours.",
         },
         {
-          q: "What is $25 an hour as an annual salary?",
-          a: "At a standard 40 hours a week for 52 weeks, $25 an hour works out to $52,000 per year, roughly $4,333 a month. Change the hours or weeks above to match your own schedule. Part-time or seasonal work will give a lower annual figure.",
+          q: "How much is $20 an hour a year?",
+          a: "At 40 hours a week for 52 weeks, $20 an hour is $41,600 a year, or about $3,467 a month before tax.",
         },
         {
-          q: "How many hours are in a work year?",
-          a: "A full-time year at 40 hours a week over 52 weeks is 2,080 hours. If you take unpaid leave, use fewer weeks: 48 weeks is 1,920 hours. This hourly to annual salary calculator lets you set both hours per week and weeks per year for an accurate total.",
+          q: "Is the result my take-home pay?",
+          a: "No. It is pay before income tax, PF and other deductions. For an Indian salary, enter the yearly figure in the take-home salary calculator to see what reaches your bank account.",
         },
         {
-          q: "Is the calculated salary before or after tax?",
-          a: "It's your gross salary, before income tax, national insurance, retirement contributions or other deductions. Your actual take-home pay will be lower. Use this salary calculator to compare offers on a like-for-like gross basis, then apply your local tax rules to estimate net pay.",
+          q: "How do I count part-time hours?",
+          a: "Enter the actual hours you work in a week. For 20 hours a week at ₹300 an hour, the pay is ₹6,000 a week and ₹26,000 a month.",
         },
-        {
-          q: "How do I convert an hourly rate to a monthly salary in India?",
-          a: "Multiply the hourly rate by hours per week and weeks per year, then divide by 12. At Rs 500 an hour for 40 hours a week over 52 weeks, that is Rs 10,40,000 a year, or about Rs 86,700 a month gross. Remember that an Indian CTC also bundles employer PF, gratuity provision and other benefits, so an hourly contract paying the same headline figure leaves you with less once you fund those yourself.",
-        },
-        {
-          q: "What are standard working hours and overtime rules in India?",
-          a: "The Factories Act, 1948 caps ordinary working hours at 9 in a day and 48 in a week for covered establishments, and requires overtime beyond that to be paid at twice the ordinary rate of wages. Shops and establishments legislation differs from state to state, and the new labour codes propose their own limits. Set hours per week to 48 rather than 40 in the calculator if that matches your actual schedule.",
-        },
-        {
-          q: "What hourly rate should I charge as a freelancer?",
-          a: "Work backwards from the annual income you need, then adjust for the fact that not every hour is billable. If you want Rs 15,00,000 a year and realistically bill 25 hours of a 40-hour week, your effective billable year is roughly 1,300 hours, implying about Rs 1,150 an hour before you add anything for equipment, unpaid leave, health cover, retirement savings and your own tax and GST obligations.",
-        },
-        {
-          q: "How do I compare a contract rate with a salaried offer?",
-          a: "A salaried package carries value beyond the number on the offer letter: employer provident fund contributions, gratuity, paid leave, health insurance and often a bonus. A contractor funds all of that personally and absorbs the risk of gaps between assignments. As a rough guide, convert the contract rate to an annual figure here, then discount it to compare like for like against a salary, and check whether your billings will require GST registration.",
-        },
+      ]}
+      sources={[
+        { label: "Labour Ministry: working hours and overtime FAQs", href: "https://labour.gov.in/en/faqs-occupational-safety-health-and-working-conditions-osh-code-2020" },
       ]}
     />
   );

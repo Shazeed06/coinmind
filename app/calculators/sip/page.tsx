@@ -7,8 +7,8 @@ import CalcActions from "@/components/calc/CalcActions";
 import FaqAccordion from "@/components/FaqAccordion";
 import { site } from "@/lib/site";
 import { calculators, indexablePosts as posts } from "@/lib/data";
-import { breadcrumb, faqPage, graph, howTo, webApp } from "@/lib/ld";
-import { Calculator, ArrowRight, CheckCircle, AlertTriangle, User, ChevronRight } from "lucide-react";
+import { breadcrumb, faqPage, graph, toolPage } from "@/lib/ld";
+import { Calculator, ArrowRight } from "lucide-react";
 import { Breadcrumb, Prose, DataTable, CardBody, CardFooter, Grid } from "@/components/ui";
 import { Formula, Eq, Frac, Pow, Where } from "@/components/calc/Formula";
 
@@ -18,13 +18,13 @@ const CAT = CALC.category;
 export const metadata: Metadata = {
   title: { absolute: "SIP Calculator India 2026 - Returns & Maturity" },
   description:
-    "Free SIP calculator for India. Calculate monthly SIP returns, maturity corpus, LTCG tax, and inflation-adjusted value. Step-up SIP and instant projections.",
+    "Free SIP calculator for India. See what a monthly SIP grows to, with yearly step-up, tax and inflation. ₹10,000 a month for 15 years at 12% is ₹50.46 lakh.",
   keywords: ["SIP calculator", "SIP calculator India", "mutual fund SIP calculator", "SIP return calculator", "step-up SIP calculator", "SIP calculator for 1 crore", "SIP vs lumpsum calculator", "systematic investment plan calculator", "SIP calculator with inflation"],
   alternates: { canonical: "/calculators/sip" },
   openGraph: {
     locale: "en_IN",
     url: "/calculators/sip",
-    title: "SIP Calculator India - Monthly Returns, Maturity & Tax Impact",
+    title: "SIP Calculator India: Monthly Returns, Maturity and Tax",
     description: "Calculate SIP returns with step-up, LTCG tax, and inflation-adjusted real value. Free interactive calculator with year-wise growth table.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
@@ -38,49 +38,40 @@ export const metadata: Metadata = {
 
 const SOURCES: Source[] = [
   { label: "SEBI - Mutual Funds", href: "https://www.sebi.gov.in/sebiweb/investor/home/investorHome" },
-  { label: "AMFI - SIP Statistics", href: "https://www.amfiindia.com/" },
+  { label: "AMFI", href: "https://www.amfiindia.com/" },
   { label: "Income Tax Department - Capital Gains", href: "https://incometaxindia.gov.in/Pages/tax-rates.aspx" },
   { label: "RBI - Inflation Data", href: "https://www.rbi.org.in/scripts/Statistics.aspx" },
 ];
 
 const FAQS = [
-  { q: "What is a SIP calculator and how does it work?", a: "A SIP calculator estimates the future value of your monthly mutual fund investments using the future value of annuity formula." },
-  { q: "How accurate is the SIP calculator?", a: "The calculator is mathematically accurate. However, mutual fund returns vary with market conditions. We recommend using 10-12% for large-cap equity funds and running multiple scenarios." },
-  { q: "What return rate should I use for SIP calculations?", a: "For long-term planning with diversified equity mutual funds in India, use 10-12% as your base case. For debt funds, use 6-8%." },
-  { q: "What is the difference between a flat SIP and a step-up SIP?", a: "A flat SIP invests the same amount every month. A step-up SIP increases your monthly investment by a fixed percentage each year, typically 10%." },
-  { q: "How does LTCG tax affect my SIP returns?", a: "For equity funds held over 12 months, LTCG above ₹1.25 lakh per year is taxed at 12.5%. Each SIP instalment has its own holding period (FIFO)." },
-  { q: "What is the minimum amount to start a SIP in India?", a: "Most mutual funds in India allow you to start a SIP with as little as ₹500 per month." },
-  { q: "How much do I need to invest monthly to reach ₹1 crore?", a: "At 12% returns: ₹2,850/month for 30 years, ₹10,000/month for 20 years, or ₹43,000/month for 10 years." },
-  { q: "Is SIP better than a fixed deposit?", a: "Over 10+ years, SIP in equity funds typically outperforms FDs. However, FD returns are guaranteed. SIP suits long-term goals (10+ years)." },
-  { q: "Can I lose money in a SIP?", a: "Yes, if the market declines and you redeem before recovery. However, staying invested through cycles historically delivers positive returns over 7+ years." },
-  { q: "How does inflation affect my SIP corpus?", a: "India's long-term average inflation is ~6%. A ₹1 crore corpus in 20 years is worth ~₹28 lakhs in today's purchasing power." },
-  { q: "Can I use this as an SBI SIP calculator?", a: "Yes. This is a universal SIP calculator - enter any fund house's expected return rate and it works the same way. For SBI Mutual Fund SIPs, use 10-12% for equity funds or 7-8% for debt funds. The results are identical to SBI's own tool, plus you also get LTCG tax impact and inflation-adjusted corpus." },
+  { q: "What return rate should I use for SIP calculations?", a: "Test more than one. Many people plan equity fund SIPs at 10% to 12% a year and debt funds at 6% to 7%. These are assumptions, not promises. If your goal works at 10%, you have some room if returns disappoint." },
+  { q: "How accurate is the SIP calculator?", a: "The arithmetic is exact for the return you enter, with each instalment paid at the start of the month. Real fund returns change every year, so the actual result will differ. Some other tools assume the instalment is paid at the end of the month, which gives a slightly lower figure." },
+  { q: "How does tax affect my SIP returns?", a: "For equity funds, gains on units held more than 12 months are taxed at 12.5% above ₹1.25 lakh a year, and units sold within 12 months at 20%, plus 4% cess. Each instalment has its own 12-month clock, and the oldest units are sold first. The calculator assumes you sell everything in one year, treats all units as long term and leaves out cess." },
+  { q: "How much do I need to invest monthly to reach ₹1 crore?", a: "At 12% a year you need about ₹2,833 a month for 30 years, ₹10,009 for 20 years or ₹43,041 for 10 years. The crorepati calculator shows other years and a yearly step-up." },
+  { q: "What is the minimum amount to start a SIP in India?", a: "Many mutual funds accept a SIP from ₹500 a month, and some from ₹100. The minimum is set by each fund and is listed in its scheme document." },
+  { q: "Is SIP better than a fixed deposit?", a: "They do different jobs. A fixed deposit pays a known rate. An equity SIP can grow more over 10 years or longer, but it can also fall, and the final amount is not known in advance. For money you need within about 3 years, a sudden fall in the market matters more than a higher possible return." },
+  { q: "Can I lose money in a SIP?", a: "Yes. If you sell when the market is down, you can get back less than you put in, even after several years. A longer period lowers that risk but does not remove it." },
+  { q: "How does inflation affect my SIP corpus?", a: "₹1 crore received after 20 years buys what about ₹31.2 lakh buys today if inflation averages 6%. The calculator shows this as the value in today's money." },
+  { q: "Can I use this for an SBI, HDFC or ICICI mutual fund SIP?", a: "Yes. The formula is the same for every fund house. Enter your SIP amount, the years and the return you want to test. The calculator is not linked to any fund house and does not pull in past returns." },
 ];
 
 const TOC_ITEMS = [
   { id: "calculator", label: "Calculator" },
-  { id: "what-is-sip", label: "What Is SIP?" },
-  { id: "how-it-works", label: "How It Works" },
+  { id: "what-is-sip", label: "What it shows" },
   { id: "formula", label: "Formula" },
-  { id: "examples", label: "Real Examples" },
-  { id: "growth-milestones", label: "Growth Milestones" },
-  { id: "benefits", label: "Benefits" },
-  { id: "who-should-use", label: "Who Should Use" },
-  { id: "mistakes", label: "Common Mistakes" },
-  { id: "expert-tips", label: "Expert Tips" },
-  { id: "comparison", label: "Comparison" },
-  { id: "related-calculators", label: "Related Calculators" },
+  { id: "growth-milestones", label: "₹10,000 SIP by year" },
+  { id: "comparison", label: "SIP amounts compared" },
+  { id: "mistakes", label: "Common mistakes" },
   { id: "faq", label: "FAQ" },
-  { id: "key-takeaways", label: "Key Takeaways" },
-  { id: "glossary", label: "Glossary" },
-  { id: "references", label: "References" },
+  { id: "glossary", label: "Terms" },
+  { id: "related-calculators", label: "Related calculators" },
 ];
 
 // Future value of a level monthly SIP with monthly compounding:
 //   FV = P * [((1 + i)^n - 1) / i] * (1 + i),  i = annual/12, n = years * 12
 // This mirrors computeSip() in components/calc/SipCalculator.tsx exactly, so the
 // milestone table below and the live tool cannot disagree. The previous version
-// of this table compounded a Rs 10 lakh lumpsum annually, which overstated the
+// of this table compounded a ₹10 lakh lumpsum annually, which overstated the
 // 5-year corpus by 120 percent and understated the 30-year corpus by 15 percent.
 function sipFutureValue(monthly: number, annualRatePct: number, years: number): number {
   const n = years * 12;
@@ -95,25 +86,12 @@ const LAKH = 100000;
 
 const CRORE = 10000000;
 
-/** Rs 1,23,45,678 becomes "Rs 1.23 Crore"; smaller sums render in lakh. */
+/** ₹1,23,45,678 becomes "₹1.23 Crore"; smaller sums render in lakh. */
 function corpusLabel(value: number): string {
   return value >= CRORE
     ? `₹${(value / CRORE).toFixed(2)} Crore`
     : `₹${(value / LAKH).toFixed(1)} Lakh`;
 }
-
-// Computed from the same formula as the milestone table, not written by hand.
-// The hardcoded version claimed Rs 11.5 Lakh for the beginner case where the
-// correct figure is Rs 11.62 Lakh, and a hand-typed number cannot be kept
-// honest if the assumed rate ever changes.
-const EXAMPLES = [
-  { title: "Beginner", monthly: 5000, years: 10 },
-  { title: "Moderate", monthly: 10000, years: 15 },
-  { title: "Aggressive", monthly: 25000, years: 20 },
-].map((ex) => ({
-  ...ex,
-  corpus: corpusLabel(sipFutureValue(ex.monthly, MILESTONE_RATE, ex.years)),
-}));
 
 const GROWTH_ROWS = [5, 10, 15, 20, 25, 30].map((year) => {
   const invested = MILESTONE_SIP * 12 * year;
@@ -136,14 +114,7 @@ const SCHEMA_GRAPH = graph([
     { name: "Calculators", path: "/calculators" },
     { name: CALC.title, path: "/calculators/sip" },
   ]),
-  webApp(CALC.title, "calculators/sip", CAT, `Free ${CALC.title}: instant, private, no sign-up.`),
-  howTo("How to Use the SIP Calculator", "Step-by-step guide to calculating your mutual fund SIP returns on CoinMind.", [
-    { name: "Enter monthly SIP amount", text: "Type your planned monthly investment (e.g. ₹5,000 or ₹10,000). Most mutual funds in India accept SIPs starting at ₹500." },
-    { name: "Set expected return rate", text: "Choose an annual return rate. Use 10-12% for diversified equity funds or 6-8% for debt funds as a realistic estimate." },
-    { name: "Choose investment duration", text: "Select how many years you plan to invest. Longer durations benefit from compounding - even 5 extra years can double your corpus." },
-    { name: "Enable step-up SIP (optional)", text: "Toggle step-up to increase your SIP by a fixed percentage each year (e.g. 10%), which significantly boosts long-term wealth." },
-    { name: "Review results and tax impact", text: "The calculator shows your maturity corpus, total returns, LTCG tax estimate, and inflation-adjusted real value with a year-wise breakdown." },
-  ]),
+  toolPage(CALC.title, "calculators/sip", CALC.blurb),
 ]);
 
 export default function Page() {
@@ -160,21 +131,21 @@ export default function Page() {
       <section className="section-pad pt-8 pb-0 bg-white">
         <div className="container-main">
           <Breadcrumb items={[{ label: "Calculators", href: "/calculators" }, { label: "SIP Calculator" }]} />
-          <h1 className="h1-article text-text">SIP Calculator India - Monthly Returns, Maturity & Tax Impact</h1>
+          <h1 className="h1-article text-text">SIP Calculator India: monthly returns, maturity and tax</h1>
           <p className="body text-text-muted mt-3">
-            Calculate SIP returns with step-up, LTCG tax, and inflation-adjusted real value. Free, instant and private.
+            See what a monthly SIP could grow to, with a yearly step-up, tax and inflation.
           </p>
           <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-gold-ink">
             <span>SIP Calculator</span>
-            <span className="text-ink-faint font-medium">Verified FY 2026–27</span>
+            <span className="text-ink-faint font-medium">Tax rules for FY 2026–27</span>
           </p>
           <div className="mt-5 border-l-[3px] border-gold pl-4 text-sm text-text max-w-4xl">
-            <p className="font-semibold text-text mb-1">Quick Answer (How SIP Works & Real Example):</p>
+            <p className="font-semibold text-text mb-1">How much will my SIP grow to?</p>
             <p className="text-text-muted leading-relaxed">
-              A Systematic Investment Plan (SIP) invests a fixed sum every month in mutual funds to harness compound growth. For example, investing <strong>₹10,000/month at a 12% expected return for 15 years</strong> results in a total investment of ₹18 Lakh yielding a maturity corpus of <strong>₹50.46 Lakh</strong> (wealth gain: ₹32.46 Lakh).
+              A SIP of <strong>₹10,000 a month for 15 years at an assumed 12% a year</strong> grows to about <strong>₹50.46 lakh</strong>. You put in ₹18 lakh and the other ₹32.46 lakh is growth. At 10% the same SIP gives about ₹41.79 lakh. Mutual fund returns are not guaranteed.
             </p>
             <p className="mt-2 text-sm font-medium text-text">
-              Formula: FV = P × [((1 + i)ⁿ − 1) / i] × (1 + i) | LTCG over ₹1.25L taxed at 12.5%
+              Formula: FV = P × [((1 + i)ⁿ − 1) / i] × (1 + i)
             </p>
           </div>
           <div className="mt-4">
@@ -187,7 +158,7 @@ export default function Page() {
         <div className="container-main">
           {/* SipCalculator renders its own inputs and its own live results panel
               (projected value, invested/returns donut, LTCG and inflation stats).
-              A second, hard-coded "Rs 50.4 Lakh" panel used to sit beside it with
+              A second, hard-coded "₹50.4 Lakh" panel used to sit beside it with
               a placeholder chart box; nothing bound it to the calculator's state,
               so the headline number never moved when a visitor changed the inputs. */}
           <SipCalculator />
@@ -212,31 +183,15 @@ export default function Page() {
         <div className="min-w-0">
           <Prose>
             <section id="what-is-sip" style={{ scrollMarginTop: "6rem" }}>
-              <h2 className="h3 text-text mb-4">What Is a SIP Calculator?</h2>
-              <p>A SIP (Systematic Investment Plan) calculator estimates the future value of your monthly mutual fund investments. You enter your monthly amount, expected return rate, and investment tenure. It shows your total invested, estimated returns, and projected corpus. Our calculator also shows LTCG tax impact and inflation-adjusted real value.</p>
+              <h2 className="h3 text-text mb-4">What this SIP calculator shows</h2>
+              <p>SIP stands for Systematic Investment Plan: a fixed amount goes into a mutual fund every month. Enter the amount, the return you want to test and the number of years. The calculator shows what you put in, the growth, the final value, an estimate of tax and what the amount is worth in today&apos;s money at 6% inflation.</p>
+              <p>If you raise your SIP every year, set the step-up. If you have one large amount instead, use the <Link href="/calculators/lumpsum" className="font-semibold text-forest hover:underline">lumpsum calculator</Link>.</p>
 
-              <div className="grid grid-cols-2 gap-4 p-4 rounded-card bg-bg-alt border border-border not-prose my-6">
-                {[
-                  { label: "Tool type", value: "Financial calculator" },
-                  { label: "Formula", value: "Future value of annuity" },
-                  { label: "Results", value: "Corpus, returns, LTCG tax, real value" },
-                  { label: "Platform", value: "Browser-based, 100% free" },
-                ].map(({ label, value }) => (
-                  <div key={label}>
-                    <p className="eyebrow text-text-muted">{label}</p>
-                    <p className="text-sm font-medium text-text mt-0.5">{value}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section id="how-it-works" style={{ scrollMarginTop: "6rem" }}>
-              <h2>How It Works</h2>
-              <p>The calculator uses the future value of annuity formula. Each monthly instalment earns compounding returns for its specific duration. The total corpus is the sum of all future values. A step-up SIP increases your monthly amount by a fixed percentage annually.</p>
             </section>
 
             <section id="formula" style={{ scrollMarginTop: "6rem" }}>
-              <h2>The Formula</h2>
+              <h2>SIP formula</h2>
+              <p>Each instalment is invested at the start of the month and grows until the end. Earlier instalments grow for longer. The formula adds them all up.</p>
               <Formula>
                 <Eq name="FV">P × <Frac top={<>(1 + r)<Pow>n</Pow> − 1</>} bottom="r" /> × (1 + r)</Eq>
                 <Where
@@ -249,25 +204,9 @@ export default function Page() {
               </Formula>
             </section>
 
-            <section id="examples" style={{ scrollMarginTop: "6rem" }}>
-              <h2>Real Examples</h2>
-              <div className="not-prose grid sm:grid-cols-3 gap-4 my-6">
-                {EXAMPLES.map((ex) => (
-                  <div key={ex.title} className="card p-4">
-                    <p className="eyebrow text-brand">{ex.title}</p>
-                    <div className="mt-3 space-y-1">
-                      <p className="text-sm text-text-muted">SIP: <span className="font-semibold text-text">₹{ex.monthly.toLocaleString("en-IN")}/mo</span></p>
-                      <p className="text-sm text-text-muted">Tenure: <span className="font-semibold text-text">{ex.years} yrs</span></p>
-                      <p className="text-sm text-text-muted">Corpus: <span className="text-accent font-bold">{ex.corpus}</span></p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
             <section id="growth-milestones" style={{ scrollMarginTop: "6rem" }}>
-              <h2>Growth Milestones</h2>
-              <p>How a ₹10,000/month SIP at 12% grows over time:</p>
+              <h2>What a ₹10,000 monthly SIP becomes</h2>
+              <p>₹10,000 a month at an assumed 12% a year, before tax. L means lakh.</p>
               <DataTable>
                 <table>
                   <thead>
@@ -292,84 +231,21 @@ export default function Page() {
               </DataTable>
             </section>
 
-            <section id="benefits" style={{ scrollMarginTop: "6rem" }}>
-              <h2>Benefits of SIP</h2>
-              <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
-                {[
-                  "Rupee cost averaging reduces timing risk",
-                  "Power of compounding over long periods",
-                  "Disciplined investing habit",
-                  "Start with as little as ₹500/month",
-                  "No lock-in for open-ended funds",
-                  "Step-up option aligns with income growth",
-                ].map((b) => (
-                  <div key={b} className="flex items-start gap-2">
-                    <CheckCircle className="h-4 w-4 text-ink mt-0.5 shrink-0" />
-                    <p className="text-sm text-text-muted">{b}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section id="who-should-use" style={{ scrollMarginTop: "6rem" }}>
-              <h2>Who Should Use This Calculator?</h2>
-              <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
-                {[
-                  "Salaried employees planning retirement",
-                  "First-time mutual fund investors",
-                  "Parents saving for children's education",
-                  "Anyone comparing flat vs step-up SIP",
-                  "Investors tracking LTCG tax impact",
-                  "Goal-based financial planners",
-                ].map((w) => (
-                  <div key={w} className="flex items-start gap-2">
-                    <User className="h-4 w-4 text-ink mt-0.5 shrink-0" />
-                    <p className="text-sm text-text-muted">{w}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
             <section id="mistakes" style={{ scrollMarginTop: "6rem" }}>
-              <h2>Common Mistakes to Avoid</h2>
-              <div className="not-prose space-y-3 my-6">
-                {[
-                  { icon: AlertTriangle, text: "Stopping SIP during market falls: you miss the best buying opportunities", good: false },
-                  { icon: CheckCircle, text: "Starting early and staying invested through all market cycles", good: true },
-                  { icon: AlertTriangle, text: "Using unrealistic return expectations (15%+ for long-term planning)", good: false },
-                  { icon: CheckCircle, text: "Using 10-12% for equity and planning with conservative estimates", good: true },
-                  { icon: AlertTriangle, text: "Ignoring inflation: planning with nominal rather than real returns", good: false },
-                ].map(({ icon: Icon, text, good }) => (
-                  <div key={text} className={`flex items-start gap-3 p-3 rounded-card ${good ? "bg-accent/5" : "bg-bg-alt"}`}>
-                    <Icon className={`h-5 w-5 shrink-0 mt-0.5 ${good ? "text-ink" : "text-ink"}`} />
-                    <p className="text-sm text-text-muted">{text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section id="expert-tips" style={{ scrollMarginTop: "6rem" }}>
-              <h2>Expert Tips</h2>
-              <div className="not-prose space-y-3 my-6">
-                {[
-                  "Use 10-12% for equity funds, 6-8% for debt funds in your projections",
-                  "Enable step-up SIP at 10% annual increase to 2-3x your final corpus",
-                  "Tax-harvest by redeeming up to ₹1.25L in LTCG gains each year",
-                  "Hold SIPs for at least 7 years, ideally 10-20 years, for best results",
-                  "Use direct plans (lower expense ratio) instead of regular plans",
-                ].map((tip, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-brand text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
-                    <p className="text-sm text-text-muted">{tip}</p>
-                  </div>
-                ))}
-              </div>
+              <h2>Common SIP mistakes</h2>
+              <ul>
+                <li><strong>Planning on a high return.</strong> At 15% a year, ₹15,000 a month for 15 years becomes about ₹1.02 crore. At 12% it is about ₹75.7 lakh.</li>
+                <li><strong>Leaving out inflation.</strong> A goal that costs ₹20 lakh today costs about ₹47.9 lakh in 15 years at 6% inflation. The <Link href="/calculators/goal" className="text-brand hover:underline underline-offset-2">financial goal calculator</Link> adds it for you.</li>
+                <li><strong>Stopping when prices fall.</strong> Instalments paid in a falling market buy more units. Stopping gives up those units.</li>
+                <li><strong>Keeping goal money in equity until the last month.</strong> A fall just before you need the money leaves no time to recover.</li>
+                <li><strong>Ignoring fund costs.</strong> A direct plan has a lower expense ratio than the regular plan of the same fund, because no distributor commission is paid.</li>
+              </ul>
             </section>
 
             <section id="comparison" style={{ scrollMarginTop: "6rem" }}>
-              <h2>SIP Comparison Matrix: Monthly Amount &amp; Strategy</h2>
+              <h2>SIP amounts compared: 10, 15 and 20 years</h2>
               <p>
-                Compare how different monthly SIP commitments grow at 12% p.a. over 10, 15, and 20 years (computed with monthly compounding):
+                Final value of five monthly amounts at an assumed 12% a year, compounded monthly and before tax.
               </p>
               <DataTable>
                 <table>
@@ -401,47 +277,27 @@ export default function Page() {
                   SIP vs FD →
                 </Link>
                 <Link href="/blog/sip-to-become-crorepati" className="text-xs font-medium rounded-full border border-border px-3 py-1.5 text-text hover:border-brand hover:text-brand transition-colors">
-                  How Much SIP for ₹1 Crore? →
+                  How much SIP for ₹1 crore? →
                 </Link>
                 <Link href="/calculators/step-up-sip" className="text-xs font-medium rounded-full border border-border px-3 py-1.5 text-text hover:border-brand hover:text-brand transition-colors">
-                  Step-Up SIP Calculator →
+                  Step-up SIP calculator →
                 </Link>
               </div>
             </section>
 
             <section id="faq" data-no-reveal style={{ scrollMarginTop: "6rem" }}>
-              <h2>Frequently Asked Questions</h2>
+              <h2>Frequently asked questions</h2>
               <FaqAccordion items={FAQS} openCount={1} className="mt-5" />
             </section>
 
-            <section id="key-takeaways" style={{ scrollMarginTop: "6rem" }}>
-              <h2>Key Takeaways</h2>
-              <div className="not-prose p-6 rounded-card bg-brand/5 border border-brand/20 my-6">
-                <div className="space-y-3">
-                  {[
-                    "Start as early as possible: time is your biggest ally",
-                    "Use step-up SIP to match your growing income",
-                    "Plan with 10-12% returns for equity, not higher",
-                    "Always account for inflation and LTCG tax in your goals",
-                    "Stay invested through market cycles: do not stop during falls",
-                  ].map((t) => (
-                    <div key={t} className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" />
-                      <p className="text-sm text-text">{t}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
             <section id="glossary" style={{ scrollMarginTop: "6rem" }}>
-              <h2>Glossary of Terms</h2>
+              <h2>SIP terms</h2>
               <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
                 {[
                   { term: "SIP", def: "Systematic Investment Plan: investing a fixed amount regularly in mutual funds." },
                   { term: "NAV", def: "Net Asset Value: the per-unit market price of a mutual fund scheme." },
-                  { term: "CAGR", def: "Compound Annual Growth Rate: smoothed annualised return." },
-                  { term: "LTCG", def: "Long-Term Capital Gains: profit on assets held over 12 months." },
+                  { term: "CAGR", def: "Compound Annual Growth Rate: the steady yearly rate that gives the same end value." },
+                  { term: "LTCG", def: "Long-Term Capital Gains: profit on equity fund units held for more than 12 months." },
                 ].map(({ term, def }) => (
                   <div key={term} className="p-3 rounded-card bg-bg-alt border border-border">
                     <p className="text-sm font-semibold text-text">{term}</p>
@@ -479,7 +335,7 @@ export default function Page() {
             </Link>
           </div>
             <div>
-              <p className="eyebrow text-text-muted mb-3">Related Guides</p>
+              <p className="eyebrow text-text-muted mb-3">Related guides</p>
             <div className="grid gap-5 sm:grid-cols-3">
                 {relatedPosts.slice(0, 3).map((p) => (
                   <Link key={p.slug} href={`/blog/${p.slug}`} className="block">
@@ -494,7 +350,7 @@ export default function Page() {
 
       <section className="section-pad bg-bg-alt" id="related-calculators">
         <div className="container-main">
-          <h2 className="h3 text-text mb-6">Related Calculators</h2>
+          <h2 className="h3 text-text mb-6">Related calculators</h2>
           <Grid cols={3}>
             {relatedCalcs.map((c) => (
               <Link key={c.slug} href={`/calculators/${c.slug}`} className="card card-h-full p-5">
@@ -518,8 +374,8 @@ export default function Page() {
         <div className="container-main">
           <Prose>
             <p className="text-xs text-text-muted">
-              Sources: SEBI Mutual Fund data · AMFI SIP statistics · Income Tax Department capital gains rules · RBI inflation data.
-              Always consult a qualified financial advisor before making investment decisions.
+              Sources: SEBI, AMFI, Income Tax Department and RBI.
+              This page is for information and is not investment advice.
             </p>
           </Prose>
         </div>

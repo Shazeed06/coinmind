@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "Is my text private?",
-    a: "Your text is sent securely to an AI model only to generate the correction and is not stored or shown to anyone else. For highly confidential documents, avoid pasting sensitive personal or financial details into any online tool.",
+    a: "Your text goes through our server to an outside AI provider, which writes the reply. CoinMind does not save it, but the provider's own data rules apply to it. Do not paste passwords, bank details, PAN, Aadhaar or anything confidential.",
   },
   {
     q: "Can I use it for essays, emails and work documents?",

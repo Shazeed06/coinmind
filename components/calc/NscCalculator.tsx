@@ -1,15 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Currency, currencyMeta, formatCurrency } from "@/lib/format";
-import { Field, Donut, CurrencyToggle, Stat } from "./shared";
+import { formatCurrency } from "@/lib/format";
+import { Field, Donut, Stat } from "./shared";
 
 // NSC (National Savings Certificate): fixed 5-year term, interest compounded
 // annually and paid in full at maturity. Maturity = P × (1 + r/100)^5.
 const TERM_YEARS = 5;
 
 export default function NscCalculator() {
-  const [currency, setCurrency] = useState<Currency>("INR");
   const [principal, setPrincipal] = useState(100000);
   const [rate, setRate] = useState(7.7);
 
@@ -21,15 +20,11 @@ export default function NscCalculator() {
     return { maturity: m, interest: m - principal };
   }, [principal, rate, valid]);
 
-  const sym = currencyMeta[currency].symbol;
 
   return (
     <div className="calc-grid grid lg:grid-cols-[1fr_0.85fr] gap-6">
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <h2 className="font-display text-xl text-ink">Certificate details</h2>
-          <CurrencyToggle value={currency} onChange={setCurrency} />
-        </div>
+        <h2 className="font-display text-xl text-ink">Certificate details</h2>
         <div className="mt-6 space-y-7">
           <Field
             label="Investment amount"
@@ -38,7 +33,7 @@ export default function NscCalculator() {
             min={0}
             max={10000000}
             step={5000}
-            prefix={sym}
+            prefix="₹"
           />
           <Field
             label="Interest rate (p.a.)"
@@ -48,7 +43,7 @@ export default function NscCalculator() {
             max={15}
             step={0.1}
             suffix="%"
-            hint="Current rate, set and revised by the government each quarter. Edit it to match today's figure."
+            hint="7.7% for October to December 2026. The rate on the day you buy stays fixed for 5 years."
           />
           <Stat label="Term" value={`${TERM_YEARS} years (fixed)`} accent="ink" />
         </div>
@@ -59,7 +54,7 @@ export default function NscCalculator() {
           Maturity value
         </p>
         <p className="mt-1 font-display text-4xl font-600 text-forest break-words">
-          {valid ? formatCurrency(maturity, currency) : "N/A"}
+          {valid ? formatCurrency(maturity) : "N/A"}
         </p>
         <p className="mt-1 text-sm text-ink-faint">after {TERM_YEARS} years</p>
 
@@ -78,25 +73,25 @@ export default function NscCalculator() {
         <div className="mt-6">
           <Stat
             label="Invested amount"
-            value={valid ? formatCurrency(principal, currency) : "N/A"}
+            value={valid ? formatCurrency(principal) : "N/A"}
             accent="ink"
           />
           <Stat
             label="Total interest"
-            value={valid ? formatCurrency(interest, currency) : "N/A"}
+            value={valid ? formatCurrency(interest) : "N/A"}
             accent="brass"
           />
           <Stat
             label="Maturity value"
-            value={valid ? formatCurrency(maturity, currency) : "N/A"}
+            value={valid ? formatCurrency(maturity) : "N/A"}
             accent="forest"
           />
         </div>
 
         {valid ? (
           <p className="mt-6 text-sm text-ink-soft leading-relaxed">
-            Your ₹{principal.toLocaleString("en-IN")} grows to{" "}
-            <strong className="text-ink">{formatCurrency(maturity, currency)}</strong>{" "}
+            Your {formatCurrency(principal)} grows to{" "}
+            <strong className="text-ink">{formatCurrency(maturity)}</strong>{" "}
             at maturity, with interest compounded annually and paid out in full
             after 5 years.
           </p>
@@ -108,9 +103,9 @@ export default function NscCalculator() {
         )}
 
         <p className="mt-3 text-xs text-ink-faint leading-relaxed">
-          Investments in NSC qualify for a deduction under Section 80C, up to the
-          ₹1.5 lakh annual limit. The interest rate is set by the government and
-          revised each quarter.
+          NSC qualifies for the Section 80C deduction, up to ₹1.5 lakh a year, in
+          the old tax regime. The government reviews the rate for new certificates
+          every quarter.
         </p>
       </div>
     </div>

@@ -1,70 +1,110 @@
+import Link from "next/link";
 import { calcMeta } from "@/lib/seo";
 import RetirementCalculator from "@/components/calc/RetirementCalculator";
 import CalcPage from "@/components/calc/CalcPage";
-import { Formula, Eq, Frac, Pow } from "@/components/calc/Formula";
+import { Formula, Eq, Pow } from "@/components/calc/Formula";
+import { DataTable } from "@/components/ui/DataTable";
 
 export const metadata = calcMeta(
   "retirement",
-  "Retirement Calculator India 2026 - How Much You Need",
-  "Free retirement calculator for India. Calculate the retirement amount and corpus you need, plus the monthly SIP to get there in time."
+  "Retirement Calculator India: How Much Do You Need?",
+  "Find the retirement corpus you need in India after inflation, and the monthly investment to reach it. See results by starting age."
 );
 
 export default function Page() {
   return (
     <CalcPage
       slug="retirement"
-      title="Retirement Calculator"
-      subtitle="Find the corpus you need to retire comfortably and the monthly SIP to get there in time."
+      title="Retirement calculator"
+      subtitle="Estimate the money you need to retire and how much to invest each month."
+      quickAnswer={{
+        title: "Quick answer",
+        text: "If you are 30 and spend ₹50,000 a month, you need about ₹7.7 crore to retire at 60 and live until 85. That needs about ₹21,900 a month. This assumes 6% inflation, a 12% return before retirement and 7% after. Change any of these to fit you.",
+      }}
       calculator={<RetirementCalculator />}
-      sources={[
-        { label: "Reserve Bank of India - Inflation Data", href: "https://www.rbi.org.in" },
-        { label: "PFRDA / NPS Trust", href: "https://www.npstrust.org.in" },
-        { label: "EPFO", href: "https://www.epfindia.gov.in" },
-      ]}
-      intro="Retirement planning is the most important financial calculation most people never make. This retirement calculator for India helps you estimate: how large a corpus you need to sustain your desired lifestyle after you stop working, accounting for inflation; and what monthly investment (SIP) is required from today to reach that target by your planned retirement age. The calculator accounts for India's typical inflation rates and lets you adjust all assumptions."
+      intro="The retirement calculator first raises today's expenses by inflation. It then finds the corpus that can pay those expenses, rising every year, until the age you choose. Last, it finds the monthly investment needed, after counting the savings you already have."
       how={{
-        heading: "How retirement corpus is calculated",
+        heading: "How the retirement corpus is worked out",
         body: (
           <>
-            <p>
-              The calculation has two stages. First, we compute your inflation-adjusted annual expenses at retirement age:
-            </p>
             <Formula>
-              <Eq name="Future Expenses">Current Expenses × (1 + inflation)<Pow>years_to_retire</Pow></Eq>
+              <Eq name="Expense at retirement">Expense today × (1 + inflation)<Pow>years to retirement</Pow></Eq>
             </Formula>
             <p>
-              Then we find the corpus needed to fund those expenses for your retirement horizon using the present value of an annuity formula, assuming a post-retirement return:
+              ₹50,000 a month today becomes ₹2,87,175 a month in 30 years at 6% inflation. The corpus has to cover 25 years of that, with the expense still rising by 6% each year and the remaining money earning 7%.
             </p>
-            <Formula>
-              <Eq name="Corpus">Future Annual Expenses × <Frac top={<>1 − (1+r)<Pow>−n</Pow></>} bottom="r" /></Eq>
-            </Formula>
             <p>
-              Finally, the required monthly SIP to accumulate that corpus by retirement is calculated using the future value of an annuity formula.
+              The return after retirement is set lower than the return before it. Retired people usually keep more money in deposits and bonds, because they cannot wait for a fall in the share market to recover.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Monthly investment by starting age</h3>
+            <p>
+              This table assumes ₹50,000 of monthly expenses today, retirement at 60 and life until 85, with no savings yet.
+            </p>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Start at</th>
+                    <th>Corpus needed at 60</th>
+                    <th>Monthly investment</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>25</td>
+                    <td>₹10.32 crore</td>
+                    <td>₹15,895</td>
+                  </tr>
+                  <tr>
+                    <td>30</td>
+                    <td>₹7.71 crore</td>
+                    <td>₹21,856</td>
+                  </tr>
+                  <tr>
+                    <td>35</td>
+                    <td>₹5.76 crore</td>
+                    <td>₹30,380</td>
+                  </tr>
+                  <tr>
+                    <td>40</td>
+                    <td>₹4.31 crore</td>
+                    <td>₹43,116</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
+            <p>
+              The corpus is smaller for a later start only because there are fewer years of inflation before 60. The monthly amount still doubles if you start at 40 instead of 30.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">What to count as retirement savings</h3>
+            <p>
+              Add your EPF, PPF, NPS and long-term mutual funds in the &quot;savings you have now&quot; box. Leave out your home and your emergency fund. To project each of these, use the <Link href="/calculators/epf" className="text-forest font-medium hover:underline">EPF calculator</Link>, <Link href="/calculators/ppf" className="text-forest font-medium hover:underline">PPF calculator</Link> and <Link href="/calculators/nps" className="text-forest font-medium hover:underline">NPS calculator</Link>. To plan withdrawals after retirement, use the <Link href="/calculators/swp" className="text-forest font-medium hover:underline">SWP calculator</Link>. If you want to stop work early, see the <Link href="/calculators/fire" className="text-forest font-medium hover:underline">FIRE calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "How much money do I need to retire in India?",
-          a: "It depends on your current age, planned retirement age, desired monthly expenses in retirement, and life expectancy. A common rule: you need a corpus 25× your annual expenses (the 4% withdrawal rule). For India, where inflation historically averages 5-6%, you may need 28-30× for a 30-year retirement.",
+          q: "Is a 12% return before retirement realistic?",
+          a: "It is an assumption for a mix with mostly shares, not a promise. Returns can be much lower over some periods. Run the calculator again at 9% or 10% to see how much more you would have to invest.",
         },
         {
-          q: "What return should I assume for retirement planning?",
-          a: "For long-term equity-heavy portfolios, a 10-12% pre-retirement return and 6-8% post-retirement return (from a balanced portfolio) are reasonable assumptions. Always use conservative estimates for something as important as retirement.",
+          q: "What if I still have a home loan or children's fees?",
+          a: "Leave out costs that will end before you retire, such as a home loan EMI or school fees. Add costs that may go up, such as health care and travel.",
         },
         {
-          q: "At what age should I start planning?",
-          a: "As early as possible. Starting at 25 vs 35 roughly halves the required monthly investment for the same corpus, because money compounds for 10 extra years.",
+          q: "Does the calculator count my pension?",
+          a: "No. If you expect a pension or rent, take that amount off your monthly expenses before you enter them, in today's money.",
         },
         {
-          q: "Does this calculator account for EPF and NPS?",
-          a: "Not automatically. But you can enter your target corpus net of what EPF/NPS will provide, or set the calculator's 'current savings' to the current value of your EPF + NPS to get the remaining gap.",
+          q: "What inflation rate should I use?",
+          a: "6% is a common planning figure. The Reserve Bank of India's target for inflation is 4%, with a range of 2% to 6%. Medical costs often rise faster than general prices.",
         },
-        {
-          q: "What about inflation in retirement?",
-          a: "The post-retirement return assumption should ideally exceed inflation. A real return (return minus inflation) of 2-4% is a conservative assumption for a balanced post-retirement portfolio.",
-        },
+      ]}
+      sources={[
+        { label: "Reserve Bank of India", href: "https://www.rbi.org.in" },
+        { label: "EPFO", href: "https://www.epfindia.gov.in" },
+        { label: "NPS Trust", href: "https://npstrust.org.in" },
       ]}
     />
   );

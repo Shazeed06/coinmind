@@ -1,5 +1,6 @@
 import { calculators } from "@/lib/data";
 import { site } from "@/lib/site";
+import { ORG_ID, PERSON_ID } from "@/lib/ld";
 import { FAQS } from "@/lib/faqs";
 
 const liveCalcs = calculators.filter((c) => c.live);
@@ -8,42 +9,21 @@ const liveCalcs = calculators.filter((c) => c.live);
 // an @type. The previous @graph wrapper was valid JSON-LD but caused audit
 // tools to flag the typeless container as a missing-@type schema.
 export default function StructuredData() {
-  // Organization and WebSite are NOT declared here. They are emitted sitewide by
+  // Organization, WebSite and Person are NOT declared here. They are emitted sitewide by
   // components/SiteJsonLd.tsx from the lib/ld.ts helpers, with stable @ids
-  // (/#organization, /#website) and the SearchAction. Re-declaring them here
+  // (/#organization, /#website, /#person) and the SearchAction. Re-declaring them here
   // gave the homepage two of each for the same entity.
   const entities = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: site.author.fullName,
-      jobTitle: site.author.role,
-      description: site.author.bio,
-      url: `${site.url}/about`,
-      qualifications: site.author.credential,
-      alumniOf: {
-        "@type": "EducationalOrganization",
-        name: "Institute of Chartered Accountants of India (ICAI)",
-      },
-      knowsAbout: ["Personal finance", "Indian income tax", "Mutual funds", "Financial planning"],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: `${site.name} Calculators`,
-      applicationCategory: "FinanceApplication",
-      operatingSystem: "Web",
-      description: `${liveCalcs.length} free financial calculators.`,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-    },
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: site.name,
       description: site.description,
       url: site.url,
+      publisher: { "@id": ORG_ID },
+      author: { "@id": PERSON_ID },
       datePublished: "2026-01-01",
-      dateModified: "2026-12-15",
+      dateModified: "2026-12-24",
       mainEntity: { "@type": "ItemList", itemListElement: liveCalcs.slice(0, 20).map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${site.url}/calculators/${c.slug}` })) },
     },
     {

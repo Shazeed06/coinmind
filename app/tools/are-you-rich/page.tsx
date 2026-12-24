@@ -4,24 +4,24 @@ import { ToolPageLayout } from "@/components/ToolPageLayout";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Are You Rich? Income Percentile Calculator" },
+  title: { absolute: "Are You Rich? India Income Percentile Calculator" },
   description:
-    "See where your income ranks. Enter your salary and country to estimate your income percentile and find out if you're rich by local standards.",
+    "Are you rich in India? About ₹2.9 lakh a year puts an adult in the top 10%, and ₹20.7 lakh in the top 1%. Enter your income to see where you rank.",
   alternates: { canonical: "/tools/are-you-rich" },
   openGraph: {
     type: "website",
     siteName: site.name,
     url: "https://coinmind.in/tools/are-you-rich",
-    title: "Are You Rich? Income Percentile Calculator",
+    title: "Are You Rich? India Income Percentile Calculator",
     description:
-      "Enter your income and country to estimate your income percentile - and find out where you rank versus everyone else.",
+      "Are you rich in India? About ₹2.9 lakh a year puts an adult in the top 10%, and ₹20.7 lakh in the top 1%. Enter your income to see where you rank.",
     locale: "en_IN",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Are You Rich? Income Percentile Calculator",
+        alt: "Are You Rich? India Income Percentile Calculator",
       },
     ],
   },
@@ -29,36 +29,20 @@ export const metadata: Metadata = {
 
 const faqData = [
   {
-    q: "What does an income percentile actually mean?",
-    a: "Your income percentile is the share of people who earn less than you. If you're in the 80th percentile, you earn more than roughly 80% of earners in that country, and are in the top 20%. It's a way to see where your salary sits in the bigger picture.",
+    q: "What salary is rich in India?",
+    a: "There is no official line. By income, about ₹2.9 lakh a year puts an adult in the top 10%, ₹20.7 lakh in the top 1% and ₹82 lakh in the top 0.1%. These are World Inequality Lab estimates for 2022-23, before tax.",
   },
   {
-    q: "How accurate are these numbers?",
-    a: "They're deliberately rough. The reference points are round, approximate figures loosely based on public income data for individual pre-tax income. Real distributions differ by source, year and how income is defined, so treat your result as a fun ballpark rather than an exact or official ranking.",
+    q: "Why does a normal salary show up in the top 10%?",
+    a: "The figures cover every adult aged 20 or above, not only salaried people. That includes farm and casual workers and people without a pay slip. Half of all adults had an income below about ₹1.05 lakh a year.",
   },
   {
-    q: "Does a high income mean I'm rich?",
-    a: "Not on its own. Income is what you earn; wealth is what you keep: savings, investments, property and other assets minus debt. Two people on the same salary can have completely different net worth. Cost of living, family size and location matter just as much.",
+    q: "Does a high income mean I am rich?",
+    a: "Not by itself. Wealth is what you own minus what you owe. A person with a high salary and large loans can have a lower net worth than someone who earns less and has saved for years.",
   },
   {
-    q: "Is this based on individual or household income?",
-    a: "The estimates are for individual (personal) income, not combined household income. If you want a household comparison, add up everyone's income, but remember these tables are built for single earners, so the ranking will be approximate.",
-  },
-  {
-    q: "Why does the same salary rank differently across countries?",
-    a: "Because typical incomes differ hugely between countries. A salary that's top-10% in India might be around the median in the United States once you convert it, simply because average earnings and prices are different. That's why we ask for your country before ranking you.",
-  },
-  {
-    q: "What countries are supported?",
-    a: "The tool includes India, the United States, the United Kingdom, Canada, Australia and several other countries where sufficient public income distribution data is available. More countries are added as reference data becomes accessible and verifiable.",
-  },
-  {
-    q: "Is my income data stored or shared?",
-    a: "No. Your salary is processed entirely in your browser and never leaves your device. There are no accounts, no servers and no tracking. The calculation runs locally and nothing you enter is recorded or transmitted anywhere.",
-  },
-  {
-    q: "Should I enter my monthly or my annual income?",
-    a: "Enter your annual, pre-tax personal income. If you are paid monthly, multiply your salary by 12 first; if you are paid weekly, multiply by 52. The reference points behind the tool are all yearly figures, so typing a monthly amount will place you far lower in the ranking than you actually sit.",
+    q: "Is this for one person or a household?",
+    a: "It is for one adult. Enter your own income before tax and leave out your partner's. If you enter a household total, the tool will rank you too high.",
   },
 ];
 
@@ -99,60 +83,33 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson) }}
       />
       <ToolPageLayout
-        title="Are You Rich?"
-        description="Enter your income and country to estimate your income percentile, and see how you rank against everyone else. Everything runs in your browser; nothing is uploaded."
+        title="Are you rich? India income percentile calculator"
+        description="In India, about ₹2.9 lakh a year before tax puts an adult in the top 10% by income, and ₹20.7 lakh puts them in the top 1%. The middle income is about ₹1.05 lakh. These are 2022-23 estimates from the World Inequality Lab. Enter your income below to see where you rank."
         howToUse={[
           {
-            step: "Enter your annual income",
-            detail:
-              "Type your pre-tax personal income. If you are paid monthly, multiply your monthly salary by 12. If you are paid weekly, multiply by 52. The tool converts everything to an annual figure for comparison against the reference data.",
+            step: "Pick India or the United Kingdom",
+            detail: "Each country uses its own published income table, so the two results are not directly comparable.",
           },
           {
-            step: "Select your country",
-            detail:
-              "Pick your country from the dropdown list. Income distributions vary enormously between countries. The same salary can rank in the top 10% in one country and around the median in another, so this is essential for an accurate comparison.",
+            step: "Enter your own income before tax",
+            detail: "Choose annual or monthly. Use your gross pay plus any business, rent or interest income, and leave out your partner's income.",
           },
           {
-            step: "See your income percentile",
-            detail:
-              "The tool estimates where your income ranks in the selected country. For example, a result of 80th percentile means you earn more than roughly 80% of individual earners, placing you in the top 20% of that population.",
-          },
-          {
-            step: "Read the context card",
-            detail:
-              "Below your percentile, a plain-language explanation describes what your rank means (whether it is considered low, middle, upper-middle or top-earner in your country) along with perspective on what the number does and does not tell you.",
+            step: "Read your rank",
+            detail: "If the result says 96%, about 96 in 100 people in that group have a lower income, so you are in the top 4%.",
           },
         ]}
-        whenToUse={[
-          {
-            scenario: "Curiosity about where you stand",
-            detail:
-              "Ever wondered how your salary really compares to everyone else around you, not just your immediate circle? This gives you a data-backed answer in seconds with no account or sign-up required.",
-          },
-          {
-            scenario: "Evaluating a job offer or career move",
-            detail:
-              "See how a proposed salary stacks up against the broader population in your country before you negotiate. It provides objective context that goes beyond industry averages.",
-          },
-          {
-            scenario: "Understanding income inequality across borders",
-            detail:
-              "Compare what the same absolute salary means in different countries. A number that feels modest in one place can represent a completely different standard of living and social standing elsewhere.",
-          },
-        ]}
-        howItWorks="The calculator stores a small set of approximate reference points for each supported country: rough income figures for the 10th, 25th, 50th (median), 75th, 90th, 95th and 99th percentiles, based on publicly available income distribution data from sources like national statistics offices and global databases. When you enter a salary, the tool converts it to an annual figure, finds which two reference points bracket your income, and interpolates between them to estimate your percentile. The result is deliberately presented as an approximation, useful for a general sense of where you stand, not for official or precise financial rankings."
+        howItWorks="For India, the calculator uses five published points: ₹1.05 lakh (middle), ₹2.9 lakh (top 10%), ₹20.7 lakh (top 1%), ₹82 lakh (top 0.1%) and ₹3.46 crore (top 0.01%). It estimates the incomes in between. On that basis, ₹6 lakh a year is in about the top 4%, ₹10 lakh in about the top 2% and ₹15 lakh in about the top 1.5%. The researchers combine income tax data with household surveys, because fewer than 1 in 10 adults were filing a return. Other studies can give different results. Your income is worked out in your browser, and this tool does not send it to us."
         tips={[
-          "Use individual income, not household income. The reference data is based on personal earnings. Including a partner's or family member's salary will overstate your percentile.",
-          "Enter pre-tax (gross) income. The distribution data reflects earnings before tax and deductions, so entering your net take-home pay will underestimate your true rank.",
-          "Remember that income and wealth are not the same. A high income percentile does not mean you are rich if you carry high expenses, debt or live in an expensive area. Your net worth tells a different story.",
-          "Cost of living changes the practical picture. The same salary goes much further in a small town than in a major metro city. The percentile compares you nationally, not locally, so adjust your interpretation accordingly.",
+          "Do not compare this with an average salary. The average income in the same study is ₹2.35 lakh a year, more than double the middle income, because a small group earns far more than everyone else.",
+          "To see how rich you are and not only what you earn, add up what you own and subtract your loans with the net worth calculator.",
         ]}
         faqs={faqData}
         relatedTools={[
+          { label: "Net Worth Calculator", href: "/calculators/net-worth" },
+          { label: "Take-Home Salary Calculator", href: "/calculators/take-home-salary" },
           { label: "Income Tax Calculator", href: "/calculators/income-tax" },
-          { label: "SIP Calculator", href: "/calculators/sip" },
-          { label: "Compound Interest Calculator", href: "/calculators/compound-interest" },
-          { label: "All tools", href: "/tools" },
+          { label: "Financial Health Check", href: "/calculators/financial-health" },
         ]}
       >
         <IncomePercentile />

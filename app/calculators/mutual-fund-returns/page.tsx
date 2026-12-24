@@ -1,18 +1,28 @@
 import { calcMeta } from "@/lib/seo";
 import MutualFundReturnsCalculator from "@/components/calc/MutualFundReturnsCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import { Formula, Eq, Pow } from "@/components/calc/Formula";
 
-export const metadata = calcMeta("mutual-fund-returns", "Mutual Fund Return Calculator 2026 - Growth & CAGR", "Free mutual fund return calculator for 2026. Project lumpsum growth, total return and CAGR, with mutual fund tax rules explained.");
+export const metadata = calcMeta(
+  "mutual-fund-returns",
+  "Mutual Fund Return Calculator: Value, Gain and CAGR",
+  "See the value, total gain and absolute return on a one-time mutual fund investment, how it is taxed, and why your statement shows XIRR instead."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="mutual-fund-returns"
       title="Mutual Fund Returns Calculator"
-      subtitle="Project how a one-time mutual fund investment grows, with its total return and annualised CAGR."
+      subtitle="See the value, total gain and yearly return on a one-time mutual fund investment."
       calculator={<MutualFundReturnsCalculator />}
-      intro="A mutual fund returns calculator estimates how much a one-time (lumpsum) investment could grow to over time, based on an expected annual rate of return. Enter what you invested, the return you expect and how long you stay invested, and this mutual fund calculator projects the future value along with the total return, the absolute return in percentage terms and the compound annual growth rate (CAGR). It is a quick way to compare funds and set realistic expectations before you invest, whether you are a first-time investor in India or reviewing an existing folio."
+      quickAnswer={{
+        title: "How do you calculate mutual fund returns?",
+        text: "For money invested once, total return is the current value minus the amount invested. Divide that by the amount invested for absolute return. For a yearly rate, use CAGR. ₹1,00,000 that grows at 12% a year for 10 years becomes ₹3,10,585, an absolute return of 210.6%.",
+        formula: "Absolute return = (Current value − Invested) ÷ Invested × 100",
+      }}
+      intro="Enter the amount, a yearly return and the years you plan to stay invested. The result is before tax and exit load. For a SIP, each instalment is invested for a different time, so use the SIP calculator instead."
       how={{
         heading: "How mutual fund returns are calculated",
         body: (
@@ -34,48 +44,45 @@ export default function Page() {
               <strong>CAGR</strong> is the smoothed annual growth rate,
               (Future value / P)^(1 / t) &minus; 1.
             </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">Which return figure should you look at?</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">Measure</th>
+                    <th className="px-3 py-2.5 font-semibold">What it tells you</th>
+                    <th className="px-3 py-2.5 font-semibold">Use it for</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">Absolute return</td><td className="px-3 py-2.5">Total gain as a percentage, ignoring time</td><td className="px-3 py-2.5">Periods under 1 year</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">CAGR</td><td className="px-3 py-2.5">Steady yearly rate from start to end</td><td className="px-3 py-2.5">One-time investments over 1 year</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">XIRR</td><td className="px-3 py-2.5">Yearly rate when money goes in or out on different dates</td><td className="px-3 py-2.5">SIPs, top-ups and part withdrawals</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p>
-              For example, investing &#8377;100,000 at an expected 12% for 10
-              years projects to roughly &#8377;310,585, a total return of
-              about &#8377;210,585. This is the lumpsum view; if you invest a
-              fixed amount every month instead, use the SIP calculator, which
-              compounds each instalment separately.
+              For monthly investing, use the <Link href="/calculators/sip" className="font-semibold text-forest hover:underline">SIP calculator</Link>. If you know what you paid and what it is worth now, the <Link href="/calculators/cagr" className="font-semibold text-forest hover:underline">CAGR calculator</Link> gives the yearly rate. For any other one-time investment, use the <Link href="/calculators/lumpsum" className="font-semibold text-forest hover:underline">lumpsum calculator</Link>. To estimate tax on a sale, use the <Link href="/calculators/capital-gains" className="font-semibold text-forest hover:underline">capital gains calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "How does a mutual fund returns calculator work?",
-          a: "A mutual fund returns calculator takes your invested amount, an expected annual return and a duration, then compounds the money using Future value = P × (1 + r)^t. It shows the projected future value, the total return in money terms, the absolute return as a percentage and the CAGR. It assumes a steady annual return, so actual fund performance will differ year to year.",
-        },
-        {
-          q: "What is the difference between lumpsum and SIP returns?",
-          a: "A lumpsum is a single one-time investment, so the whole amount compounds for the full period. A SIP (Systematic Investment Plan) spreads smaller amounts across many months, so each instalment compounds for a different length of time and benefits from rupee-cost averaging. This mf return calculator handles the lumpsum case; use our SIP calculator for monthly investing.",
-        },
-        {
           q: "What return should I expect from mutual funds in India?",
-          a: "Returns depend entirely on the fund type. Equity mutual funds in India have historically delivered roughly 10 to 14% CAGR over long periods, debt funds far less, and hybrid funds in between. These are historical averages, not promises. Mutual fund investments are subject to market risk, and past performance does not guarantee future returns.",
-        },
-        {
-          q: "Is CAGR or absolute return better for judging a mutual fund?",
-          a: "CAGR is usually the better measure because it accounts for time, giving you a per-year growth rate you can compare across funds held for different durations. Absolute return only tells you the total percentage gain and can look impressive simply because the money was invested for many years. For lumpsum investments the CAGR equals your expected annual return.",
+          a: "No return is promised, and it depends on the type of fund. Equity funds can grow more over long periods but can fall sharply in a single year. Debt funds move less. Look at a fund's rolling returns over 5 or 10 years next to its benchmark index, then test a lower figure here as well.",
         },
         {
           q: "How are mutual fund returns taxed in India?",
-          a: "Tax depends on the fund category and holding period. Equity-oriented funds held beyond the long-term threshold get a concessional long-term capital gains rate with an annual exemption on gains, while units sold sooner are taxed as short-term gains at a higher rate. Debt fund taxation was changed in recent Budgets and now differs by purchase date. These rules move often, so confirm the current rates with the Income Tax Department before you plan a redemption.",
+          a: "Equity funds: 20% if sold within 12 months, and 12.5% on gains above ₹1.25 lakh a year after that. Debt funds bought on or after 1 April 2023: your slab rate, however long you hold them. A 4% cess is added. Tax applies only when you sell.",
         },
         {
-          q: "What is XIRR and how is it different from CAGR?",
-          a: "CAGR assumes one investment on one date, which is why it fits a lumpsum. XIRR handles many cash flows on different dates, so it is the right measure for a SIP, for top-ups, or for partial redemptions. If you invested ₹1,00,000 once, CAGR and XIRR give the same answer. If you invested every month, only XIRR reflects the fact that each instalment was invested for a different length of time.",
+          q: "Why does my mutual fund statement show XIRR?",
+          a: "XIRR is the yearly return when money goes in or out on different dates. A SIP has a new date every month, so its statement shows XIRR. For a single one-time investment, XIRR and CAGR are almost the same.",
         },
         {
           q: "Does this calculator account for expense ratio and exit load?",
-          a: "No. It projects gross growth at the return rate you enter. A fund's expense ratio is already deducted from its published NAV returns, so if you enter a return based on past NAV performance it is effectively net of expenses. Exit load, stamp duty and capital gains tax are not modelled. Redeeming an equity fund inside the load period can cost around 1% of the redemption value, so treat the projected figure as pre-tax and pre-load.",
-        },
-        {
-          q: "Are mutual fund returns guaranteed?",
-          a: "No. Mutual fund investments are subject to market risk and no return is promised. This calculator asks for an expected annual return and then applies it evenly, which real markets never do: a fund that averages 12% over ten years may fall 20% in one of them. Read the scheme information document, match the fund category to your time horizon, and treat any projection here as a planning aid rather than a forecast.",
+          a: "The expense ratio is already taken out of a fund's NAV, so a return based on NAV is after costs. Exit load, stamp duty and tax are not included. Many equity funds charge an exit load of up to 1% if you sell within a year, so check the scheme document.",
         },
       ]}
       sources={[

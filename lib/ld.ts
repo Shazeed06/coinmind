@@ -2,11 +2,32 @@ import { site } from "./site";
 
 type Thing = Record<string, unknown>;
 
+// One id per entity. Every page points at these ids, so a search or answer
+// engine reads one publisher and one author across the whole site.
+export const ORG_ID = `${site.url}/#organization`;
+export const WEBSITE_ID = `${site.url}/#website`;
+export const PERSON_ID = `${site.url}/#person`;
+
+/** Author of a page: the id plus the fields rich-result checks look for. */
+export function authorRef(): Thing {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: site.author.fullName,
+    url: `${site.url}/authors/${site.author.slug}`,
+  };
+}
+
+/** Publisher of a page. */
+export function publisherRef(): Thing {
+  return { "@type": "Organization", "@id": ORG_ID, name: site.name, url: site.url };
+}
+
 export function org(): Thing {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": `${site.url}/#organization`,
+    "@id": ORG_ID,
     name: site.name,
     url: site.url,
     logo: {
@@ -31,8 +52,21 @@ export function org(): Thing {
       availableLanguage: ["en", "hi"],
     },
     foundingDate: "2026",
-    areaServed: ["IN", "US", "GB", "Worldwide"],
+    founder: { "@id": PERSON_ID },
+    areaServed: { "@type": "Country", name: "India" },
+    knowsAbout: [
+      "In-hand salary",
+      "Income tax in India",
+      "Systematic investment plan",
+      "Equated monthly instalment",
+      "Employees' Provident Fund",
+      "Public Provident Fund",
+      "Initial public offering",
+      "Fixed deposit",
+    ],
     publishingPrinciples: `${site.url}/editorial-standards`,
+    correctionsPolicy: `${site.url}/corrections`,
+    ownershipFundingInfo: `${site.url}/affiliate-disclosure`,
   };
 }
 
@@ -40,11 +74,11 @@ export function website(): Thing {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${site.url}/#website`,
+    "@id": WEBSITE_ID,
     name: site.name,
     url: site.url,
     description: site.description,
-    publisher: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": ORG_ID },
     inLanguage: "en",
     potentialAction: {
       "@type": "SearchAction",
@@ -58,12 +92,12 @@ export function person(): Thing {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${site.url}/#person`,
+    "@id": PERSON_ID,
     name: site.author.fullName,
     url: `${site.url}/authors/${site.author.slug}`,
     jobTitle: site.author.role,
     description: site.author.bio,
-    qualifications: site.author.credential,
+    worksFor: { "@id": ORG_ID },
     knowsAbout: ["Personal finance", "Indian income tax", "Mutual funds", "Financial planning"],
   };
 }
@@ -102,44 +136,23 @@ export function breadcrumb(items: { name: string; path?: string }[]): Thing {
   };
 }
 
+// Describes a calculator or tool page. This is a WebPage, not a WebApplication:
+// Google treats app markup without a rating or review as invalid, and this site
+// has no user ratings to show.
 // `slug` is the path without a leading slash (e.g. "calculators/ppf"). Pass null
-// when the caller cannot know its own path; the node then simply describes the
-// page it is embedded in, which is valid (url is not a required property).
-export function webApp(
-  name: string,
-  slug: string | null,
-  category: string,
-  description?: string,
-): Thing {
+// when the caller cannot know its own path.
+export function toolPage(name: string, slug: string | null, description?: string): Thing {
   return {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebPage",
     name,
     ...(slug ? { url: `${site.url}/${slug}` } : {}),
     ...(description ? { description } : {}),
-    applicationCategory: category === "Health" ? "HealthApplication" : category === "Utility" ? "UtilitiesApplication" : "FinanceApplication",
-    operatingSystem: "All",
-    browserRequirements: "Requires JavaScript",
+    inLanguage: "en-IN",
     isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-    publisher: { "@id": `${site.url}/#organization` },
-  };
-}
-
-export function softwareApp(name: string, slug: string, description: string, features: string[]): Thing {
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name,
-    url: `${site.url}${slug}`,
-    description,
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "All",
-    browserRequirements: "Requires JavaScript",
-    isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-    featureList: features,
-    publisher: { "@id": `${site.url}/#organization` },
+    isPartOf: { "@id": WEBSITE_ID },
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": ORG_ID },
   };
 }
 
@@ -161,21 +174,11 @@ export function article(headline: string, description: string, date: string, ima
     "@type": "Article",
     headline,
     description,
-    author: { "@type": "Person", name: site.author.fullName, url: `${site.url}/authors/${site.author.slug}`, knowsAbout: "Personal finance, mutual funds, taxation" },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    author: authorRef(),
+    publisher: publisherRef(),
     datePublished: date,
     dateModified: date,
     image: image || `${site.url}/opengraph-image`,
-  };
-}
-
-export function howTo(name: string, description: string, steps: { name: string; text: string }[]): Thing {
-  return {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name,
-    description,
-    step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
   };
 }
 
@@ -188,12 +191,21 @@ export function speakable(path: string, cssSelector: string[]): Thing {
   };
 }
 
-export function collectionPage(name: string, description: string, items: { name: string; url: string }[]): Thing {
+// Item urls are site paths ("/calculators/sip"), not full addresses.
+export function collectionPage(
+  name: string,
+  description: string,
+  items: { name: string; url: string }[],
+  path?: string,
+): Thing {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name,
     description,
+    ...(path ? { url: `${site.url}${path}` } : {}),
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORG_ID },
     mainEntity: {
       "@type": "ItemList",
       itemListElement: items.map((item, i) => ({
@@ -224,7 +236,7 @@ export function financialProduct(name: string, description: string, category: st
     description,
     category,
     feesAndCommissionsSpecification: "Varies by provider. See SEBI/AMFI guidelines.",
-    publisher: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": ORG_ID },
   };
 }
 

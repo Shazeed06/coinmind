@@ -17,9 +17,9 @@ export default function IpoCardGrid({ ipos }: { ipos: LiveIpo[] }) {
           <h3 className="font-display text-lg font-semibold text-ink mt-2">{ipo.name}</h3>
           <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
             <div>
-              <dt className="text-ink-faint">{ipo.status === "Listed" ? "Issue price" : "Price band"}</dt>
+              <dt className="text-ink-faint">{ipo.listedAt ? "Issue price" : "Price band"}</dt>
               <dd className="font-semibold text-ink">
-                {ipo.status === "Listed" && ipo.upperPrice > 0 ? `₹${ipo.upperPrice.toLocaleString("en-IN")}` : ipo.priceBand}
+                {ipo.listedAt && ipo.upperPrice > 0 ? `₹${ipo.upperPrice.toLocaleString("en-IN")}` : ipo.priceBand}
               </dd>
             </div>
             {ipo.status === "Listed" && ipo.listedAt ? (

@@ -21,7 +21,8 @@ export function getKeyTakeaways(post: Post): string[] {
     const items = post.faq
       .slice(0, 4)
       .map((f) => firstSentence(f.a))
-      .filter((s) => s.length > 20);
+      // Answers such as "Yes, with many banks." make no sense without the question.
+      .filter((s) => s.length > 20 && !/^(yes|no|not|it|they|this|that|these|those|usually|maybe|sometimes)\b/i.test(s));
     if (items.length >= 2) return items;
   }
 

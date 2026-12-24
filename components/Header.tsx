@@ -346,6 +346,7 @@ function MenuPanel({
 }
 
 const SEARCH_INDEX = [
+  { label: "In-Hand Salary Calculator", href: "/calculators/take-home-salary", cat: "Calculator", keywords: "salary ctc in hand take home" },
   { label: "SIP Calculator", href: "/calculators/sip", cat: "Calculator", keywords: "sip mutual fund investment" },
   { label: "Income Tax Calculator", href: "/calculators/income-tax", cat: "Calculator", keywords: "income tax salary itr" },
   { label: "EMI Calculator", href: "/calculators/emi", cat: "Calculator", keywords: "emi loan home car" },
@@ -359,10 +360,23 @@ const SEARCH_INDEX = [
   { label: "CAGR Calculator", href: "/calculators/cagr", cat: "Calculator", keywords: "cagr growth rate" },
   { label: "Capital Gains Tax Calculator", href: "/calculators/capital-gains", cat: "Calculator", keywords: "capital gains ltcg stcg equity" },
   { label: "Goal SIP Calculator", href: "/calculators/goal-sip", cat: "Calculator", keywords: "goal sip target crore" },
-  { label: "Take-Home Salary Calculator", href: "/calculators/take-home-salary", cat: "Calculator", keywords: "salary ctc in hand take home" },
   { label: "Compound Interest Calculator", href: "/calculators/compound-interest", cat: "Calculator", keywords: "compound interest compounding" },
+  { label: "EPF Calculator", href: "/calculators/epf", cat: "Calculator", keywords: "epf pf provident fund" },
+  { label: "EPF Wage Ceiling Calculator", href: "/calculators/epf-wage-ceiling", cat: "Calculator", keywords: "epf pf limit 25000 15000 wage ceiling" },
+  { label: "Gratuity Calculator", href: "/calculators/gratuity", cat: "Calculator", keywords: "gratuity" },
+  { label: "GST Calculator", href: "/calculators/gst", cat: "Calculator", keywords: "gst tax invoice" },
+  { label: "8th Pay Commission Calculator", href: "/calculators/8th-pay-commission", cat: "Calculator", keywords: "8th pay commission government salary fitment" },
+  { label: "Home Loan Eligibility Calculator", href: "/calculators/home-loan-eligibility", cat: "Calculator", keywords: "home loan eligibility" },
+  { label: "Car Loan EMI Calculator", href: "/calculators/car-loan-emi", cat: "Calculator", keywords: "car loan emi" },
+  { label: "Age Calculator", href: "/calculators/age-calculator", cat: "Calculator", keywords: "age date of birth" },
+  { label: "Day Difference Calculator", href: "/calculators/date-difference-calculator", cat: "Calculator", keywords: "days between dates date difference" },
+  { label: "YouTube Earnings Calculator", href: "/calculators/youtube-earnings", cat: "Calculator", keywords: "youtube income views money" },
   { label: "SIP Investment Guide", href: "/sip", cat: "Guide", keywords: "sip guide mutual fund" },
   { label: "Income Tax Guide", href: "/income-tax", cat: "Guide", keywords: "income tax guide india" },
+  { label: "IPO Calendar", href: "/ipos", cat: "Guide", keywords: "ipo gmp listing dates" },
+  { label: "Upcoming IPOs", href: "/ipos/upcoming-ipo", cat: "Guide", keywords: "upcoming ipo new ipo" },
+  { label: "IPO Allotment Status", href: "/ipos/ipo-allotment-status", cat: "Guide", keywords: "ipo allotment status check" },
+  { label: "Gold Rate Today", href: "/gold-rate", cat: "Guide", keywords: "gold rate price today" },
   { label: "Finance & AI Glossary", href: "/glossary", cat: "Tool", keywords: "glossary terms definitions" },
   { label: "AI Tools Directory", href: "/ai-tools", cat: "Tool", keywords: "ai tools finance" },
 ];

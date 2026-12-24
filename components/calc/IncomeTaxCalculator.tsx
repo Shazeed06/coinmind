@@ -1,5 +1,6 @@
 "use client";
 
+import { setShareState, takeSharedInputs } from "@/lib/shareState";
 import { useMemo, useState, useEffect } from "react";
 import { formatCurrency } from "@/lib/format";
 import { computeNewRegimeTax, computeOldRegimeTax } from "@/lib/pseo-tax";
@@ -10,7 +11,7 @@ export default function IncomeTaxCalculator() {
   const [deductions, setDeductions] = useState(200000);
 
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
+    const sp = takeSharedInputs(["i", "d"]);
     const i = sp.get("i"); if (i && !isNaN(+i)) setIncome(+i);
     const d = sp.get("d"); if (d && !isNaN(+d)) setDeductions(+d);
   }, []);
@@ -19,7 +20,7 @@ export default function IncomeTaxCalculator() {
     const sp = new URLSearchParams();
     sp.set("i", String(income));
     sp.set("d", String(deductions));
-    window.history.replaceState(null, "", `${window.location.pathname}?${sp}`);
+    setShareState(sp);
   }, [income, deductions]);
 
   const result = useMemo(() => {
@@ -72,7 +73,7 @@ export default function IncomeTaxCalculator() {
             max={500000}
             step={10000}
             prefix="₹"
-            hint="80C, 80D, home-loan interest, HRA etc. The new regime ignores most of these but has a lower rate structure."
+            hint="80C, 80D, home loan interest, exempt HRA and so on. Leave out the standard deduction, which is added for you."
           />
         </div>
 
@@ -108,15 +109,17 @@ export default function IncomeTaxCalculator() {
 
       <div className="grid gap-4">
         <RegimeCard
-          title="New Regime"
+          title="New regime"
           taxable={result.newTaxable}
           tax={result.newTax}
+          surcharge={result.newSurcharge}
           recommended={result.better === "new"}
         />
         <RegimeCard
-          title="Old Regime"
+          title="Old regime"
           taxable={result.oldTaxable}
           tax={result.oldTax}
+          surcharge={result.oldSurcharge}
           recommended={result.better === "old"}
         />
       </div>
@@ -128,11 +131,13 @@ function RegimeCard({
   title,
   taxable,
   tax,
+  surcharge,
   recommended,
 }: {
   title: string;
   taxable: number;
   tax: number;
+  surcharge: number;
   recommended: boolean;
 }) {
   return (
@@ -147,7 +152,7 @@ function RegimeCard({
         <h3 className="font-display text-lg text-ink">{title}</h3>
         {recommended && (
           <span className="rounded-full bg-forest px-2.5 py-1 text-[11px] font-semibold text-white">
-            Recommended
+            Lower tax
           </span>
         )}
       </div>
@@ -160,6 +165,11 @@ function RegimeCard({
       <p className="mt-2 text-sm text-ink-soft">
         Taxable income: {formatCurrency(taxable)}
       </p>
+      {surcharge > 0 && (
+        <p className="mt-1 text-sm text-ink-soft">
+          Includes surcharge: {formatCurrency(surcharge)}
+        </p>
+      )}
     </div>
   );
 }

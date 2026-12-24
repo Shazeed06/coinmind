@@ -20,7 +20,8 @@ export default function StepUpSipCalculator() {
     let invStepUp = 0;
     let currentSip = monthly;
     for (let m = 1; m <= months; m++) {
-      balance = balance * (1 + i) + currentSip;
+      // Instalment goes in at the start of the month, same as the flat SIP below.
+      balance = (balance + currentSip) * (1 + i);
       invStepUp += currentSip;
       if (m % 12 === 0) currentSip = currentSip * (1 + stepUp / 100);
     }

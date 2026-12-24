@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { calculators, posts, NOINDEX_POST_SLUGS } from "@/lib/data";
 import { newsArticles } from "@/lib/newsArticles";
-import { INHAND_SLUGS, NOINDEX_INHAND_SLUGS, parseLpaSlug } from "@/lib/pseo-inhand";
+import { INHAND_SLUGS, NOINDEX_INHAND_SLUGS } from "@/lib/pseo-inhand";
 import { GLOSSARY } from "@/lib/glossary";
 import { aiToolDetails } from "@/lib/aiToolDetails";
 
@@ -25,11 +25,6 @@ const FINANCE_TOOLS = new Set([
   "scientific-calculator",
 ]);
 
-const TOP_INHAND_LPA = new Set([
-  3, 3.5, 4, 4.5, 5, 6, 7, 8, 9, 10, 10.5, 11.5, 12, 14.5, 15, 15.5, 17.5, 18,
-  18.5, 20, 25, 30, 34, 36, 38, 42, 50, 55, 65,
-]);
-
 function shouldIndex(path: string): boolean {
   if (NOINDEX_SECTIONS.some((s) => path.startsWith(s))) return false;
   const toolMatch = path.match(/^\/tools\/(.+)/);
@@ -45,6 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/calculators",
     "/tools",
+    "/ai-tools",
+    "/ai-assistant",
     "/glossary",
     "/news",
     "/blog",
@@ -62,6 +59,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/widgets",
     "/tax-regime-break-even",
+    "/tools/budget-planner",
+    "/tools/are-you-rich",
+    "/tools/invoice-generator",
+    "/finance-prompts",
+    "/ai-tools/claude-for-finance",
+    "/ai-tools/what-is-mcp",
     "/editorial-standards",
     "/affiliate-disclosure",
     "/contact",
@@ -147,10 +150,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Editorial blog posts
   posts
     .filter((p) => !NOINDEX_POST_SLUGS.has(p.slug))
-    .forEach((p) => entries.push({ path: `/blog/${p.slug}`, lastmod: p.date }));
+    .forEach((p) => entries.push({ path: `/blog/${p.slug}`, lastmod: p.updated ?? p.date }));
 
   // News explainers
-  newsArticles.forEach((a) => entries.push({ path: `/news/${a.slug}`, lastmod: a.date }));
+  newsArticles.forEach((a) => {
+    // Edited articles open with "**Updated 24 December 2026.**"; use that date.
+    const updated = a.bodyMarkdown.match(/^\*\*Updated (\d{1,2} [A-Z][a-z]+ \d{4})\.\*\*/)?.[1];
+    entries.push({ path: `/news/${a.slug}`, lastmod: updated ?? a.date });
+  });
 
   // Finance-relevant browser tools
   FINANCE_TOOLS.forEach((t) => entries.push({ path: `/tools/${t}` }));
@@ -223,13 +230,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         : 0.7;
 
     // Honest lastmod: use the real content date when we have one (blog/news),
-    // a current date for the home page and the actively-maintained IPO tracker,
+    // the last edit date for the home page, IPO tracker and salary pages,
     // and OMIT lastmod entirely for pages whose true edit date we do not track.
     // A single hardcoded date stamped across hundreds of URLs is a weak/suspect
     // freshness signal, so no lastmod is better than a fake uniform one.
     const lastModified = entry.lastmod
       ? new Date(entry.lastmod)
-      : p === "" || p.startsWith("/ipos")
+      : p === "" || p.startsWith("/ipos") || p.startsWith("/in-hand-salary/") || p === "/calculators/take-home-salary"
         ? new Date("2026-12-24")
         : undefined;
 

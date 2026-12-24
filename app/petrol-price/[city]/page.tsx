@@ -3,13 +3,26 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
 import FaqAccordion from "@/components/FaqAccordion";
-import { FUEL_CITIES, FUEL_CITY_SLUGS, getFuelCity } from "@/lib/fuel-data";
+import {
+  CENTRAL_EXCISE,
+  FUEL_CITIES,
+  FUEL_CITY_SLUGS,
+  PPAC_PRICE_URL,
+  STATE_VAT,
+  formatFuelDate,
+  fuelSource,
+  getFuelCity,
+} from "@/lib/fuel-data";
 import { graph, breadcrumb, faqPage } from "@/lib/ld";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return FUEL_CITY_SLUGS.map((city) => ({ city }));
+}
+
+function fmt(n: number) {
+  return "₹" + n.toFixed(2);
 }
 
 export async function generateMetadata({
@@ -20,10 +33,12 @@ export async function generateMetadata({
   const { city } = await params;
   const cityData = getFuelCity(city);
   if (!cityData) return {};
-  const { name, state } = cityData;
+  const { name } = cityData;
+  const title = `Petrol Price in ${name}: ${fmt(cityData.petrol)} per Litre`;
+  const description = `Petrol in ${name} cost ${fmt(cityData.petrol)} a litre when checked on ${formatFuelDate(cityData.lastUpdated)}. See the state tax, cost per km and prices in other cities.`;
   return {
-    title: { absolute: `Petrol Price Today in ${name}: Rate Per Litre` },
-    description: `Petrol rate in ${name}, ${state} today: ₹${cityData.petrol}/litre. Daily fuel prices, state tax breakdown, price trends and mileage tips.`,
+    title: { absolute: title },
+    description,
     robots: { index: false, follow: true },
     alternates: { canonical: `/petrol-price/${city}` },
     openGraph: {
@@ -31,15 +46,11 @@ export async function generateMetadata({
       url: `${site.url}/petrol-price/${city}`,
       siteName: site.name,
       locale: "en_IN",
-      title: `Petrol Price in ${name} Today: Rate Per Litre`,
-      description: `Petrol rate in ${name} today: ₹${cityData.petrol} per litre.`,
+      title,
+      description,
       images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `Petrol price ${name}` }],
     },
   };
-}
-
-function fmt(n: number) {
-  return "₹" + n.toFixed(2);
 }
 
 export default async function Page({
@@ -52,38 +63,31 @@ export default async function Page({
   if (!cityData) notFound();
 
   const { name, state, petrol, diesel, lastUpdated } = cityData;
-  const updatedDate = new Date(lastUpdated).toLocaleDateString("en-IN", {
-    day: "numeric", month: "long", year: "numeric",
-  });
+  const checked = formatFuelDate(lastUpdated);
+  const source = fuelSource(city);
+  const vat = STATE_VAT[state];
+
+  // Compare with Delhi, or with Mumbai on the Delhi page itself.
+  const ref = getFuelCity(city === "delhi" ? "mumbai" : "delhi")!;
+  const gap = cityData.petrol - ref.petrol;
+  const compare =
+    Math.abs(gap) < 0.005
+      ? `the same as in ${ref.name}`
+      : `${fmt(Math.abs(gap))} ${gap > 0 ? "more" : "less"} than in ${ref.name} (${fmt(ref.petrol)})`;
+  const refVat = STATE_VAT[ref.state];
 
   const faqs = [
     {
-      q: `What is the petrol price in ${name} today?`,
-      a: `The petrol price in ${name} today is ${fmt(petrol)} per litre as per the last revision on ${updatedDate}. Fuel prices in India are revised by oil marketing companies (IOC, BPCL, HPCL) and vary by state due to different VAT and local taxes.`,
+      q: `Why is petrol ${gap > 0 ? "more expensive" : "cheaper"} in ${name} than in ${ref.name}?`,
+      a: `Mostly because of state tax. Central excise on petrol is the same across India, ${fmt(CENTRAL_EXCISE.petrol)} a litre. In ${name} the state tax is ${vat.petrol}. In ${ref.name} it is ${refVat.petrol}. Freight from the depot also differs a little.`,
     },
     {
-      q: `Why is petrol more expensive in ${name} than Delhi?`,
-      a: `Petrol prices vary across Indian cities primarily due to state VAT (Value Added Tax) and local body taxes. States like ${state} levy different rates. The central government's excise duty is uniform across India, but state VAT, which can range from 15% to 35%, creates price differences of ₹5–₹20/litre between cities.`,
+      q: "How often does the petrol price change?",
+      a: "Oil companies can revise pump prices every day at 6 am. In practice they often stay the same for months. The PPAC table for the four metro cities shows four increases in May 2026 and no change from then until 24 December 2026.",
     },
     {
-      q: "How is the petrol price calculated in India?",
-      a: `The retail price of petrol in India is the sum of: (1) the base price linked to international crude oil prices, (2) central excise duty (currently around ₹19.90/litre), (3) state VAT (varies by state, typically 20–35%), (4) dealer commission, and (5) freight and other charges. When international crude prices rise or fall, oil companies adjust the base price, which flows through to the retail price.`,
-    },
-    {
-      q: "How often does petrol price change in India?",
-      a: `Petrol prices in India are revised daily by oil marketing companies (IOC, BPCL, HPCL), effective from 6:00 AM each day. In practice, revisions are made only when crude oil prices move significantly. During periods of stable global crude prices, the retail price at the pump can remain unchanged for weeks or months.`,
-    },
-    {
-      q: "How can I save fuel costs?",
-      a: `Practical fuel-saving tips: (1) Maintain tyre pressure at recommended levels — under-inflated tyres cut mileage by 2–3%. (2) Avoid aggressive acceleration and braking. (3) Use engine oil recommended by the manufacturer. (4) Turn off AC at low speeds. (5) Avoid idling for more than 30 seconds. (6) Keep the vehicle serviced — a clogged air filter alone can increase consumption by 10%. (7) Use a petrol credit card that gives cashback on fuel purchases.`,
-    },
-    {
-      q: "What is the difference between regular petrol and premium petrol?",
-      a: `Regular petrol has an octane rating of 87–91, while premium petrol (sold as Speed, Power, or XP100 by different companies) has an octane rating of 95–100. Higher octane resists engine knock and can improve performance and mileage in high-compression engines. For most vehicles, regular petrol is sufficient; premium is recommended only if your car's manual specifies it. The price difference is typically ₹5–₹10/litre.`,
-    },
-    {
-      q: `Is diesel cheaper than petrol in ${name}?`,
-      a: `Yes. The current diesel price in ${name} is ${fmt(diesel)} per litre, compared to ${fmt(petrol)} for petrol — a difference of ${fmt(petrol - diesel)} per litre. Diesel cars generally offer better mileage too, making the per-kilometre cost significantly lower. However, diesel vehicles carry a higher purchase price and stricter emission norms.`,
+      q: "What is the difference between regular and premium petrol?",
+      a: "Premium petrol, sold under names such as XP95 and Power95, has a higher octane rating, which resists engine knock. It costs more per litre. It is only needed if your vehicle manual asks for that octane rating.",
     },
   ];
 
@@ -113,13 +117,15 @@ export default async function Page({
 
       <header className="mt-6">
         <div className="inline-flex items-center gap-2 rounded-full bg-forest-soft px-3 py-1 text-xs font-medium text-forest mb-3">
-          Last updated: {updatedDate}
+          Checked on <time dateTime={lastUpdated}>{checked}</time>
         </div>
         <h1 className="font-display text-3xl sm:text-4xl text-ink leading-tight">
-          Petrol Price Today in {name}
+          Petrol price in {name}
         </h1>
         <p className="mt-3 text-lg text-ink-soft leading-relaxed">
-          Reference petrol rate in {name}, {state} — last verified {updatedDate} (check IOCL/BPCL/HPCL pump display for today&apos;s live station rate).
+          Petrol in {name} cost {fmt(petrol)} a litre on {checked}, based on {source}. That is {compare}. This is not
+          a live rate. Oil companies can change prices any day at 6 am, so check the pump display or your oil
+          company&apos;s app before you fill up.
         </p>
       </header>
 
@@ -130,38 +136,38 @@ export default async function Page({
           <div className="mt-2 text-3xl font-display font-semibold text-ink tabular-nums">
             {fmt(petrol)}
           </div>
-          <div className="mt-1 text-sm text-ink-faint">per litre · {name}</div>
+          <div className="mt-1 text-sm text-ink-faint">per litre, {name}</div>
         </div>
         <div className="rounded-2xl border border-line bg-card p-6">
           <div className="text-xs font-semibold text-ink-faint uppercase tracking-wider">Diesel</div>
           <div className="mt-2 text-3xl font-display font-semibold text-ink tabular-nums">
             {fmt(diesel)}
           </div>
-          <div className="mt-1 text-sm text-ink-faint">per litre · {name}</div>
+          <div className="mt-1 text-sm text-ink-faint">per litre, {name}</div>
         </div>
       </div>
 
       {/* Cost table */}
       <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-4">Petrol cost for different quantities</h2>
+        <h2 className="font-display text-xl text-ink mb-4">What a full tank of petrol costs in {name}</h2>
         <div className="rounded-2xl border border-line bg-card overflow-hidden">
           <table className="w-full text-sm">
             <thead className="bg-paper-2">
               <tr className="text-xs uppercase tracking-wide text-ink-faint">
                 <th className="px-4 py-3 text-left font-semibold">Litres</th>
-                <th className="px-4 py-3 text-right font-semibold">Cost (Petrol)</th>
-                <th className="px-4 py-3 text-right font-semibold">Cost (Diesel)</th>
+                <th className="px-4 py-3 text-right font-semibold">Petrol</th>
+                <th className="px-4 py-3 text-right font-semibold">Diesel</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {[1, 5, 10, 20, 30, 40, 50].map((litres) => (
+              {[5, 10, 20, 35, 50].map((litres) => (
                 <tr key={litres}>
-                  <td className="px-4 py-3 font-medium text-ink">{litres}L</td>
+                  <td className="px-4 py-3 font-medium text-ink">{litres} litres</td>
                   <td className="px-4 py-3 text-right tabular-nums text-ink">
-                    ₹{(petrol * litres).toFixed(2)}
+                    ₹{Math.round(petrol * litres).toLocaleString("en-IN")}
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums text-ink-soft">
-                    ₹{(diesel * litres).toFixed(2)}
+                    ₹{Math.round(diesel * litres).toLocaleString("en-IN")}
                   </td>
                 </tr>
               ))}
@@ -170,32 +176,39 @@ export default async function Page({
         </div>
       </section>
 
-      {/* Price breakdown */}
+      {/* Taxes */}
       <section className="mt-10 rounded-2xl border border-line bg-paper-2 p-6">
-        <h2 className="font-display text-lg text-ink">How petrol price in {name} is calculated</h2>
+        <h2 className="font-display text-lg text-ink">Tax on petrol in {name}</h2>
         <div className="mt-4 space-y-2 text-sm">
           {[
-            ["Base price (linked to crude oil)", "~₹57–60/L"],
-            ["Central excise duty", "~₹19.90/L"],
-            [`${state} VAT & local levies`, `~₹${(petrol - 80).toFixed(2)}/L`],
-            ["Dealer commission", "~₹3.86/L"],
-            ["Transport & handling", "~₹0.30/L"],
-            [`Final retail price in ${name}`, `${fmt(petrol)}/L`],
+            ["Central excise (same across India)", `${fmt(CENTRAL_EXCISE.petrol)} a litre`],
+            [`State tax, ${state}`, vat.petrol],
+            [`Pump price in ${name}`, `${fmt(petrol)} a litre`],
           ].map(([label, value]) => (
-            <div key={label} className="flex items-center justify-between border-b border-line py-2">
-              <span className={label.startsWith("Final") ? "font-semibold text-ink" : "text-ink-soft"}>{label}</span>
-              <span className={label.startsWith("Final") ? "font-semibold text-ink tabular-nums" : "text-ink tabular-nums"}>{value}</span>
+            <div key={label} className="flex items-start justify-between gap-6 border-b border-line py-2">
+              <span className="text-ink-soft">{label}</span>
+              <span className="text-right text-ink tabular-nums">{value}</span>
             </div>
           ))}
         </div>
         <p className="mt-3 text-xs text-ink-faint">
-          Figures are approximate. The base price is the variable component; excise and VAT are largely fixed.
+          Excise is from the PPAC tariff table of 27 March 2026 and state tax from the PPAC table of 12 August 2026.
+          The rest of the pump price is the fuel itself, freight and the dealer&apos;s commission.
+        </p>
+      </section>
+
+      <section className="mt-10 rounded-2xl border border-line bg-paper-2 p-6">
+        <h2 className="font-display text-lg text-ink">Petrol cost per km in {name}</h2>
+        <p className="mt-3 text-sm text-ink-soft leading-relaxed">
+          Divide the price by your mileage. At {fmt(petrol)} a litre, a car that runs 15 km on a litre costs{" "}
+          {fmt(petrol / 15)} a km, or about ₹{Math.round((petrol / 15) * 1000).toLocaleString("en-IN")} for 1,000 km. A
+          two-wheeler that runs 45 km on a litre costs {fmt(petrol / 45)} a km.
         </p>
       </section>
 
       {/* FAQ */}
       <section className="mt-12">
-        <h2 className="font-display text-2xl text-ink">Petrol price in {name} — FAQs</h2>
+        <h2 className="font-display text-2xl text-ink">Questions about the petrol price in {name}</h2>
         <FaqAccordion items={faqs} className="mt-5" />
       </section>
 
@@ -209,26 +222,27 @@ export default async function Page({
               href={`/petrol-price/${c.slug}`}
               className="inline-flex items-center rounded-full border border-line bg-card px-4 py-2 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors"
             >
-              {c.name} — {fmt(c.petrol)}
+              {c.name}: {fmt(c.petrol)}
             </Link>
           ))}
         </div>
       </section>
 
       <section className="mt-10 flex flex-wrap gap-3">
-        <Link href="/diesel-price" className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors">
-          Diesel price today →
+        <Link href={`/diesel-price/${city}`} className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors">
+          Diesel price in {name} →
         </Link>
-        <Link href="/gold-rate" className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors">
-          Gold rate today →
-        </Link>
-        <Link href="/calculators/emi" className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors">
+        <Link href="/calculators/car-loan-emi" className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors">
           Car loan EMI calculator →
         </Link>
       </section>
 
       <p className="mt-8 text-xs text-ink-faint">
-        Rates are as per last revision on {updatedDate}. Actual rates at fuel stations may vary. Check the oil company app (IOC FuelStation, HPCL Fuel) for the exact current rate.
+        Price source: {source}, read on {checked}. Official metro prices are on the{" "}
+        <a href={PPAC_PRICE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          PPAC website
+        </a>
+        .
       </p>
     </div>
   );

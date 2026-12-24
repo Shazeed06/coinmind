@@ -1,81 +1,147 @@
+import Link from "next/link";
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import ScssCalculator from "@/components/calc/ScssCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import { Formula, Eq } from "@/components/calc/Formula";
+import { DataTable } from "@/components/ui/DataTable";
 
-const CALC = calculators.find((c) => c.slug === "scss")!;
-export const metadata = calcMeta("scss", CALC.title + " - Senior Citizen Savings Scheme", CALC.blurb);
+export const metadata = calcMeta(
+  "scss",
+  "SCSS Calculator 2026-27: Quarterly Interest at 8.2%",
+  "Calculate your quarterly income from the Senior Citizen Savings Scheme at 8.2%. ₹30 lakh pays ₹61,500 a quarter. See tax and early exit rules."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="scss"
-      title="SCSS Calculator"
-      subtitle="Work out the quarterly income you'll earn from the Senior Citizen Savings Scheme."
+      title="SCSS calculator"
+      subtitle="Work out your quarterly income from the Senior Citizen Savings Scheme."
+      quickAnswer={{
+        title: "Quick answer",
+        text: "The Senior Citizen Savings Scheme (SCSS) pays 8.2% a year for accounts opened in October to December 2026. A deposit of ₹15 lakh pays ₹30,750 every quarter. The maximum of ₹30 lakh pays ₹61,500 a quarter, or ₹2,46,000 a year. The deposit is returned after 5 years.",
+      }}
       calculator={<ScssCalculator />}
-      sources={[
-        { label: "National Savings Institute / India Post", href: "https://www.nsiindia.gov.in" },
-      ]}
-      intro="The Senior Citizen Savings Scheme (SCSS) is a government-backed scheme that gives people aged 60 and above a regular, dependable income. It runs for a fixed 5 years and pays interest as a simple quarterly payout, with your full principal returned at maturity. Because it is a small savings scheme, the interest rate is set by the government and revised each quarter. This SCSS calculator turns your deposit and the current rate into your quarterly payout, annual income and total interest over five years, so you can plan around a steady senior citizen savings scheme income."
+      intro="The SCSS calculator shows the interest paid every quarter, the yearly income and the total over 5 years. SCSS interest is paid out and does not compound. The rate on the day you open the account stays the same for all 5 years."
       how={{
-        heading: "How SCSS interest is calculated",
+        heading: "SCSS interest by deposit amount",
         body: (
           <>
-            <p>
-              SCSS pays a simple (non-compounded) interest payout every quarter,
-              and returns your principal untouched at the end of the 5-year term.
-              The scss interest calculator works out each figure like this:
-            </p>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Deposit</th>
+                    <th>Every quarter</th>
+                    <th>Every year</th>
+                    <th>In 5 years</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>₹1,00,000</td>
+                    <td>₹2,050</td>
+                    <td>₹8,200</td>
+                    <td>₹41,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹5,00,000</td>
+                    <td>₹10,250</td>
+                    <td>₹41,000</td>
+                    <td>₹2,05,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹10,00,000</td>
+                    <td>₹20,500</td>
+                    <td>₹82,000</td>
+                    <td>₹4,10,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹15,00,000</td>
+                    <td>₹30,750</td>
+                    <td>₹1,23,000</td>
+                    <td>₹6,15,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹30,00,000</td>
+                    <td>₹61,500</td>
+                    <td>₹2,46,000</td>
+                    <td>₹12,30,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
             <Formula>
-              <Eq name="Quarterly payout">P × r/100 ÷ 4</Eq>
+              <Eq name="Quarterly interest">Deposit × rate ÷ 4</Eq>
             </Formula>
+            <h3 className="pt-3 font-display text-xl text-ink">Who can open an SCSS account</h3>
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li>Anyone aged 60 or above.</li>
+              <li>People aged 55 to 60 who have retired, if they invest their retirement benefits within the time the scheme allows.</li>
+              <li>Retired defence staff from the age of 50, under the same condition.</li>
+            </ul>
             <p>
-              Where <strong>P</strong> is your deposit and <strong>r</strong> is
-              the annual interest rate (a current rate, set and revised by the
-              government each quarter; you can edit it to match
-              today&apos;s figure). Annual income is P &times; r/100, and total
-              interest over the term is that annual figure multiplied by five.
-              For example, &#8377;5,00,000 at 8.2% pays about &#8377;10,250 every
-              quarter and &#8377;2,05,000 of interest over five years, with the{" "}
-              &#8377;5,00,000 principal returned at maturity.
+              You can deposit ₹1,000 to ₹30 lakh in total across all your SCSS accounts. A husband and wife can each deposit up to ₹30 lakh if both are eligible.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Tax on SCSS interest</h3>
+            <p>
+              SCSS interest is added to your income and taxed at your slab rate. The bank or post office deducts 10% TDS once your interest crosses ₹1,00,000 in a year. That happens with a deposit of more than about ₹12.2 lakh at 8.2%. If your tax for the year is nil, submit Form 121 to avoid TDS. The deposit counts under Section 80C, up to ₹1.5 lakh, only in the old regime.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Closing SCSS early</h3>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>When you close</th>
+                    <th>What you lose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Within 1 year</td>
+                    <td>Interest already paid is taken back</td>
+                  </tr>
+                  <tr>
+                    <td>After 1 year, before 2 years</td>
+                    <td>1.5% of the deposit</td>
+                  </tr>
+                  <tr>
+                    <td>After 2 years, before 5 years</td>
+                    <td>1% of the deposit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
+            <p>
+              After 5 years you can extend the account in blocks of 3 years. An extended account can be closed after one year without a charge.
+            </p>
+            <p>
+              Related pages: <Link href="/blog/senior-citizen-savings-scheme-2026" className="text-forest font-medium hover:underline">SCSS rules in detail</Link>, <Link href="/calculators/post-office-mis" className="text-forest font-medium hover:underline">Post Office MIS calculator</Link>, <Link href="/calculators/fd" className="text-forest font-medium hover:underline">FD calculator</Link> and <Link href="/calculators/tds" className="text-forest font-medium hover:underline">TDS calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "Who can open an SCSS account and how does this SCSS calculator help?",
-          a: "The Senior Citizen Savings Scheme is for people aged 60 and above (with some exceptions, such as certain retirees from 55). This senior citizen savings scheme calculator shows the quarterly payout, annual income and total interest on your deposit, so an eligible senior can see exactly how much regular income the scheme will provide.",
+          q: "Will my SCSS rate change if the government cuts rates?",
+          a: "No. The rate is fixed on the day you open the account and stays the same for 5 years. If you extend the account, the rate on the date of extension applies.",
         },
         {
-          q: "What is the maximum I can invest in SCSS?",
-          a: "The maximum deposit is ₹30 lakh per individual across all SCSS accounts, which is why this scss calculator caps the investment at ₹30 lakh. The minimum is ₹1,000, and deposits are made in multiples of ₹1,000.",
+          q: "Is SCSS better than a senior citizen FD?",
+          a: "SCSS is backed by the central government and pays a fixed 8.2% now. A bank FD can have a term of your choice, but deposit insurance covers only ₹5 lakh per person per bank. Compare the rate, the lock-in and when the interest is paid.",
         },
         {
-          q: "What is the current SCSS interest rate?",
-          a: "The SCSS interest rate is a current rate that is set and revised by the government each quarter, so there is no permanently fixed number. This scss interest calculator lets you enter the latest government-notified rate, which you can verify on the National Savings Institute / India Post source below.",
+          q: "Can I get SCSS interest every month?",
+          a: "No. SCSS pays every quarter. The Post Office Monthly Income Scheme pays monthly, at a lower rate of 7.4%.",
         },
         {
-          q: "Is SCSS eligible for tax benefits, and is the interest taxable?",
-          a: "Deposits in SCSS qualify for a deduction under Section 80C, up to the ₹1.5 lakh annual limit. However, the quarterly interest income is fully taxable in your hands and TDS may apply if your total interest crosses the threshold, so treat the payout shown by this senior citizen savings scheme calculator as a pre-tax figure.",
+          q: "Can I open a joint SCSS account?",
+          a: "Yes, only with your husband or wife. The whole deposit is treated as the first holder's, so the ₹30 lakh limit is not doubled in one joint account.",
         },
-        {
-          q: "Can I close an SCSS account before 5 years?",
-          a: "Yes. Unlike some small savings schemes there is no minimum waiting period for closure, but a percentage of your deposit is deducted as a penalty, and the deduction is larger if you close in the first couple of years than if you close later in the term. The quarterly payouts already received are yours to keep. Confirm the current penalty percentages with the National Savings Institute or your post office before breaking the account.",
-        },
-        {
-          q: "Can SCSS be extended after 5 years?",
-          a: "Yes. At maturity you can extend the account for a further block of 3 years, and the extension can be requested within a year of the maturity date. The extended account earns the rate applicable on the date of maturity, not the rate you originally opened at, so your quarterly payout may rise or fall. An extended account can also be closed after a year of extension without any penalty deduction.",
-        },
-        {
-          q: "Is TDS deducted on SCSS interest, and how do I avoid it?",
-          a: "Yes. The post office or bank deducts TDS under Section 194A once your interest for the year crosses the notified threshold, which is set higher for senior citizens than for others. Two things help: Section 80TTB allows senior citizens a deduction of up to ₹50,000 a year on interest income, and if your total income is below the taxable limit you can submit Form 15H to stop the deduction at source. Verify the current thresholds with the Income Tax Department.",
-        },
-        {
-          q: "Can I open a joint SCSS account with my spouse?",
-          a: "Yes, but only with your spouse, and the whole deposit is treated as belonging to the first holder. That matters for the ₹30 lakh ceiling: it applies per individual across all SCSS accounts, so a joint account does not double your limit the way it does in the Post Office Monthly Income Scheme. The spouse can be below 60 in a joint account. On the death of the first holder the account can pass to the spouse if they are eligible.",
-        },
+      ]}
+      sources={[
+        { label: "National Savings Institute: SCSS interest rates", href: "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=181" },
+        { label: "Indian Overseas Bank: small savings scheme rules", href: "https://www.iob.bank.in/en/small-savings-schemes" },
       ]}
     />
   );

@@ -1,25 +1,28 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import EmiCalculator from "@/components/calc/EmiCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import { Formula, Eq, Frac, Pow } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "emi")!;
-export const metadata = calcMeta("emi", CALC.title + " - Home, Car & Personal Loan EMIs", CALC.blurb);
+export const metadata = calcMeta(
+  "emi",
+  "EMI Calculator: Monthly EMI, Schedule and Prepayment",
+  "Find the EMI on a home, car or personal loan, with a yearly schedule and prepayment savings. ₹30 lakh at 8.5% for 20 years is ₹26,035 a month."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="emi"
       title="EMI Calculator"
-      subtitle="Work out your monthly loan payment and see exactly how much interest you'll pay."
+      subtitle="See your monthly loan payment, the total interest, a year-by-year schedule and what a prepayment saves."
       quickAnswer={{
-        title: "Quick Answer (How Loan EMI Works & Real Example):",
-        text: "Equated Monthly Instalment (EMI) is the fixed monthly payment towards your loan principal and interest. For example, borrowing ₹30 Lakh at 8.5% interest for 20 years results in an EMI of ₹26,035/month (total interest repaid: ₹32.48 Lakh; total repayment: ₹62.48 Lakh).",
-        formula: "Formula: EMI = [P × r × (1 + r)ⁿ] / [(1 + r)ⁿ − 1] | Reducing balance method",
+        title: "How much EMI will I pay on my loan?",
+        text: "A ₹30 lakh loan at 8.5% a year for 20 years has an EMI of ₹26,035 a month. You repay ₹62.48 lakh in total, of which ₹32.48 lakh is interest. At 9% the EMI is ₹26,992. EMI stands for equated monthly instalment and covers both interest and loan repayment.",
+        formula: "EMI = P × r × (1 + r)ⁿ ÷ [(1 + r)ⁿ − 1]",
       }}
       calculator={<EmiCalculator />}
-      intro="An Equated Monthly Instalment (EMI) is the fixed amount you repay to a lender each month until your loan is cleared. It covers both the interest for that month and a portion of the principal, with the interest share largest at the start and shrinking as the balance falls. Knowing your EMI before you borrow helps you check affordability, compare loan offers from different banks and see how much the borrowing actually costs on top of the amount you receive. This EMI calculator works for home loans, car loans, personal loans, education loans and any other reducing-balance loan, and shows your monthly instalment, the total interest and the total amount repaid."
+      intro="Enter the loan amount, yearly interest rate and years. Open the schedule under the result to see how much of each year's payments goes to interest. Add a one-time prepayment to see the interest and months it saves."
       how={{
         heading: "How EMI is calculated",
         body: (
@@ -31,45 +34,83 @@ export default function Page() {
             <p>
               Where <strong>P</strong> is the loan amount, <strong>r</strong> is
               the monthly interest rate (annual rate ÷ 12 ÷ 100), and{" "}
-              <strong>n</strong> is the number of monthly instalments. A longer
-              tenure lowers your EMI but increases the total interest you pay.
-              The calculator makes that trade-off visible instantly.
+              <strong>n</strong> is the number of monthly instalments. Interest is
+              charged on the balance you still owe, so early EMIs are mostly
+              interest and later ones mostly repay the loan.
+            </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">EMI on a 20-year loan by amount and rate</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">Loan amount</th>
+                    <th className="px-3 py-2.5 font-semibold">8%</th>
+                    <th className="px-3 py-2.5 font-semibold">8.5%</th>
+                    <th className="px-3 py-2.5 font-semibold">9%</th>
+                    <th className="px-3 py-2.5 font-semibold">9.5%</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹20 lakh</td><td className="px-3 py-2.5">₹16,729</td><td className="px-3 py-2.5">₹17,356</td><td className="px-3 py-2.5">₹17,995</td><td className="px-3 py-2.5">₹18,643</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹30 lakh</td><td className="px-3 py-2.5">₹25,093</td><td className="px-3 py-2.5">₹26,035</td><td className="px-3 py-2.5">₹26,992</td><td className="px-3 py-2.5">₹27,964</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹50 lakh</td><td className="px-3 py-2.5">₹41,822</td><td className="px-3 py-2.5">₹43,391</td><td className="px-3 py-2.5">₹44,986</td><td className="px-3 py-2.5">₹46,607</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹75 lakh</td><td className="px-3 py-2.5">₹62,733</td><td className="px-3 py-2.5">₹65,087</td><td className="px-3 py-2.5">₹67,479</td><td className="px-3 py-2.5">₹69,910</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">How the loan period changes the cost</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">₹30 lakh at 8.5%</th>
+                    <th className="px-3 py-2.5 font-semibold">EMI</th>
+                    <th className="px-3 py-2.5 font-semibold">Total interest</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">10 years</td><td className="px-3 py-2.5">₹37,196</td><td className="px-3 py-2.5">₹14.63 lakh</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">15 years</td><td className="px-3 py-2.5">₹29,542</td><td className="px-3 py-2.5">₹23.18 lakh</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">20 years</td><td className="px-3 py-2.5">₹26,035</td><td className="px-3 py-2.5">₹32.48 lakh</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">25 years</td><td className="px-3 py-2.5">₹24,157</td><td className="px-3 py-2.5">₹42.47 lakh</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">30 years</td><td className="px-3 py-2.5">₹23,067</td><td className="px-3 py-2.5">₹53.04 lakh</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">What a prepayment saves</h3>
+            <p>
+              On a ₹30 lakh loan at 8.5% for 20 years, paying ₹2 lakh extra at the end of year 3 saves about ₹5.62 lakh in interest and ends the loan 29 months early, if the EMI stays the same. The same payment made later saves less.
+            </p>
+            <p>
+              For a loan with its own rules, use the <Link href="/calculators/car-loan-emi" className="font-semibold text-forest hover:underline">car loan</Link>, <Link href="/calculators/personal-loan-emi" className="font-semibold text-forest hover:underline">personal loan</Link> or <Link href="/calculators/education-loan-emi" className="font-semibold text-forest hover:underline">education loan EMI calculator</Link>. To find how much you can borrow, use the <Link href="/calculators/home-loan-eligibility" className="font-semibold text-forest hover:underline">home loan eligibility calculator</Link>. Deciding between prepaying and a SIP? See <Link href="/comparisons/loan-prepayment-vs-investing" className="font-semibold text-forest hover:underline">loan prepayment vs investing</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "Does a longer tenure reduce my total cost?",
-          a: "No. A longer tenure lowers the monthly EMI, which feels easier, but you pay interest for more years, so the total interest, and total cost of the loan, goes up. Choose the shortest tenure whose EMI you can comfortably afford.",
+          q: "Does a longer loan period cost less?",
+          a: "No. It lowers the EMI but raises the total cost. On ₹30 lakh at 8.5%, going from 20 to 25 years cuts the EMI from ₹26,035 to ₹24,157 but adds about ₹9.99 lakh in interest.",
         },
         {
-          q: "Is the interest rate fixed or floating?",
-          a: "This calculator assumes a fixed rate for the full tenure. If your loan has a floating rate, your EMI or tenure may change when the lender revises rates. Treat the result as an estimate for the current rate.",
-        },
-        {
-          q: "Should I make prepayments?",
-          a: "Prepaying reduces your outstanding principal, which cuts the interest you pay over the life of the loan, especially effective in the early years when most of your EMI goes toward interest.",
+          q: "Does this calculator work for floating-rate loans?",
+          a: "The calculator keeps one rate for the whole loan. Most home loans have a floating rate, so your EMI or loan period can change. Run the numbers again when your lender changes the rate.",
         },
         {
           q: "Can I use this for a US or UK mortgage?",
-          a: "Yes. Switch the currency and enter your amount, rate and term. The reducing-balance formula is the same one used for most amortising mortgages worldwide.",
-        },
-        {
-          q: "How is EMI calculated?",
-          a: "EMI = P x r x (1 + r)^n divided by [(1 + r)^n minus 1], where P is the loan amount, r is the monthly rate (annual rate divided by 12 and by 100) and n is the number of months. A Rs 30,00,000 home loan at 9% for 20 years gives a monthly rate of 0.0075 over 240 months, producing an EMI of roughly Rs 26,990. Over the full term you would repay about Rs 64.8 lakh, so the interest alone is close to Rs 34.8 lakh.",
+          a: "Yes, the formula is the same. The mortgage calculator is a better fit, because it starts from the home price and deposit.",
         },
         {
           q: "Does prepaying a loan reduce the EMI or the tenure?",
-          a: "Most Indian lenders let you choose. Keeping the EMI the same and cutting the tenure saves far more interest, because the loan closes years earlier. Reducing the EMI and keeping the tenure eases monthly cash flow but you keep paying interest for the full term. RBI rules generally bar banks from charging foreclosure penalties on floating-rate loans to individuals, though fixed-rate loans can attract a charge, so confirm with your lender.",
+          a: "You can usually choose. Keeping the EMI and ending the loan earlier saves more interest. Lowering the EMI helps your monthly budget. For floating-rate loans to individuals that are not for business, lenders cannot charge a prepayment fee if the loan was sanctioned or renewed on or after 1 January 2026, under RBI directions. Fixed-rate loans can still carry a fee.",
         },
         {
           q: "What happens to my EMI if the repo rate changes?",
-          a: "Most floating-rate retail loans in India are linked to an external benchmark, usually the RBI repo rate, and reset at set intervals. When the repo rate rises, banks commonly hold the EMI steady and extend the tenure instead, which is why a rate rise can silently add years to a home loan. RBI has required lenders to tell borrowers about the impact and offer the option of switching to a higher EMI or a fixed rate. Ask for the revised amortisation schedule after every reset.",
+          a: "Many floating-rate home loans are linked to the RBI repo rate, which rose to 6.00% on 4 December 2026. When it goes up, the lender may raise your EMI, extend the loan or both. Ask for the new schedule after each change, and check that the loan has not been stretched by years.",
         },
         {
           q: "Can I claim tax deductions on my home loan EMI?",
-          a: "Under the old tax regime, the interest portion of a home loan EMI on a self-occupied property is deductible under Section 24(b) up to Rs 2,00,000 a year, and the principal portion qualifies within the Rs 1,50,000 Section 80C limit alongside your other 80C investments. These deductions are largely unavailable under the new regime. Your lender issues an annual interest and principal certificate that splits the EMI for you. Verify the current position on incometax.gov.in.",
+          a: "In the old tax regime, interest on a home you live in is deductible up to ₹2 lakh a year, and principal repayment counts within the ₹1.5 lakh limit shared with PPF, ELSS and similar savings. In the new regime, neither is allowed for a home you live in. Your lender's yearly certificate shows the split.",
         },
       ]}
     />

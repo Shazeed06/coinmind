@@ -144,9 +144,9 @@ export default function RdCalculator() {
         </div>
 
         <p className="mt-6 text-xs text-ink-faint leading-relaxed">
-          Most banks and post offices compound RD interest quarterly. Rates and
-          rules vary by provider. Confirm the current rate before you open
-          an account.
+          Interest is compounded every quarter, as banks and the post office do.
+          The post office RD pays 6.7% for October to December 2026. Banks set
+          their own rates, so enter the rate you are offered.
         </p>
       </div>
     </div>

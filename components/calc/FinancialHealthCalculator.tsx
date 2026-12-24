@@ -110,10 +110,10 @@ export default function FinancialHealthCalculator() {
       insight: hasLifeInsurance && hasHealthInsurance
         ? "Well protected. Term life + health insurance covers your main risks."
         : !hasLifeInsurance && !hasHealthInsurance
-        ? "Critical gap. No life or health insurance exposes you to devastating financial risk."
+        ? "Critical gap. No life or health insurance exposes you to large, unplanned costs."
         : !hasHealthInsurance
         ? "Get health insurance now. A single hospitalisation without it can wipe savings."
-        : "Get term life insurance if you have dependents. Very affordable at your age.",
+        : "If anyone depends on your income, look at term life cover. Premiums rise with age.",
     },
   ];
 

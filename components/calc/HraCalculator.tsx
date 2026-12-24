@@ -5,6 +5,9 @@ import { formatCurrency } from "@/lib/format";
 import { Field, Donut } from "./shared";
 import { CheckCircle2, AlertCircle, Info, Building2, Home, Sparkles } from "lucide-react";
 
+// Rule 279 of the Income-tax Rules, 2026 (tax year 2026-27 onward): 50% of salary
+// in eight cities, 40% elsewhere. For FY 2025-26 and earlier only Delhi, Mumbai,
+// Kolkata and Chennai were at 50%.
 export default function HraCalculator() {
   // Input frequency: monthly or annual
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
@@ -114,7 +117,7 @@ export default function HraCalculator() {
       <div className="rounded-2xl border border-line bg-card p-5 sm:p-7 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
           <div>
-            <h2 className="font-display text-xl text-ink">Salary &amp; Rent Details</h2>
+            <h2 className="font-display text-xl text-ink">Salary and rent details</h2>
             <p className="text-xs text-ink-faint mt-0.5">Enter your monthly or annual salary components</p>
           </div>
 
@@ -148,8 +151,8 @@ export default function HraCalculator() {
         {/* City Selector */}
         <div className="mt-5">
           <label className="text-sm font-semibold text-ink flex items-center justify-between mb-2">
-            <span>Accommodation City Type</span>
-            <span className="text-xs font-normal text-forest">{cityPctLabel} basic limit applies</span>
+            <span>City you live in</span>
+            <span className="text-xs font-normal text-forest">{cityPctLabel} of basic salary limit</span>
           </label>
           <div className="grid grid-cols-2 gap-3">
             <button
@@ -163,9 +166,9 @@ export default function HraCalculator() {
             >
               <div className="flex items-center gap-1.5 font-semibold text-sm">
                 <Building2 className={`h-4 w-4 ${city === "metro" ? "text-ink" : "text-ink-faint"}`} />
-                <span>Metro City (50%)</span>
+                <span>50% cities</span>
               </div>
-              <span className="text-xs text-ink-faint mt-1">Delhi, Mumbai, Kolkata, Chennai</span>
+              <span className="text-xs text-ink-faint mt-1">Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad</span>
             </button>
 
             <button
@@ -179,17 +182,20 @@ export default function HraCalculator() {
             >
               <div className="flex items-center gap-1.5 font-semibold text-sm">
                 <Home className={`h-4 w-4 ${city === "nonmetro" ? "text-ink" : "text-ink-faint"}`} />
-                <span>Non-Metro (40%)</span>
+                <span>Other places (40%)</span>
               </div>
-              <span className="text-xs text-ink-faint mt-1">Bengaluru, Hyderabad, Pune, etc.</span>
+              <span className="text-xs text-ink-faint mt-1">Everywhere else, including Noida and Gurugram</span>
             </button>
           </div>
+          <p className="mt-2 text-xs text-ink-faint">
+            For FY 2025-26 or earlier, choose 40% for Bengaluru, Hyderabad, Pune and Ahmedabad.
+          </p>
         </div>
 
         {/* Sliders and text fields */}
         <div className="mt-6 space-y-6">
           <Field
-            label={`Basic Salary + DA (${period === "monthly" ? "per month" : "per year"})`}
+            label={`Basic salary + DA (${period === "monthly" ? "per month" : "per year"})`}
             value={basic}
             onChange={handleBasicChange}
             min={0}
@@ -200,7 +206,7 @@ export default function HraCalculator() {
           />
 
           <Field
-            label={`HRA Received from Employer (${period === "monthly" ? "per month" : "per year"})`}
+            label={`HRA received from employer (${period === "monthly" ? "per month" : "per year"})`}
             value={hraReceived}
             onChange={handleHraChange}
             min={0}
@@ -211,7 +217,7 @@ export default function HraCalculator() {
           />
 
           <Field
-            label={`Actual Rent Paid (${period === "monthly" ? "per month" : "per year"})`}
+            label={`Rent paid (${period === "monthly" ? "per month" : "per year"})`}
             value={rentPaid}
             onChange={handleRentChange}
             min={0}
@@ -226,7 +232,7 @@ export default function HraCalculator() {
         <div className="mt-6 pt-5 border-t border-line">
           <div className="flex items-center justify-between mb-2.5">
             <label className="text-xs font-semibold text-ink-soft uppercase tracking-wider">
-              Your Income Tax Slab (Old Regime)
+              Your income tax slab (old regime)
             </label>
             <span className="text-xs font-medium text-forest">
               {Math.round(taxSlab * 100)}% (+4% cess)
@@ -234,10 +240,9 @@ export default function HraCalculator() {
           </div>
           <div className="flex flex-wrap gap-2">
             {[
-              { rate: 0.05, label: "5% (Up to ₹5L)" },
-              { rate: 0.10, label: "10%" },
+              { rate: 0, label: "Nil (up to ₹5L)" },
               { rate: 0.20, label: "20% (₹5L - ₹10L)" },
-              { rate: 0.30, label: "30% (Above ₹10L)" },
+              { rate: 0.30, label: "30% (above ₹10L)" },
             ].map((slab) => (
               <button
                 key={slab.rate}
@@ -254,7 +259,7 @@ export default function HraCalculator() {
             ))}
           </div>
           <p className="mt-2 text-xs text-ink-faint">
-            Used to compute your actual take-home tax savings from the HRA exemption.
+            Taxable income after deductions. Up to ₹5 lakh the Section 87A rebate already makes old-regime tax nil. The saving assumes all your exempt HRA falls in this slab.
           </p>
         </div>
 
@@ -262,7 +267,7 @@ export default function HraCalculator() {
         <div className="mt-6 rounded-xl bg-paper-2 p-3.5 border border-line flex items-start gap-2.5 text-xs text-ink-soft">
           <Info className="h-4 w-4 text-ink shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            HRA exemption under Section 10(13A) is valid under the <strong className="text-ink">Old Tax Regime</strong> only. Under the New Tax Regime, all HRA received is fully taxable.
+            You can claim the HRA exemption only in the <strong className="text-ink">old tax regime</strong>. In the new tax regime, all HRA is taxable.
           </p>
         </div>
       </div>
@@ -274,16 +279,16 @@ export default function HraCalculator() {
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-forest-soft px-3 py-1 text-xs font-semibold text-forest">
               <Sparkles className="h-3 w-3" />
-              Tax-Free Exemption
+              Tax-free HRA
             </span>
             <span className="text-xs font-medium text-ink-faint">
-              Section 10(13A)
+              Old section 10(13A)
             </span>
           </div>
 
           <div className="mt-3">
             <p className="text-xs font-medium uppercase tracking-wider text-ink-soft">
-              Total Exempt HRA
+              HRA exempt from tax
             </p>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="font-display text-3xl sm:text-4xl font-bold text-forest">
@@ -309,7 +314,7 @@ export default function HraCalculator() {
             </div>
 
             <div className="rounded-xl border border-line bg-card p-3.5">
-              <p className="text-xs font-medium text-ink-faint uppercase tracking-wider">Est. Tax Saved</p>
+              <p className="text-xs font-medium text-ink-faint uppercase tracking-wider">Tax saved (est.)</p>
               <p className="mt-1 text-lg font-bold text-forest">
                 {formatCurrency(taxSavedAnnual, "INR")}
               </p>
@@ -322,7 +327,7 @@ export default function HraCalculator() {
           {/* Visual Donut Chart */}
           <div className="mt-6 pt-5 border-t border-line">
             <div className="flex items-center justify-between text-xs font-semibold text-ink-soft mb-3">
-              <span>HRA Split Breakdown</span>
+              <span>Tax-free and taxable HRA</span>
               <span className="text-forest">
                 {hraReceivedAnnual > 0 ? `${Math.round((exemptAnnual / hraReceivedAnnual) * 100)}% Tax-Free` : "0%"}
               </span>
@@ -340,7 +345,7 @@ export default function HraCalculator() {
           <div className="mt-6 pt-5 border-t border-line">
             <div className="flex items-center justify-between mb-2">
               <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">
-                The 3 Calculation Limits (Rule 2A)
+                The three limits (Rule 279)
               </p>
               <span className="text-[11px] text-ink-faint">Lowest is exempt</span>
             </div>
@@ -355,7 +360,7 @@ export default function HraCalculator() {
                 }`}
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-ink-soft">1. Actual HRA Received</span>
+                  <span className="font-medium text-ink-soft">1. HRA received</span>
                   {binding === "actual" && !isRentTooLow && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
                       <CheckCircle2 className="h-3 w-3" /> Lowest (Exempt)
@@ -377,7 +382,7 @@ export default function HraCalculator() {
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-ink-soft">
-                    2. {cityPctLabel} of Basic Salary ({city === "metro" ? "Metro" : "Non-Metro"})
+                    2. {cityPctLabel} of basic salary
                   </span>
                   {binding === "city" && !isRentTooLow && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
@@ -399,7 +404,7 @@ export default function HraCalculator() {
                 }`}
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-ink-soft">3. Rent Paid − 10% of Basic</span>
+                  <span className="font-medium text-ink-soft">3. Rent paid − 10% of basic salary</span>
                   {(binding === "rent" || isRentTooLow) && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
                       <CheckCircle2 className="h-3 w-3" /> Lowest (Exempt)
@@ -422,26 +427,26 @@ export default function HraCalculator() {
               <div className="flex items-start gap-2 text-amber-800">
                 <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" />
                 <span>
-                  <strong>No exemption available:</strong> Your annual rent ({formatCurrency(rentPaidAnnual, "INR")}) is less than or equal to 10% of your basic salary ({formatCurrency(0.1 * basicAnnual, "INR")}). Under Rule 2A, rent must exceed 10% of basic salary to claim any HRA tax exemption.
+                  <strong>No exemption available:</strong> Your annual rent ({formatCurrency(rentPaidAnnual, "INR")}) is less than or equal to 10% of your basic salary ({formatCurrency(0.1 * basicAnnual, "INR")}). Rent must be more than 10% of basic salary before any HRA is exempt.
                 </span>
               </div>
             ) : isFullyExempt ? (
               <div className="flex items-start gap-2 text-forest">
                 <CheckCircle2 className="h-4 w-4 text-ink shrink-0 mt-0.5" />
                 <span>
-                  <strong>100% Tax-Free:</strong> Your entire HRA is exempt from income tax because the actual HRA received ({formatCurrency(actualHra, "INR")}) is the lowest of all three statutory rules.
+                  <strong>Fully exempt:</strong> All your HRA is tax-free because the HRA received ({formatCurrency(actualHra, "INR")}) is the lowest of the three limits.
                 </span>
               </div>
             ) : (
               <div>
-                <strong>Capping Rule:</strong> Your exemption is capped at{" "}
+                Your exemption is limited to{" "}
                 <span className="text-forest font-semibold">{formatCurrency(exemptAnnual, "INR")}</span> by{" "}
                 {binding === "rent"
-                  ? "Rent Paid minus 10% of Basic Salary"
+                  ? "rent paid minus 10% of basic salary"
                   : binding === "city"
-                    ? `${cityPctLabel} of your basic salary (${city === "metro" ? "Metro" : "Non-Metro"} limit)`
+                    ? `${cityPctLabel} of your basic salary`
                     : "the actual HRA received from your employer"}
-                . The remaining <span className="text-brass font-semibold">{formatCurrency(taxableAnnual, "INR")}</span> is added to your taxable income under the Old Regime.
+                . The remaining <span className="text-brass font-semibold">{formatCurrency(taxableAnnual, "INR")}</span> is added to your taxable income.
               </div>
             )}
           </div>
@@ -452,9 +457,9 @@ export default function HraCalculator() {
           <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-xs text-amber-900 flex items-start gap-2.5">
             <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <strong className="font-semibold text-amber-950">Landlord PAN Required:</strong> Since your total annual rent of{" "}
-              {formatCurrency(rentPaidAnnual, "INR")} ({formatCurrency(rentPaidMonthly, "INR")}/month) exceeds{" "}
-              <strong>₹1,00,000 per year</strong>, CBDT regulations make it mandatory to submit your landlord&apos;s PAN to your employer (via Form 12BB) to claim HRA tax exemption.
+              <strong className="font-semibold text-amber-950">Landlord PAN needed:</strong> Your yearly rent of{" "}
+              {formatCurrency(rentPaidAnnual, "INR")} ({formatCurrency(rentPaidMonthly, "INR")}/month) is above{" "}
+              <strong>₹1,00,000</strong>, so give your employer the landlord&apos;s name, address, PAN and your relationship with them in Form 124 (earlier Form 12BB).
             </div>
           </div>
         )}

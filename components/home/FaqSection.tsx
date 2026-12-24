@@ -8,11 +8,7 @@ export default function FaqSection() {
     <section className={`${s.wrap} ${s.sec}`}>
       <div className={s.mid}>
         <p className={s.kicker}>FAQ</p>
-        <h2 className={s.h2}>Frequently Asked Questions</h2>
-        <details className={s.more}>
-          <summary>About these answers</summary>
-          <p>Below are the questions we hear most often from users about CoinMind calculators, data accuracy, privacy, and how our tools work. If your question is not listed here, you can ask our free AI assistant for an instant answer.</p>
-        </details>
+        <h2 className={s.h2}>Common money questions</h2>
               </div>
       <FaqAccordion items={FAQS.map((f) => ({ q: f.q, a: f.a }))} />
     </section>

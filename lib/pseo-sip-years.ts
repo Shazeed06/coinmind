@@ -3,9 +3,6 @@
 // 5-30 year table; these pages answer the far more specific query people
 // actually type ("5000 sip returns in 10 years") with one duration in focus.
 //
-// Competitor evidence: sipplan.in ranks for this query shape on a ~24-page
-// site, and page 1 for these long-tails contains no large incumbents.
-//
 // The future-value maths is imported from lib/pseo-sip.ts, which is itself a
 // replica of components/calc/SipCalculator.tsx, so the amount pages, the
 // duration pages and the interactive calculator can never disagree.
@@ -78,20 +75,32 @@ export function rateScenarios(monthly: number, years: number): SipProjection[] {
 }
 
 /**
- * The cost of starting late: what the same SIP would be worth if begun 3 and 5
- * years from now instead of today, at the headline rate. This is the single
- * most persuasive number on the page and nobody in this SERP publishes it.
+ * The cost of starting late: what the same SIP would be worth at the same end
+ * date if it began later, at the headline rate. Short plans use 1 and 2 years,
+ * because a 5-year delay on a 3 or 5 year SIP leaves nothing to show.
  */
 export function delayCost(
   monthly: number,
   years: number
 ): { delay: number; corpus: number; lost: number }[] {
   const base = projectSip(monthly, years, SIP_HEADLINE_RATE).corpus;
-  return [3, 5].map((delay) => {
-    const shorter = Math.max(0, years - delay);
-    const corpus = sipFutureValue(monthly, SIP_HEADLINE_RATE, shorter);
+  const delays = years >= 10 ? [3, 5] : [1, 2];
+  return delays.map((delay) => {
+    const corpus = sipFutureValue(monthly, SIP_HEADLINE_RATE, years - delay);
     return { delay, corpus, lost: base - corpus };
   });
+}
+
+/** Long-term equity gains tax: 12.5% above ₹1.25 lakh a year, plus 4% cess. */
+export function longTermEquityTax(gain: number): number {
+  return Math.max(0, gain - 125000) * 0.125 * 1.04;
+}
+
+/** Inflation used to show a future amount in today's prices. An assumption. */
+export const INFLATION_ASSUMED = 6;
+
+export function inTodaysPrices(amount: number, years: number): number {
+  return amount / Math.pow(1 + INFLATION_ASSUMED / 100, years);
 }
 
 /** Every generated slug, consumed by the sitemap and IndexNow. */

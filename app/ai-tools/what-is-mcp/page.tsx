@@ -4,9 +4,9 @@ import { site } from "@/lib/site";
 import AiGuidePage, { GuideH2 } from "@/components/AiGuidePage";
 
 const slug = "what-is-mcp";
-const title = "What is MCP (Model Context Protocol)? A Simple Guide";
+const title = "What Is MCP (Model Context Protocol)? A Simple Guide";
 const description =
-  "MCP, the Model Context Protocol, explained in plain English: what it is, why it matters, how it works (hosts, clients, servers), who supports it, and whether it's safe — updated for 2026.";
+  "MCP is an open standard that lets an AI app read your files or use other tools. See how it works, who supports it and the risks of connecting money data.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -18,23 +18,20 @@ export const metadata: Metadata = {
   alternates: { canonical: `/ai-tools/${slug}` },
   openGraph: {
     type: "article", url: `${site.url}/ai-tools/${slug}`, siteName: site.name, locale: "en_IN",
-    title: "What is MCP (Model Context Protocol)?", description,
+    title, description,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
 };
 
 const faqs = [
-  { q: "What is MCP in simple terms?", a: "MCP (Model Context Protocol) is an open standard that lets AI apps like Claude or ChatGPT connect to outside data and tools — your files, a database, GitHub, Slack, the web — through one common interface. It's often described as a 'USB-C port for AI': one standard plug instead of a different cable for every device." },
-  { q: "Who created MCP and when?", a: "Anthropic (the maker of Claude) created and open-sourced MCP in November 2024. In December 2025 it was donated to the Agentic AI Foundation under the Linux Foundation, co-founded with Block and OpenAI, so it is now a vendor-neutral standard." },
-  { q: "Is MCP the same as an API?", a: "No. An API is a specific connection to one service. MCP is a standard way for an AI to discover and use many tools at runtime without custom code for each one. It turns the 'N models × M tools' integration problem into 'N + M' — you build one MCP server per system and any MCP-compatible AI can use it." },
-  { q: "Which AI apps support MCP?", a: "A growing list: Claude (desktop, web and Claude Code), ChatGPT and the OpenAI API, Google, and development tools like Visual Studio Code and Cursor. Because MCP is an open standard, you build a connection once and it works across all of them." },
-  { q: "Is MCP safe to use?", a: "MCP connections are not automatically secure. A malicious server can hide harmful instructions in its tool descriptions ('tool poisoning'), so only connect servers you control or trust from reputable providers, and approve the consent screen for each one. For sensitive data, prefer self-hosted or official connectors." },
+  { q: "Is MCP the same as an API?", a: "No. An API is how one service lets software talk to it. MCP is a common way for AI apps to find and use many services. An MCP server often calls an API in the background." },
+  { q: "Is MCP free?", a: "The standard and many servers are free and open source. You may still pay for the AI app and for any service that you connect." },
 ];
 
 const sources = [
-  { label: "Anthropic — Introducing the Model Context Protocol", href: "https://www.anthropic.com/news/model-context-protocol" },
-  { label: "modelcontextprotocol.io — official docs", href: "https://modelcontextprotocol.io" },
+  { label: "Anthropic: Introducing the Model Context Protocol", href: "https://www.anthropic.com/news/model-context-protocol" },
+  { label: "modelcontextprotocol.io: official docs", href: "https://modelcontextprotocol.io" },
 ];
 
 export default function Page() {
@@ -43,62 +40,50 @@ export default function Page() {
       slug={slug}
       eyebrow="AI explained"
       title={title}
-      intro="MCP — the Model Context Protocol — is the technology that lets AI assistants stop guessing and start working with your real data and tools. It is one of the most important shifts in AI since chatbots themselves, and it is now an open industry standard. Here is what it is, why everyone is talking about it, and how it actually works — no jargon."
-      date="2026-10-27"
+      intro="MCP, the Model Context Protocol, is an open standard that lets an AI app such as Claude or ChatGPT read data and use tools outside the chat, such as your files or a database. Anthropic released it in November 2024. It saves developers from building a separate link for every app and tool."
+      date="2026-12-24"
       faqs={faqs}
       sources={sources}
     >
       <section>
-        <GuideH2>What is MCP?</GuideH2>
+        <GuideH2>What does MCP do?</GuideH2>
         <p className="mt-4 leading-relaxed text-ink-soft">
-          <strong className="text-ink">MCP (Model Context Protocol) is an open standard for connecting AI applications to external systems</strong> — data sources like your files or a database, tools like a search engine or calculator, and workflows like a saved prompt. Using MCP, an AI app such as Claude or ChatGPT can reach out to those systems to fetch information and get things done, instead of relying only on what it memorised during training.
-        </p>
-        <p className="mt-4 leading-relaxed text-ink-soft">
-          The analogy everyone uses is a <strong className="text-ink">&ldquo;USB-C port for AI.&rdquo;</strong> Just as USB-C is one standard plug for chargers, drives and monitors, MCP is one standard way to plug an AI into any tool or data source — so you don&rsquo;t need a different custom connector for every single one.
-        </p>
-      </section>
-
-      <section>
-        <GuideH2>Why MCP matters</GuideH2>
-        <p className="mt-4 leading-relaxed text-ink-soft">
-          Before MCP, every AI app had to be wired to every tool separately. If you had <strong className="text-ink">N</strong> AI apps and <strong className="text-ink">M</strong> tools, that was up to <strong className="text-ink">N × M</strong> custom integrations to build and maintain — a combinatorial mess.
-        </p>
-        <p className="mt-4 leading-relaxed text-ink-soft">
-          MCP collapses that into <strong className="text-ink">N + M</strong>: you build one MCP server per tool, and every MCP-compatible AI can use it with no extra code. Build once, connect everywhere. That single idea is why MCP was adopted across the industry within a year.
+          Without a connection, an AI assistant cannot see your files or accounts. It knows only its training data, what you type and, in some apps, web search results. With MCP, it can ask a connected service for something, such as a file from a folder or a row from a database, and use the reply in its answer. You choose which services to connect.
         </p>
       </section>
 
       <section>
         <GuideH2>How MCP works</GuideH2>
-        <p className="mt-4 leading-relaxed text-ink-soft">
-          MCP uses a simple client–server design with three roles:
-        </p>
         <ul className="mt-4 space-y-3 text-ink-soft">
-          <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span><strong className="text-ink">Host</strong> — the AI app you use (Claude Desktop, ChatGPT, Cursor, VS Code). It runs the model and decides when to call a tool.</span></li>
-          <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span><strong className="text-ink">Client</strong> — the part inside the host that speaks MCP and manages a connection to one server.</span></li>
-          <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span><strong className="text-ink">Server</strong> — a small program that exposes a system (your files, GitHub, a database) to the AI through the standard protocol.</span></li>
+          <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span><strong className="text-ink">Host:</strong> the AI app you use, such as Claude Desktop, ChatGPT or VS Code.</span></li>
+          <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span><strong className="text-ink">Client:</strong> the part of the app that manages one connection.</span></li>
+          <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span><strong className="text-ink">Server:</strong> a small program that offers one service, such as your files or GitHub, to the AI.</span></li>
         </ul>
         <p className="mt-5 leading-relaxed text-ink-soft">
-          A server can offer three kinds of things: <strong className="text-ink">tools</strong> (actions the AI can run, like &ldquo;search&rdquo; or &ldquo;create a row&rdquo;), <strong className="text-ink">resources</strong> (data it can read, like a file or record), and <strong className="text-ink">prompts</strong> (reusable templates). Messages travel as JSON-RPC, over a local <code className="rounded bg-paper-2 px-1.5 py-0.5 text-[13px]">stdio</code> connection on your own machine or over HTTP for remote servers.
+          A server can offer tools (actions), resources (data to read) and prompts (saved templates). It can run on your own computer or on the internet. If 5 apps each need 10 tools, separate links could mean 50 pieces of work. With a shared standard, it is closer to 15.
         </p>
       </section>
 
       <section>
-        <GuideH2>Who supports MCP</GuideH2>
+        <GuideH2>Who supports MCP?</GuideH2>
         <p className="mt-4 leading-relaxed text-ink-soft">
-          MCP is backed by a broad ecosystem. AI assistants including <strong className="text-ink">Claude</strong> and <strong className="text-ink">ChatGPT</strong>, Google&rsquo;s tooling, and developer tools like <strong className="text-ink">Visual Studio Code</strong> and <strong className="text-ink">Cursor</strong> all support it. Anthropic created it in November 2024 and donated it to the Linux Foundation&rsquo;s Agentic AI Foundation in December 2025, making it a neutral standard rather than one company&rsquo;s product.
+          Claude, ChatGPT, Visual Studio Code and Cursor support MCP, as do Google&rsquo;s developer tools. In December 2025, Anthropic gave the project to the Agentic AI Foundation, part of the Linux Foundation, so one company no longer owns it.
         </p>
       </section>
 
       <section>
-        <GuideH2>Is MCP safe?</GuideH2>
+        <GuideH2>Is MCP safe for bank or investment data?</GuideH2>
         <p className="mt-4 leading-relaxed text-ink-soft">
-          MCP makes connections easy, but it does not make them safe by default. A malicious or compromised server can describe its tools with hidden instructions the AI then follows, a risk known as <strong className="text-ink">tool poisoning</strong>: and local servers run code on your machine. The rules of thumb: only connect servers you control or trust from reputable providers, approve the consent screen for each new connection, and keep sensitive systems on self-hosted or official connectors.
+          Only connect a server that you trust, because it can see what the AI sends to it. A harmful server can also hide instructions in its tool descriptions, which is called tool poisoning. A server on your computer can run code there.
         </p>
+        <ul className="mt-4 space-y-2.5 text-ink-soft">
+          <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span><strong className="text-ink">Do not share logins:</strong> never give a net banking password, UPI PIN or OTP to an AI app or a server.</span></li>
+          <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span><strong className="text-ink">Read-only first:</strong> if a service offers it, choose access that cannot make changes or payments.</span></li>
+          <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /><span><strong className="text-ink">Narrow access:</strong> connect one folder and not the whole drive.</span></li>
+        </ul>
         <p className="mt-5 leading-relaxed text-ink-soft">
-          Ready to see it in action? Read{" "}
-          <Link href="/ai-tools/mcp-use-cases" className="font-semibold text-brand hover:underline">what modern MCP can do — use cases, popular servers and how to connect</Link>, or see{" "}
-          <Link href="/ai-tools/claude-for-finance" className="font-semibold text-brand hover:underline">how to use Claude for personal finance</Link>.
+          Next, see <Link href="/ai-tools/mcp-use-cases" className="font-semibold text-brand hover:underline">what you can do with MCP and how to connect a server</Link>, or{" "}
+          <Link href="/ai-tools/claude-for-finance" className="font-semibold text-brand hover:underline">how to use Claude for personal finance</Link> without connecting any account.
         </p>
       </section>
     </AiGuidePage>

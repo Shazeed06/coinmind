@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { publisherRef } from "@/lib/ld";
 import { LegalPage } from "@/components/LegalPage";
 import { FileText } from "lucide-react";
 
 export const metadata: Metadata = {
   title: { absolute: `Terms of Service · ${site.name}` },
-  description: `${site.name} terms of service. Free to use for educational purposes. Calculators are estimates, not financial advice.`,
+  description: "Terms for using CoinMind: the calculators are free, results are estimates and not advice, and widgets can be embedded on any website.",
   alternates: { canonical: `${site.url}/terms` },
   openGraph: {
     type: "website",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_IN",
     title: `Terms of Service · ${site.name}`,
-    description: `${site.name} terms of service. Free to use for educational purposes. Calculators are estimates, not financial advice.`,
+    description: "Terms for using CoinMind: the calculators are free, results are estimates and not advice, and widgets can be embedded on any website.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
 };
@@ -25,7 +26,8 @@ export default function TermsPage() {
     "@type": "WebPage",
     name: "Terms of Service",
     url: `${site.url}/terms`,
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: publisherRef(),
+    dateModified: "2026-12-24",
   };
 
   return (
@@ -33,9 +35,9 @@ export default function TermsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LegalPage
         pill="Terms of Service"
-        title="Terms of Service"
-        subtitle={`Effective date: 1 September 2026. ${site.name} is free for educational use - calculators are estimates, not financial advice.`}
-        lastUpdated="September 2026"
+        title="Terms of service"
+        subtitle={`${site.name} is free to use. Calculator results are estimates, not financial, tax or legal advice. These terms apply when you use the site.`}
+        lastUpdated="24 December 2026"
         icon={<FileText className="h-6 w-6 text-[#6b9cff]" />}
         numbered={false}
       >
@@ -43,7 +45,7 @@ export default function TermsPage() {
           <section>
             <h2 className="h3 text-text">1. What CoinMind is</h2>
             <p className="body text-text-muted mt-3">
-              {site.name} (coinmind.in) provides free financial calculators, educational guides and tools to help Indian users understand personal finance concepts. We are not a financial adviser, investment firm, bank, broker, insurance company or regulated financial services provider.
+              {site.name} (coinmind.in) provides free financial calculators, educational guides and tools about personal finance in India. We are not a financial adviser, investment firm, bank, broker, insurance company or regulated financial services provider.
             </p>
           </section>
 
@@ -60,7 +62,7 @@ export default function TermsPage() {
           <section>
             <h2 className="h3 text-text">3. No warranties</h2>
             <p className="body text-text-muted mt-3">
-              {site.name} is provided "as is" without warranties of any kind, express or implied. We do not warrant that the site will be uninterrupted, error-free or that calculator outputs will match your actual financial results. Financial rules change; while we update calculators promptly, there may be brief periods where a rate or rule is outdated.
+              {site.name} is provided &ldquo;as is&rdquo; without warranties of any kind, express or implied. We do not warrant that the site will be uninterrupted, error-free or that calculator outputs will match your actual financial results. Financial rules change, and a rate or rule on the site may be out of date.
             </p>
           </section>
 
@@ -81,14 +83,14 @@ export default function TermsPage() {
           <section>
             <h2 className="h3 text-text">6. Advertising and affiliates</h2>
             <p className="body text-text-muted mt-3">
-              {site.name} shows Google AdSense advertisements and contains occasional affiliate links. Our editorial content is not influenced by advertising. See our <Link href="/affiliate-disclosure" className="text-brand underline underline-offset-2">affiliate disclosure</Link>.
+              {site.name} shows Google AdSense ads. Advertisers do not influence what we write. See our <Link href="/affiliate-disclosure" className="text-brand underline underline-offset-2">affiliate disclosure</Link>.
             </p>
           </section>
 
           <section>
             <h2 className="h3 text-text">7. Embeddable widgets</h2>
             <p className="body text-text-muted mt-3">
-              Calculators made available as embeddable widgets may be embedded on third-party websites for free, with attribution to {site.name} as stated on our <Link href="/widgets" className="text-brand underline underline-offset-2">widgets page</Link>. Attribution must not be removed or obscured.
+              Calculators made available as embeddable widgets may be embedded on third-party websites for free. The credit line in the code is optional. See the <Link href="/widgets" className="text-brand underline underline-offset-2">widgets page</Link>.
             </p>
           </section>
 

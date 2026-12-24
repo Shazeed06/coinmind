@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { webApp } from "@/lib/ld";
+import { toolPage } from "@/lib/ld";
 import { Breadcrumb, Pill } from "@/components/ui";
 import { AuthorByline } from "@/components/AuthorByline";
 import { FinancialDisclaimer } from "@/components/FinancialDisclaimer";
@@ -43,7 +43,7 @@ export function ToolPageLayout({
   // The layout does not know its own path (titles do not slugify back to the
   // route reliably: "Rotate & Flip Image" lives at /tools/rotate-image), so the
   // node carries no url and simply describes the page it is embedded in.
-  const appJson = webApp(title, null, "Utility", description);
+  const appJson = toolPage(title, null, description);
 
   return (
     <div>

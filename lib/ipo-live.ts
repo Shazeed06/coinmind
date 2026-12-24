@@ -27,7 +27,7 @@ export async function getLiveIpos(): Promise<LiveIpo[]> {
   const rows = ALL_IPOS.map((item): LiveIpo => {
     const status = item.dates ? ipoPhase(item.dates, now) : item.status;
     const statusText = item.dates
-      ? phaseLabel(item.dates, status)
+      ? phaseLabel(item.dates, status, item.listedAt !== undefined)
       : status === "Listed"
         ? `Listed ${item.listingDate ?? item.openDate}`
         : item.openDate;

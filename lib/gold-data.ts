@@ -22,7 +22,7 @@ export const GOLD_CITIES: GoldCity[] = [
   { slug: "ahmedabad",         name: "Ahmedabad",         state: "Gujarat",        adj24K: 130 },
   { slug: "jaipur",            name: "Jaipur",            state: "Rajasthan",      adj24K: 140 },
   { slug: "lucknow",           name: "Lucknow",           state: "Uttar Pradesh",  adj24K: 180 },
-  { slug: "chandigarh",        name: "Chandigarh",        state: "Punjab",         adj24K: 110 },
+  { slug: "chandigarh",        name: "Chandigarh",        state: "Chandigarh",     adj24K: 110 },
   { slug: "bhopal",            name: "Bhopal",            state: "Madhya Pradesh", adj24K: 150 },
   { slug: "surat",             name: "Surat",             state: "Gujarat",        adj24K: 110 },
   { slug: "nagpur",            name: "Nagpur",            state: "Maharashtra",    adj24K: 100 },

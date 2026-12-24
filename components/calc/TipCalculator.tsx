@@ -1,18 +1,30 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Currency, formatCurrency } from "@/lib/format";
+import { Currency, currencyMeta } from "@/lib/format";
 import { CurrencyToggle, Stat } from "./shared";
 
-const PRESETS = [10, 15, 18, 20, 25];
+const PRESETS = [5, 10, 15, 18, 20];
+
+/* Shop and restaurant bills need paise and cents, so show two decimals when the
+   amount is not a whole number. */
+function money(value: number, currency: Currency): string {
+  const rounded = Math.round((value + Number.EPSILON) * 100) / 100;
+  return new Intl.NumberFormat(currencyMeta[currency].locale, {
+    style: "currency",
+    currency,
+    minimumFractionDigits: Number.isInteger(rounded) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(rounded);
+}
 
 const inputClass =
   "rounded-lg border border-line-strong bg-card px-3 py-2.5 text-sm font-semibold text-ink outline-none focus:border-forest w-full [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none";
 
 export default function TipCalculator() {
-  const [currency, setCurrency] = useState<Currency>("USD");
-  const [bill, setBill] = useState(60);
-  const [tipPct, setTipPct] = useState(18);
+  const [currency, setCurrency] = useState<Currency>("INR");
+  const [bill, setBill] = useState(1500);
+  const [tipPct, setTipPct] = useState(10);
   const [people, setPeople] = useState(2);
 
   const { tip, total, perPerson, tipPerPerson } = useMemo(() => {
@@ -164,28 +176,28 @@ export default function TipCalculator() {
           Total bill
         </p>
         <p className="mt-1 font-display text-4xl font-600 text-forest break-words">
-          {formatCurrency(total, currency)}
+          {money(total, currency)}
         </p>
 
         <div className="mt-6">
           <Stat
             label="Tip amount"
-            value={formatCurrency(tip, currency)}
+            value={money(tip, currency)}
             accent="brass"
           />
           <Stat
             label="Total bill (bill + tip)"
-            value={formatCurrency(total, currency)}
+            value={money(total, currency)}
             accent="forest"
           />
           <Stat
             label="Per person"
-            value={formatCurrency(perPerson, currency)}
+            value={money(perPerson, currency)}
             accent="ink"
           />
           <Stat
             label="Tip per person"
-            value={formatCurrency(tipPerPerson, currency)}
+            value={money(tipPerPerson, currency)}
             accent="ink"
           />
         </div>

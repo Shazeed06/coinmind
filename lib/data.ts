@@ -141,7 +141,7 @@ export const calculators: Calculator[] = [
     title: "GST Calculator",
     short: "Add or remove GST",
     blurb:
-      "Add GST to a base price or extract GST from an inclusive amount, at any rate - 5%, 12%, 18% or 28%.",
+      "Add GST to a base price or extract GST from an inclusive amount, at any rate, including the current 5%, 18% and 40% slabs.",
     category: "Tax",
     region: "IN",
     live: true,
@@ -160,10 +160,10 @@ export const calculators: Calculator[] = [
   },
   {
     slug: "take-home-salary",
-    title: "Take-Home Salary Calculator",
+    title: "In-Hand Salary Calculator",
     short: "CTC to in-hand",
     blurb:
-      "Convert your annual CTC into real monthly in-hand pay, with PF, professional tax and new-regime income tax broken down.",
+      "Turn your annual CTC into monthly in-hand pay after PF, gratuity, professional tax and income tax.",
     category: "Tax",
     region: "IN",
     live: true,
@@ -283,6 +283,17 @@ export const calculators: Calculator[] = [
     region: "IN",
     live: true,
     keywords: ["epf calculator", "pf calculator", "employee provident fund calculator"],
+  },
+  {
+    slug: "epf-wage-ceiling",
+    title: "EPF Wage Ceiling Calculator",
+    short: "₹25,000 PF limit",
+    blurb:
+      "See how the new ₹25,000 EPF wage ceiling changes your PF deduction and monthly take-home pay.",
+    category: "Savings",
+    region: "IN",
+    live: true,
+    keywords: ["epf wage ceiling", "pf limit 25000", "epf 25000 limit take home salary"],
   },
   {
     slug: "home-loan-eligibility",
@@ -819,7 +830,7 @@ export const aiTools: AiTool[] = [
     maker: "GitHub / Microsoft",
     region: "USA",
     category: "Coding",
-    tagline: "The autocomplete-on-steroids that suggests whole functions as you type.",
+    tagline: "Suggests lines and whole functions inside your code editor as you type.",
     benefits: [
       "Works in VS Code, JetBrains and more",
       "Free tier for individual developers",
@@ -851,7 +862,7 @@ export const aiTools: AiTool[] = [
     maker: "Midjourney",
     region: "USA",
     category: "Image Generation",
-    tagline: "Still the gold standard for beautiful, artistic AI images.",
+    tagline: "Creates artistic images from text prompts, with strong control over style.",
     benefits: [
       "Unmatched aesthetic quality",
       "Powerful style and reference controls",
@@ -867,7 +878,7 @@ export const aiTools: AiTool[] = [
     maker: "ElevenLabs",
     region: "USA",
     category: "Voice & Audio",
-    tagline: "Astonishingly realistic AI voices and voice cloning for videos and podcasts.",
+    tagline: "Turns text into natural-sounding speech, with voice cloning for videos and podcasts.",
     benefits: [
       "Most natural-sounding AI speech available",
       "Clone a voice from a short sample",
@@ -883,7 +894,7 @@ export const aiTools: AiTool[] = [
     maker: "Runway",
     region: "USA",
     category: "Video Generation",
-    tagline: "Text-to-video and powerful AI editing tools used by real film and ad studios.",
+    tagline: "Makes and edits short video clips from text, images or existing footage.",
     benefits: [
       "Generate video clips from text or images",
       "Pro-grade editing and motion tools",
@@ -917,7 +928,7 @@ export const aiTools: AiTool[] = [
     maker: "DeepSeek",
     region: "China",
     category: "Reasoning & Coding",
-    tagline: "The open model that shook the industry - frontier-level reasoning at a tiny cost.",
+    tagline: "A free chat app and open models, often used for coding, maths and reasoning.",
     benefits: [
       "Top-tier maths, coding and reasoning",
       "Free to use on web and app",
@@ -965,7 +976,7 @@ export const aiTools: AiTool[] = [
     maker: "Moonshot AI",
     region: "China",
     category: "Long-context Chat",
-    tagline: "Famous for reading huge documents - analyse whole books and reports in one go.",
+    tagline: "Moonshot AI's assistant, known for reading long documents and reports.",
     benefits: [
       "Extremely long context window",
       "Great for document and file analysis",
@@ -1029,7 +1040,7 @@ export const aiTools: AiTool[] = [
     maker: "MiniMax",
     region: "China",
     category: "Video, Voice & Chat",
-    tagline: "Best known for Hailuo, one of the strongest and cheapest AI video generators.",
+    tagline: "Best known for Hailuo, its AI video generator.",
     benefits: [
       "High-quality text-to-video (Hailuo)",
       "Realistic voice generation",
@@ -1187,6 +1198,8 @@ export type Post = {
   category: string;
   readMinutes: number;
   date: string;
+  // Last real content change. Drives dateModified and the visible byline date.
+  updated?: string;
   keywords: string[];
   art: { variant: CoverVariant; palette: CoverPalette };
   // Newer posts store their body as markdown (rendered by ArticleMarkdown).
@@ -1201,13 +1214,14 @@ export type Post = {
 const ALL_POSTS: Post[] = [
   {
     slug: "nps-vatsalya-scheme-guide",
-    title: "NPS Vatsalya Scheme 2026: How to Open, Contribution, Returns & Rules",
-    metaTitle: "NPS Vatsalya 2026: Open Account, Contribution, Returns & Withdrawal Rules",
+    title: "NPS Vatsalya: Rules, Withdrawal Limits and Tax for Parents",
+    metaTitle: "NPS Vatsalya Scheme 2026: Rules, Withdrawal and Tax",
     excerpt:
-      "NPS Vatsalya is a government pension scheme for minors, run under the PFRDA and NPS Trust. Learn who can open it, the minimum contribution, how the money is invested, withdrawal rules and how it converts to a regular NPS at 18.",
+      "NPS Vatsalya is a pension account for a child under 18. It opens with ₹250, allows 25% partial withdrawal after 3 years, and can be closed after age 18.",
     category: "Retirement",
-    readMinutes: 8,
+    readMinutes: 3,
     date: "Oct 25, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "NPS Vatsalya",
       "NPS Vatsalya scheme",
@@ -1218,147 +1232,77 @@ const ALL_POSTS: Post[] = [
       "pension scheme for minors",
     ],
     art: { variant: "piggy", palette: "forest" },
-    bodyMarkdown: `**NPS Vatsalya** is a pension-cum-savings scheme for children in India, run under the Pension Fund Regulatory and Development Authority (PFRDA) through the NPS Trust. A parent or guardian opens and operates the account for a minor, and the long investing runway means even small, regular contributions can compound into a meaningful retirement corpus by the time the child is an adult.
+    bodyMarkdown: `NPS Vatsalya is a National Pension System account that a parent or guardian opens for a child under 18. It needs ₹250 to open and ₹250 a year, with no upper limit. Up to 25% of the money you put in can be taken out after three years for education, serious illness or disability. After 18, the child can continue, switch to regular NPS or exit.
 
-**Quick answer:** NPS Vatsalya lets a guardian open a pension account for any Indian minor under 18. The minimum contribution is ₹1,000 a year with no upper limit, the money is invested across equity and debt like a regular [NPS](/glossary/nps) account, and on the child turning 18 the account converts into a standard NPS account in their own name.
+The rules below follow the [NPS Trust FAQ on NPS Vatsalya](https://npstrust.org.in/sites/default/files/inline-files/FAQs_NPS_Vatsalya_updated_16_06_2026.pdf) dated 16 June 2026.
 
-## What is NPS Vatsalya?
+## Who can open an NPS Vatsalya account
 
-NPS Vatsalya extends the National Pension System to minors. The account is held in the child's name but operated by a guardian until the child turns 18. Contributions are invested by professional pension fund managers across equity, corporate bonds and government securities, and the corpus grows tax-deferred inside the NPS framework.
+Any Indian citizen below 18 can have an NPS Vatsalya account, including children who are NRIs or OCIs. The account is in the child's name and the guardian runs it. Each child can have only one account. You need the child's proof of date of birth and the guardian's KYC documents. Accounts are opened through the eNPS website, banks, post offices and other points of presence.
 
-The idea is simple: starting a retirement account decades early gives compounding far more time to work than starting in your 20s or 30s. A modest yearly contribution made from birth has 60-plus years to grow.
+| Rule | NPS Vatsalya |
+| --- | --- |
+| Age at opening | Below 18 |
+| Minimum to open | ₹250 |
+| Minimum each year | ₹250 |
+| Maximum | No limit |
+| Accounts per child | One |
+| Partial withdrawal | After 3 years, up to 25% of contributions |
 
-## Who can open an NPS Vatsalya account?
+## Where NPS Vatsalya money is invested
 
-- The child must be an **Indian citizen (resident or NRI/OCI, subject to rules) and below 18 years** of age.
-- The account is opened and operated by a **parent or legal guardian**.
-- Both the minor and the guardian need to complete KYC.
+NPS Vatsalya money goes into the pension fund you choose, which invests in shares, government securities, corporate debt and money market instruments. The equity share can go up to 75% in the standard pattern, and a fund may offer an allocation with up to 100% equity. Returns are linked to the market and are not guaranteed, unlike [Sukanya Samriddhi Yojana](/blog/sukanya-samriddhi-yojana-guide) or PPF.
 
-## Contribution rules
+As an illustration only, ₹1,000 a month for 18 years adds up to ₹2.16 lakh of deposits. At an assumed 8% a year it would grow to about ₹4.83 lakh, and at 10% to about ₹6.06 lakh. You can test other amounts on the [SIP calculator](/calculators/sip).
 
-| Rule | Detail |
-|---|---|
-| Minimum to open | ₹1,000 |
-| Minimum per year | ₹1,000 |
-| Maximum per year | No upper limit |
-| Who contributes | Guardian (and others) on behalf of the minor |
+## NPS Vatsalya withdrawal rules before 18
 
-There is no cap on how much you put in, so families can scale contributions up as their income grows.
+Partial withdrawal is allowed after three years, for the child's education, a specified illness or a disability of more than 75%. The limit is 25% of the contributions made, not counting returns. It can be used twice before the child turns 18, and twice more between 18 and 21.
 
-## How the money is invested
-
-NPS Vatsalya uses the same investment architecture as the regular NPS. You choose a pension fund manager and an investment option - typically an **auto choice** that adjusts the equity-to-debt mix with age, or an **active choice** where you set the allocation yourself across equity, corporate debt and government securities.
-
-Because the horizon is so long, many guardians lean towards a higher equity allocation in the early years for growth, then let it taper down. Returns are market-linked and not guaranteed.
+If ₹1,20,000 has been contributed and the account is worth ₹1,60,000, the most you can take is 25% of ₹1,20,000, which is ₹30,000.
 
 ## What happens when the child turns 18
 
-On the minor turning 18, the account is converted into a normal NPS account in the young adult's name. They complete fresh KYC and can then continue contributing under the regular NPS rules, choosing their own allocation and, eventually, drawing a pension at retirement.
+After fresh KYC in their own name, the child has until age 21 to pick one of three options:
 
-There is also an option to exit at 18 under the scheme's rules, subject to the conditions in force at that time.
+- **Continue** the NPS Vatsalya account until 21.
+- **Move to regular NPS**, usually the All Citizen model, and keep saving for retirement.
+- **Exit.** Up to 80% can be taken as a lump sum and at least 20% buys an annuity. If the total is ₹8 lakh or less, the full amount can be withdrawn.
 
-## Withdrawal and exit rules
+If no choice is made by 21, the account moves to regular NPS automatically. Our [guide to NPS](/blog/nps-explained) covers how the regular account works.
 
-NPS Vatsalya is built for the long term, so liquidity is limited by design:
+## NPS Vatsalya tax benefit for parents
 
-- **Partial withdrawal** is allowed after a minimum lock-in from account opening, for specified needs such as the child's education, treatment of specified illnesses or disability, up to a capped share of the contributions and a limited number of times.
-- On reaching 18, the account continues as a regular NPS account, where the usual NPS exit and annuity rules apply at retirement.
+A parent's contribution gets the same extra deduction as NPS, up to ₹50,000 a year, but only in the old tax regime. In the new regime there is no deduction for it. The ₹50,000 limit is shared with your own additional NPS contribution. Check which regime suits you with the [income tax calculator](/calculators/income-tax) before counting on this benefit.
 
-Always confirm the current withdrawal limits and conditions on the official NPS Trust portal before planning around them, as scheme parameters can be revised.
+## NPS Vatsalya charges
 
-## How much can it grow? An illustration
+The NPS Trust FAQ lists an onboarding charge of ₹200 at a point of presence, a yearly charge of up to 0.20% of assets there, and a pension fund fee of about 0.04% to 0.12% a year. Small record-keeping charges also apply.
 
-The power of NPS Vatsalya is time. Investing a fixed amount every year from a young age, with market-linked growth, can build a large corpus purely because of the decades of compounding.
+## When NPS Vatsalya is a poor fit
 
-To see how regular investing compounds over long periods for your own numbers, use the [SIP calculator](/calculators/sip) for monthly contributions or the [NPS calculator](/calculators/nps) to project a pension corpus and annuity. Treat the output as an estimate, since actual NPS returns vary with markets.
-
-## NPS Vatsalya vs other ways to save for a child
-
-- **Sukanya Samriddhi Yojana** (for a girl child) offers guaranteed, tax-free returns but a shorter horizon and lower flexibility - see the [Sukanya Samriddhi calculator](/calculators/sukanya-samriddhi).
-- **Children's mutual funds / long-term SIPs** offer flexibility and liquidity but no pension structure.
-- **NPS Vatsalya** is unique in creating a genuine, portable retirement account from childhood at very low cost.
-
-Many families use NPS Vatsalya alongside, not instead of, a liquid education fund.
-
-## How to open an NPS Vatsalya account
-
-1. Visit the official eNPS portal or an authorised Point of Presence (PoP) such as a bank.
-2. Select the NPS Vatsalya option and enter the guardian and minor details.
-3. Complete KYC for the guardian and the minor (date of birth proof for the child).
-4. Make the initial contribution of at least ₹1,000.
-5. A Permanent Retirement Account Number (PRAN) is issued in the minor's name.
-
-Most of this can be done online in a few minutes.
-
-## Frequently Asked Questions
-
-### What is the minimum contribution for NPS Vatsalya?
-
-The minimum is ₹1,000 to open the account and ₹1,000 per year thereafter. There is no maximum limit, so you can contribute as much as you want.
-
-### Who can open an NPS Vatsalya account?
-
-A parent or legal guardian opens and operates the account on behalf of an Indian minor below 18 years of age. The account is held in the child's name.
-
-### What happens to NPS Vatsalya when the child turns 18?
-
-The account converts into a regular NPS account in the young adult's name after fresh KYC. They can then continue it under normal NPS rules or exit as permitted under the scheme.
-
-### Can I withdraw money from NPS Vatsalya before the child turns 18?
-
-Partial withdrawals are allowed after a minimum lock-in for specific purposes such as education, specified illness or disability, up to a capped share of contributions and a limited number of times. Confirm the current limits on the NPS Trust portal.
-
-### Is NPS Vatsalya a good investment for my child?
-
-For long-term retirement saving it is attractive because of the very long compounding runway and low cost. It is less suitable if you need the money for near-term goals, since it is designed to be illiquid. Many families pair it with a separate, more liquid education fund.
-
-**Important:** This article is general educational information, not personalised financial advice. Scheme rules can change - verify current details on the official PFRDA and NPS Trust websites before investing.
-
-**Official references:**
-- [NPS Trust](https://npstrust.org.in/)
-- [PFRDA](https://www.pfrda.org.in/)`,
+NPS Vatsalya is built for retirement, so most of the money is hard to reach before the child is an adult. If the goal is college fees at 18, look at the 25% limit first and compare it with a plain mutual fund SIP, PPF or, for a daughter, Sukanya Samriddhi. The [child education goal calculator](/calculators/goal-child-education) shows how much you need for that goal.`,
     faq: [
-      {
-        q: "What is the minimum contribution for NPS Vatsalya?",
-        a: "The minimum is ₹1,000 to open the account and ₹1,000 per year thereafter. There is no maximum limit, so you can contribute as much as you want on behalf of the child.",
-      },
-      {
-        q: "Who can open an NPS Vatsalya account?",
-        a: "A parent or legal guardian opens and operates the account on behalf of an Indian minor below 18 years of age. The account is held in the child's name and both the minor and guardian complete KYC.",
-      },
-      {
-        q: "What happens to NPS Vatsalya when the child turns 18?",
-        a: "The account converts into a regular NPS account in the young adult's name after fresh KYC. They can then continue contributing under normal NPS rules or exit as permitted under the scheme.",
-      },
-      {
-        q: "Can I withdraw from NPS Vatsalya before the child turns 18?",
-        a: "Partial withdrawals are allowed after a minimum lock-in for specific purposes such as education, specified illness or disability, up to a capped share of the contributions and a limited number of times. Confirm the current limits on the NPS Trust portal.",
-      },
-      {
-        q: "How do I open an NPS Vatsalya account online?",
-        a: "Visit the official eNPS portal or an authorised Point of Presence such as a bank, choose the NPS Vatsalya option, enter guardian and minor details, complete KYC with the child's date-of-birth proof, and make the minimum ₹1,000 contribution. A PRAN is issued in the minor's name.",
-      },
-      {
-        q: "Is NPS Vatsalya better than Sukanya Samriddhi Yojana?",
-        a: "They serve different goals. Sukanya Samriddhi (for a girl child) gives guaranteed, tax-free returns over a shorter horizon, while NPS Vatsalya is a market-linked retirement account with a much longer compounding runway. Many families use both - a guaranteed scheme plus NPS Vatsalya for long-term growth.",
-      },
+      { q: "What happens if I miss the ₹250 yearly contribution?", a: "Nothing until the child turns 18. The NPS Trust FAQ says a missed year does not freeze or close the account." },
+      { q: "Who gets the money if the child dies?", a: "The full balance is paid to the guardian, who is the nominee by default." },
+      { q: "Can both parents open an NPS Vatsalya account for the same child?", a: "No. A child can have only one account, run by one guardian, although anyone can give money towards it." },
     ],
     keyTakeaways: [
-      "NPS Vatsalya is a PFRDA-run pension account for any Indian minor under 18, operated by a parent or guardian.",
-      "Minimum contribution is ₹1,000 a year with no upper limit; money is invested across equity and debt like a regular NPS.",
-      "On turning 18 the account converts into a standard NPS account in the child's own name.",
-      "Partial withdrawals are limited and allowed only for specific needs such as education or illness after a lock-in.",
+      "NPS Vatsalya opens with ₹250, needs ₹250 a year and has no upper limit.",
+      "Partial withdrawal is limited to 25% of contributions after three years, for education, illness or disability.",
+      "After 18 the child can continue till 21, move to regular NPS, or exit with up to 80% as a lump sum.",
     ],
   },
   {
     slug: "gold-loan-guide-india",
-    title: "Gold Loan in India 2026: Interest Rates, Per Gram Value, Eligibility & How It Works",
-    metaTitle: "Gold Loan India 2026: Interest Rates, Per Gram Value & Eligibility",
+    title: "Gold Loan in India: How Much You Can Borrow and What It Costs",
+    metaTitle: "Gold Loan in India: LTV Limits, Interest and RBI Rules",
     excerpt:
-      "A complete guide to gold loans in India: how loan-to-value works, the per-gram amount you can borrow, typical interest rates, eligibility, documents, repayment options and gold loan vs personal loan.",
+      "RBI lets lenders give 85% of gold value on loans up to ₹2.5 lakh, 80% up to ₹5 lakh and 75% above that. See how valuation, interest and auctions work.",
     category: "Loans",
-    readMinutes: 9,
+    readMinutes: 3,
     date: "Oct 25, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "gold loan",
       "gold loan interest rate",
@@ -1369,247 +1313,577 @@ For long-term retirement saving it is attractive because of the very long compou
       "how gold loan works",
     ],
     art: { variant: "card", palette: "brass" },
-    bodyMarkdown: `A **gold loan** is a secured loan where you pledge gold jewellery or coins with a bank or NBFC and borrow money against their value. Because the loan is backed by gold, it is usually faster to get and cheaper than an unsecured [personal loan](/calculators/personal-loan-emi), which makes it a popular way to raise short-term funds in India - especially with gold prices high.
+    bodyMarkdown: `A gold loan gives you cash against gold jewellery or coins that the lender keeps until you repay. Under RBI rules in force since 1 April 2026, you can borrow up to 85% of the gold's value for loans up to ₹2.5 lakh, 80% for loans above ₹2.5 lakh and up to ₹5 lakh, and 75% above ₹5 lakh.
 
-**Quick answer:** In a gold loan you pledge gold as collateral and borrow up to a regulated share of its value. The RBI caps the loan-to-value (LTV) at 75%, so on gold worth ₹1,00,000 you can borrow up to about ₹75,000. Interest rates are typically lower than personal loans because the loan is secured, and the gold is returned once you repay.
+The rules here come from the [RBI directions on lending against gold and silver collateral](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859).
 
-## How a gold loan works
+## How much gold loan can you get
 
-1. You take your gold to a lender, who checks its purity (usually 18-22 karat is accepted) and weight.
-2. The lender values the gold based on the current market rate for its purity.
-3. You are offered a loan up to the regulated **loan-to-value (LTV)** limit.
-4. You submit basic KYC, sign the agreement and receive the money - often the same day.
-5. You repay as agreed, and the gold is returned in the same sealed condition.
+The loan-to-value (LTV) limit depends on the total gold loan you have with that lender for personal use.
 
-The gold stays safely in the lender's vault for the loan period and is never sold unless you default.
+| Total loan per borrower | Maximum LTV | Loan on gold worth the amount shown |
+| --- | --- | --- |
+| Up to ₹2.5 lakh | 85% | ₹2,00,000 of gold: up to ₹1,70,000 |
+| Above ₹2.5 lakh, up to ₹5 lakh | 80% | ₹4,00,000 of gold: up to ₹3,20,000 |
+| Above ₹5 lakh | 75% | ₹8,00,000 of gold: up to ₹6,00,000 |
 
-## Loan-to-value (LTV) and the per-gram amount
+These are ceilings. A lender can offer less.
 
-The RBI caps the LTV on gold loans at **75%** of the value of the pledged gold. So the maximum you can borrow is three-quarters of what your gold is worth.
+If you choose a bullet loan, where you pay everything at the end, the limit applies to the amount due at maturity, not the cash you receive. On gold worth ₹3,00,000 at 85%, the total due can be ₹2,55,000. At 12% simple interest for a year, that means about ₹2,27,679 in hand.
 
-The **per-gram** loan amount you see advertised is simply the eligible loan value for one gram of gold at a given purity:
+## How lenders value your gold
 
-> Per-gram loan = (market rate per gram for that purity) × LTV
+Only the gold content counts. Making charges, stones and gems are left out. The lender uses the lower of the 30-day average price and the previous day's closing price for that purity, as published by the India Bullion and Jewellers Association or a commodity exchange regulated by SEBI. You can check the current [gold rate today](/gold-rate) for 22K and 18K before you visit.
 
-Since gold prices move daily, the per-gram amount changes daily too. Purity matters: 22-karat gold fetches a higher per-gram value than 18-karat. Only the gold content is valued - stones, gems and the making charges in jewellery are not.
+A borrower can pledge up to 1 kg of gold ornaments and up to 50 grams of gold coins. Gold bars and gold ETFs are not accepted as security.
 
-## Gold loan interest rates in India
+## Documents and eligibility for a gold loan
 
-Interest rates vary widely by lender type:
+Lenders ask for proof of identity and address, such as Aadhaar, and your PAN. You also sign a declaration that the gold is yours. Income proof is usually needed only for larger loans. You should be present when the gold is tested, and get a certificate showing its weight, purity and value.
 
-| Lender type | Typical rate range |
-|---|---|
-| Public & private banks | Lower end (often single digits to mid-teens) |
-| Gold-loan NBFCs | Higher, can reach the low-to-mid 20s% |
+## Gold loan repayment options
 
-Banks usually offer the lowest rates but may be slower and stricter. Specialist gold-loan NBFCs are faster and more flexible on documentation but charge more. Always compare the **annual percentage rate**, not just the headline rate, and check processing fees, valuation charges and any prepayment penalty.
+- **Bullet repayment:** interest and principal are paid together at the end. The term for a personal-use bullet loan is capped at 12 months.
+- **Interest only:** you pay interest every month and the principal at the end.
+- **EMI:** you repay both each month, so total interest is lower. The [EMI calculator](/calculators/emi) shows the monthly amount.
 
-Use the [EMI calculator](/calculators/emi) to see the monthly cost of a gold loan at different rates and tenures before you borrow.
+On ₹2,00,000 at 12% a year, interest is ₹2,000 a month if you pay only interest. Over 12 months that is ₹24,000.
 
-## Eligibility and documents
+## What a gold loan costs
 
-Gold loans have the simplest eligibility of any loan because the gold is the security:
+Interest rates differ widely between banks and gold-loan companies, and they change often. Ask for the annual percentage rate (APR) in the Key Facts Statement, which includes processing and valuation charges. Compare that one number rather than the monthly rate in an advertisement. Also ask about the penal charge for late payment.
 
-- **Age:** usually 18 and above.
-- **Who can apply:** salaried, self-employed, farmers, homemakers - income proof is often not required.
-- **Gold:** jewellery or coins of accepted purity (commonly 18-22 karat); bank coins up to a weight limit.
+## What happens if you cannot repay
 
-**Documents** are minimal: a PAN or Form 60, and an address/identity proof such as Aadhaar. No credit score or income document is typically needed, which is why gold loans are accessible even to those a [personal loan](/calculators/personal-loan-emi) would reject.
+If you miss repayment, the lender can auction the gold after giving you notice. The reserve price must be at least 90% of the current value, and can drop to 85% only after two failed auctions. Any amount left after clearing your dues must be returned to you.
 
-## Repayment options
+Once you repay in full, the lender must return your gold on the same day or within seven working days. If the delay is the lender's fault, it owes you ₹5,000 for each day of delay.
 
-Gold loans are flexible on how you repay:
+## Gold loan or personal loan
 
-- **Regular EMI:** equal monthly payments of principal plus interest.
-- **Bullet repayment:** pay the entire principal and interest at the end of the tenure - useful for short-term needs.
-- **Interest-only / periodic interest:** pay interest during the tenure and principal at the end.
-- **Overdraft:** withdraw as needed against a sanctioned limit and pay interest only on what you use.
-
-Short tenures (a few months to a few years) are common. Prepayment is usually allowed, often with no penalty - check before signing.
-
-## Gold loan vs personal loan
-
-| Feature | Gold loan | Personal loan |
-|---|---|---|
-| Security | Secured (gold pledged) | Unsecured |
-| Interest rate | Generally lower | Generally higher |
-| Disbursal speed | Very fast (same day) | Fast, but credit checks apply |
-| Credit score | Usually not required | Important |
-| Risk | Gold can be auctioned on default | No asset at risk |
-| Best for | Short-term needs, those without income proof | Larger needs, no asset to pledge |
-
-If you own gold and need money quickly and cheaply, a gold loan is usually the better choice. If you would rather not risk your gold or need a larger amount over a longer period, compare a personal loan.
-
-## The risk you must understand
-
-If you fail to repay, the lender can **auction your gold** to recover the dues, after giving notice as required. Falling gold prices can also trigger a margin call where you must pay down the loan or pledge more gold. Borrow only what you can comfortably repay, and keep the tenure short.
-
-## Frequently Asked Questions
-
-### How much loan can I get per gram of gold?
-
-It depends on the daily market rate for your gold's purity and the 75% LTV cap. The per-gram loan equals the market value of one gram at that purity multiplied by the LTV, so it changes every day and is higher for 22-karat than 18-karat gold.
-
-### What is the interest rate on a gold loan in India?
-
-Rates vary by lender - banks are usually at the lower end while gold-loan NBFCs charge more, sometimes into the low-to-mid 20s%. Compare the annual percentage rate plus processing and valuation charges across a few lenders before choosing.
-
-### What is the maximum gold loan I can get?
-
-The RBI caps the loan-to-value at 75% of the pledged gold's value, so you can borrow up to three-quarters of what your gold is worth. The absolute amount depends on the weight and purity of the gold you pledge.
-
-### Do I need a good credit score for a gold loan?
-
-Usually not. Because the loan is secured by gold, most lenders do not require a credit score or income proof, which makes gold loans accessible even to people who may not qualify for a personal loan.
-
-### What happens if I cannot repay my gold loan?
-
-The lender can auction your pledged gold to recover the outstanding amount after giving the required notice. A sharp fall in gold prices can also trigger a request to pay down the loan or add gold. Borrow conservatively and keep the tenure short to avoid this.
-
-### Is gold loan better than a personal loan?
-
-If you own gold and need funds quickly and at a lower rate, a gold loan is usually cheaper and faster, with no credit-score hurdle. A personal loan suits larger or longer-term needs and keeps your gold free, but costs more. Compare both with the [EMI calculator](/calculators/emi).
-
-**Important:** This article is general educational information, not personalised financial advice. Interest rates, LTV limits and charges vary by lender and can change - verify current terms with the lender and the RBI before borrowing.
-
-**Official references:**
-- [Reserve Bank of India](https://www.rbi.org.in/)`,
+A gold loan suits someone who owns gold and is sure of repaying within months. A personal loan needs no security but depends more on your income and credit score. Missing payments hurts your [credit score](/blog/how-to-improve-credit-score) in both cases, but only a gold loan can cost you the jewellery. For the unsecured route, compare a [personal loan with a credit card](/blog/personal-loan-vs-credit-card).`,
     faq: [
-      {
-        q: "How much loan can I get per gram of gold?",
-        a: "It depends on the daily market rate for your gold's purity and the RBI's 75% loan-to-value cap. The per-gram loan equals the market value of one gram at that purity multiplied by the LTV, so it changes every day and is higher for 22-karat than 18-karat gold.",
-      },
-      {
-        q: "What is the interest rate on a gold loan in India?",
-        a: "Rates vary by lender - banks are usually at the lower end while gold-loan NBFCs charge more, sometimes into the low-to-mid 20s%. Compare the annual percentage rate plus processing and valuation charges across a few lenders before choosing.",
-      },
-      {
-        q: "What is the maximum gold loan I can get?",
-        a: "The RBI caps the loan-to-value at 75% of the pledged gold's value, so you can borrow up to three-quarters of what your gold is worth. The exact amount depends on the weight and purity of the gold you pledge.",
-      },
-      {
-        q: "Do I need a good credit score for a gold loan?",
-        a: "Usually not. Because the loan is secured by gold, most lenders do not require a credit score or income proof, which makes gold loans accessible even to people who may not qualify for an unsecured personal loan.",
-      },
-      {
-        q: "What happens if I cannot repay my gold loan?",
-        a: "The lender can auction your pledged gold to recover the outstanding amount after giving the required notice. A sharp fall in gold prices can also trigger a request to pay down the loan or add more gold. Borrow conservatively and keep the tenure short.",
-      },
-      {
-        q: "Is a gold loan better than a personal loan?",
-        a: "If you own gold and need funds quickly at a lower rate, a gold loan is usually cheaper and faster, with no credit-score hurdle. A personal loan suits larger or longer-term needs and keeps your gold free, but costs more. Compare both with the EMI calculator.",
-      },
+      { q: "Does a gold loan need a credit score?", a: "Lenders may check it, but loans up to ₹2.5 lakh do not need the detailed credit assessment that RBI requires above that amount." },
+      { q: "Can I take a gold loan to buy gold?", a: "No. RBI does not allow lenders to finance the purchase of gold in any form, including jewellery, coins and gold ETFs." },
     ],
     keyTakeaways: [
-      "A gold loan is secured by pledged gold, so it is faster and usually cheaper than a personal loan.",
-      "The RBI caps loan-to-value at 75%, so you can borrow up to three-quarters of your gold's value.",
-      "The per-gram amount depends on the daily gold rate and purity (22K fetches more than 18K); only gold content is valued, not stones or making charges.",
-      "Repay flexibly (EMI, bullet, interest-only or overdraft) - but on default the lender can auction your gold.",
+      "The loan-to-value limit is 85% up to ₹2.5 lakh, 80% up to ₹5 lakh and 75% above that.",
+      "Only gold content is valued. Stones and making charges are not counted.",
+      "Lenders must return the gold within seven working days of full repayment or pay ₹5,000 a day.",
     ],
   },
   {
     slug: "hra-exemption-calculator-india",
-    title: "HRA Exemption Calculator: How to Calculate HRA Tax Exemption in India (FY 2026-27)",
-    metaTitle: "HRA Exemption Calculator India FY 2026-27: Calculate HRA Tax Savings",
-    excerpt: "Calculate your HRA tax exemption in India. Understand HRA rules, the calculation formula, eligible rent, metro-city limits and old vs new tax regime.",
+    title: "HRA Metro Cities List: Which 8 Cities Get the 50% Limit",
+    metaTitle: "HRA Metro Cities List FY 2026-27: 8 Cities With 50% Limit",
+    excerpt: "From FY 2026-27 eight cities get the 50% HRA limit: Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. All others stay at 40%.",
     category: "Tax",
-    readMinutes: 8,
-    date: "Oct 22, 2026",
-    keywords: [
-      "HRA exemption calculator",
-      "HRA calculation",
-      "HRA exemption rules",
-      "HRA calculator India",
-      "HRA under new tax regime",
-      "how to calculate HRA exemption",
+    readMinutes: 3,
+    keyTakeaways: [
+      "Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad have the 50% HRA limit from FY 2026-27.",
+      "The city of your rented home counts, not the city of your office.",
+      "The new tax regime gives no HRA exemption in any city.",
     ],
+    date: "Oct 22, 2026",
+    updated: "Dec 24, 2026",
+    keywords: ["hra metro cities list", "50% hra cities", "hra metro or non metro", "bangalore metro for hra", "hra exemption fy 2026-27", "hra 40% or 50%"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "House Rent Allowance (HRA) is a component of salary that an employer may provide to help employees pay rent. Eligible salaried employees can claim an exemption on part of their HRA under the old tax regime, subject to the applicable income-tax rules.\n\nThe exemption is not automatically equal to the full HRA received. It depends on your salary, actual HRA, rent paid and the applicable city-based limit.\n\nUse the [CoinMind HRA Calculator](/calculators/hra) to estimate your eligible exemption before comparing your tax liability under the old and new tax regimes.\n\n**Quick answer:** Under the usual HRA rules for eligible employees, the exemption is the lowest of actual HRA received, rent paid minus 10% of eligible salary, and 50% or 40% of eligible salary depending on whether the residence is in a specified metro city or another location.\n\n## HRA Exemption Formula\n\nFor eligible employees, HRA exemption is generally the lowest of these three amounts:\n\n1. Actual HRA received from your employer.\n2. Rent paid minus 10% of eligible salary.\n3. 50% of eligible salary for Mumbai, Delhi, Kolkata or Chennai, or 40% for other locations.\n\nFor this calculation, eligible salary generally includes basic salary and qualifying dearness allowance, plus commission where it is based on a fixed percentage of turnover, subject to the applicable rules.\n\n### HRA Calculation Example\n\nSuppose an employee has the following annual salary details:\n\n| Component | Annual amount |\n|---|---:|\n| Basic salary | ₹6,00,000 |\n| HRA received | ₹2,40,000 |\n| Rent paid | ₹2,16,000 |\n| City | Delhi |\n\nAssuming the entire basic salary qualifies for this illustration:\n\n**Step 1: Actual HRA received**\n\n₹2,40,000\n\n**Step 2: Rent paid minus 10% of salary**\n\n₹2,16,000 - ₹60,000 = ₹1,56,000\n\n**Step 3: 50% of eligible salary**\n\n₹6,00,000 × 50% = ₹3,00,000\n\nThe lowest amount is ₹1,56,000.\n\nTherefore, the illustrative HRA exemption is ₹1,56,000, assuming the employee satisfies the applicable conditions and has the required documentation.\n\nThe remaining HRA is not automatically exempt merely because it was paid by the employer.\n\n## Is HRA Exemption Available Under the New Tax Regime?\n\nGenerally, no. The HRA exemption under Section 10(13A) is not available under the new tax regime for ordinary salaried employees. Eligible employees who want to claim HRA exemption generally need to evaluate the old tax regime, where the relevant exemption is permitted.\n\nThe new regime has different tax rates and restricts several exemptions and deductions. Whether the old or new regime is better depends on your income, eligible deductions, rent and other circumstances.\n\nDo not select a tax regime based on HRA alone. Compare your overall tax liability using the [Income Tax Calculator](/calculators/income-tax).\n\n## Documents Required for HRA Claims\n\nKeep the following records where applicable:\n\n- Rent receipts or other reliable evidence of rent payments.\n- Rental agreement, if available or required.\n- Evidence of rent payments.\n- Landlord details and PAN where required under the applicable rules.\n- Salary slips and Form 16 for reconciliation.\n\nDocumentation requirements can vary with the circumstances and applicable compliance rules. Do not claim an exemption for rent that was not actually paid.\n\n## Can You Claim HRA If You Live With Your Parents?\n\nIt may be possible if you genuinely pay rent to your parents, the arrangement is real, the rent is properly documented and all applicable tax conditions are met.\n\nMaintain evidence of the rental arrangement and payments. The treatment of rent received by your parents is a separate tax consideration. Do not create artificial rent transactions merely to obtain a deduction.\n\n## Can You Claim HRA If You Own a House?\n\nOwning a house does not, by itself, establish eligibility or ineligibility for HRA exemption. Your actual accommodation, rent payments, salary arrangement and the applicable tax rules matter.\n\nFor example, an employee who owns a home in one city but genuinely rents accommodation near their workplace may need to evaluate the facts and applicable provisions before claiming an exemption.\n\n## Common HRA Calculation Mistakes\n\n**1. Claiming the full HRA received:** The exemption is subject to a formula and eligibility requirements.\n\n**2. Using the wrong city percentage:** The 50% limit applies to Mumbai, Delhi, Kolkata and Chennai under the usual rules; the 40% limit applies to other locations.\n\n**3. Ignoring the tax regime:** The HRA exemption is generally unavailable under the new tax regime.\n\n**4. Using total CTC instead of eligible salary:** The calculation uses the relevant salary components defined by the tax rules.\n\n**5. Claiming rent that was never paid:** Keep accurate supporting records.\n\n**6. Assuming the exemption equals tax saved:** An HRA exemption reduces eligible taxable income; the final tax saving depends on your overall tax calculation.\n\n## Frequently Asked Questions\n\n### How much HRA is tax-free?\n\nThere is no single fixed amount. For eligible employees, the exemption is generally the lowest of actual HRA, rent paid minus 10% of eligible salary, and the applicable 40% or 50% salary limit.\n\n### Is HRA tax-free under the new tax regime?\n\nThe ordinary HRA exemption under Section 10(13A) is not available under the new tax regime.\n\n### Can I claim HRA without rent receipts?\n\nThe evidence required depends on your circumstances and applicable compliance requirements. You must be able to substantiate genuine rent payments and eligibility; do not assume a claim is valid simply because receipts are unavailable.\n\n### Is HRA calculated monthly or annually?\n\nThe calculation is generally performed using the relevant salary, HRA and rent amounts for the applicable period. Changes in salary, rent or accommodation during the year may require a period-wise calculation.\n\n### Does HRA exemption reduce my taxable salary?\n\nEligible HRA exemption reduces the amount of salary income subject to tax under the applicable rules. Your final tax saving depends on your overall taxable income and tax regime.\n\n## Calculate Your HRA Exemption\n\nUse the [CoinMind HRA Calculator](/calculators/hra) to estimate your eligible exemption based on your salary, rent and city. Then compare your estimated tax under the old and new tax regimes before making a decision.\n\n**Important:** This article provides general educational information, not individual tax advice. Verify current requirements with the Income Tax Department or a qualified tax professional before filing your return.\n\n**Official references:**\n- [Income Tax Department](https://www.incometax.gov.in/)\n- [Income-tax rules and tax rates](https://www.incometaxindia.gov.in/w/tax-rates-and-computation)",
+    bodyMarkdown: `Eight cities count for the 50% HRA limit from FY 2026-27: Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Everywhere else the limit is 40% of salary. The last four were added by the Income-tax Rules, 2026, so for FY 2025-26 and earlier they still use 40%. HRA exemption is available only in the old tax regime.
+
+## HRA cities: 50% or 40%
+
+| City where you live on rent | FY 2025-26 | FY 2026-27 |
+| --- | --- | --- |
+| Delhi, Mumbai, Kolkata, Chennai | 50% | 50% |
+| Bengaluru, Hyderabad, Pune, Ahmedabad | 40% | 50% |
+| Any other city or town | 40% | 40% |
+
+What matters is where the rented home is, not where your office is. Noida, Gurugram, Ghaziabad and Faridabad are outside Delhi, so they use 40%. Navi Mumbai and Thane are also separate cities from Mumbai. If your address is on a boundary, ask your payroll team which city it uses.
+
+## How the 50% limit changes your exemption
+
+The HRA exemption is the lowest of three amounts:
+
+1. The HRA you received.
+2. Rent paid minus 10% of salary.
+3. 50% of salary in the eight cities, or 40% elsewhere.
+
+Salary here means basic pay plus dearness allowance that counts for retirement benefits.
+
+Take a Bengaluru employee with a basic salary of ₹50,000 a month, HRA of ₹25,000 and rent of ₹30,000.
+
+| Yearly amount | FY 2025-26 (40%) | FY 2026-27 (50%) |
+| --- | --- | --- |
+| HRA received | ₹3,00,000 | ₹3,00,000 |
+| Rent minus 10% of salary | ₹3,00,000 | ₹3,00,000 |
+| City limit | ₹2,40,000 | ₹3,00,000 |
+| **Exempt HRA** | **₹2,40,000** | **₹3,00,000** |
+
+The extra ₹60,000 of exemption saves ₹18,720 a year at the 30% rate with 4% cess. Put your own figures into the [HRA calculator](/calculators/hra).
+
+## When the city limit makes no difference
+
+The city limit helps only when it is the lowest of the three amounts. If the same person pays ₹22,000 a month, rent minus 10% of salary is ₹2,04,000. That is already below both city limits, so the exemption stays at ₹2,04,000 in either year. Our guide to the [HRA exemption formula](/blog/hra-exemption-calculation) has more worked examples.
+
+## What to give your employer for FY 2026-27
+
+Form 124 replaces Form 12BB for declaring rent to your employer. It asks for the rent, the landlord's name and address, and your relationship with the landlord. The landlord's PAN is needed when rent is more than ₹1 lakh a year. The [steps to claim HRA](/blog/how-to-claim-hra-exemption) cover receipts and rent paid to parents.
+
+## Check the tax regime first
+
+The new tax regime is the default and gives no HRA exemption, whatever your city. A large HRA claim can still make the old regime cheaper. Compare both with the [old vs new regime guide](/blog/old-vs-new-tax-regime-comparison) before you submit proofs.`,
     faq: [
-      {
-        q: "How much HRA is tax-free?",
-        a: "There is no single fixed amount. For eligible employees, the exemption is generally the lowest of actual HRA, rent paid minus 10% of eligible salary, and the applicable 40% or 50% salary limit.",
-      },
-      {
-        q: "Is HRA tax-free under the new tax regime?",
-        a: "The ordinary HRA exemption under Section 10(13A) is not available under the new tax regime.",
-      },
-      {
-        q: "Can I claim HRA without rent receipts?",
-        a: "The evidence required depends on your circumstances and applicable compliance requirements. You must be able to substantiate genuine rent payments and eligibility; do not assume a claim is valid simply because receipts are unavailable.",
-      },
-      {
-        q: "Is HRA calculated monthly or annually?",
-        a: "The calculation is generally performed using the relevant salary, HRA and rent amounts for the applicable period. Changes in salary, rent or accommodation during the year may require a period-wise calculation.",
-      },
-      {
-        q: "Does HRA exemption reduce my taxable salary?",
-        a: "Eligible HRA exemption reduces the amount of salary income subject to tax under the applicable rules. Your final tax saving depends on your overall taxable income and tax regime.",
-      },
+      { q: "I moved from Pune to Nashik during the year. Which limit applies?", a: "Work it out month by month: 50% for the months you rented in Pune and 40% for the months in Nashik." },
+      { q: "Which limit should I use in a return for FY 2025-26?", a: "Use the old list. Only Delhi, Mumbai, Kolkata and Chennai get 50% for FY 2025-26, including in a revised return. A belated return cannot use the old regime, so it cannot claim HRA at all." },
     ],
   },
   {
     slug: "chatgpt-vs-deepseek-india",
-    title: "ChatGPT vs DeepSeek: Which AI is Better for Indian Users in 2026?",
-    metaTitle: "ChatGPT vs DeepSeek (2026): Which AI Is Best in India?",
+    title: "ChatGPT vs DeepSeek for Indian Users: Price, Privacy, Use",
+    metaTitle: "ChatGPT vs DeepSeek: Price, Privacy and Uses in India",
     excerpt:
-      "OpenAI's ChatGPT and China's DeepSeek are the two most talked-about AI assistants. We compare them on Hindi support, Indian context awareness, pricing, coding, and everyday usefulness - with real test results.",
+      "DeepSeek's chat app is free. ChatGPT has a free plan and paid plans from ₹399 a month. Compare features, data storage, coding and when to pick each one.",
     category: "AI Tools",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "DeepSeek's chat app is free. ChatGPT has a free plan and paid plans from ₹399 a month.",
+      "DeepSeek stores personal data in China, as its own policy says.",
+      "Test both on your own work, because results change with each update.",
+    ],
+    faq: [
+      { q: "Can I use DeepSeek without sending data to China?", a: "Yes, if you run one of its open models on your own computer or use it through another provider whose data terms you accept. The official app and website send data to DeepSeek." },
+      { q: "Is ChatGPT Go worth ₹399 for a student?", a: "Only if you often hit the free limits on uploads, images or voice. Use the free plan for two weeks first and note when it stops you." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["chatgpt vs deepseek", "deepseek vs chatgpt", "best ai for india", "deepseek india", "chatgpt india price", "deepseek hindi"],
     art: { variant: "nodes", palette: "deep" },
-    bodyMarkdown: "ChatGPT is the household name. DeepSeek is the open-source contender that shook the AI industry by delivering frontier-level performance at a fraction of the cost. For Indian users (who care about price, Hindi and regional language support, Indian context, and practical usefulness), the choice between them is not obvious. We tested both across five dimensions that matter to an Indian user. Here is what we found.\n\n## 1. Pricing - the biggest difference\n\n**ChatGPT:** Free tier available with GPT-3.5-level access and limited GPT-4o messages. ChatGPT Plus costs approximately Rs 1,700 per month (USD 20). This gives you higher message limits, access to GPT-4o, DALL-E image generation, and web browsing.\n\n**DeepSeek:** Completely free on the web and mobile app. No paid tier exists as of August 2026. The models themselves are open-source, meaning anyone can download and run them on their own hardware. The API is priced at roughly one-tenth of OpenAI's API rates.\n\n**Winner:** DeepSeek, by a mile. For an Indian user unwilling or unable to spend Rs 1,700/month on a subscription, DeepSeek delivers frontier-model performance at zero cost. If price is a factor in your decision, there is no contest.\n\n## 2. Hindi and Indian language support\n\n**ChatGPT:** Supports Hindi reasonably well. It can understand, respond, translate, and generate Hindi content. However, the quality drops for complex topics. It tends to mix Hindi and English inconsistently in longer passages, and its knowledge of Indian cultural references, government schemes, and local context is uneven.\n\n**DeepSeek:** As a Chinese model, DeepSeek's primary non-English focus is Mandarin. Hindi support exists but is noticeably weaker than ChatGPT's. It understands basic Hindi queries but responses are often in English or a Hindi-English mix. For Marathi, Tamil, Bengali, or other Indian languages, DeepSeek is unreliable.\n\n**Winner:** ChatGPT for Hindi and Indian language support. If you frequently ask questions in Hindi or need regional language output, ChatGPT is the clear choice. DeepSeek's Hindi capability is a work in progress.\n\n## 3. Indian context and knowledge\n\n**ChatGPT:** Can discuss Indian tax (80C, 80D, new regime), Indian investment products (PPF, NPS, SCSS), Indian government schemes, and current events. Its knowledge cutoff means recent policy changes may not be reflected, but the foundational understanding is solid.\n\n**DeepSeek:** Has general knowledge of Indian topics at a surface level. It can explain what PPF is, what the new tax regime means, and basic Indian geography and history. But it frequently lacks the detail and nuance that ChatGPT provides. For questions like 'How do I calculate HRA exemption for a metro city?' ChatGPT gives the formula with numbers; DeepSeek gives the formula but may miss Indian-specific details like the metro/non-metro distinction.\n\n**Winner:** ChatGPT. DeepSeek is a generalist model trained mostly on English and Chinese data. ChatGPT has broader and deeper knowledge of Indian context.\n\n## 4. Coding and technical tasks\n\nBoth models are excellent at coding. DeepSeek's reputation was built partly on its coding benchmarks, where it competes with GPT-4 and Claude.\n\n**ChatGPT:** Strong at explaining code, debugging, writing boilerplate, and handling common programming questions. With Code Interpreter (ChatGPT Plus), it can run Python code, handle file uploads, and produce data visualisations.\n\n**DeepSeek:** Equally strong at coding tasks. It matches or exceeds ChatGPT on certain competitive programming benchmarks. However, it lacks the Code Interpreter feature; it can write code but cannot execute it. For pure code generation and problem-solving, the two are neck-and-neck. For interactive coding with execution and debugging, ChatGPT wins because of the integrated environment.\n\n**Winner:** ChatGPT Plus (with Code Interpreter) for interactive coding. On pure code generation, it is a tie. If you are a developer on a budget, DeepSeek is the clear win.\n\n## 5. Reasoning, writing and everyday tasks\n\n**ChatGPT:** Excellent at nuanced reasoning, long-form writing, creative tasks, and conversation. The tone is polished and helpful. It handles ambiguity well and asks clarifying questions when needed.\n\n**DeepSeek:** Strong at logical reasoning and mathematics. On structured tasks (solving math problems, explaining step-by-step processes, summarising technical documents), it performs at ChatGPT's level. On creative writing and conversational tone, it is slightly behind; DeepSeek's responses can feel more mechanical.\n\n**Winner:** ChatGPT for creative and conversational tasks. DeepSeek for structured reasoning and mathematics. For everyday use (drafting emails, writing articles, brainstorming), ChatGPT is smoother.\n\n## The final recommendation for Indian users\n\n| If you need... | Pick... |\n|---|---|\n| Free access, budget is zero | DeepSeek |\n| Hindi or regional language support | ChatGPT |\n| Indian tax, investment, legal context | ChatGPT |\n| Coding and technical problem-solving | DeepSeek (free) or ChatGPT Plus (with Code Interpreter) |\n| Creative writing, emails, everyday chat | ChatGPT |\n| The most powerful model regardless of cost | ChatGPT Plus or both (they are complementary) |\n\nFor most Indian users, the practical answer is: use DeepSeek for free everyday tasks, and keep ChatGPT as your go-to for Hindi responses and Indian-context questions. The two are not mutually exclusive; they complement each other.\n\n## Frequently Asked Questions\n\n### Is DeepSeek really free?\nYes. DeepSeek's web app (chat.deepseek.com) and mobile app are free with no usage limits as of August 2026. The company makes money from API access, which is priced at a fraction of OpenAI's rates. There is no indication that the free web access will be withdrawn.\n\n### Which is better for UPSC preparation?\nChatGPT. Its Indian knowledge base (polity, history, geography, economy, current affairs) is significantly broader than DeepSeek's. For Hindi-medium UPSC preparation, ChatGPT's Hindi support is also clearly better.\n\n### Can DeepSeek access the internet?\nDeepSeek has a web search toggle (similar to ChatGPT's Browse), but it is less reliable. For real-time information, ChatGPT's Browse feature (available in the Plus plan) is more dependable.\n\n### Is my data safe with DeepSeek?\nDeepSeek is based in China and subject to Chinese data laws. For sensitive financial or personal information, exercise the same caution you would with any AI service hosted outside India. ChatGPT is based in the US. Neither is Indian-hosted. For financial data, use calculators that run locally in your browser rather than sharing data with any AI.\n\n### Can I use both for different tasks?\nYes. Many users alternate between models depending on the task. Use DeepSeek for coding, math, and structured tasks. Use ChatGPT for Hindi queries, Indian context, and creative writing. Both are free at a basic level, so there is no cost to using both.\n\n## Disclaimer\n\nThis article is for educational and comparative purposes. Model capabilities and pricing change frequently. Verify current features and pricing on the official websites before making decisions. No model is recommended over another; the choice depends on your specific needs.",
+    bodyMarkdown: `Choose ChatGPT if you want voice, images, file work and one app for most tasks. Choose DeepSeek if you want a free chat tool for coding, maths and reasoning and are comfortable with your data being stored in China. ChatGPT has a free plan and paid plans from ₹399 a month in India. DeepSeek's chat app has no paid plan.
+
+## ChatGPT vs DeepSeek compared
+
+| Point | ChatGPT | DeepSeek |
+| --- | --- | --- |
+| Company | OpenAI, United States | DeepSeek, China |
+| Free use | Yes, with limits on uploads, images and voice | Yes |
+| Paid plans in India | Go ₹399, Plus ₹1,999, Pro from ₹10,699 a month | None for the chat app |
+| Image creation | Yes | Not the main use |
+| Voice chat | Yes | Limited |
+| Open models you can run yourself | A few | Yes, a main feature |
+| Data stored in | Depends on plan and region | China, as its policy says |
+
+ChatGPT prices are from its [pricing page](https://chatgpt.com/pricing/), checked on 24 December 2026. The page also says the Go plan may include ads.
+
+## Privacy: the biggest difference
+
+DeepSeek's [privacy policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html), updated on 10 February 2026, says it collects, processes and stores personal data in China and uses it to train its models. You can opt out of training by request. ChatGPT also uses chats from personal plans to improve its models unless you turn that off in the settings.
+
+In early 2025, India's finance ministry told its staff not to use AI tools such as ChatGPT and DeepSeek on office devices. Follow your own employer's rule. With either tool, do not paste client files, ID numbers or bank details.
+
+## Which is better for each task
+
+| Task | A sensible first choice |
+| --- | --- |
+| Coding and maths steps | Try both on the same problem |
+| Work with images or voice | ChatGPT |
+| Hindi and other Indian languages | Test with your own text; quality varies by language |
+| Running a model on your own computer | DeepSeek's open models |
+| Work documents | The tool your company has approved |
+| Questions on Indian law or tax | Neither without checking the source |
+
+## Test them yourself in 10 minutes
+
+We have not run a scored test, and results change with each model update. Use your own work:
+
+1. Pick three real tasks, such as an email, a sum and a summary.
+2. Give both tools the same prompt.
+3. Check facts, the number of corrections you need and the time taken.
+4. Repeat in the Indian language you use most.
+
+## Questions both can get wrong
+
+Both can give old tax slabs or invent a section number. If you ask about money, give the current figures and check the result on a calculator, such as the [income tax calculator](/calculators/income-tax). See [how to use AI for personal finance](/blog/best-ai-tools-for-personal-finance).
+
+For other free choices, read [free ChatGPT alternatives](/blog/chatgpt-alternatives-free-2026) or browse the [AI tools directory](/ai-tools).`,
   },
   {
     slug: "ai-prompt-engineering-guide",
-    title: "AI Prompt Engineering Guide 2026: 50 Prompts That Save Hours Every Week",
-    metaTitle: "AI Prompt Engineering Guide 2026: 50 Copy-Paste Prompts",
+    title: "How to Write AI Prompts: 4 Rules and 50 Examples to Copy",
+    metaTitle: "AI Prompt Guide: 4 Rules and 50 Prompts to Copy",
     excerpt:
-      "The difference between getting useless AI output and getting exactly what you need is the prompt. Here are 50 copy-paste prompts for writing, coding, research, finance, job search and more - tested on ChatGPT, Claude and DeepSeek.",
+      "A good AI prompt states the task, context, limits and output format. Learn the four rules, then copy 50 prompts for work, study, money and daily life.",
     category: "AI Tools",
-    readMinutes: 11,
+    readMinutes: 10,
+    keyTakeaways: [
+      "State the task, the background, the limits and the format.",
+      "Paste the facts the tool needs instead of letting it guess.",
+      "Check every number, rate and link before you use the answer.",
+    ],
+    faq: [
+      { q: "Does a longer prompt give a better answer?", a: "Not by itself. Useful details help and extra words do not. If the answer misses the point, add the missing fact rather than more instructions." },
+      { q: "Do the same prompts work in ChatGPT, Claude and Gemini?", a: "Yes. They are plain instructions, so any general assistant can follow them. The style and length of the answers will differ." },
+      { q: "Should I give the AI a role, such as 'you are an expert'?", a: "It can set the tone and level of detail. It does not make the facts more accurate, so background and limits matter more." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["ai prompt engineering", "best chatgpt prompts", "how to write ai prompts", "prompt engineering guide", "chatgpt prompts for work", "ai prompts for productivity"],
     art: { variant: "spark", palette: "brass" },
-    bodyMarkdown: "Most people use AI like a search engine: type a few words, get a generic answer, move on. Prompt engineering (writing clear, structured instructions) is the difference between that experience and one where AI saves you hours every day. This guide is not theoretical. It contains 50 tested prompts across 10 categories. Copy them. Adapt them. Use them.\n\n## The 4 rules of a good prompt\n\nBefore the prompts, understand what makes them work:\n\n1. **Role + Task + Format.** Always tell the AI who it is (role), what to do (task), and how to present it (format). Example: 'You are a financial advisor. Explain PPF to a 25-year-old who has never invested. Use bullet points and keep it under 200 words.'\n\n2. **Constraints make output better.** Adding constraints (word limit, tone, structure, what to avoid) paradoxically produces better output. A blank canvas produces generic results. A constrained canvas produces focused results.\n\n3. **Give examples.** If you want output in a specific format, show an example of that format. 'Format the output like this: [example].'\n\n4. **Iterate.** The first response is rarely perfect. Ask for a revision: 'Make this shorter and more conversational.' 'Remove the jargon.' 'Add a worked example with numbers.'\n\n## 50 prompts, by category\n\n### Writing and communication (5 prompts)\n\n1. 'You are a professional email writer. Draft a polite follow-up email to a client who has not responded in 7 days. The original email was about a project proposal. Keep it under 100 words. Do not sound desperate.'\n\n2. 'Summarise this article in exactly 3 bullet points. Each bullet point must be under 30 words. Focus on actionable takeaways, not background.' [Paste article]\n\n3. 'Rewrite this paragraph in a more professional tone. Remove filler words. Keep the meaning but make it sound like a business memo.' [Paste text]\n\n4. 'You are a LinkedIn ghostwriter. Write a 5-line LinkedIn post about [topic]. Start with a hook. End with a question to drive comments. No hashtags.'\n\n5. 'Proofread this text. Fix grammar, spelling, and punctuation. List the changes you made at the end. Do not change the meaning or style.' [Paste text]\n\n### Coding and development (5 prompts)\n\n6. 'You are a senior Python developer. Write a Python function that [describe task]. Include error handling, type hints, and a docstring with an example. Explain each major section with inline comments.'\n\n7. 'Debug this code. It is supposed to [describe intended behaviour], but instead it [describe actual behaviour]. Explain the bug before showing the fix.' [Paste code]\n\n8. 'Write unit tests for this function using pytest. Cover edge cases: empty input, maximum values, and typical usage. Include test descriptions.' [Paste function]\n\n9. 'Explain this code to a junior developer who has 3 months of Python experience. Walk through line by line. Do not assume prior knowledge of [specific library].' [Paste code]\n\n10. 'Convert this JavaScript function to Python. Maintain the exact behaviour. Add type hints. Explain any differences between the two implementations.' [Paste code]\n\n### Research and learning (5 prompts)\n\n11. 'Explain [concept] to me as if I am 15 years old. Use an analogy from everyday life. Keep it under 300 words.'\n\n12. 'I am researching [topic]. Give me the 3 most important things to understand, the biggest areas of disagreement among experts, and 5 specific questions I should investigate next.'\n\n13. 'Compare [A] and [B]. Create a table with 5 dimensions. For each dimension, state which is better and in exactly one sentence, why.'\n\n14. 'I read [book/paper]. Give me a 5-point summary, the strongest argument, the weakest argument, and one thing the author probably got wrong.'\n\n15. 'What are the 3 most common misconceptions about [topic]? For each one, explain why it is wrong and what the correct understanding is. Cite sources where possible.'\n\n### Personal finance (5 prompts)\n\n16. 'You are a fee-only financial advisor explaining concepts, not recommending products. A 28-year-old earning Rs 12 LPA asks: where should my first Rs 10,000 of monthly savings go? Explain the priority order (emergency fund, insurance, investments) in plain language. Mention PF, PPF, ELSS and index funds. Explicitly state this is educational, not advice.'\n\n17. 'Calculate the future value of a Rs 10,000 monthly SIP at 12% for 20 years. Show the formula, the inputs, and the final figure. Then show what happens at 10% and 14% for the same inputs. Present as a table.'\n\n18. 'Explain the new vs old tax regime for FY 2026-27 to someone earning Rs 15 lakh with Rs 2 lakh in 80C deductions. Which regime saves more? Show the step-by-step calculation. Explicitly note that this is illustrative and they should use a calculator for exact figures.'\n\n19. 'A 30-year-old couple with a 2-year-old daughter wants to plan for her education (estimated Rs 50 lakh in 16 years) and their retirement (Rs 3 crore in 30 years). Break down what they need to invest monthly for each goal at 10% and 12% returns. Show the SIP amounts separately for each goal. Note the assumptions.'\n\n20. 'I have the following monthly expenses: [list]. Help me create a 50/30/20 budget. Categorise each expense as Needs, Wants, or Savings/Investment. Tell me if any category is over or under the target percentage and what to adjust.'\n\n### Job search and career (5 prompts)\n\n21. 'You are a resume writer. Improve this resume bullet point to be more outcome-focused. Use numbers and results. 'Coordinated team projects' is weak. 'Coordinated 5 cross-functional teams to deliver a product launch 2 weeks ahead of schedule, generating Rs 50 lakh in first-month revenue' is strong. Rewrite: [paste bullet].'\n\n22. 'I have an interview for [role] at [company]. Give me 10 likely interview questions, the key points I should cover in each answer, and one question I should ask the interviewer.'\n\n23. 'Write a cover letter for [role] at [company]. The job description is: [paste]. My experience is: [paste]. Keep it under 250 words. Do not use cliches like 'I am a hard worker' or 'I am passionate.' Be specific about what I can do for them.'\n\n24. 'I want to transition from [current role] to [target role]. What skills gaps exist? What is the most efficient way to bridge them: courses, projects, or internal moves? Be specific and practical.'\n\n25. 'Negotiation script: I have an offer for [current salary]. The market range for my role is [range]. The company's initial offer is [amount]. Write exactly what I should say in a salary negotiation call. Keep it professional and data-driven.'\n\n### Business and marketing (5 prompts)\n\n26. 'You are a marketing strategist. Write 10 headline variations for a Facebook ad selling [product]. Each headline must be under 40 characters, include a benefit, and avoid clickbait. Label which ones are curiosity-driven, benefit-driven, and urgency-driven.'\n\n27. 'I am launching a [type of business]. Give me a 30-day launch plan with specific tasks for each week. Focus on the first 10 paying customers. Be realistic about what a solo founder can accomplish.'\n\n28. 'Analyse this competitor's homepage and tell me: what is their unique selling proposition, who is their target audience, and what is the ONE thing they do better than anyone else. If you cannot identify a clear USP, say so.' [Paste URL or copy]\n\n29. 'Write a welcome email sequence for new subscribers to a [type of business] newsletter. Email 1: introduction and value proposition. Email 2: best content. Email 3: soft pitch. Keep each under 150 words. Subject lines included.'\n\n30. 'I have these customer complaints: [paste 5-10 complaints]. Identify the top 3 root causes. For each one, suggest a specific fix. Estimate the impact of fixing each on customer satisfaction.'\n\n### Content creation (5 prompts)\n\n31. 'You are a YouTube scriptwriter. Write a 3-minute video script about [topic]. Include: a hook in the first 5 seconds, the main content in 3 clear sections, and a call to action at the end. Mark where B-roll, text overlays, and screen recordings should appear.'\n\n32. 'Generate 5 Instagram caption ideas for a post about [topic]. Each caption should be a different style: educational, story-driven, controversial, relatable, and list-based. Include 3-5 relevant hashtags with each.'\n\n33. 'Turn this blog post into a Twitter thread of 8 tweets. The first tweet must hook. The last tweet must conclude with a question. Each middle tweet should cover one point. No tweet should be longer than 280 characters.' [Paste blog]\n\n34. 'Generate 20 blog post ideas for a personal finance website targeting Indian millennials. For each idea, give the primary keyword, the angle, and why it would rank (the content gap it fills).'\n\n35. 'Write an SEO-optimised meta description (150-160 characters) for a blog post titled '[title].' The post covers: [one-line summary]. Include the primary keyword naturally. Make it compelling enough to click.'\n\n### Data and analysis (5 prompts)\n\n36. 'I will paste a table of data below. Identify the 3 most important trends in the data. For each trend, write a one-sentence observation and a one-sentence recommendation. Format as a table.' [Paste data]\n\n37. 'Analyse this dataset for outliers. Define what constitutes an outlier in this context. List the outliers, explain why each might be an outlier, and recommend whether to keep, investigate, or remove it.' [Paste data]\n\n38. 'I have monthly sales data for 24 months. Forecast the next 6 months using a simple method you can explain in plain English. State your assumptions. Show the forecasted numbers and the confidence range.'\n\n39. 'Compare these two datasets and find correlations. List the 3 strongest relationships you find. For each one, state whether it is likely causation, correlation, or coincidence, and explain your reasoning.'\n\n40. 'Convert this messy data into a clean CSV format. Identify and fix: missing values, inconsistent date formats, and duplicate entries. Explain each fix you made.' [Paste data]\n\n### Everyday life (5 prompts)\n\n41. 'Plan 5 healthy dinner meals for a family of 4 in India. Each meal should cost under Rs 300 total, take under 30 minutes to prepare, and use ingredients available at a regular kirana store. Include a grocery list.'\n\n42. 'Create a 4-week workout plan for a beginner who can exercise 3 days a week for 30 minutes at home with no equipment. Include warm-up, main workout, and cool-down for each day. Focus on full-body strength and cardio.'\n\n43. 'I am travelling from Delhi to Manali for 4 days. Create a detailed itinerary: where to stay, what to do each day, where to eat (budget-friendly), and practical tips for first-time visitors. Budget: Rs 15,000 per person.'\n\n44. 'Suggest 10 productivity techniques for someone who works from home and struggles with focus. For each technique: what it is, how to implement it today, and who it works best for. Rank by ease of implementation.'\n\n45. 'I need to learn [skill] in 30 days with 1 hour of daily practice. Create a day-by-day learning plan. For each week, state the goal, the resource to use, and the deliverable to produce. Be realistic about what is achievable.'\n\n### Advanced and creative (5 prompts)\n\n46. 'You are a critical thinking partner. I will present an argument. Your job is to find the weakest point, present the strongest counter-argument, and ask one question that makes me reconsider my position. Do not agree with me just to be agreeable.'\n\n47. 'Act as a debate opponent. I will take position A on [topic]. Take position B. Argue with facts, not rhetoric. After 3 exchanges, switch sides: argue for position A and I will take position B.'\n\n48. 'I am making a difficult decision between [option A] and [option B]. Help me think through it. Do not tell me what to choose. Instead: list the criteria that should matter, ask me 5 questions I have not considered, and identify the hidden trade-offs.'\n\n49. 'Generate 10 completely original business ideas for the Indian market in 2026. For each one: the problem it solves, the target customer, the simplest version that could be launched in 2 weeks, and the hardest part of making it work. Avoid ideas already covered to death (D2C, edtech, food delivery).'\n\n50. 'Teach me [complex topic] using the Feynman technique: explain it as if I am 12, then identify the gaps in that explanation, then fill those gaps. End with a simple analogy and a test question to check my understanding.'\n\n## How to adapt these prompts\n\nEvery prompt above is a template. The key variables to change:\n- The role (adjust to the specific kind of expert you need).\n- The context (your specific situation, numbers, industry).\n- The constraints (word limit, format, tone, what to exclude).\n\nThe more specific you make the prompt to your exact situation, the better the output.\n\n## Frequently Asked Questions\n\n### Do I need to write long prompts to get good output?\nNo. Length is not quality. A 15-word prompt with clear constraints often outperforms a 200-word prompt that is vague. The key is specificity, not length.\n\n### Will these prompts work on Claude and DeepSeek?\nYes. These prompts are model-agnostic; they work on ChatGPT, Claude, Gemini, and DeepSeek. Minor differences in output style will exist between models, but the structure and quality will be comparable.\n\n### How often should I update my prompts?\nPrompts do not need updating unless the task changes. A good email-writing prompt works today and will work next year. Prompts for current events or recent data should include the date or 'as of [date]' to constrain the AI's response.\n\n### Can I use AI output directly without editing?\nFor internal drafts and idea generation, yes. For anything client-facing, published, or legally significant, always review, fact-check, and edit. AI output can be confidently wrong.\n\n## Disclaimer\n\nThis article is for educational purposes. AI-generated output should always be reviewed by a human before use, especially for financial, legal, or professional communications.",
+    bodyMarkdown: `A good AI prompt tells the tool four things: the task, the background, the limits and the format you want back. "Write about PPF" gives a general answer. "Explain PPF to a first-time saver in 150 words, with one example of ₹5,000 a month" gives one you can use. The 50 prompts below follow this pattern.
+
+## The 4 rules of a good prompt
+
+1. **State the task and the reader.** Say what you want and who it is for.
+2. **Give the background.** Paste the text, numbers or rules the tool needs. It cannot guess them.
+3. **Set limits.** Word count, tone, what to leave out, and what to do when unsure.
+4. **Show the format.** Ask for a table, steps or an example you paste in.
+
+Then improve the answer with short follow-ups: "Shorter." "Use simpler words." "Which parts are you unsure about?"
+
+## Weak prompt vs better prompt
+
+| Weak | Better |
+| --- | --- |
+| "Write an email to my boss" | "Write a 70-word email asking my manager for leave on 12 and 13 January. Say that Priya will cover my calls." |
+| "Is this loan good?" | "List every fee in this loan offer and the total I would repay. Quote the line for each." |
+| "Summarise this" | "Summarise this in five points for someone who has not read it. Keep all dates and amounts." |
+
+## 50 prompts by task
+
+Replace the words in square brackets with your own.
+
+### Writing and communication
+
+1. 'You are a professional email writer. Draft a polite follow-up email to a client who has not responded in 7 days. The original email was about a project proposal. Keep it under 100 words. Do not sound desperate.'
+
+2. 'Summarise this article in exactly 3 bullet points. Each bullet point must be under 30 words. Focus on actionable takeaways, not background.' [Paste article]
+
+3. 'Rewrite this paragraph in a more professional tone. Remove filler words. Keep the meaning but make it sound like a business memo.' [Paste text]
+
+4. 'You are a LinkedIn ghostwriter. Write a 5-line LinkedIn post about [topic]. Start with a hook. End with a question to drive comments. No hashtags.'
+
+5. 'Proofread this text. Fix grammar, spelling, and punctuation. List the changes you made at the end. Do not change the meaning or style.' [Paste text]
+
+### Coding and development
+
+6. 'You are a senior Python developer. Write a Python function that [describe task]. Include error handling, type hints, and a docstring with an example. Explain each major section with inline comments.'
+
+7. 'Debug this code. It is supposed to [describe intended behaviour], but instead it [describe actual behaviour]. Explain the bug before showing the fix.' [Paste code]
+
+8. 'Write unit tests for this function using pytest. Cover edge cases: empty input, maximum values, and typical usage. Include test descriptions.' [Paste function]
+
+9. 'Explain this code to a junior developer who has 3 months of Python experience. Walk through line by line. Do not assume prior knowledge of [specific library].' [Paste code]
+
+10. 'Convert this JavaScript function to Python. Maintain the exact behaviour. Add type hints. Explain any differences between the two implementations.' [Paste code]
+
+### Research and learning
+
+11. 'Explain [concept] to me as if I am 15 years old. Use an analogy from everyday life. Keep it under 300 words.'
+
+12. 'I am researching [topic]. Give me the 3 most important things to understand, the biggest areas of disagreement among experts, and 5 specific questions I should investigate next.'
+
+13. 'Compare [A] and [B]. Create a table with 5 dimensions. For each dimension, state which is better and in exactly one sentence, why.'
+
+14. 'I read [book/paper]. Give me a 5-point summary, the strongest argument, the weakest argument, and one thing the author probably got wrong.'
+
+15. 'What are the 3 most common misconceptions about [topic]? For each one, explain why it is wrong and what the correct understanding is. Cite sources where possible.'
+
+### Personal finance
+
+16. 'Explain concepts and do not recommend products. A 28-year-old earning ₹12 LPA asks: where should my first ₹10,000 of monthly savings go? Explain the priority order (emergency fund, insurance, investments) in plain language. Mention EPF, PPF and index funds.'
+
+17. 'Calculate the future value of a ₹10,000 monthly SIP at 12% for 20 years. Show the formula, the inputs, and the final figure. Then show what happens at 10% and 14% for the same inputs. Present as a table.'
+
+18. 'Explain the new vs old tax regime for FY 2026-27 to someone earning ₹15 lakh with ₹2 lakh in 80C deductions. Which regime saves more? Show the step-by-step calculation. Explicitly note that this is illustrative and they should use a calculator for exact figures.'
+
+19. 'A 30-year-old couple with a 2-year-old daughter wants to plan for her education (estimated ₹50 lakh in 16 years) and their retirement (₹3 crore in 30 years). Break down what they need to invest monthly for each goal at 10% and 12% returns. Show the SIP amounts separately for each goal. Note the assumptions.'
+
+20. 'I have the following monthly expenses: [list]. Help me create a 50/30/20 budget. Categorise each expense as Needs, Wants, or Savings/Investment. Tell me if any category is over or under the target percentage and what to adjust.'
+
+### Job search and career
+
+21. 'You are a resume writer. Improve this resume bullet point to be more outcome-focused. Use only facts I give you, and ask me for numbers that are missing. Do not invent any. Rewrite: [paste bullet].'
+
+22. 'I have an interview for [role] at [company]. Give me 10 likely interview questions, the key points I should cover in each answer, and one question I should ask the interviewer.'
+
+23. 'Write a cover letter for [role] at [company]. The job description is: [paste]. My experience is: [paste]. Keep it under 250 words. Do not use cliches like 'I am a hard worker' or 'I am passionate.' Be specific about what I can do for them.'
+
+24. 'I want to transition from [current role] to [target role]. What skills gaps exist? What is the most efficient way to bridge them: courses, projects, or internal moves? Be specific and practical.'
+
+25. 'Negotiation script: I have an offer for [current salary]. The market range for my role is [range]. The company's initial offer is [amount]. Write exactly what I should say in a salary negotiation call. Keep it professional and data-driven.'
+
+### Business and marketing
+
+26. 'You are a marketing strategist. Write 10 headline variations for a Facebook ad selling [product]. Each headline must be under 40 characters, include a benefit, and avoid clickbait. Label which ones are curiosity-driven, benefit-driven, and urgency-driven.'
+
+27. 'I am launching a [type of business]. Give me a 30-day launch plan with specific tasks for each week. Focus on the first 10 paying customers. Be realistic about what a solo founder can accomplish.'
+
+28. 'Analyse this competitor's homepage and tell me: what is their unique selling proposition, who is their target audience, and what is the ONE thing they do better than anyone else. If you cannot identify a clear USP, say so.' [Paste URL or copy]
+
+29. 'Write a welcome email sequence for new subscribers to a [type of business] newsletter. Email 1: introduction and value proposition. Email 2: best content. Email 3: soft pitch. Keep each under 150 words. Subject lines included.'
+
+30. 'I have these customer complaints: [paste 5-10 complaints]. Identify the top 3 root causes. For each one, suggest a specific fix. Say which complaints support each one.'
+
+### Content creation
+
+31. 'You are a YouTube scriptwriter. Write a 3-minute video script about [topic]. Include: a hook in the first 5 seconds, the main content in 3 clear sections, and a call to action at the end. Mark where B-roll, text overlays, and screen recordings should appear.'
+
+32. 'Generate 5 Instagram caption ideas for a post about [topic]. Each caption should be a different style: educational, story-driven, controversial, relatable, and list-based. Include 3-5 relevant hashtags with each.'
+
+33. 'Turn this blog post into a thread of 8 posts for X. The first tweet must hook. The last tweet must conclude with a question. Each middle tweet should cover one point. No tweet should be longer than 280 characters.' [Paste blog]
+
+34. 'Generate 20 blog post ideas for a personal finance website targeting Indian millennials. For each idea, give the primary keyword, the angle, and the reader question it answers.'
+
+35. 'Write an SEO-optimised meta description (150-160 characters) for a blog post titled '[title].' The post covers: [one-line summary]. Include the primary keyword naturally. Make it compelling enough to click.'
+
+### Data and analysis
+
+36. 'I will paste a table of data below. Identify the 3 most important trends in the data. For each trend, write a one-sentence observation and a one-sentence recommendation. Format as a table.' [Paste data]
+
+37. 'Analyse this dataset for outliers. Define what constitutes an outlier in this context. List the outliers, explain why each might be an outlier, and recommend whether to keep, investigate, or remove it.' [Paste data]
+
+38. 'I have monthly sales data for 24 months. Forecast the next 6 months using a simple method you can explain in plain English. State your assumptions. Show the forecast and say what could make it wrong.'
+
+39. 'Compare these two datasets and find correlations. List the 3 strongest relationships you find. For each one, state whether it is likely causation, correlation, or coincidence, and explain your reasoning.'
+
+40. 'Convert this messy data into a clean CSV format. Identify and fix: missing values, inconsistent date formats, and duplicate entries. Explain each fix you made.' [Paste data]
+
+### Everyday life
+
+41. 'Plan 5 healthy dinner meals for a family of 4 in India. Each meal should cost under ₹300 total, take under 30 minutes to prepare, and use ingredients available at a regular kirana store. Include a grocery list.'
+
+42. 'Create a 4-week workout plan for a beginner who can exercise 3 days a week for 30 minutes at home with no equipment. Include warm-up, main workout, and cool-down for each day. Focus on full-body strength and cardio.'
+
+43. 'I am travelling from Delhi to Manali for 4 days. Create a detailed itinerary: where to stay, what to do each day, where to eat (budget-friendly), and practical tips for first-time visitors. Budget: ₹15,000 per person.'
+
+44. 'Suggest 10 productivity techniques for someone who works from home and struggles with focus. For each technique: what it is, how to implement it today, and who it works best for. Rank by ease of implementation.'
+
+45. 'I need to learn [skill] in 30 days with 1 hour of daily practice. Create a day-by-day learning plan. For each week, state the goal, the resource to use, and the deliverable to produce. Be realistic about what is achievable.'
+
+### Advanced and creative
+
+46. 'You are a critical thinking partner. I will present an argument. Your job is to find the weakest point, present the strongest counter-argument, and ask one question that makes me reconsider my position. Do not agree with me just to be agreeable.'
+
+47. 'Act as a debate opponent. I will take position A on [topic]. Take position B. Argue with facts, not rhetoric. After 3 exchanges, switch sides: argue for position A and I will take position B.'
+
+48. 'I am making a difficult decision between [option A] and [option B]. Help me think through it. Do not tell me what to choose. Instead: list the criteria that should matter, ask me 5 questions I have not considered, and identify the hidden trade-offs.'
+
+49. 'Generate 10 completely original business ideas for the Indian market in 2026. For each one: the problem it solves, the target customer, the simplest version that could be launched in 2 weeks, and the hardest part of making it work. Avoid ideas already covered to death (D2C, edtech, food delivery).'
+
+50. 'Teach me [complex topic] using the Feynman technique: explain it as if I am 12, then identify the gaps in that explanation, then fill those gaps. End with a simple analogy and a test question to check my understanding.'
+
+## How to check an AI answer
+
+- **Numbers:** redo the sum on a calculator. For money, use the [SIP](/calculators/sip), [EMI](/calculators/emi) or [income tax](/calculators/income-tax) calculator.
+- **Facts:** ask for the source and open it. A link in an answer can be wrong or made up.
+- **Rules and rates:** ask "As of what date?" An AI tool may be using old information.
+- **Your own work:** read it aloud and change anything you would not say.
+
+Never paste passwords, OTPs, full ID numbers or a client's private files.
+
+For money prompts by topic, open the [finance prompts library](/finance-prompts). To pick a tool, see the [AI tools directory](/ai-tools) or [best AI for writing](/blog/best-ai-for-writing).`,
   },
   {
     slug: "best-ai-for-students-india",
-    title: "Best AI Tools for Students in India 2026: Free Tools for Study, Exams & Research",
-    metaTitle: "Best Free AI Tools for Students in India (2026 Guide)",
+    title: "Best AI Tools for Students in India, by Study Task",
+    metaTitle: "Best AI Tools for Students in India, by Study Task",
     excerpt:
-      "From ChatGPT to NotebookLM, here are the 10 best free AI tools that actually help Indian students - for exam prep, note-taking, research, coding, and language learning. No paid tools, no fluff.",
+      "Pick an AI study tool by task: NotebookLM for your own notes, a chat assistant for doubts, Perplexity for sources. See free options and honest-use rules.",
     category: "AI Tools",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Use NotebookLM for your own notes and a chat assistant for doubts.",
+      "Solve first, then ask AI to find your mistake.",
+      "Follow your college's rule on AI in assignments.",
+    ],
+    faq: [
+      { q: "Can I use AI in an exam?", a: "No, unless the exam rules say so. In most Indian exams, phones and online tools are banned and using them can cancel your result." },
+      { q: "Can AI solve a handwritten question from a photo?", a: "Many assistants can read a clear photo. Check that it copied the numbers and signs correctly before trusting the answer." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["best ai tools for students", "ai for students india", "free ai study tools", "ai for exam preparation", "ai note taking tools", "chatgpt for students"],
     art: { variant: "spark", palette: "berry" },
-    bodyMarkdown: "AI can explain complex topics in simple language, generate practice questions, summarise research papers, and help write essays, all for free. But most 'best AI tools for students' lists recommend expensive tools that Indian students cannot afford. This list is different: every tool here is free or has a generous free tier that works for students. No paid-only tools, no enterprise software, no fluff.\n\n## 1. ChatGPT (Free tier) - your study companion\n\n**What it does:** Answers questions, explains concepts, generates practice problems, helps with essay outlines, clarifies doubts in real time.\n\n**Best for:** Every subject. Ask it to explain calculus, the French Revolution, organic chemistry reactions, or Indian polity, in Hindi or English. The free tier (GPT-3.5-level access with limited GPT-4o) is more than sufficient for student use.\n\n**Student-specific prompt:** 'Explain [topic] to me as if I am a 15-year-old. Use an analogy. Then give me 5 practice questions with answers. Keep it under 300 words.'\n\n**Limitation:** Can occasionally hallucinate facts. Always cross-check critical information with your textbook or a trusted source.\n\n## 2. Google NotebookLM - research and note-taking\n\n**What it does:** Upload your notes, PDFs, research papers, and textbook chapters. NotebookLM creates a personal AI that answers questions based *only* on your uploaded material. It generates summaries, study guides, FAQs, and even a podcast-style audio discussion of your notes.\n\n**Best for:** Research-heavy subjects, exam revision, converting messy notes into structured study material.\n\n**Why it is perfect for students:** It will not hallucinate outside your uploaded content. If you upload your textbook chapter on the Indian Constitution, it will answer from that chapter, not from random internet information. This makes it more reliable for exam prep than a general AI.\n\n**Free tier:** Fully free (powered by Gemini). No limits on uploads as of August 2026.\n\n## 3. Perplexity AI - research with citations\n\n**What it does:** Like Google, but better. You ask a question, Perplexity searches the web in real time, synthesises an answer, and, crucially, cites every source. You can click through to verify every claim.\n\n**Best for:** Research papers, assignments that need citations, fact-checking, current events.\n\n**Why it beats Google for students:** Google gives you 10 blue links. Perplexity gives you a synthesised answer with sources. For 'What were the economic causes of the 1857 revolt?' Perplexity gives you a structured answer with links to academic sources and books.\n\n**Free tier:** Free with unlimited searches. Pro plan ($20/month) adds file upload and more powerful models, but the free tier is excellent for research.\n\n## 4. Grammarly (Free) - writing assistant\n\n**What it does:** Checks grammar, spelling, punctuation, clarity, and tone. Integrates with Google Docs, Word, and browsers.\n\n**Best for:** Essays, assignments, emails to professors, personal statements, any written submission.\n\n**Why it matters:** Good writing is graded. A well-written answer with good structure scores higher than the same content written poorly. Grammarly catches errors you will miss on your own proofread and suggests clearer phrasing.\n\n**Free tier:** Grammar, spelling, punctuation, and tone detection are free. Premium adds advanced clarity suggestions, plagiarism detection, and full-sentence rewrites.\n\n## 5. Khan Academy + Khanmigo (AI tutor)\n\n**What it does:** Khan Academy is the world's largest free learning platform. Khanmigo is its AI tutor; it does not give you answers. It guides you toward the answer with Socratic questioning.\n\n**Best for:** Math, science, and subjects where you need step-by-step problem-solving guidance.\n\n**Why it is different:** Most AI tools give you the answer. Khanmigo asks 'What do you think the first step is? Why? What happens if you try this approach instead?' This is how a real tutor works, and it is far more effective for actual learning than getting the answer handed to you.\n\n**Free tier:** Khan Academy content is free. Khanmigo has a small fee but offers free access to students in under-resourced communities.\n\n## 6. DeepSeek - free alternative to ChatGPT\n\n**What it does:** The same broad capabilities as ChatGPT: explaining concepts, solving problems, writing, coding. Completely free.\n\n**Best for:** Students who need a full-featured AI but cannot afford any subscription. Also excellent for coding and mathematical problem-solving.\n\n**Limitation:** Hindi and Indian language support is weaker than ChatGPT. For queries about Indian-specific topics (tax, government schemes, regional history), ChatGPT is more informed.\n\n**Pro tip:** Use DeepSeek for STEM and coding. Use ChatGPT for humanities, languages, and Indian-context questions.\n\n## 7. Otter.ai (Free tier) - lecture transcription\n\n**What it does:** Records and transcribes lectures in real time. Produces searchable notes with timestamps. You can highlight key moments and generate summaries.\n\n**Best for:** Lecture-heavy courses, students who learn better by listening and reviewing later, anyone who struggles to take notes fast enough during lectures.\n\n**Free tier:** 300 minutes of transcription per month. That covers roughly 5-6 hours of lectures.\n\n**Important:** Ask your professor before recording lectures. Some institutions have policies about classroom recording.\n\n## 8. Quizlet - AI-powered flashcards\n\n**What it does:** Create digital flashcards, and Quizlet's AI generates practice tests, matching games, and spaced-repetition schedules.\n\n**Best for:** Memorisation-heavy subjects: vocabulary, formulas, dates, definitions, medical and legal terminology.\n\n**Why it works:** Spaced repetition is one of the most evidence-backed study techniques. Quizlet automates it so you review cards just before you would otherwise forget them.\n\n**Free tier:** Full flashcard creation, basic practice tests, and study modes. Premium adds advanced AI features.\n\n## 9. Wolfram Alpha - computational knowledge\n\n**What it does:** Not an LLM. It is a computational engine that solves math problems step-by-step, generates graphs, computes integrals and derivatives, and handles statistics.\n\n**Best for:** Mathematics, physics, engineering, statistics, and any subject involving computation rather than explanation.\n\n**Why it is different from ChatGPT:** ChatGPT guesses the next word. Wolfram Alpha computes the answer. For 'integrate x squared from 0 to 1,' ChatGPT might get it right. For a complex differential equation, Wolfram Alpha is the tool you want.\n\n**Free tier:** Basic computation and step-by-step solutions for many problem types. Pro adds full step-by-step for all problems.\n\n## 10. Canva (Free) - presentations and visuals\n\n**What it does:** AI-powered design tool for presentations, posters, infographics, and social media graphics. The AI features (Magic Write, Magic Design) can generate entire presentations from a text prompt.\n\n**Best for:** Project presentations, seminar slides, assignment submissions that need visual polish.\n\n**Free tier:** Thousands of templates, basic AI features, and 5 GB cloud storage. Premium adds more assets but the free tier is genuinely useful.\n\n## Frequently Asked Questions\n\n### Can I use ChatGPT to write my entire essay?\nYou can, but you should not, and your professor can probably tell. AI writing has detectable patterns (consistent sentence length, certain vocabulary overuse, lack of personal voice). More importantly, the point of writing an essay is to learn to think and argue. Outsource the thinking, and you miss the point of the education. Use AI for brainstorming, structuring, and editing, not for writing the final draft from scratch.\n\n### Are these tools allowed in exams?\nNo. Using AI during a proctored exam is cheating and most institutions explicitly prohibit it. Use AI for preparation, not during assessment. Many online exam platforms now have AI-detection and proctoring built in.\n\n### Which tool is best for JEE/NEET preparation?\nKhan Academy for foundational concepts. ChatGPT for explaining specific problems. Wolfram Alpha for physics and chemistry calculations. However, for exam-specific preparation, traditional resources (NCERT, previous year papers, coaching material) remain essential. AI supplements, it does not replace structured exam prep.\n\n### How do I cite AI-generated content in my assignment?\nIf your institution allows AI use, cite it. A typical citation: 'ChatGPT (OpenAI), response to [your prompt], [date].' Check your institution's specific AI policy; many now have formal citation guidelines for AI-generated content.\n\n### Is it safe to upload my study material to these tools?\nFor public AI tools (ChatGPT, DeepSeek, Perplexity): do not upload sensitive or personal data. Your conversations may be used for training. For NotebookLM: your uploaded content is private to your account and is not used for training. For academic work that is not yet published or contains personal reflections, prefer NotebookLM or local AI tools over public ones.\n\n## Disclaimer\n\nThis article is for educational purposes. Tool features and pricing change frequently. Verify current functionality on official websites. AI tools should supplement, not replace, genuine learning and critical thinking.",
+    bodyMarkdown: `The best AI tool for a student depends on the task. Use NotebookLM to ask questions from your own notes, a chat assistant such as ChatGPT, Gemini or Claude to clear doubts, and Perplexity to find sources. All have free plans. Use them to test yourself and explain mistakes. Copying answers will not help you in the exam hall.
+
+## AI study tools by task
+
+| Task | Tool to try | Free plan | Watch out for |
+| --- | --- | --- | --- |
+| Ask questions from your notes and PDFs | Google NotebookLM | Yes | It knows only what you upload |
+| Clear a doubt step by step | ChatGPT, Gemini or Claude | Yes, with limits | Wrong steps that sound right |
+| Find papers and articles | Perplexity, Google Scholar | Yes | Open each source yourself |
+| Exact maths | Wolfram Alpha | Yes, basic answers | Steps may need a paid plan |
+| Flashcards | Quizlet, Anki | Yes | Check cards made by AI |
+| Fix grammar | Grammarly | Yes, basic checks | It can change your meaning |
+| Slides and posters | Canva | Yes | Too much decoration |
+
+Student offers change often. Check the tool's own page, and ask whether your college already gives you access.
+
+## How to use AI for exam preparation
+
+**For JEE and NEET:** solve the problem first. Then paste your steps and ask, "Where is my first mistake? Do not solve the rest." Compare with NCERT or your coaching material.
+
+**For UPSC and state exams:** ask for the points for and against a topic, then confirm each fact in a standard book or an official site. AI can be wrong on dates and recent schemes.
+
+**For board exams:** upload a chapter to NotebookLM and ask for 10 short questions with page numbers. Answer without looking, then check.
+
+## Prompts for study
+
+- "Explain [topic] in simple English with one example from daily life in India. Then ask me two questions."
+- "I will explain [topic]. Tell me what I got wrong or left out."
+- "Make a seven-day revision plan for these chapters. I have two hours a day."
+- "Explain this in Hindi, but keep the technical words in English."
+
+You can find more in the [AI prompt guide](/blog/ai-prompt-engineering-guide).
+
+## Honest use in assignments
+
+Read your college's rule first. Many allow AI for ideas and grammar but not for writing the answer. If you used it, say so in the way your teacher asks. AI detectors make mistakes, so keep your drafts and notes to show how you worked.
+
+Do not cite an AI answer as a source. Find the paper or book it came from.
+
+## Privacy for students
+
+Do not upload Aadhaar, mark sheets with your roll number, or a friend's work. Turn off the setting that uses your chats for training if the tool has one. Younger students should check the age limit and use tools with a parent.
+
+## AI for college costs and jobs
+
+AI can also explain a loan letter, but check the sums. Use the [education loan EMI calculator](/calculators/education-loan-emi) and read the [education loan guide](/blog/education-loan-india-guide). When you start applying, see [AI for resumes](/blog/best-ai-for-resume) and make one free on the [resume builder](/resume-builder).`,
   },
   {
     slug: "ai-video-generators-2026",
-    title: "Best AI Video Generators 2026: Runway, Sora, Pika - What Actually Works",
+    title: "AI Video Generators: Free Limits, Prices and Uses",
+    metaTitle: "Best AI Video Generators: Free Limits and Prices",
     excerpt:
-      "Text-to-video AI went from experimental to usable in 18 months. We tested Runway, OpenAI Sora, Pika, and the rest on real prompts. Here is which ones are ready for actual work - and which are still demos.",
+      "OpenAI closed Sora in 2026. Compare Google Flow, Runway, Kling, Pika and Canva by free credits, price and use, and see what a short clip really costs.",
     category: "AI Tools",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "OpenAI closed the Sora app on 26 April 2026.",
+      "Google Flow gives 50 free credits a day. Runway gives 125 once.",
+      "Compare tools by cost per usable second, not by plan price.",
+    ],
+    faq: [
+      { q: "Do I need a powerful computer?", a: "No. These tools run in the browser on the company's servers. You need a stable internet connection." },
+      { q: "Can AI video tools make a voice in Hindi?", a: "Some can create speech, but quality in Indian languages varies. Test a short line first. You can also add your own recorded voice in an editor." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["ai video generator", "best ai video tools", "runway ai", "openai sora", "text to video ai", "ai video creation"],
     art: { variant: "nodes", palette: "deep" },
-    bodyMarkdown: "Eighteen months ago, AI-generated video was a research curiosity: short clips full of visual artefacts, melting faces, and physics that made no sense. Today, it is being used in real advertising campaigns, social media content, and film production. The top tools have crossed the threshold from 'impressive demo' to 'usable output.' Here is which ones are ready for actual work, based on real testing.\n\n## 1. Runway Gen-3 - the current leader\n\nRunway is the most mature AI video platform. Gen-3, released in mid-2025, produces 10-second clips from text prompts, images, or a combination of both. It offers multiple modes: text-to-video, image-to-video (animate a still image), and video-to-video (apply a style to existing footage).\n\n**What it does well:** Fluid motion, natural lighting, and the ability to maintain reasonable consistency across multiple generated clips when you use the same seed and style parameters. The 'Director Mode' lets you control camera movement (pan left, zoom in, orbit around), which gives you actual creative control rather than hoping the AI guesses right.\n\n**Where it struggles:** Long-form consistency. If you generate 5 clips of the same character, they will look like 5 different people. Object permanence (a cup appearing, disappearing, and reappearing) is still a problem in longer sequences.\n\n**Pricing:** Free tier with limited generations. Standard plan: $15/month. Unlimited: $95/month. For professional use, the Standard plan is the starting point.\n\n## 2. OpenAI Sora - the most realistic, hardest to access\n\nSora was announced in February 2024 and created a sensation. It generates up to 60 seconds of video with remarkable visual quality, better than anything else publicly available at the time. The physics, lighting, and texture detail are noticeably ahead of competitors.\n\n**Current status (August 2026):** Sora is accessible to ChatGPT Plus and Pro subscribers, not as a standalone product. It generates clips of 10-60 seconds. Access is metered; you get a certain number of generations per month depending on your plan.\n\n**Where it excels:** Visual quality that no other tool currently matches. Realistic human movement, fabric physics, reflections, and natural environments.\n\n**Where it struggles:** Availability. It is not a product you can buy standalone. The generation queue can be slow during peak hours. Control over output (camera angles, specific actions) is more limited than Runway's Director Mode.\n\n## 3. Pika - the best free option\n\nPika Labs started as a Discord bot and evolved into a web app. It generates short clips (3-5 seconds) from text and images, with a free tier that is genuinely usable.\n\n**What it does well:** Fast generation (often under 30 seconds), a surprisingly good free tier, and a simple interface. The 'Lip Sync' feature, making a character in a generated video speak with synchronised mouth movements, is unique and useful.\n\n**Where it struggles:** Clip length. 3-5 seconds is very short. To build a 30-second video, you need 6-10 separate generations, and stitching them together is manual work. The visual quality is behind Runway and Sora.\n\n**Pricing:** Free tier with daily generation limits. Pro: $10/month. Unlimited: $35/month.\n\n## 4. Kling (Kuaishou) - China's contender\n\nKling, developed by Kuaishou (a major Chinese tech company), produces clips up to 2 minutes, significantly longer than most competitors. It uses a 3D reconstruction approach that improves object consistency across frames.\n\n**What it does well:** Clip length. Two minutes is dramatically longer than Runway's 10 seconds or Pika's 5 seconds. For creators who need longer continuous shots, this is a major advantage.\n\n**Where it struggles:** Availability outside China. Access may require a Chinese phone number or payment method. The interface is primarily in Chinese. Indian and Western users will face friction.\n\nIf you're weighing Kling against MiniMax's model, this [Hailuo AI review](https://www.flowjam.com/blog/hailuo-ai-review-2026) covers its pricing, quality and where it beats Kling on value.\n\n## 5. Canva AI Video - for non-creators\n\nCanva's AI video generator is not the most powerful, but it is the most accessible. You type a prompt, and Canva generates a video using stock footage, AI-generated clips, text overlays, and music, all within the Canva editor you probably already use.\n\n**What it does well:** Ease of use. If you can use Canva, you can use its AI video tool. It combines AI generation with Canva's massive library of stock assets, so the output is more polished than pure AI generation.\n\n**Where it struggles:** Creativity. The output looks like a Canva template, which is fine for social media, presentations, and quick marketing content, but not for original creative work.\n\n**Pricing:** Included in Canva Free (limited). Canva Pro: approximately Rs 500/month.\n\n## Which one should you use?\n\n| Use case | Best tool |\n|---|---|\n| Professional video production | Runway Gen-3 |\n| Highest visual quality | OpenAI Sora (if you have access) |\n| Zero budget, quick social clips | Pika |\n| Long continuous shots | Kling |\n| Marketing and social media templates | Canva AI |\n| Learning and experimenting | Pika (free) or Runway (free tier) |\n\nFor most Indian creators, the practical recommendation: start with Pika (free) to learn the workflow. Graduate to Runway Gen-3 (Standard plan) when you need professional-quality output. If you have ChatGPT Plus, use Sora when you need the highest possible visual quality.\n\n## Frequently Asked Questions\n\n### Can AI video generators replace video editors?\nNot yet. They replace the *shooting*, not the *editing*. You still need to stitch clips together, add audio, time transitions, and colour-grade. AI video generation is a new source of raw footage; it does not replace the editing process.\n\n### How long does it take to generate a video?\nPika: 30-60 seconds per clip. Runway: 1-3 minutes. Sora: 2-10 minutes (varies by queue). Kling: 3-5 minutes. All times are approximate and depend on server load.\n\n### Can I use AI-generated video commercially?\nDepends on the tool's terms. Runway and Pika allow commercial use of generated content. OpenAI's Sora terms allow it for ChatGPT Plus/Pro subscribers. Always check the current terms; they change.\n\n### Do AI video generators work with Indian languages?\nText prompts work in English and some support Hindi. Voice and lip-sync features (like Pika's Lip Sync) currently work primarily with English. Indian language support is improving but not yet reliable for production use.\n\n### What hardware do I need?\nNone beyond a browser. These are all cloud-based tools. You do not need a powerful GPU or specialised hardware. A stable internet connection is the only requirement.\n\n## Disclaimer\n\nThis article is for educational and comparative purposes. Tool features, pricing, and availability change frequently. Verify current information on official websites before subscribing.",
+    bodyMarkdown: `For a free start, Google Flow gives 50 credits a day, which can make a few short clips. Runway gives 125 credits once and is made for people who want more control. Kling and Pika also have free allowances, and Canva suits social posts. OpenAI's Sora is no longer an option: the app closed on 26 April 2026 and OpenAI set 24 September 2026 as the end of its API.
+
+## AI video generators compared
+
+| Tool | Free allowance | Paid plans from | Suits |
+| --- | --- | --- | --- |
+| Google Flow (Veo) | 50 credits a day | Google AI plans | Short realistic clips |
+| Runway | 125 credits, once | US$15 a month | Editing and camera control |
+| Kling | Yes; check the current limit | Varies | Movement of people and objects |
+| Pika | Yes; check the current limit | Varies | Quick effects and social clips |
+| Canva | Limited | Canva paid plan | Posts, ads and slides with text |
+| Sora | Closed | Closed | Not available |
+
+Sources: [Google Flow help](https://support.google.com/flow/answer/16526234), [Runway pricing](https://runway.com/pricing) and [OpenAI's notice on Sora](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation), checked on 24 December 2026. Google says free users may be unable to make videos at busy hours, about 7:30 pm to 10:30 pm in India.
+
+If you are choosing between Kling and MiniMax's model, this [Hailuo AI review](https://www.flowjam.com/blog/hailuo-ai-review-2026) covers the second one.
+
+## What a clip really costs
+
+Prices are in credits, so work out the cost per usable second.
+
+Example: Runway's Standard plan is US$15 for 625 credits a month. If a model uses 12 credits a second, 625 credits make about 52 seconds. If you keep one clip out of three, that is about 17 usable seconds for US$15. Check the credits per second of the model you choose, as each one differs.
+
+In Google Flow, a short 720p clip on Veo 3.1 Lite costs 10 credits, so 50 daily credits make up to five.
+
+## Which one to pick
+
+| You want | Start with |
+| --- | --- |
+| To try AI video free | Google Flow |
+| Control over camera and edits | Runway |
+| Social posts with text and logo | Canva |
+| To animate a product photo | Test the same photo in two tools |
+| A long video | A normal editor, using AI clips for single shots |
+
+## How to write a video prompt
+
+Name the subject, action, place, camera and light. For example: "Steam rises from a cup of tea on a wooden table, morning light from the left, slow push in, no people, no text." One action per clip works better than a story. Add text later in an editor, because AI often spells it wrong.
+
+## Rights and labels
+
+- Read the plan's terms on commercial use and watermarks before client work. Free and paid plans can differ.
+- Do not copy a real person's face or voice without consent.
+- YouTube asks you to label realistic altered or synthetic video. India's IT rules also require labels on AI-made video that looks real.
+- YouTube does not pay for mass-produced or repetitive videos. See [how YouTube pays in India](/blog/youtube-channel-earn-money-india).
+
+Browse other tools in the [AI tools directory](/ai-tools), or read [how to make money with AI](/blog/how-to-make-money-with-ai).`,
   },
   {
     slug: "ai-for-small-business-india",
-    title: "AI for Small Business in India 2026: 10 Tools That Actually Reduce Costs",
+    title: "AI for Small Business in India: 7 Jobs to Start With",
+    metaTitle: "AI for Small Business in India: 7 Jobs to Start With",
     excerpt:
-      "Indian small businesses are adopting AI for accounting, customer support, marketing, and inventory. Here are 10 tools that genuinely save time and money - with real use cases from Indian businesses.",
+      "Start with jobs that repeat every week: replies, posts, invoices and reports. See what AI can do, what it costs, how to test it for 2 weeks and the risks.",
     category: "AI Tools",
-    readMinutes: 10,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Start with one task that repeats every week.",
+      "Test it free for two weeks and measure the time saved.",
+      "Keep a person in charge of prices, tax and refunds.",
+    ],
+    faq: [
+      { q: "Do I need a website to use AI in my business?", a: "No. A phone is enough for replies, captions and reports. A website helps customers find you but is a separate decision." },
+      { q: "Can AI replace my accountant?", a: "No. It can prepare questions and sort bills. Your accountant or CA is still needed for returns, notices and audits." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["ai for small business india", "ai tools for business", "ai accounting india", "ai customer support", "small business ai tools", "ai for shop owners"],
     art: { variant: "coins", palette: "brass" },
-    bodyMarkdown: "A kirana store owner in Pune uses AI to track inventory. A CA in Jaipur uses AI to draft client emails. A boutique owner in Chennai uses AI to write Instagram captions. This is not Silicon Valley; this is Indian small business in 2026, and AI adoption is happening faster in the unorganised sector than most people realise. Here are 10 tools that genuinely reduce costs for Indian small businesses, with real use cases.\n\n## 1. ChatGPT - the general-purpose business assistant (Free / Rs 1,700/month)\n\n**What small businesses use it for:** Drafting customer emails in Hindi and English, writing product descriptions for Amazon and Flipkart listings, generating invoice templates, creating social media posts, translating between English and regional languages, and answering basic GST and tax questions.\n\n**Real use case:** A textile shop owner in Surat who speaks Gujarati uses ChatGPT (Hindi interface) to draft professional emails to out-of-state buyers. Earlier, he would call his nephew to write them. Now he does it himself in 2 minutes.\n\n**Cost:** Free tier is sufficient for most small business needs. ChatGPT Plus (approximately Rs 1,700/month) adds GPT-4o access and image generation for product photos.\n\n## 2. Zoho Books - AI-powered accounting (Free for small businesses)\n\n**What it does:** Automates invoicing, GST filing, expense tracking, and bank reconciliation. The AI features auto-categorise expenses, flag GST mismatches, and predict cash flow.\n\n**Why Indian businesses need it:** GST compliance is complex and errors are expensive. Zoho Books integrates with GSTN (Goods and Services Tax Network) and auto-populates GSTR returns. The AI flags transactions that may cause a mismatch notice, before you file.\n\n**Cost:** Free for businesses with revenue under Rs 50 lakh. Paid plans start at approximately Rs 800/month.\n\n## 3. WhatsApp Business API + AI chatbots\n\n**What it does:** Automates customer queries on WhatsApp, the platform where 90% of Indian small business customers already are. AI chatbots handle FAQs, share product catalogues, take orders, and escalate to a human only when necessary.\n\n**Real use case:** A bakery in Mumbai receives 50+ WhatsApp orders daily. An AI chatbot handles 'What cakes do you have?', 'How much for a half-kg black forest?', and 'Do you deliver to Andheri?', automatically. The owner only handles custom cake design discussions.\n\n**Cost:** WhatsApp Business App is free. The API with a chatbot provider (WATI, Interakt, Yellow.ai) starts at approximately Rs 2,500/month.\n\n## 4. Canva - AI design for marketing (Free / Rs 500/month)\n\n**What it does:** Creates social media posts, banners, product catalogues, visiting cards, and menus, all with AI-generated designs from text prompts. No design skills needed.\n\n**Real use case:** A restaurant owner in Bengaluru uses Canva to create daily Instagram posts for the day's specials. Earlier, he would message a freelance designer and wait 2 days. Now he types 'create an Instagram post for chicken biryani special at Rs 199' and has 5 options in 10 seconds.\n\n**Cost:** Free with basic templates and AI features. Pro at approximately Rs 500/month.\n\n## 5. TallyPrime + AI - GST and inventory\n\n**What it does:** The standard accounting software for Indian businesses, now with AI features: automatic bank reconciliation, anomaly detection in invoices, and GST return preparation with error flagging.\n\n**Why it matters:** Most Indian small businesses already use Tally. The AI features are being added to the existing product, which means zero learning curve; the software you already know just got smarter.\n\n**Cost:** TallyPrime starts at approximately Rs 18,000 for a single-user licence (one-time) + annual TSS subscription approximately Rs 5,400.\n\n## 6. Notion AI - documentation and SOPs\n\n**What it does:** A workspace tool with built-in AI that writes, summarises, and organises business documentation. Use it to create standard operating procedures, employee onboarding documents, and meeting notes.\n\n**Real use case:** A small manufacturing unit in Ludhiana uses Notion AI to document machine maintenance procedures. When a new operator joins, they read the AI-organised SOP rather than relying on verbal instruction, reducing training time and errors.\n\n**Cost:** Free for individuals. Team plan: approximately Rs 850/person/month. AI add-on: approximately Rs 850/person/month.\n\n## 7. Otter.ai - meeting transcription\n\n**What it does:** Records and transcribes meetings, client calls, and supplier negotiations. Generates searchable, timestamped notes.\n\n**Real use case:** A real estate agent in Noida records her client calls (with permission). Otter transcribes the conversation, and she searches for 'budget', 'locality', or 'possession date' later instead of relying on memory across 10-15 client conversations per day.\n\n**Cost:** Free: 300 minutes/month. Pro: approximately Rs 1,400/month.\n\n## 8. Midjourney - product photography\n\n**What it does:** Generates high-quality product images from text descriptions. A furniture maker can generate images of a sofa in 5 different room settings without a photoshoot. A clothing brand can generate model images without hiring models.\n\n**Real use case:** A handicraft exporter in Jaipur uses Midjourney to create catalogue images showing his products in Western-style living rooms, something impossible to photograph locally. The images are used on his Etsy and Amazon listings.\n\n**Cost:** Basic: $10/month (approximately Rs 840). Standard: $30/month.\n\n## 9. Google Business Profile + AI insights\n\n**What it does:** Google Business Profile (formerly Google My Business) now has AI that analyses customer reviews, suggests response templates, identifies peak customer hours, and recommends posts to improve visibility.\n\n**Why every Indian small business needs this:** It is free. It directly affects whether you appear in local search results. The AI features make managing it trivial; you get a notification '15 people searched for your type of business in your area yesterday. Post an update to appear in more results.'\n\n**Cost:** Completely free.\n\n## 10. OpenAI API / custom GPTs - task-specific automation\n\n**What it does:** Build custom AI workflows for your specific business. A travel agent builds a GPT that takes a customer's budget and dates and generates 3 itinerary options from existing packages. A real estate developer builds a GPT that answers prospect questions from the project brochure.\n\n**Real use case:** A visa consultant in Chandigarh built a custom GPT loaded with the latest visa requirements for 20 countries. Clients type 'I want a Schengen visa, I have Rs 5 lakh in my account, travelling in October.' The GPT lists required documents, likely questions, and processing times, saving the consultant 15 minutes per enquiry.\n\n**Cost:** API usage costs vary. A typical small business bot handling 50-100 queries a day costs approximately Rs 500-1,500/month in API charges.\n\n## The honest truth about AI for small businesses\n\nAI will not run your business for you. It will handle repetitive tasks (answering 'what are your hours?', drafting routine emails, tracking inventory, flagging accounting errors) while you focus on the things only you can do: building relationships, negotiating with suppliers, and making strategic decisions.\n\nThe Indian small businesses adopting AI are not replacing workers. They are freeing themselves from the admin work that consumes 60% of their day.\n\n## Frequently Asked Questions\n\n### Do I need technical skills to use these tools?\nNo. Every tool on this list is designed for non-technical users. If you can use WhatsApp and make a UPI payment, you can use Canva, ChatGPT, and Google Business Profile.\n\n### Which tool should I start with?\nGoogle Business Profile (free, immediate impact on local customers) and ChatGPT (free, helps with everything from emails to product descriptions). Start with these two, use them for a month, then add more.\n\n### Are these tools available in Hindi and other Indian languages?\nChatGPT, WhatsApp, Google Business Profile, and Canva support Hindi. Zoho and Tally are English-first but have Hindi interfaces. DeepSeek's Hindi support is limited. For regional languages (Tamil, Telugu, Bengali, Marathi), ChatGPT is currently the best option.\n\n### Can AI replace my accountant?\nNo. AI can reduce the routine work (data entry, reconciliation) but cannot replace the judgement of a qualified CA on tax planning, compliance strategy, or audit representation. Think of AI as your accountant's assistant, not their replacement.\n\n## Disclaimer\n\nThis article is for educational purposes. Tool pricing and features change. No tool is endorsed or recommended. Evaluate based on your specific business needs.",
+    bodyMarkdown: `A small business should start with AI on one job that repeats every week, such as replying to common questions, writing product text or summing up sales. A free chat assistant is enough to test this. Measure the time saved for two weeks before you pay for anything. Keep a person in charge of prices, tax, refunds and anything that goes to a customer.
+
+## Seven jobs AI can help with
+
+| Job | What AI does | A person must check |
+| --- | --- | --- |
+| Customer replies | Drafts answers to common questions | Price, stock and promises |
+| Product descriptions | Writes text from your details | Size, material and claims |
+| Social posts | Gives captions and ideas | Offers and dates |
+| Reviews | Groups complaints by cause | What to change |
+| Sales reports | Finds trends in a sheet | Totals against your books |
+| Payment reminders | Writes polite messages | Amount and invoice number |
+| Hiring | Drafts a job post | Fairness and pay |
+
+## Example: is it worth paying for?
+
+A shop owner spends 40 minutes a day on repeat questions. With saved replies written by AI, this falls to 15 minutes. That is 25 minutes a day, or about 11 hours over 26 working days. If an hour of the owner's time is worth ₹200, the gain is about ₹2,200 a month. A tool that costs ₹1,500 leaves only ₹700, so test the free way first.
+
+## How to start in two weeks
+
+1. Write down every task you did for three days.
+2. Pick one that repeats, takes time and does little harm if wrong.
+3. Write a prompt with your shop's facts: timings, delivery area, return rule.
+4. Use it for two weeks and note the time and mistakes.
+5. Keep, change or drop it. Then try the next job.
+
+A prompt to copy: "You answer customers of a [type] shop in [city]. Use only these facts: [paste]. If the answer is not here, say that the owner will call back. Reply in under 40 words in the customer's language."
+
+## WhatsApp, accounts and GST
+
+**WhatsApp:** the free WhatsApp Business app has quick replies and away messages. Automatic replies through the Business Platform are a paid service, so check the message charges.
+
+**Accounts:** use proper accounting software for books and GST returns. AI can explain a notice or an entry, but do not let it choose the GST rate. The main rates are now 5%, 18% and 40%. Check a bill on the [GST calculator](/calculators/gst), and see [how GST registration works](/blog/gst-registration-process-india).
+
+**Invoices:** the [free invoice generator](/tools/invoice-generator) makes a bill without any AI.
+
+## Risks to manage
+
+- **Customer data.** Remove names and phone numbers before pasting. The Digital Personal Data Protection Act places duties on businesses that handle personal data.
+- **Wrong promises.** A wrong price in a chat can cost you a customer. Approve replies before they go out.
+- **Copyright.** Do not ask for a logo "like" a known brand.
+- **Lock-in.** Keep your customer list and product data in your own files.
+
+For writing jobs, compare tools in [best AI for writing](/blog/best-ai-for-writing). For sheets, see [best AI for Excel](/blog/best-ai-for-excel). More options are in the [AI tools directory](/ai-tools).`,
   },
   {
     slug: "what-is-generative-ai",
@@ -1637,15 +1911,71 @@ If you own gold and need funds quickly and at a lower rate, a gold loan is usual
   },
   {
     slug: "best-ai-for-excel-spreadsheets",
-    title: "Best AI for Excel and Spreadsheets in 2026: ChatGPT, Copilot & Formula Bots",
+    title: "AI Prompts for Excel Formulas: 12 Examples With Checks",
+    metaTitle: "AI Prompts for Excel Formulas: 12 Examples to Copy",
     excerpt:
-      "Stop writing VLOOKUPs manually. AI can write complex Excel formulas, clean messy data, create pivot tables, and build charts from plain English instructions. Here are the best tools for spreadsheet work in 2026.",
+      "Copy 12 AI prompts for Excel and see the formula each should return, from XLOOKUP to PMT. Learn how to describe your sheet and test the answer in 1 minute.",
     category: "AI Tools",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Give AI your column letters, a sample row and your Excel version.",
+      "Test each formula on a few rows you can add by hand.",
+      "Microsoft removed the =COPILOT() function in September 2026.",
+    ],
+    faq: [
+      { q: "Can AI write a VBA macro?", a: "Yes. Describe each step and ask for comments in the code. Save a copy of the file first, because a macro's changes often cannot be undone." },
+      { q: "Is it safe to paste company data into a chat tool?", a: "Not without permission. The column names and two made-up rows are usually enough to get the right formula." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["ai for excel", "ai spreadsheet tools", "chatgpt for excel", "ai excel formula generator", "microsoft copilot excel", "best ai for spreadsheets"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "You have a spreadsheet with 10,000 rows of messy data. The dates are in three different formats, names have extra spaces, and you need a formula that combines INDEX-MATCH with nested IF conditions. Ten years ago, you would spend an afternoon on this. Today, you describe the problem to an AI and get the formula in 10 seconds. Here are the best tools for making AI do your spreadsheet work.\n\n## 1. ChatGPT - the universal formula writer\n\nChatGPT can write any Excel or Google Sheets formula from a plain-English description. You do not need to know the function names. You describe what you want, and it gives you the formula.\n\n**Example prompts:**\n- 'I have names in column A (first name) and column B (last name). Write a formula to combine them into column C as \"Last, First\" format.'\n- 'I have sales data in column A. Write a formula to calculate the 3-month rolling average starting from row 2.'\n- 'I have a list of email addresses in column A. Write a formula to extract the domain (everything after @) into column B.'\n\nChatGPT can also explain what a formula does: 'Here is a formula my colleague wrote: [paste]. Explain step by step what this formula does.'\n\n**Limitation:** ChatGPT cannot see your actual spreadsheet. You have to describe the data layout. For complex problems involving actual data, you will need to paste a sample.\n\n## 2. Microsoft Copilot in Excel - the integrated solution\n\nCopilot is built directly into Excel (Microsoft 365 subscription required). It can see your data, understand the context, and generate formulas, charts, and insights without you describing the column layout.\n\n**What it can do:**\n- 'Highlight all rows where sales exceeded Rs 10,000 and the region is West.'\n- 'Create a pivot table showing total revenue by product category and quarter.'\n- 'Add a column that shows the percentage change from the previous row.'\n- 'Generate a bar chart of monthly sales trends and add it to a new sheet.'\n- 'Analyse this data and tell me three insights I might have missed.'\n\nCopilot's advantage over ChatGPT is context: it sees your data, your named ranges, your existing formulas, and your sheet structure. You do not need to describe the layout.\n\n**Cost:** Included in Microsoft 365 Copilot subscription (approximately Rs 2,500/month for business plans).\n\n## 3. Google Sheets + Gemini - the free alternative\n\nGoogle Sheets has integrated Gemini (Google's AI). It is less powerful than Copilot but free with any Google account.\n\n**What it can do:** Generate formulas from descriptions, create basic charts, summarise data, and suggest formatting. The sidebar interface lets you type natural language requests and Gemini writes the formula.\n\n**Best for:** Anyone using Google Sheets who wants basic AI assistance without paying for Microsoft 365 Copilot.\n\n## 4. Numerous.ai - bulk AI operations\n\nNumerous.ai is a Google Sheets add-on that lets you run AI operations across entire columns. You write a prompt once, and it applies it to every cell in the column.\n\n**Example use cases:**\n- Column A: 500 product descriptions. Prompt: 'Extract the product category from this description.' Column B auto-populates with categories.\n- Column A: customer feedback. Prompt: 'Classify this feedback as Positive, Negative, or Neutral.' Column B auto-populates.\n- Column A: raw addresses. Prompt: 'Extract the city from this address.' Column B auto-populates.\n\nThis is the killer feature: running AI on every row of a column, not one cell at a time.\n\n**Cost:** Free tier with limited usage. Pro: $10/month.\n\n## 5. Claude - for analysing large datasets\n\nClaude's 200K context window means you can paste an entire CSV file (up to about 150,000 words or roughly a medium-sized dataset), and Claude can analyse it holistically, finding patterns, correlations, and anomalies.\n\n**Use case:** A marketing manager pastes 12 months of campaign performance data. 'Which campaign had the highest ROI? Which channel declined most over the year? Is there a seasonal pattern? Present in a table with your reasoning.'\n\nChatGPT and Gemini can do this too, but Claude's larger context window handles bigger datasets without losing track of the overall picture.\n\n## 6. Formula Bot / AI Excel Bot - dedicated formula tools\n\nThese are websites and add-ins purpose-built for generating Excel formulas, SQL queries, and Google Sheets formulas. You type what you want, they generate the formula. Many also include an 'explain formula' feature that breaks down complex formulas into plain English.\n\n**When to use these instead of ChatGPT:** When you need formula generation repeatedly in your workflow and want a dedicated interface, or when you want a tool that is specifically optimised for formula accuracy rather than general conversation.\n\n## 7 real-world spreadsheet tasks AI handles today\n\n1. **Data cleaning:** 'Remove all rows where column C is empty. Standardise dates in column D to DD/MM/YYYY format. Trim extra spaces from all cells in column A.'\n2. **Formula generation:** 'Write an XLOOKUP formula that searches for the value in cell A2 in column D and returns the corresponding value from column F. If no match, return \"Not Found.\"'\n3. **Conditional formatting:** 'Highlight all cells in column B that are above the average of column B.'\n4. **Pivot table creation:** 'Create a pivot table from this data showing sum of sales by region and product.'\n5. **Chart generation:** 'Create a combo chart showing monthly revenue as bars and profit margin percentage as a line on a secondary axis.'\n6. **Data analysis:** 'This column contains customer churn data. Build a logistic regression model to predict churn probability based on usage frequency and support tickets.' (ChatGPT with Code Interpreter can do this).\n7. **VBA and Apps Script generation:** 'Write a Google Apps Script that automatically sends an email summary of this spreadsheet every Monday at 9 AM.'\n\n## Frequently Asked Questions\n\n### Can AI write complex Excel formulas correctly?\nMostly yes, for standard functions. VLOOKUP, XLOOKUP, INDEX-MATCH, SUMIFS, nested IFs, array formulas. ChatGPT and Copilot handle these reliably. For very obscure functions or highly specific edge cases, verify the formula before using it on real data.\n\n### Is Microsoft Copilot in Excel worth the price?\nIf you spend 5+ hours a week in Excel doing repetitive tasks, yes. The time saved on formula writing, data cleaning, and chart generation alone justifies the cost. If you use Excel occasionally, ChatGPT (free) is more than sufficient.\n\n### Can I upload my actual Excel file to ChatGPT?\nChatGPT Plus allows file uploads for analysis. The AI reads the file and can answer questions about it. However, do not upload files with sensitive personal, financial, or business data to any public AI tool. Use Copilot (which operates within your Microsoft 365 tenant) for confidential data.\n\n### Does AI work with Google Sheets in Hindi or other Indian languages?\nGoogle Sheets functions use English function names regardless of your interface language. You can describe what you want in Hindi to ChatGPT or Gemini, and it will generate the English formula. 'Mujhe column A aur B ke numbers ka sum column C mein chahiye' will produce the correct SUM formula.\n\n## Disclaimer\n\nThis article is for educational purposes. Tool features and pricing change. Always test AI-generated formulas on a copy of your data before applying to live spreadsheets.",
+    bodyMarkdown: `To get a correct Excel formula from AI, tell it your column letters, one sample row, the result you want and your Excel version. For example: "Column A has dates, B has city, C has sales. Give a formula for total sales in Delhi. I use Excel 2021." The answer should be =SUMIFS(C:C, B:B, "Delhi"). Then test it on a few rows you can add by hand.
+
+## 12 prompts and the formula to expect
+
+| What to ask | Formula to expect |
+| --- | --- |
+| "Total of C where B is Delhi" | =SUMIFS(C:C, B:B, "Delhi") |
+| "Count rows where D is Pending" | =COUNTIFS(D:D, "Pending") |
+| "Average of C where B is Delhi" | =AVERAGEIFS(C:C, B:B, "Delhi") |
+| "Find the price of the item in A2 from Sheet2" | =XLOOKUP(A2, Sheet2!A:A, Sheet2!B:B, "Not found") |
+| "Same, but for Excel 2016" | =IFERROR(VLOOKUP(A2, Sheet2!A:B, 2, FALSE), "Not found") |
+| "List unique cities" | =UNIQUE(B2:B500) |
+| "Show only Delhi rows" | =FILTER(A2:C500, B2:B500="Delhi") |
+| "First word of A2" | =TEXTBEFORE(A2, " ") |
+| "Remove extra spaces" | =TRIM(A2) |
+| "Days between two dates" | =B2-A2 |
+| "Working days between two dates" | =NETWORKDAYS(A2, B2) |
+| "EMI on ₹10 lakh, 9%, 20 years" | =PMT(9%/12, 240, -1000000) |
+
+XLOOKUP, UNIQUE and FILTER need Excel 2021 or Microsoft 365. TEXTBEFORE needs Excel 2024 or Microsoft 365. The last formula gives ₹8,997, which you can confirm on the [EMI calculator](/calculators/emi).
+
+## How to describe your sheet to AI
+
+Use this pattern:
+
+"I use [Excel version or Google Sheets]. My data is in rows 2 to [last row]. Column A is [what], B is [what], C is [what]. A sample row is: [values]. I want [result] in cell [cell]. Explain the formula in one line."
+
+If you get an error, paste the exact formula and the error name, such as #N/A or #SPILL!, and ask for the cause before the fix.
+
+## How to test a formula in one minute
+
+1. Filter the sheet and add up a small group by hand. Compare.
+2. Try a value that does not exist. You should see "Not found", not a wrong number.
+3. Test an empty cell and a zero.
+4. Check that ranges with $ signs stay fixed when you copy down.
+
+## Common mistakes in AI formulas
+
+- **Commas or semicolons.** Some regional settings use ; between parts.
+- **Numbers stored as text.** Ask, "How do I check if column C is text?"
+- **Functions your version lacks.** The cell shows #NAME?.
+- **The old COPILOT function.** Microsoft [removed =COPILOT() from Excel](https://support.microsoft.com/en-us/Excel/functions/copilot-function) from 14 September 2026, so older guides that use it no longer work.
+
+## When to use something else
+
+For charts, pivot tables and questions about a whole file, use an assistant built into the sheet. Our guide to the [best AI for Excel](/blog/best-ai-for-excel) compares Copilot, Gemini and chat tools. For other tasks, see the [AI prompt guide](/blog/ai-prompt-engineering-guide), and for money sums the [finance prompts library](/finance-prompts).`,
   },
   {
     slug: "ai-for-job-search-resume-interview",
@@ -1673,357 +2003,1830 @@ If you own gold and need funds quickly and at a lower rate, a gold loan is usual
   },
   {
     slug: "elss-vs-ppf-vs-nps",
-    title: "ELSS vs PPF vs NPS: Which 80C Investment is Best for You in 2026?",
+    title: "ELSS vs PPF vs NPS: Lock-In, Returns and Tax Compared",
+    metaTitle: "ELSS vs PPF vs NPS: Lock-In, Returns and Tax (2026-27)",
     excerpt:
-      "ELSS (3-year lock-in, market-linked), PPF (15-year, guaranteed) or NPS (retirement, extra Rs 50,000 deduction). A clear comparison with real numbers for every investor type.",
+      "ELSS locks money for 3 years, PPF for 15 and NPS until 60. Compare returns, risk and tax on ₹1.5 lakh a year, and see when none of them saves you tax.",
     category: "Investing",
-    readMinutes: 10,
+    readMinutes: 3,
+    keyTakeaways: [
+      "ELSS locks each instalment for 3 years, PPF runs 15 years and NPS stays mostly locked until 60.",
+      "Only PPF has a declared, tax-free return: 7.1% for October to December 2026.",
+      "Your own contributions save tax only in the old regime.",
+    ],
+    faq: [
+
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["elss vs ppf vs nps", "best 80c investment", "which is better elss or ppf", "nps vs elss", "tax saving investments comparison"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "Section 80C gives you Rs 1,50,000 of tax deduction every year. ELSS, PPF and NPS are the three most useful things to put inside it, but they serve entirely different purposes. Picking the wrong one for your goal is the most expensive 80C mistake you can make. Here is how to match each one to what you actually need.\n\n## The three options, side by side\n\n| | ELSS | PPF | NPS (Tier-1) |\n|---|---|---|---|\n| Type | Equity mutual fund | Government savings scheme | Pension scheme |\n| Lock-in | 3 years | 15 years (partial withdrawal from year 7) | Till age 60 |\n| Returns | Market-linked, historically 10-14% over 7+ years | 7.1% government-set (Q1 FY 2026-27), tax-free | 9-12% (equity + debt + govt bonds mix) |\n| Risk | High (equity market risk) | Zero (sovereign guarantee) | Moderate (partial equity exposure up to 75%) |\n| Tax on returns | LTCG 12.5% on gains above Rs 1.25L | Fully tax-free (EEE) | 60% lump sum tax-free at maturity, 40% annuity taxed as income |\n| Minimum investment | Rs 500/month (SIP) | Rs 500/year | Rs 1,000/year (Tier-1) |\n| 80C deduction | Yes, within Rs 1,50,000 limit | Yes, within Rs 1,50,000 limit | Yes, within Rs 1,50,000 limit |\n| Extra deduction | None | None | Additional Rs 50,000 under 80CCD(1B) - ABOVE 80C |\n\n## ELSS: best for growth, shortest lock-in\n\nELSS is the only 80C option that invests in equities. It has the highest return potential and the shortest lock-in at just 3 years; that is shorter than a tax-saving FD (5 years) and dramatically shorter than PPF (15 years).\n\n**Who it suits:** Anyone under 45 who can handle market volatility for higher long-term returns. If your goal is wealth creation and you are comfortable with years where your investment may show negative returns, ELSS is the right 80C vehicle.\n\n**Who it does not suit:** Anyone who will need the money in exactly 3-5 years. Market-linked returns mean your corpus could be lower at year 3 than your investment. If you have a fixed goal (a wedding, a house down payment, a child's school admission), do not put that money in ELSS. Use PPF or FD instead.\n\n## PPF: tax-free safety, long commitment\n\nPPF is backed by the Government of India. The interest rate is set quarterly and compounds annually. Every rupee of interest and every rupee of maturity proceeds is fully tax-free: no LTCG, no income tax, nothing. PPF is the only 80C option with EEE status (exempt on contribution, accumulation, and withdrawal).\n\n**Who it suits:** Anyone building a child's education or marriage corpus. Conservative investors who want zero risk. Anyone who values the fact that PPF cannot be attached by a court order or bankruptcy proceedings (it enjoys legal protection).\n\n**Who it does not suit:** Anyone who needs liquidity before year 7. While partial withdrawals are allowed from year 7, the limits are restrictive (50% of the balance at the end of year 4 or the year immediately preceding withdrawal, whichever is lower). If you may need this money before year 7, PPF is the wrong place for it.\n\n## NPS: the extra Rs 50,000 nobody uses\n\nNPS contributes to your 80C limit like ELSS and PPF. But it also gives you an additional Rs 50,000 deduction under Section 80CCD(1B), above and beyond the 80C limit. This is unique. If you have already used your full Rs 1,50,000 80C limit, NPS still saves you an extra Rs 15,600 in tax at the 30% bracket.\n\nThe catch: NPS is locked until age 60. At maturity, 60% can be withdrawn as a tax-free lump sum, but 40% must be used to buy an annuity (monthly pension), which is taxed as income. Annuity rates in India are poor, typically 5-7%, and you lose control over that 40% permanently.\n\n**Who it suits:** Anyone in the 30% tax bracket who has exhausted their 80C limit. The extra Rs 50,000 deduction is the highest-ROI tax-saving move available to a salaried individual. NPS is a retirement product. Use it for retirement, not for a 5-year goal.\n\n## How to combine all three\n\nThe optimal 80C stack for someone earning Rs 18 lakh and in the old regime:\n\n1. **ELSS: Rs 60,000**, equity exposure, wealth creation, 3-year lock-in.\n2. **PPF: Rs 90,000**, safety, tax-free, long-term debt component.\n3. **80C total: Rs 1,50,000**, fully utilised. Tax saved: Rs 31,200 (at 20% bracket).\n4. **NPS (80CCD(1B)): Rs 50,000**, extra deduction above 80C. Tax saved: Rs 15,600 (at 30% bracket).\n\nTotal tax saved: Rs 46,800, on Rs 2,00,000 invested, an effective 23.4% return on contribution, before any investment returns.\n\n## Frequently Asked Questions\n\n### Can I invest in ELSS, PPF and NPS in the same year?\nYes. All three qualify under Section 80C. The combined deduction cannot exceed Rs 1,50,000 under 80C, but NPS gives an additional Rs 50,000 under 80CCD(1B). So you can claim Rs 2,00,000 total across all three.\n\n### Is ELSS better than PPF?\nDepends on your goal. ELSS wins on returns and liquidity (3-year lock-in vs 15-year). PPF wins on safety, tax-free maturity, and legal protection from creditors. For a 10+ year goal, ELSS has historically outperformed PPF. For a guaranteed, tax-free corpus, PPF is unbeatable.\n\n### Can I withdraw from NPS before age 60?\nPartial withdrawal (up to 25% of your own contributions) is allowed after 3 years for specific reasons: higher education of children, marriage of children, purchase or construction of a residential house, or treatment of specified illnesses. General premature withdrawal for any other reason is not permitted.\n\n### What happens to my PPF after 15 years?\nYou can extend it in blocks of 5 years, with or without fresh contributions. If you extend without contributions, the balance continues earning interest and you can withdraw any amount once per year. This is an excellent strategy: let the corpus grow tax-free for another decade.\n\n### Which 80C option is best for a 25-year-old?\nELSS. You have at least 35 years until retirement. The 10-14% equity returns over decades will compound far beyond what PPF's 7.1% fixed rate can produce. Use ELSS for the 80C limit, and consider NPS separately for the extra Rs 50,000 deduction.\n\n### Is the NPS annuity really that bad?\nThe mandatory annuitisation of 40% is NPS's biggest weakness. Annuity rates in India have historically been 5-7%, which is below long-term inflation. However, the tax benefit on contribution is real and immediate. Think of NPS as: you get a 30% tax saving upfront, and 60% of the corpus back tax-free at retirement. The 40% annuity is the cost of the upfront tax benefit.\n\n## Disclaimer\n\nThis article is for educational purposes only. Tax provisions are subject to change. Past returns do not guarantee future results. Consult a qualified financial advisor before making investment decisions.",
+    bodyMarkdown: `ELSS is an equity mutual fund with a 3-year lock-in and no fixed return. PPF is a government scheme paying 7.1% tax-free with a 15-year term. NPS is a pension account that mostly stays locked until 60 and offers an extra ₹50,000 deduction. All three save tax on your own contributions only if you choose the old tax regime.
+
+## ELSS, PPF and NPS side by side
+
+| Feature | ELSS | PPF | NPS Tier 1 |
+| --- | --- | --- | --- |
+| Lock-in | 3 years for each instalment | 15 years, partial access from year 7 | Until 60, with limited early access |
+| Return | Market-linked | 7.1% for October to December 2026 | Market-linked |
+| Can the value fall | Yes | No | Yes |
+| Old-regime deduction | Within ₹1.5 lakh (80C) | Within ₹1.5 lakh (80C) | Within ₹1.5 lakh, plus ₹50,000 extra |
+| Tax on the way out | 12.5% on yearly equity gains above ₹1.25 lakh | None | 60% of the corpus is tax-free; pension is taxed |
+| Yearly limit | No cap on investment | ₹1.5 lakh | No cap on contribution |
+
+Under the Income-tax Act, 2025, section 80C is section 123 and the NPS deduction is in section 124. The limits did not change.
+
+## What ₹1.5 lakh a year could become in 15 years
+
+You would invest ₹22.5 lakh in total. The PPF figure uses today's 7.1% throughout, although the government reviews the rate every quarter. The ELSS figures are assumptions, not forecasts.
+
+| Option | Value after 15 years | After tax |
+| --- | --- | --- |
+| PPF at 7.1% | ₹40.68 lakh | ₹40.68 lakh |
+| ELSS at 10% | ₹52.42 lakh | ₹48.70 lakh |
+| ELSS at 12% | ₹62.63 lakh | ₹57.58 lakh |
+
+The ELSS tax assumes everything is sold in one year with no other gains. Try your own figures on the [PPF calculator](/calculators/ppf) and [SIP calculator](/calculators/sip).
+
+## ELSS: shortest lock-in, highest swings
+
+Each ELSS instalment is locked for three years from its own date, so a monthly SIP unlocks month by month. ELSS funds hold at least 80% in shares, so three years is a legal minimum, not a safe holding period. Our [ELSS vs regular mutual fund SIP](/blog/elss-vs-mutual-fund-sip) guide covers when ELSS makes no sense.
+
+## PPF: fixed rate and tax-free
+
+PPF suits money that must not fall in value. You can deposit ₹500 to ₹1.5 lakh a year. Partial withdrawal is allowed from the seventh year, and the account can be extended in blocks of five years after 15 years.
+
+## NPS: extra deduction, longest lock
+
+NPS gives an additional ₹50,000 deduction beyond the ₹1.5 lakh limit in the old regime. Since December 2025, non-government subscribers can take up to 80% of the corpus as a lump sum at normal exit and must use at least 20% for an annuity. The tax exemption still covers 60% of the corpus. We found no official clarification that the remaining 20% of the lump sum is tax-free, so plan as if it is taxable.
+
+## In the new tax regime, only employer NPS helps
+
+The new regime gives no deduction for ELSS, PPF or your own NPS contribution. It does allow a deduction for your employer's NPS contribution, up to 14% of basic pay plus DA. If you are in the new regime, choose between these products on lock-in, risk and return, not on tax. The [old vs new regime comparison](/blog/old-vs-new-tax-regime-comparison) shows where the old regime still costs less.
+
+## How to choose between ELSS, PPF and NPS
+
+- Money needed in 3 to 5 years: none of these is a natural fit, since ELSS can be down when you need it.
+- A fixed, tax-free return: PPF.
+- Long-term growth with access after three years: ELSS.
+- Retirement money you do not want to touch: NPS.
+
+Many people use more than one. If you are deciding between the last two for retirement, read [NPS vs PPF](/blog/nps-vs-ppf-retirement).`,
   },
   {
     slug: "home-loan-tax-benefit",
-    title: "Home Loan Tax Benefit 2026: Save Rs 5 Lakh+ with Section 24(b) and 80C",
+    title: "Home Loan Tax Benefit: Interest and Principal Deduction Limits",
+    metaTitle: "Home Loan Tax Benefit FY 2026-27: Limits in Both Regimes",
     excerpt:
-      "A home loan gives you India's largest legal tax break - up to Rs 2 lakh on interest (Section 24) and Rs 1.5 lakh on principal (80C). Here is exactly how to claim both, with a worked example.",
+      "In the old regime a home loan can cut taxable income by ₹3.5 lakh a year: ₹2 lakh for interest and ₹1.5 lakh for principal. The new regime allows neither.",
     category: "Tax",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "In the old regime, a home you live in allows up to ₹2 lakh for interest and ₹1.5 lakh for principal.",
+      "In the new regime, a self-occupied home gets no deduction.",
+      "Co-owners who are also co-borrowers can each claim based on what they pay.",
+    ],
+    faq: [
+      { q: "Can I claim both HRA and home loan benefits?", a: "Yes, if you own one house and genuinely live on rent in another, for example because you work in a different city. Both claims need the old tax regime." },
+      { q: "Does prepaying the loan give a tax deduction?", a: "Yes. A part prepayment counts as principal, so it falls within the same ₹1.5 lakh limit in the old regime." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["home loan tax benefit", "section 24 home loan", "home loan interest deduction", "80c home loan principal", "tax saving on home loan"],
     art: { variant: "card", palette: "brass" },
-    bodyMarkdown: "A home loan is the single largest tax break available to a salaried Indian, far bigger than 80C investments, health insurance, or NPS. It can reduce your taxable income by up to Rs 3.5 lakh per year. Most people claim the principal repayment under 80C and miss the far more valuable interest deduction. Here is every tax benefit a home loan gives you, how they interact, and a real worked example.\n\n## The two tax benefits - do not confuse them\n\nA home loan gives you TWO separate tax deductions:\n\n### 1. Principal repayment - Section 80C\n\nThe principal portion of your EMI qualifies for deduction under Section 80C, up to Rs 1,50,000 per year. This is part of the overall 80C limit, so if you are already claiming Rs 1,50,000 through EPF, PPF, ELSS, or insurance, the principal repayment gives you no additional benefit.\n\n**Important condition:** You cannot sell the house within 5 years of possession. If you do, the 80C deduction claimed in previous years is reversed and added back to your income in the year of sale.\n\n### 2. Interest payment - Section 24(b)\n\nInterest paid on a home loan for a **self-occupied** property is deductible up to **Rs 2,00,000 per year**. This is entirely separate from 80C; it comes under Section 24(b) of the Income-tax Act.\n\nFor a **let-out** property, there is **no upper limit** on the interest deduction. However, the loss from house property that can be set off against salary or other income in the same year is capped at Rs 2,00,000. Any loss beyond Rs 2,00,000 can be carried forward for 8 years and set off against future house property income.\n\n## Worked example: Rs 50 lakh loan, 25-year tenure, 8.5% interest\n\nLet us work through a real scenario to show both deductions and the total tax saved.\n\n**Loan details:**\n- Loan amount: Rs 50,00,000\n- Interest rate: 8.5%\n- Tenure: 25 years\n- EMI: Rs 40,256\n\n**Year 1 breakup:**\n- Total EMI paid: Rs 4,83,072 (12 × Rs 40,256)\n- Interest portion: Rs 4,21,680 (first year: interest is front-loaded)\n- Principal portion: Rs 61,392\n\n**Tax deductions:**\n| Deduction | Section | Amount Claimed | Maximum Allowed | Tax Saved (30% bracket) |\n|---|---|---|---|---|\n| Interest | 24(b) | Rs 2,00,000 | Rs 2,00,000 | Rs 62,400 (including 4% cess) |\n| Principal | 80C | Rs 61,392 | Rs 1,50,000 (shared with other 80C) | Rs 19,153 (at 30% bracket) |\n| **Total** | | **Rs 2,61,392** | | **Rs 81,553** |\n\nIn year 1, the borrower saves Rs 81,553 in tax. Over a 25-year loan, the cumulative tax saved can exceed Rs 15 lakh, assuming the borrower stays in the old tax regime and has enough taxable income to absorb the deductions.\n\n## How the interest portion changes over the loan\n\nHome loan interest is front-loaded. In year 1, nearly 87% of your EMI is interest. By year 10, roughly 65% is interest. By year 20, roughly 30% is interest. This matters for tax planning:\n\n- In early years, the interest deduction alone may exceed Rs 2,00,000; you will be claiming the full Rs 2,00,000 every year.\n- In later years, as the interest portion falls below Rs 2,00,000, the deduction decreases naturally.\n- The principal deduction remains small in early years and becomes more meaningful in later years.\n\n## Under-construction property - the extra benefit\n\nIf your home is under construction, you cannot claim any deduction until construction is complete and you get possession. However, the interest paid during the construction period is not lost; it is accumulated and can be claimed in **5 equal instalments** starting from the year of possession.\n\nThis is called **pre-construction interest**. If you paid Rs 8,00,000 in interest during the 3 years of construction, you can claim Rs 1,60,000 per year (Rs 8,00,000 ÷ 5) for 5 years after possession, in addition to the regular Rs 2,00,000 annual limit on post-possession interest.\n\n## Stamp duty and registration - Section 80C\n\nStamp duty and registration charges paid for the purchase of the house qualify under Section 80C, within the overall Rs 1,50,000 limit. You can claim this in the year of payment, even if the house is still under construction. This is separate from the principal repayment deduction and is available even before possession.\n\n## Joint home loan - both borrowers can claim\n\nIf the loan is taken jointly (commonly by a husband and wife), both co-borrowers can claim the interest and principal deductions, provided both are co-owners of the property. If only one spouse is the owner but both are borrowers, only the owner-spouse gets the tax benefit.\n\nThe total deduction claimed by both cannot exceed the actual interest paid. Each borrower claims the deduction in proportion to their share in the loan.\n\n## Important: this is only for the old tax regime\n\nUnder the new tax regime, home loan interest deduction under Section 24(b) is **not available** for a self-occupied property. Principal repayment under Section 80C is also not available. The only home loan benefit under the new regime is for let-out property: interest can be claimed against rental income.\n\nBefore planning your tax around a home loan, confirm which regime you are in. If your employer has switched you to the new regime, these deductions may not apply.\n\n## Frequently Asked Questions\n\n### Can I claim both HRA and home loan interest?\nYes, under specific conditions. You can claim HRA for the house you actually live in on rent, and home loan interest for a house you own in a different city (or the same city, if you have a genuine reason for not living there). You cannot claim both for the same house.\n\n### What documents do I need to claim home loan tax benefits?\nA home loan interest certificate from your bank or lender: this is the primary document. It states the total interest and principal paid during the financial year. Also keep the loan sanction letter, possession letter, and completion certificate (for under-construction property).\n\n### Can I claim home loan interest for a second house?\nYes. For a self-occupied second house, the interest deduction limit is Rs 2,00,000 (combined limit for all self-occupied properties). For a let-out second house, there is no limit on interest deduction, but the loss set-off against other income is capped at Rs 2,00,000 per year.\n\n### Is the Rs 2 lakh limit per person or per property?\nPer person, combined across all self-occupied properties. If you own two self-occupied houses, the total interest deduction across both cannot exceed Rs 2,00,000.\n\n### What if my home loan interest is less than Rs 2,00,000?\nYou claim the actual interest paid. The Rs 2,00,000 is a ceiling, not a flat deduction. If you paid Rs 1,20,000 in interest, you claim Rs 1,20,000.\n\n## Disclaimer\n\nThis article is for educational purposes only. Tax provisions are subject to change. Consult a qualified tax professional before making claims. The worked example uses illustrative numbers and assumed tax rates.",
+    bodyMarkdown: `A home loan on a house you live in can reduce your taxable income by up to ₹3.5 lakh a year in the old tax regime: ₹2 lakh for interest and up to ₹1.5 lakh for principal. In the new regime, a self-occupied home gets no deduction at all. A rented-out home can still claim interest against its rent in both regimes.
+
+## Home loan deduction limits for FY 2026-27
+
+| Part of the loan | Old regime | New regime |
+| --- | --- | --- |
+| Interest, self-occupied home | Up to ₹2 lakh a year | Not allowed |
+| Principal, stamp duty, registration | Within the ₹1.5 lakh 80C limit | Not allowed |
+| Interest, rented-out home | Full interest against rent; up to ₹2 lakh of loss set off against other income | Against rent only; the loss cannot reduce salary income |
+
+The interest deduction was section 24(b) of the 1961 Act and is now section 22 of the Income-tax Act, 2025. Section 80C is now section 123.
+
+## How much tax a home loan saves: an example
+
+Take a ₹50 lakh loan at 8.5% for 25 years. The EMI is ₹40,261. In the first year you pay about ₹4,22,681 of interest and ₹60,455 of principal.
+
+You can claim ₹2,00,000 of interest and ₹60,455 of principal, a total of ₹2,60,455. At the 30% rate with cess, that saves about ₹81,262. The other ₹2,22,681 of interest gives no benefit on a self-occupied home. See the split for your own loan on the [EMI calculator](/calculators/emi).
+
+## Interest paid before possession
+
+Interest paid while the house is being built can be claimed in five equal yearly parts, starting from the year construction is completed. For a self-occupied home, this amount sits inside the ₹2 lakh yearly limit. It is not an extra deduction. The house must also be completed within five years from the end of the year in which you took the loan, or the limit falls to ₹30,000.
+
+## Joint home loan
+
+Two co-owners who are also co-borrowers can each claim up to ₹2 lakh of interest and ₹1.5 lakh of principal, based on what each one pays. Being only a co-borrower is not enough. You must own a share in the property.
+
+## If you sell within five years
+
+If you sell the house within five years from the end of the year you got possession, the principal deductions you claimed earlier are added back to your income in the year of sale. The interest deduction is not reversed.
+
+## Loans from 2019 to 2022 may get more
+
+First-time buyers with a loan sanctioned between 1 April 2019 and 31 March 2022 could qualify for up to ₹1.5 lakh of extra interest deduction under section 80EEA, if the stamp value was ₹45 lakh or less and they owned no other home on the sanction date. It continues until the loan is repaid, but new loans do not qualify.
+
+## Is the old regime worth it for a home loan
+
+Home loan deductions alone rarely make the old regime cheaper. At a salary of ₹18 lakh, you need about ₹6.92 lakh of old-regime deductions, including the ₹50,000 standard deduction, to match the new regime. Our [break-even table](/tax-regime-break-even) gives the figure for each salary. Work out both on the [income tax calculator](/calculators/income-tax) before you decide, and see [home loan or rent](/blog/home-loan-vs-rent) if you have not bought yet.`,
   },
   {
     slug: "epf-withdrawal-online-2026",
-    title: "EPF Withdrawal Online 2026: Full Process, Forms, Tax Rules & When You Should Not Withdraw",
-    metaTitle: "EPF Withdrawal Online 2026: Process, Forms & Tax Rules",
+    title: "EPF Withdrawal Online: Rules, Limits and Steps in 2026",
+    metaTitle: "EPF Withdrawal Online 2026: New Rules, Limits and Tax",
     excerpt:
-      "How to withdraw your EPF online through the UAN portal - partial withdrawal, full settlement, Form 31, Form 19, Form 10C, tax on early withdrawal, and the real cost of cashing out early.",
+      "After 12 months in EPF you can withdraw up to 75% of the balance online. Full withdrawal needs 12 months without a job. See the steps, limits and tax.",
     category: "Investing",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "You can withdraw up to 75% of your EPF balance after 12 months of membership.",
+      "Full withdrawal after leaving a job needs 12 continuous months out of covered work.",
+      "Withdrawals before five years of service are taxable, with 10% TDS at ₹50,000 or more.",
+    ],
+    faq: [
+      { q: "Can I withdraw PF while still working?", a: "Yes, after 12 months of membership, up to 75% of your balance. You do not have to resign." },
+      { q: "Can I withdraw PF through UPI or an ATM?", a: "Not generally yet. EPFO has been testing both, but online claims to your bank account remain the normal route as of December 2026." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["epf withdrawal online", "how to withdraw pf online", "pf withdrawal process", "epf advance form 31", "epf final settlement", "pf withdrawal tax"],
     art: { variant: "coins", palette: "brass" },
-    bodyMarkdown: "Your EPF (Employee Provident Fund) is a retirement corpus, but the EPFO allows you to withdraw it before retirement under specific conditions. You can withdraw partially for medical emergencies, home purchase, education, or marriage. You can withdraw fully when you leave your job and are unemployed for 2 months. Here is exactly how to do it online, which form to use, and, just as importantly, when NOT to withdraw.\n\n## The different types of EPF withdrawal\n\nThere are three distinct types of EPF withdrawal, each with its own form and conditions:\n\n### 1. Full and final settlement (Form 19 + Form 10C)\n\nWhen you leave a job and remain unemployed for **2 continuous months**, you can withdraw your entire EPF balance (your contribution + employer contribution + interest).\n\n**Form 19:** Claims your own EPF contribution (12% of basic + DA).\n**Form 10C:** Claims the EPS (Employee Pension Scheme) portion; this can be a withdrawal certificate or a scheme certificate, depending on your years of service.\n\n### 2. Partial withdrawal / Advance (Form 31)\n\nYou can withdraw a portion of your EPF for specific purposes without leaving your job:\n- **Medical treatment:** For self, spouse, children, or dependent parents. Up to 6 times basic salary + DA or the employee's share with interest, whichever is lower. No minimum service required.\n- **Home purchase / construction:** After 5 years of service. Up to 36 times the monthly wages.\n- **Home loan repayment:** After 10 years of service. Up to 36 times the monthly wages.\n- **Higher education of children:** After 7 years of service. Up to 50% of the employee's share.\n- **Marriage of self, children, or siblings:** After 7 years of service. Up to 50% of the employee's share.\n- **One year before retirement:** Up to 90% of the balance.\n\n### 3. Pension withdrawal (Form 10C alone)\n\nIf you have completed less than 10 years of service, you can withdraw the EPS contribution as a lump sum instead of a pension. The withdrawal amount depends on your salary and years of service, calculated as per the EPS table.\n\n## How to withdraw EPF online - step by step\n\n### Step 1: Ensure your UAN is active and KYC is complete\n\nBefore initiating a withdrawal, log in to the UAN member portal (https://unifiedportal-mem.epfindia.gov.in). Check:\n- Your UAN is activated.\n- Aadhaar is linked and verified (KYC shows 'Approved').\n- Bank account is seeded and verified.\n- PAN is linked.\n\nIf any of these are incomplete, the withdrawal will be rejected.\n\n### Step 2: Select the correct claim type\n\nLog in with your UAN and password. Go to **Online Services > Claim (Form 31, 19, 10C, 10D).**\n\nEnter the last four digits of your linked bank account for verification. Click 'Proceed.'\n\n### Step 3: Choose the form\n\n- For partial withdrawal (advance) while still employed: Select **Form 31** and the specific purpose (illness, housing, education, marriage).\n- For full settlement after leaving employment: Select **Form 19** (PF settlement) and **Form 10C** (pension withdrawal or scheme certificate).\n- For pension withdrawal only: Select **Form 10C** alone.\n\n### Step 4: Fill in the details\n\n- For Form 31: Enter the purpose, the amount requested, and upload supporting documents if required (medical certificate, housing loan sanction letter, fee receipt, marriage invitation).\n- For Form 19/10C: Enter the date of leaving and select whether you want a scheme certificate (if 10+ years service and you want to preserve pension) or withdrawal (if less than 10 years).\n\n### Step 5: Submit and track\n\nSubmit the claim. You will receive an SMS with a reference number. The processing time is typically 5-20 working days. Track the status under Online Services > Track Claim Status.\n\n## Tax on EPF withdrawal\n\nEPF withdrawal is tax-free IF:\n- You have completed **5 continuous years** of service.\n- If you changed jobs, your EPF was transferred (not withdrawn); the years are cumulative.\n\nIf you withdraw before 5 years:\n- Your **own contribution (12% of basic)** and the interest on it is taxable as income in the year of withdrawal.\n- The **employer contribution** and its interest is taxable as income.\n- The 80C deduction you claimed in previous years on your EPF contribution is reversed and added back to your income.\n\nIf you withdraw before 5 years due to:\n- Ill health or disability.\n- The employer shutting down.\n- Any reason beyond your control.\n...the withdrawal may still be tax-free, but you will need to declare the reason and the EPFO may ask for documentation.\n\n## How much tax you actually pay\n\nThe taxable portion (your contribution + employer contribution + interest) is taxed at your slab rate. But there is an additional cost: since the EPFO has not deducted TDS on your contributions when they were made, the entire accumulated balance that is taxable in the year of withdrawal can push you into a higher tax bracket.\n\nThe EPFO deducts TDS at 10% (20% if PAN is not provided) at the time of withdrawal if the taxable amount exceeds Rs 50,000. This TDS is against your final tax liability; you can claim it when filing your ITR.\n\n## When you should NOT withdraw\n\nEPF interest (currently 8.25% for FY 2025-26, announced annually) is fully tax-free, even after the 5-year mark as long as you remain employed. No other fixed-income instrument in India gives you tax-free compounding at 8%+. Withdrawing resets your service years to zero for the tax-free test and you lose the compounding on the withdrawn amount.\n\nBefore withdrawing for a non-emergency:\n1. Check if you can borrow instead: a personal loan at 12% may be better than losing 8.25% tax-free compounding permanently.\n2. Check if a partial withdrawal (Form 31) for a specific purpose meets your need without wiping out the full balance.\n3. Run the numbers: Rs 1,00,000 left in EPF at 8.25% for 20 years grows to Rs 4,90,000. Withdraw it now, and that future corpus is gone.\n\n## Frequently Asked Questions\n\n### How long does EPF withdrawal take online?\nTypically 5-20 working days for online claims with complete KYC. Claims requiring employer verification or manual review may take longer, up to 30 days.\n\n### Can I withdraw EPF without leaving my job?\nOnly through a partial withdrawal (Form 31) for specific permitted purposes. General withdrawal while still employed is not allowed.\n\n### What if my UAN is not linked to Aadhaar?\nAadhaar linking is mandatory for online EPF withdrawal. Link it on the UAN portal before initiating a claim. Without Aadhaar verification, the claim will be rejected.\n\n### Can I withdraw EPF if I am unemployed for less than 2 months?\nNo. You must be unemployed for 2 continuous months before applying for full settlement. The EPFO may ask for a declaration of unemployment.\n\n### What happens to my EPF if I do not withdraw it after leaving a job?\nThe account becomes inoperative after 36 months of no contributions. Interest stops accruing after 36 months of inactivity. It is better to either transfer the EPF to your new employer or withdraw it within the 36-month window.\n\n### Can I withdraw the employer's EPF contribution?\nYes, in a full settlement (Form 19), you receive your own contribution plus the employer's EPF contribution plus interest on both. The employer's EPS contribution is handled separately through Form 10C.\n\n## Disclaimer\n\nThis article is for educational purposes only. EPF rules and interest rates are subject to change. Verify current procedures on the EPFO UAN portal (unifiedportal-mem.epfindia.gov.in). For specific withdrawal issues, contact the EPFO helpdesk.",
+    bodyMarkdown: `Under the EPF Scheme, 2026, you can withdraw up to 75% of your PF balance after 12 months of membership, because 25% must stay in the account. The full balance is paid at retirement after 55, or after 12 months in a row without EPF-covered work. Claims are filed on the EPFO member portal or the UMANG app.
+
+The new scheme replaced the 1952 scheme in 2026, so older articles that mention a two-month wait or 90% advances are out of date.
+
+## EPF withdrawal rules at a glance
+
+| Reason | When | Limit |
+| --- | --- | --- |
+| Illness | After 12 months of membership | No limit on the number of claims |
+| Education | After 12 months of membership | Up to 10 times |
+| Marriage | After 12 months of membership | Up to 5 times |
+| Buying, building or repairing a home | After 12 months of membership | Up to 5 times |
+| Special circumstances | After 12 months of membership | Up to 2 times in a financial year |
+| Full withdrawal | Retirement after 55, permanent disability, retrenchment, VRS or moving abroad for good | 100% at once |
+| Full withdrawal after leaving a job | 12 continuous months out of covered employment | 100% |
+
+Each partial claim can cover up to the whole eligible balance, which is your balance minus the 25% that must remain. The minimum claim is ₹1,000. If your PF balance is ₹4,00,000, you can withdraw up to ₹3,00,000 and ₹1,00,000 stays invested.
+
+## A change that is approved but not in force
+
+On 19 November 2026 the EPFO's Central Board approved lowering the minimum balance from 25% to 10% and cutting the wait for full withdrawal from 12 months to 2. These changes had not been notified when we checked on 24 December 2026, so claims still follow the limits above.
+
+## How to withdraw EPF online
+
+1. Check that your UAN is active and linked to your Aadhaar, PAN and bank account, with KYC approved by your employer.
+2. Log in to the [EPFO member portal](https://unifiedportal-mem.epfindia.gov.in/memberinterface/) with your UAN, or open EPFO services on UMANG.
+3. Go to the online claim section, confirm your bank account and choose the type of claim.
+4. Enter the reason and the amount, then verify with the Aadhaar OTP.
+5. Note the claim number and follow it under claim status.
+
+Claims up to ₹5 lakh can be settled automatically when your KYC details match. Others are checked by the regional office. Mismatched names, dates of birth or a missing exit date are common reasons for rejection.
+
+## Tax on EPF withdrawal
+
+EPF withdrawal is tax-free after five years of continuous service, counting time with earlier employers if you transferred the balance. Before five years, the withdrawal is taxable and 10% TDS applies when it is ₹50,000 or more. If your total income is below the taxable limit, Form 121 (which replaced Forms 15G and 15H from April 2026) can stop the TDS.
+
+## Your EPS pension money is separate
+
+Part of your employer's contribution goes to the pension scheme (EPS), and the 75% rule does not apply to it. With 10 years or more of service you get a pension from 58, or a reduced one from 50. With less than 10 years you can claim a withdrawal benefit, but the EPS 2026 scheme makes you wait 36 months after your last contribution fell due if you have not joined another covered employer.
+
+## Transfer instead of withdrawing
+
+When you change jobs, moving the old balance to the new account keeps your five-year count and your interest running. Taking out ₹1 lakh also has a cost: at the 8.25% rate for FY 2025-26, ₹1 lakh left for 20 years would grow to about ₹4.88 lakh. See the effect on your own balance with the [EPF calculator](/calculators/epf), and read [NPS vs EPF](/comparisons/nps-vs-epf) if you are planning retirement money. If you need the cash for an emergency, an [emergency fund](/blog/emergency-fund-guide) protects your PF next time.`,
   },
   {
     slug: "cagr-vs-xirr-vs-absolute-return",
-    title: "CAGR vs XIRR vs Absolute Return: Which One Actually Matters for Your SIP?",
+    title: "CAGR vs XIRR vs Absolute Return: Which One to Use",
+    metaTitle: "CAGR vs XIRR vs Absolute Return: Which One to Use",
     excerpt:
-      "Your mutual fund statement shows three different return numbers. One is misleading, one is useful for lump sums, and one is the only number that matters for SIP investors. Here is how to read all three.",
+      "Use CAGR for a single investment, XIRR for a SIP and absolute return for periods under a year. See all three worked out on the same ₹4.5 lakh portfolio.",
     category: "Investing",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Use CAGR for one investment and XIRR for many, such as a SIP.",
+      "Use absolute return only for periods below one year.",
+      "XIRR over a few months can look far higher or lower than the real trend.",
+    ],
+    faq: [
+      { q: "Is XIRR the same as IRR?", a: "Almost. IRR assumes equal gaps between cash flows, while XIRR uses the actual date of each one." },
+      { q: "Why is my SIP's XIRR negative when I have a small gain in one fund?", a: "Apps often show XIRR for the whole portfolio. If other funds are below cost, the combined XIRR can be negative even when one fund is in profit." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["cagr vs xirr", "cagr meaning", "xirr meaning", "absolute return vs cagr", "how is sip return calculated", "mutual fund return calculation"],
     art: { variant: "chart", palette: "deep" },
-    bodyMarkdown: "Your mutual fund app or statement shows three different return percentages. One says 85%. Another says 13%. A third says 14.2%. Which one is real? All of them; they just measure different things. Using the wrong one to evaluate your investment is how people make expensive decisions. Here is what each number actually means and which one you should look at.\n\n## Absolute Return: the simple but misleading number\n\nAbsolute return is just (current value ÷ invested amount − 1) × 100. It answers: 'How much have I made in total?'\n\nIf you invested Rs 1,00,000 five years ago and it is now worth Rs 1,85,000, your absolute return is 85%. It sounds impressive. But it completely ignores time. An 85% return over 25 years is terrible. An 85% return over 6 months is extraordinary. Same number, entirely different meaning.\n\n**When to use it:** For investments held for less than one year, where annualising would be misleading. For comparing your current balance against your original investment amount, just to know the total gain.\n\n**When to ignore it:** Whenever comparing investments of different durations. A 5-year-old investment with 85% absolute return vs a 1-year-old investment with 20% absolute return tells you nothing useful.\n\n## CAGR: the annualised single-investment number\n\nCAGR (Compound Annual Growth Rate) answers: 'If my investment grew at a steady rate every year, what would that rate be?' It smooths out all the ups and downs into a single annual percentage.\n\nFormula: CAGR = (End Value / Start Value)^(1/n) − 1, where n is the number of years.\n\nIf Rs 1,00,000 grew to Rs 1,85,000 in 5 years, CAGR = (1,85,000 / 1,00,000)^(1/5) − 1 = 13.1%.\n\nCAGR is perfect for a lumpsum investment: you put money in once, let it grow, and want to know the annualised rate. But it has a blind spot: CAGR ignores the timing of cash flows. For a SIP, where money goes in every month, CAGR is mathematically wrong.\n\n**When to use it:** Evaluating a one-time lumpsum investment. Comparing fund performance over the same time period.\n\n**When to ignore it:** For SIPs. Every SIP instalment has a different holding period, and CAGR cannot account for this.\n\n## XIRR: the only number that matters for SIP investors\n\nXIRR (Extended Internal Rate of Return) accounts for the fact that every SIP instalment was invested on a different date and has been compounding for a different duration.\n\nA Rs 10,000 monthly SIP for 5 years has 60 different cash flows, each one invested at a different NAV. The first instalment has been compounding for 60 months. The last instalment for just 1 month. CAGR treats them all as if they started at the same time, which inflates or deflates the return depending on market direction.\n\nXIRR solves this by finding the rate that makes the present value of all outflows (your SIP instalments) equal to the present value of the inflow (your final corpus), weighted by time.\n\n**When to use it:** Always, for any investment with multiple cash flows at different times. SIPs, SWPs, staggered investments, dividend reinvestments.\n\n**When to ignore it:** For a single lumpsum investment, CAGR is simpler and mathematically identical for one cash flow.\n\n## Real example: why the number you use matters\n\nConsider a Rs 10,000/month SIP in a Nifty 50 index fund for 3 years (36 instalments = Rs 3,60,000 invested). The corpus is Rs 4,80,000.\n\n- **Absolute Return:** (4,80,000 / 3,60,000 − 1) × 100 = 33.3%. Looks decent.\n- **CAGR (treating it as a lumpsum at the start):** (4,80,000 / 3,60,000)^(1/3) − 1 = 10.1%. Understates the true return because the last instalment had no time to grow.\n- **XIRR:** Approximately 14.5%. This is the correct, time-weighted annual return.\n\nThe difference between CAGR (10.1%) and XIRR (14.5%) is 4.4 percentage points, because CAGR incorrectly assumes all Rs 3,60,000 was invested on day 1.\n\n## Which number should you look at?\n\n| Investment type | Use this |\n|---|---|\n| Monthly SIP | XIRR |\n| Single lumpsum held for 1+ years | CAGR |\n| Held for less than 1 year | Absolute Return |\n| Multiple top-ups or staggered investments | XIRR |\n| Comparing two funds over the same period | CAGR or XIRR, but use the same one for both |\n\nMost mutual fund statements and apps now show XIRR for SIP investments. If yours only shows CAGR, you are seeing a mathematically incorrect annualised return for your SIP; it is likely understating your actual return.\n\n## Frequently Asked Questions\n\n### What is a good XIRR for a SIP?\nFor diversified equity funds over 7+ years, an XIRR of 10-14% is realistic. Above 14% is excellent. Below 8% over a 7-year period is below-average for Indian equity funds. For debt funds, 6-8% is realistic.\n\n### How is XIRR calculated?\nXIRR uses an iterative mathematical method (Newton-Raphson) to find the discount rate that makes the net present value of all cash flows equal to zero. You do not need to calculate it manually; Excel, Google Sheets, and most mutual fund apps have a built-in XIRR function.\n\n### Why does my app show a different return than my friend's app for the same fund?\nDifferent apps may use different methods. One may show CAGR, another XIRR, a third may show time-weighted return (TWR). For the same SIP in the same fund, compare XIRR, not CAGR or absolute return.\n\n### Does dividend reinvestment affect XIRR?\nYes, if you reinvest dividends, they are treated as additional outflows (negative numbers) in the XIRR calculation, and the final corpus includes the reinvested units. For the Growth option (where dividends are not paid out), XIRR is calculated on the NAV growth only.\n\n### Is XIRR the same as annualised return?\nNot exactly. XIRR is one type of annualised return, one that accounts for irregular cash flows. An 'annualised return' without qualification could be CAGR, XIRR, or simple annualised return. Always check which methodology is being used.\n\n## Disclaimer\n\nThis article is for educational purposes only. Return calculations are mathematical and should be verified. Past returns do not guarantee future results.",
+    bodyMarkdown: `Use CAGR when you invested once, XIRR when you invested on several dates (such as a SIP), and absolute return for periods shorter than a year. CAGR and XIRR both give a yearly rate. Absolute return only shows the total gain and ignores how long it took, so it cannot be compared across different periods.
+
+## CAGR, XIRR and absolute return compared
+
+| Measure | Best for | Counts time? | Counts each instalment date? |
+| --- | --- | --- | --- |
+| Absolute return | Holdings under one year | No | No |
+| CAGR | One lump sum, one end value | Yes | No |
+| XIRR | SIPs, top-ups, withdrawals | Yes | Yes |
+
+## Absolute return: total gain only
+
+Absolute return is (current value minus amount invested) divided by amount invested. If ₹1,00,000 becomes ₹1,50,000, the absolute return is 50%. That is excellent in two years and ordinary in eight, and the number does not tell you which one it was.
+
+## CAGR: yearly growth of one investment
+
+CAGR, the compound annual growth rate, is (end value ÷ start value) raised to 1 ÷ years, minus 1. If ₹1,00,000 becomes ₹2,00,000 in five years, the CAGR is 14.87%. It smooths the path: the investment may have fallen in some years and jumped in others. The [CAGR calculator](/calculators/cagr) does this for any start and end value.
+
+CAGR breaks when money goes in on different dates, because it treats all of it as invested on day one.
+
+## XIRR: the right measure for a SIP
+
+XIRR finds the single yearly rate that explains every cash flow on its own date. Suppose you invest ₹10,000 a month for 36 months, ₹3,60,000 in all, and the value one month after the last instalment is ₹4,50,000.
+
+| Measure | Result | What it means here |
+| --- | --- | --- |
+| Absolute return | 25.0% | Total gain on the money invested |
+| CAGR (wrongly used) | 7.7% | Treats all ₹3.6 lakh as invested for 3 years |
+| **XIRR** | **15.0%** | The actual yearly rate your money earned |
+
+The average instalment was invested for only about 18 months, which is why CAGR understates a SIP's result.
+
+## How to calculate XIRR in Excel or Google Sheets
+
+1. Put each investment date in column A and the amount in column B with a minus sign.
+2. In the last row, put today's date and the current value as a positive number.
+3. Enter **=XIRR(B1:B37, A1:A37)**, adjusting the range to your rows.
+
+Most mutual fund apps and the consolidated account statement also show XIRR. For planning a future SIP, use the [SIP calculator](/calculators/sip), and for past fund returns the [mutual fund returns calculator](/calculators/mutual-fund-returns).
+
+## Mistakes to avoid when comparing returns
+
+- Comparing your SIP's XIRR with a fund's published CAGR. They measure different cash flows. Compare your XIRR with the XIRR of the same SIP in an index fund.
+- Trusting XIRR for a few months. Short periods are scaled up to a full year, so a 4% gain in two months can appear as more than 25%.
+- Ignoring risk. A higher return over one period says nothing about how far the fund fell. Our [guide to reading a factsheet](/blog/how-to-read-mutual-fund-factsheet) covers the risk numbers.`,
   },
   {
     slug: "senior-citizen-savings-scheme-2026",
-    title: "Senior Citizen Savings Scheme (SCSS) 2026: Interest Rate, Eligibility, Tax & Calculator",
+    title: "Senior Citizen Savings Scheme: 8.2% Interest, Rules and Tax",
+    metaTitle: "SCSS 2026: 8.2% Interest Rate, Limit, Rules and Tax",
     excerpt:
-      "SCSS offers 8.2% interest with sovereign guarantee, quarterly payouts, and 80C tax benefit. Here is who can open it, the maximum deposit, tax rules, and how it compares with FD and PMVVY.",
+      "SCSS pays 8.2% a year, paid every quarter, on ₹1,000 to ₹30 lakh for people aged 60 or more. See the payout table, early closure charges and TDS rules.",
     category: "Savings",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "SCSS pays 8.2% a year for October to December 2026, credited every quarter.",
+      "The limit is ₹30 lakh per person, and a couple can invest ₹30 lakh each.",
+      "Interest is taxable, with 10% TDS once it crosses ₹1 lakh in a year.",
+    ],
+    faq: [
+      { q: "What happens to SCSS when the account holder dies?", a: "The deposit is paid to the nominee or legal heirs. A spouse who is joint holder or sole nominee can continue the account if eligible. No closure charge applies." },
+      { q: "Can I add money to an existing SCSS account?", a: "No. Each account takes one deposit. To invest more, open another account within the ₹30 lakh total." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["senior citizen savings scheme", "scss interest rate 2026", "scss eligibility", "scss tax benefit", "senior citizen investment", "scss vs fd"],
     art: { variant: "coins", palette: "forest" },
-    bodyMarkdown: "The Senior Citizen Savings Scheme (SCSS) is a government-backed small savings scheme for Indians aged 60 and above. It offers one of the highest guaranteed interest rates available, with quarterly payouts and a Section 80C tax benefit. For a retiree who wants predictable income without market risk, SCSS is among the best options currently available.\n\n## Interest rate: 8.2% for Q2 FY 2026-27\n\nThe interest rate on SCSS is set by the government every quarter and is linked to government bond yields. For the July-September 2026 quarter, the rate is 8.2% per annum, compounded and paid quarterly.\n\nInterest is credited directly to your bank account on the first working day of April, July, October, and January. On a maximum deposit of Rs 30,00,000, the quarterly interest is approximately Rs 61,500. Annual interest: Rs 2,46,000.\n\n**Important:** The interest rate is fixed at the time of account opening for the entire 5-year tenure. If rates rise or fall after you open the account, your rate is locked. If rates rise significantly, wait for the new quarter's rate before opening.\n\n## Eligibility\n\nYou can open an SCSS account if you are:\n- Aged **60 years or above**.\n- Aged **55-60 years** and have retired under a voluntary retirement scheme (VRS) or superannuation, provided the account is opened within 1 month of receiving retirement benefits.\n- A retired defence personnel aged **50-60 years**, subject to specific conditions.\n\nNRIs are NOT eligible. HUFs are NOT eligible.\n\n## Deposit limits\n\n- **Minimum:** Rs 1,000.\n- **Maximum:** Rs 30,00,000 (Rs 30 lakh).\n- Multiple accounts: You can open more than one account, but the total across all accounts cannot exceed Rs 30 lakh.\n- Deposits must be in multiples of Rs 1,000.\n\nThe Rs 30 lakh limit was increased from Rs 15 lakh in the 2023 Union Budget, doubling the maximum benefit for senior citizens.\n\n## Tenure and premature closure\n\n- **Standard tenure:** 5 years from the date of opening.\n- **Extension:** Can be extended for an additional 3 years by applying within 1 year of maturity.\n- **Premature closure:** Allowed at any time, but:\n  - If closed before 1 year: the interest already paid is recovered from the principal.\n  - If closed after 1 year but before 2 years: 1.5% penalty on the deposit.\n  - If closed after 2 years but before 5 years: 1% penalty on the deposit.\n\n## Tax treatment\n\n- **Deposit:** Qualifies for deduction under Section 80C (up to Rs 1,50,000 overall 80C limit).\n- **Interest:** Fully taxable as 'Income from Other Sources' at your applicable slab rate. There is no TDS deduction on SCSS interest; you must declare it in your ITR and pay tax if applicable.\n- **Penalty:** If your total interest from all SCSS accounts exceeds Rs 50,000 in a financial year, TDS may apply under the general interest provisions.\n\nThis is the key trade-off: the interest rate is high (8.2%), but it is fully taxable. A retired person in the 20% tax bracket effectively earns 6.56% post-tax. Compare this with tax-free bonds or PPF (which continues earning interest beyond 15 years with extensions) before deciding.\n\n## How SCSS compares with FD and PMVVY\n\n| | SCSS | Senior Citizen FD | PMVVY |\n|---|---|---|---|\n| Interest rate | 8.2% (Q2 FY26-27) | 7.5-8.5% (varies by bank) | 7.4% |\n| Tenure | 5+3 years | 5-10 years | 10 years |\n| Maximum deposit | Rs 30 lakh | No limit | Rs 15 lakh |\n| Payout | Quarterly | Monthly/quarterly/annual | Monthly/quarterly/annual |\n| Government guarantee | Yes | No (DICGC up to Rs 5 lakh) | Yes |\n| 80C benefit | Yes | Only 5-year tax-saving FD | No |\n\nSCSS wins on rate and guarantee. Senior citizen FDs win on liquidity (you can break an FD instantly with a small penalty). PMVVY (Pradhan Mantri Vaya Vandana Yojana) offers a monthly pension for 10 years but at a lower rate, and the scheme may or may not be open for fresh subscriptions depending on government extensions.\n\n## How to open an SCSS account\n\nSCSS accounts can be opened at:\n- Post offices.\n- Authorised banks (SBI, PNB, Bank of Baroda, Canara Bank, and most major public and private sector banks).\n\nDocuments required:\n- PAN card.\n- Aadhaar card (mandatory).\n- Age proof (Aadhaar itself serves as age proof if date of birth is recorded).\n- Two passport-size photographs.\n- Bank account details for interest credit.\n\nFor VRS retirees: retirement letter or superannuation order and a certificate from the employer confirming the retirement date.\n\n## Should you invest the full Rs 30 lakh?\n\nNot necessarily. The 8.2% fully taxable return needs to be compared against your tax bracket and your need for liquidity. A retiree in the 0% tax bracket (income below Rs 3 lakh) gets the full 8.2%. A retiree in the 30% bracket gets 5.74% post-tax, at which point, tax-free bonds or even PPF extensions may be more efficient.\n\nA sensible approach for a senior with Rs 30 lakh to deploy:\n- SCSS: Rs 15-20 lakh (guaranteed, quarterly income).\n- Senior Citizen FD: Rs 5-10 lakh (liquidity buffer).\n- Debt mutual fund or SWP: Rs 5 lakh (potentially higher post-tax return, market-linked).\n\nSpread across instruments rather than putting everything into one, even if that one has the highest headline rate.\n\n## Frequently Asked Questions\n\n### Is SCSS better than a senior citizen FD?\nSCSS offers a higher guaranteed rate and an 80C benefit. Senior citizen FDs offer more flexibility (any amount, any tenure, easier premature closure). For the first Rs 15 lakh of retirement savings, SCSS usually wins. For liquid emergency funds, FD wins.\n\n### Can I open a joint SCSS account with my spouse?\nYes, but only with a spouse. The age and deposit limits apply individually; opening a joint account with a spouse who is also 60+ effectively doubles the combined limit to Rs 60 lakh (Rs 30 lakh each), though each account is separate for the purpose of the limit.\n\n### What happens to the SCSS account on the death of the account holder?\nThe account can be closed by the nominee or legal heir. Interest is paid up to the date of death. The nominee receives the principal and any unpaid interest.\n\n### Is SCSS interest rate fixed for 5 years?\nYes. The rate is fixed on the date of account opening and remains unchanged for the full 5-year tenure, even if the government revises the rate in subsequent quarters.\n\n### Can I reinvest my SCSS maturity amount?\nYes. At maturity, you can withdraw the full amount or extend the account for 3 more years at the interest rate prevailing at that time.\n\n## Disclaimer\n\nThis article is for educational purposes only. Interest rates are subject to quarterly revision by the government. Verify the current SCSS rate on the India Post or authorised bank website before investing. Consult a qualified financial advisor for personalised retirement planning.",
+    bodyMarkdown: `The Senior Citizen Savings Scheme (SCSS) pays 8.2% a year for October to December 2026, credited every three months. People aged 60 or above can deposit ₹1,000 to ₹30 lakh for five years. A ₹30 lakh deposit pays ₹61,500 every quarter. The rate is fixed on the day you open the account and stays the same for five years.
+
+The government reviews small-savings rates every quarter, so check the rate on the day you deposit.
+
+## SCSS interest on common deposit amounts
+
+| Deposit | Interest each quarter | Interest each year |
+| --- | --- | --- |
+| ₹1,00,000 | ₹2,050 | ₹8,200 |
+| ₹5,00,000 | ₹10,250 | ₹41,000 |
+| ₹15,00,000 | ₹30,750 | ₹1,23,000 |
+| ₹30,00,000 | ₹61,500 | ₹2,46,000 |
+
+Interest is paid out, not compounded. If you do not withdraw it, the SCSS account does not pay extra interest on it. Work out any other amount on the [SCSS calculator](/calculators/scss).
+
+## Who can open an SCSS account
+
+- Anyone aged 60 or above.
+- People aged 55 to 60 who have retired, if they invest within three months of getting their retirement benefits.
+- Retired defence personnel aged 50 or above, on the same condition.
+
+NRIs and Hindu Undivided Families cannot open one. You can hold several accounts, but the ₹30 lakh limit applies to all of them together. A joint account is allowed only with a spouse, and the whole deposit counts as the first holder's, so a couple can invest ₹30 lakh each.
+
+## How to open SCSS
+
+Visit a post office or an authorised bank branch with your PAN, Aadhaar, photographs, proof of age and the deposit. Deposits above ₹1 lakh must be made by cheque or transfer. People who retired early also need a certificate from the employer showing the retirement date and benefits paid.
+
+## Closing SCSS before five years
+
+| When you close | What you lose |
+| --- | --- |
+| Before 1 year | All interest paid so far is taken back |
+| After 1 year, before 2 years | 1.5% of the deposit |
+| After 2 years, before 5 years | 1% of the deposit |
+
+After five years you can extend the account in blocks of three years, as many times as you like. The extended account earns the rate in force on the date of extension.
+
+## Tax on SCSS
+
+SCSS interest is taxable at your slab rate. TDS at 10% applies when your interest crosses ₹1 lakh in a financial year. If your total tax is nil, submit Form 121 to stop the deduction. It replaced Form 15H from April 2026.
+
+In the old regime, the deposit counts towards the ₹1.5 lakh limit under section 80C (now section 123), and seniors can deduct up to ₹50,000 of deposit interest under section 80TTB (now section 153). The new regime allows neither, but total income up to ₹12 lakh pays no tax there.
+
+## SCSS or a senior citizen FD
+
+SCSS currently pays more than SBI's five-year deposit for seniors, which was [7.05% from 15 December 2026](https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits). FDs are easier to open for any term and have no ₹30 lakh limit. Compare more banks in our guide to [FD rates for senior citizens](/blog/fd-rates-senior-citizens-2026), and see the [Post Office Monthly Income Scheme](/calculators/post-office-mis) if you want monthly payments. PMVVY, the older LIC pension plan, has been closed to new buyers since 31 March 2023.`,
   },
   {
     slug: "sukanya-samriddhi-yojana-guide",
-    title: "Sukanya Samriddhi Yojana 2026: Interest Rate, Calculator, Maturity & Tax Benefits",
+    title: "Sukanya Samriddhi Yojana: Interest Rate, Maturity and Rules",
+    metaTitle: "Sukanya Samriddhi Yojana 2026: 8.2% Rate and Maturity",
     excerpt:
-      "SSY offers 8.2% tax-free interest for your girl child's future. Here is how much you need to invest, the maximum deposit, when the account matures, partial withdrawal rules, and how it compares with PPF.",
+      "Sukanya Samriddhi pays 8.2% tax-free for a girl under 10. ₹1.5 lakh a year for 15 years grows to about ₹71.8 lakh at 21 years. See rules and withdrawals.",
     category: "Savings",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "SSY pays 8.2% a year for October to December 2026, tax-free.",
+      "You deposit for 15 years and the account matures 21 years after opening.",
+      "Up to 50% can be withdrawn for higher education after 18 or class 10.",
+    ],
+    faq: [
+      { q: "Can I transfer an SSY account from a post office to a bank?", a: "Yes. The account can be moved between authorised banks and post offices anywhere in India." },
+      { q: "Does the interest stop after 21 years?", a: "Yes. No interest is paid after 21 years from opening, so withdraw the money when the account matures." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["sukanya samriddhi yojana", "ssy interest rate 2026", "sukanya samriddhi calculator", "ssy maturity", "ssy vs ppf", "girl child scheme"],
     art: { variant: "piggy", palette: "berry" },
-    bodyMarkdown: "Sukanya Samriddhi Yojana (SSY) is a government-backed savings scheme for a girl child's education and marriage. It currently offers 8.2% tax-free interest, one of the highest guaranteed, tax-free returns available in India. A small monthly investment started when your daughter is young can grow into a substantial corpus by the time she turns 21. Here is exactly how it works, the numbers, and what you should know before opening an account.\n\n## Interest rate: 8.2% for Q2 FY 2026-27\n\nThe SSY interest rate is set quarterly by the government, linked to government bond yields. For the July-September 2026 quarter, it is 8.2% per annum, compounded annually.\n\nLike PPF, the interest rate can change quarterly, but the compounding effect over 15-21 years means even small rate changes have a large impact on the final corpus.\n\n**Tax treatment:** The interest earned is fully exempt from tax. The maturity amount is fully exempt. Contributions qualify for Section 80C deduction, so SSY has EEE (Exempt-Exempt-Exempt) status.\n\n## Eligibility - who can open an account\n\n- The account must be opened in the name of a **girl child**.\n- The child must be an **Indian resident**.\n- The child must be **below 10 years of age** at the time of opening (age calculated from date of birth).\n- A parent or legal guardian opens and operates the account until the girl turns 18.\n- Only **two accounts per family** are allowed (exceptions for twins or triplets).\n\n## Deposit rules\n\n- **Minimum deposit:** Rs 250 per financial year.\n- **Maximum deposit:** Rs 1,50,000 per financial year.\n- Deposits can be made in multiples of Rs 50.\n- Deposits must be made for **15 years** from the year of opening. After 15 years, no further deposits are required, but the account continues earning interest until maturity.\n\nIf the minimum Rs 250 is not deposited in a year, the account becomes 'defaulted.' It can be revived by paying a penalty of Rs 50 per year of default plus the minimum Rs 250 deposit for the missed year.\n\n## Maturity and withdrawal\n\n- The account matures **21 years** from the date of opening.\n- Partial withdrawal of up to **50% of the balance** is allowed after the girl turns 18, for higher education expenses.\n- Premature closure is allowed only in specific circumstances: death of the account holder, or on compassionate grounds (life-threatening illness of the account holder).\n- If the girl marries before maturity (after turning 18), the account can be closed early, but this must be done within 3 months of the marriage date.\n\n## How much will you accumulate? Worked example\n\nLet us assume an SSY account is opened for a girl aged 2 years, with deposits of Rs 10,000 per month (Rs 1,20,000 per year) for 15 years. Interest rate: 8.2% throughout (illustrative).\n\n| Year | Annual Deposit | Balance (cumulative) |\n|---|---|---|\n| 1 | Rs 1,20,000 | Rs 1,29,840 |\n| 5 | Rs 1,20,000 | Rs 7,86,000 |\n| 10 | Rs 1,20,000 | Rs 20,15,000 |\n| 15 (deposits stop) | Rs 1,20,000 | Rs 39,30,000 |\n| 21 (maturity, no further deposits) | Rs 0 | Rs 61,20,000 |\n\nThe corpus grows from Rs 39.3 lakh at year 15 to Rs 61.2 lakh at year 21, even though no deposits were made in those 6 years. The power of compounding continues.\n\nTotal deposited: Rs 18,00,000. Total maturity: Rs 61,20,000. Total interest earned (tax-free): Rs 43,20,000.\n\n## SSY vs PPF - which one for your child?\n\n| | SSY | PPF (in child's name) |\n|---|---|---|\n| Who can open | Girl child under 10 | Anyone can open for a minor |\n| Interest rate | 8.2% (Q2 FY26-27) | 7.1% (Q2 FY26-27) |\n| Lock-in | 21 years (partial withdrawal from 18) | 15 years (partial withdrawal from 7) |\n| Tax benefit | EEE (tax-free at all stages) | EEE (tax-free at all stages) |\n| 80C deduction | Yes, within Rs 1,50,000 | Yes, within Rs 1,50,000 |\n| Best for | Girl child education/marriage | Any child's long-term goal |\n\nSSY offers a higher interest rate than PPF (8.2% vs 7.1% currently) but with a longer lock-in and specific purpose. If you have a girl child, SSY should generally be the first Rs 1,50,000 you allocate for her future. PPF can supplement it if you want an additional long-term vehicle.\n\n## How to open an SSY account\n\nAccounts can be opened at any post office or authorised bank (SBI, PNB, Bank of Baroda, Canara Bank, etc.).\n\nDocuments required:\n- Girl child's birth certificate.\n- Parent/guardian's PAN and Aadhaar.\n- Address proof of parent/guardian.\n- Two passport-size photographs (of parent).\n\n## Frequently Asked Questions\n\n### Can I open SSY for two daughters?\nYes. A family can open up to two SSY accounts, one for each girl child. For twins or triplets, more than two accounts are allowed with proof of multiple birth.\n\n### What if the girl child becomes an NRI?\nIf the girl child becomes an NRI (or the parent becomes an NRI), the SSY account must be closed. The interest will be paid at the post office savings account rate (currently 4%) from the date of the account becoming NRI until closure, which is significantly lower than the SSY rate.\n\n### Can I change the deposit amount every year?\nYes. You can vary the deposit amount each year, as long as it stays between the minimum (Rs 250) and maximum (Rs 1,50,000). There is no requirement to deposit a fixed amount.\n\n### What happens if the girl child dies before maturity?\nThe account is closed and the balance (deposits + interest up to the date) is returned to the parent or guardian.\n\n### Is SSY better than a child education plan from an insurance company?\nIn most cases, yes. Insurance-cum-investment child plans typically deliver 4-6% returns after charges, compared to SSY's 8.2% tax-free. The insurance component adds a cost that usually outweighs the benefit. A combination of SSY (for guaranteed, tax-free returns) and a separate term insurance policy (for pure life cover) is generally more efficient than a bundled child plan.\n\n## Disclaimer\n\nThis article is for educational purposes only. Interest rates are subject to quarterly revision. Verify the current SSY rate before investing. The worked example uses an illustrative, constant interest rate for simplicity; actual rates may vary across quarters.",
+    bodyMarkdown: `Sukanya Samriddhi Yojana (SSY) is a government savings account for a girl below 10. It pays 8.2% a year for October to December 2026, and the interest and maturity amount are tax-free. You deposit ₹250 to ₹1.5 lakh a year for 15 years, and the account matures 21 years after opening. At ₹1.5 lakh a year it grows to about ₹71.8 lakh.
+
+## SSY maturity amount at 8.2%
+
+These figures assume one deposit at the start of each year for 15 years and a constant 8.2% rate for 21 years. The government reviews the rate every quarter, so the real amount will differ.
+
+| Yearly deposit | Total deposited | Value after 21 years |
+| --- | --- | --- |
+| ₹12,000 | ₹1,80,000 | ₹5,74,570 |
+| ₹60,000 | ₹9,00,000 | ₹28,72,848 |
+| ₹1,20,000 | ₹18,00,000 | ₹57,45,695 |
+| ₹1,50,000 | ₹22,50,000 | ₹71,82,119 |
+
+Enter your own deposit and your daughter's age in the [Sukanya Samriddhi calculator](/calculators/sukanya-samriddhi).
+
+## Who can open a Sukanya Samriddhi account
+
+A parent or legal guardian can open the account before the girl turns 10. Each girl can have one account and a family can open two, with an exception for twins or triplets. The girl must be a resident Indian. You need her birth certificate and the guardian's PAN and Aadhaar, and can apply at a post office or an authorised bank.
+
+## Deposit rules
+
+- Minimum ₹250 and maximum ₹1.5 lakh in a financial year.
+- Deposits are needed for 15 years. For the last six years the balance keeps earning interest without new deposits.
+- If you miss a year, the account becomes a default account. You can restore it by paying ₹50 plus the minimum ₹250 for each missed year.
+- Interest is calculated on the lowest balance between the 5th and the end of the month, so deposit by the 5th.
+
+## When you can withdraw SSY money
+
+Up to 50% of the balance at the end of the previous year can be taken for the girl's higher education, once she turns 18 or passes class 10, whichever is earlier. The account can be closed for her marriage after she turns 18, from one month before to three months after the wedding. Early closure is also allowed if the account holder dies or in cases of serious hardship, such as a life-threatening illness.
+
+## SSY tax benefit
+
+SSY interest and maturity proceeds are exempt in both tax regimes. The deposit qualifies for a deduction within the ₹1.5 lakh limit of section 80C (now section 123) only in the old regime.
+
+## SSY or PPF for a daughter
+
+SSY pays 8.2% against 7.1% for [PPF](/calculators/ppf), so SSY gives more for the same deposit. PPF is more flexible: it has no age or gender limit, runs for 15 years and allows partial withdrawal from the seventh year. Neither can fall in value. If you can accept market risk for a longer goal, compare both with a monthly [SIP](/calculators/sip), or read about [NPS Vatsalya](/blog/nps-vatsalya-scheme-guide), which is locked for much longer.`,
   },
   {
     slug: "how-to-start-investing-500-rs",
-    title: "How to Start Investing with Just Rs 500 per Month in India",
+    title: "How to Start Investing With ₹500 a Month",
+    metaTitle: "How to Start Investing With ₹500 a Month in India (2026)",
     excerpt:
-      "You don't need a crore to start investing. With Rs 500 a month, you can start a SIP, buy a fractional gold bond, or build a recurring deposit. Here is exactly where to start, in order.",
+      "₹500 a month can go into an index fund SIP, a PPF account or a bank RD. See what it grows to in 10, 20 and 30 years and the steps to set up your first SIP.",
     category: "Investing",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "₹500 a month can go into a mutual fund SIP, a PPF account or a recurring deposit.",
+      "Build a small emergency fund and clear card dues first.",
+      "One fund is enough at this amount. Raise the SIP as income grows.",
+    ],
+    faq: [
+      { q: "Is ₹100 a month enough to start a SIP?", a: "Many funds accept ₹100, and it is a fine way to learn. The final amount will be small unless you raise it over time." },
+      { q: "Can I stop a ₹500 SIP at any time?", a: "Yes. You can pause or cancel a SIP without a penalty from the fund. Units already bought stay invested until you sell them." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["how to start investing with 500 rs", "small amount investing india", "sip minimum amount", "investing for beginners india", "how to invest small money"],
     art: { variant: "coins", palette: "forest" },
-    bodyMarkdown: "The biggest myth in personal finance is that you need a lot of money to start investing. You do not. Most mutual funds in India accept SIPs starting at Rs 500 per month. A Rs 500 monthly SIP started at age 25 and continued until 60 grows to approximately Rs 27 lakh at 12% returns, from a total investment of just Rs 2,10,000. The math works. Here is exactly where and how to start, in the order you should do things.\n\n## Step 1: Do not invest until you have an emergency fund\n\nThis sounds counterintuitive in an investing guide, but it is the most important rule. Before you put a single rupee into any investment, save Rs 5,000-10,000 in a separate savings account as an emergency buffer. This is not your investment; it is your insurance against having to sell your investments at a loss when an unexpected expense hits.\n\nA basic emergency fund for a young earner with low expenses: Rs 10,000-15,000. Keep it in a high-interest savings account or a sweep-in FD where you can access it instantly. Once this is in place, start investing.\n\n## Step 2: Start a Rs 500/month SIP in a Nifty 50 index fund\n\nThis is the simplest, lowest-cost way to own the Indian stock market. A Nifty 50 index fund buys the 50 largest companies in India in proportion to their market value. You are not betting on any single company; you are betting on the Indian economy.\n\nWhy a Nifty 50 index fund:\n- **Low cost:** Expense ratios are 0.1-0.2% vs 1-2% for actively managed funds.\n- **Simple:** You do not need to research funds, track fund managers, or worry about underperformance.\n- **Proven:** Over any 10-year rolling period, the Nifty 50 has delivered 10-12% CAGR historically.\n- **Minimum SIP:** Rs 500 per month for most AMCs.\n\nHow to start: Open an account on any SEBI-registered mutual fund platform (Coin by Zerodha, Groww, Paytm Money). Complete KYC (PAN + Aadhaar + video verification, 10 minutes). Search for a Nifty 50 index fund with the lowest expense ratio. Start a monthly SIP of Rs 500 on any date of the month.\n\nThat is it. You are now an investor. Explore more guides on mutual funds, CAGR, and building wealth at the [Investing Hub](/investing).\n\n## Step 3: As your income grows, increase the SIP\n\nOnce you are comfortable with Rs 500/month, increase it to Rs 1,000, then Rs 2,000, then Rs 5,000. A good target: invest 20% of your monthly take-home pay. At Rs 25,000 take-home, that is Rs 5,000/month.\n\nIf your income grows by 10% each year, increase your SIP by 10% each year (step-up SIP). This aligns your investing with your earning capacity. A Rs 1,000 SIP stepped up 10% annually for 25 years at 12% grows to approximately Rs 45 lakh, compared to Rs 19 lakh for a flat Rs 1,000 SIP.\n\n## Step 4: Add a PPF account for the tax-free debt component\n\nEquity (even via index funds) is volatile. A balanced portfolio has some debt, safe, guaranteed returns that do not swing with the market. PPF is the best option for this:\n\n- Open a PPF account at any post office or bank. Minimum Rs 500 per year.\n- Contribute as much as you can, up to Rs 1,50,000 per year.\n- Interest is fully tax-free. Lock-in is 15 years, which is a feature (forces discipline), not a bug.\n\nIf Rs 500/month is your limit today, put Rs 250 in the index fund and Rs 250 in PPF. The proportion does not matter at this stage; the habit does.\n\n## Step 5: Stay invested through market drops\n\nThe single biggest mistake first-time investors make: stopping their SIP when the market falls. That is exactly backwards. When markets fall, your Rs 500 buys more units of the same fund. When markets recover, those extra units are worth more. Stopping your SIP during a correction means you bought high and stopped buying low, the opposite of what you want.\n\nFrom 2008 to 2023, an investor who kept a Rs 5,000 SIP running through the 2008 crash, the 2013 taper tantrum, the 2020 COVID crash, and the 2022 correction would have accumulated approximately Rs 21 lakh from Rs 9 lakh invested, a 12% XIRR. An investor who stopped during every crash and restarted 12 months later would have approximately Rs 14 lakh from Rs 7.2 lakh invested, an 8% XIRR.\n\nThe difference is entirely behaviour, not stock-picking skill.\n\n## What NOT to invest Rs 500 in\n\n- **Direct stocks:** With Rs 500, you can buy exactly zero shares of most Nifty 50 companies. Transaction costs (brokerage, STT, DP charges) can eat 2-5% of your investment in a single trade.\n- **Crypto:** Volatile, unregulated, and unsuitable for first-time investors with small amounts.\n- **Day trading:** This is speculation, not investing. The probability of a beginner consistently making money day-trading with Rs 500 is near zero.\n- **Insurance-cum-investment plans:** High charges, low returns, long lock-ins. Buy term insurance for protection and invest separately.\n\n## Frequently Asked Questions\n\n### Is Rs 500 enough to make a difference?\nYes, if you start early and stay consistent. Rs 500/month at 12% for 30 years: Rs 17.5 lakh corpus from Rs 1.8 lakh invested. The amount is small, but time is the multiplier. Start today rather than waiting until you have Rs 5,000/month.\n\n### Which app should I use to start a SIP?\nAny SEBI-registered platform: Groww, Zerodha Coin, Paytm Money, ET Money, or directly through the AMC website. Compare: some charge zero commission, some charge a small fee. Direct plans (no distributor) have lower expense ratios than regular plans.\n\n### Should I invest in the same fund every month?\nYes. Pick one Nifty 50 index fund and stick to it. Do not chase new funds, rotating strategies, or market timing. Consistency beats optimisation for small amounts.\n\n### What if I miss a SIP instalment?\nNothing happens. SIP mandates through NACH auto-debit Rs 500 on the scheduled date. If your account has insufficient funds, the SIP simply skips that month. There is no penalty. It restarts automatically the next month. But do not make it a habit; every missed month is a missed compounding opportunity.\n\n### Do I need a Demat account for mutual fund SIP?\nNot for most platforms. Mutual fund platforms allow you to hold units in 'statement of account' (SOA) form without a Demat account. For direct stock investing, you need a Demat account.\n\n### How do I know if my Rs 500 investment is doing well?\nCheck once a quarter, not daily. Look at the XIRR, not the absolute gain or loss. In the first year, your Rs 6,000 invested may show Rs 6,300 or Rs 5,700; both are normal. Do not evaluate a long-term investment on a one-year timeframe.\n\n## Disclaimer\n\nThis article is for educational purposes only. It does not recommend any specific fund or platform. Past returns do not guarantee future results. Mutual fund investments are subject to market risks.",
+    bodyMarkdown: `You can start investing with ₹500 a month through a mutual fund SIP, a PPF account or a bank recurring deposit. For a goal more than seven years away, a SIP in a broad index fund is a common starting point. For money you need sooner, use an RD. At an assumed 12% a year, ₹500 a month becomes about ₹5 lakh in 20 years.
+
+## What ₹500 a month can grow to
+
+| Time | You invest | At 10% a year | At 12% a year |
+| --- | --- | --- | --- |
+| 5 years | ₹30,000 | ₹39,041 | ₹41,243 |
+| 10 years | ₹60,000 | ₹1,03,276 | ₹1,16,170 |
+| 20 years | ₹1,20,000 | ₹3,82,848 | ₹4,99,574 |
+| 30 years | ₹1,80,000 | ₹11,39,663 | ₹17,64,957 |
+
+These rates are assumptions. Share markets can fall, and real returns will move up and down each year. If you raise the ₹500 by 10% every year, the 30-year figure at 12% goes from ₹17.6 lakh to about ₹44.2 lakh. You can test this on the [step-up SIP calculator](/calculators/step-up-sip).
+
+## Where to invest ₹500 a month
+
+| Option | Risk | Access to money | Suits |
+| --- | --- | --- | --- |
+| Index fund SIP | Value can fall | Usually 2 to 3 working days | Goals 7 or more years away |
+| PPF | None; 7.1% for October to December 2026 | 15 years, partial from year 7 | Safe long-term savings |
+| Bank or post office RD | Very low | At the end of the term | Goals within 1 to 5 years |
+| Savings account | Very low | Any time | Your first emergency money |
+
+PPF needs only ₹500 a year, so you can run it alongside a SIP.
+
+## How to start a ₹500 SIP
+
+1. Keep your PAN, Aadhaar and bank account ready.
+2. Complete KYC on a mutual fund company's website or a SEBI-registered investment app.
+3. Pick a fund type. Many beginners start with a Nifty 50 index fund because it is simple and has a low expense ratio. Our [index fund guide](/blog/index-funds-india-guide) explains what to compare.
+4. Choose the direct plan if you do not need an adviser. It has lower charges than the regular plan.
+5. Set the date a few days after your salary and approve the auto-debit.
+
+## Before you invest: a small safety cushion
+
+Put your first few months of ₹500 into a savings account if you have no emergency money, and clear credit card dues first. Card interest is far higher than any return you can expect. The [emergency fund guide](/blog/emergency-fund-guide) shows how much to keep.
+
+## Mistakes that hurt small investors
+
+- Opening five SIPs of ₹100 each. One or two funds are enough at this size.
+- Stopping when the market falls. Lower prices mean the same ₹500 buys more units.
+- Never raising the amount. The table above shows that time and a higher instalment matter more than finding the best fund.
+- Buying anything that promises fixed high returns. Market investments cannot promise a return.
+
+When you are ready to go beyond ₹500, read [how to start investing in India](/blog/how-to-start-investing-in-india).`,
   },
   {
     slug: "fd-vs-rd-vs-ppf",
-    title: "FD vs RD vs PPF: Where to Invest for 5 Years - Returns, Tax & Safety Compared",
-    metaTitle: "FD vs RD vs PPF (2026): 5-Year Returns & Tax Compared",
+    title: "FD vs RD vs PPF: Which One Fits Your Money",
+    metaTitle: "FD vs RD vs PPF: Rates, Tax and Which One to Choose",
     excerpt:
-      "Fixed Deposit, Recurring Deposit or Public Provident Fund - which is best for a 5-year goal? Real numbers, post-tax returns, and the clear winner for each type of investor.",
+      "FD is for a lump sum, RD for monthly saving and PPF for 15-year tax-free savings. Compare rates checked on 24 December 2026, tax, lock-in and returns.",
     category: "Savings",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "FD is for a lump sum, RD for monthly saving and PPF for 15 years.",
+      "Only PPF interest is tax-free.",
+      "Banks deduct 10% TDS above ₹50,000 of interest a year, or ₹1 lakh for senior citizens.",
+    ],
+    faq: [
+      { q: "Is my FD safe if the bank fails?", a: "DICGC insures up to ₹5 lakh per depositor per bank, including interest. Keep larger amounts across more than one bank." },
+      { q: "Can I take a loan against these deposits?", a: "Yes. Banks usually lend against an FD or RD. PPF allows a loan between the third and sixth financial year." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["fd vs rd vs ppf", "best 5 year investment", "fixed deposit vs recurring deposit", "ppf vs fd", "where to invest for 5 years"],
     art: { variant: "chart", palette: "brass" },
-    bodyMarkdown: "You have a 5-year goal: a car, a wedding, a house down payment. You do not want stock market risk. You want guaranteed returns. The three standard options are Fixed Deposit (FD), Recurring Deposit (RD), and Public Provident Fund (PPF). They look similar. They are not. The wrong choice can cost you Rs 30,000-50,000 in missed returns over 5 years. Here is the comparison with real numbers and post-tax calculations.\n\n## The three options, explained simply\n\n**Fixed Deposit (FD):** You deposit a lump sum once. It earns interest at a fixed rate for a fixed tenure. Interest can be paid monthly, quarterly, or at maturity. Premature withdrawal is possible with a small penalty.\n\n**Recurring Deposit (RD):** You deposit a fixed amount every month, like a monthly SIP, but into a bank deposit rather than a mutual fund. Each monthly instalment earns interest for its specific tenure. All instalments mature together.\n\n**PPF (Public Provident Fund):** A government-backed 15-year scheme. You can deposit any amount (minimum Rs 500, maximum Rs 1,50,000) in up to 12 instalments per year. Partial withdrawal is allowed from year 7. Interest is fully tax-free.\n\n## Interest rates - July 2026\n\n| Instrument | Rate (as of Q2 FY 2026-27) | Compounding |\n|---|---|---|\n| FD (SBI, 5-year) | 6.5% | Quarterly |\n| RD (SBI, 5-year) | 6.5% | Quarterly |\n| PPF | 7.1% | Annual |\n\nPPF rate is set quarterly by the government. Bank FD/RD rates vary by bank, tenure, and whether you are a senior citizen (who typically get 0.5% extra).\n\n## Worked example: Rs 1,00,000, 5 years\n\n### FD: Rs 1,00,000 lump sum, 6.5%, quarterly compounding\n\nMaturity = Rs 1,00,000 × (1 + 0.065/4)^(4×5) = Rs 1,38,042.\n\nPre-tax gain: Rs 38,042.\n\n### RD: Rs 1,667/month (total Rs 1,00,000 deposited over 5 years), 6.5%\n\nThis is NOT a lump sum. Each monthly instalment earns interest for a different number of quarters. The first Rs 1,667 earns interest for 20 quarters. The last Rs 1,667 earns interest for 1 quarter.\n\nMaturity ≈ Rs 1,17,500.\n\nPre-tax gain: Rs 17,500.\n\n### PPF: Rs 20,000/year (total Rs 1,00,000 over 5 years), 7.1%\n\nPPF compounds annually, and deposits made before the 5th of a month get interest for that full month. Assuming Rs 20,000 deposited on 1 April each year:\n\nBalance after 5 years ≈ Rs 1,21,500.\n\nPre-tax gain: Rs 21,500.\n\nBut PPF cannot be fully withdrawn at year 5; partial withdrawal is only allowed from year 7. So this comparison is illustrative only; for a genuine 5-year goal, PPF is not the right vehicle.\n\n## Post-tax comparison - this is where it matters\n\n| | FD (5-year) | RD (5-year) | PPF (illustrative 5-year) |\n|---|---|---|---|\n| Pre-tax gain | Rs 38,042 | Rs 17,500 | Rs 21,500 |\n| Tax rate (20% bracket) | 20% + 4% cess = 20.8% | 20.8% | 0% |\n| Tax on gain | Rs 7,913 | Rs 3,640 | Rs 0 |\n| Post-tax gain | Rs 30,129 | Rs 13,860 | Rs 21,500 |\n| Effective post-tax return | 5.3% | ~4.2% | 7.1% |\n\nPPF wins on post-tax returns, but you cannot withdraw it at year 5. For a genuine 5-year goal with guaranteed returns and full liquidity, a 5-year FD is the right tool. A 5-year tax-saving FD adds an 80C benefit but locks your money for 5 years with penalty on premature closure.\n\n## The clear winner for each scenario\n\n| Scenario | Best pick | Why |\n|---|---|---|\n| Lump sum available today, need money in exactly 5 years | 5-year FD | Highest guaranteed post-tax return among accessible options |\n| Monthly savings, need lump sum at year 5 | RD | Matches the cash flow pattern |\n| Long-term safety, do NOT need money at year 5 | PPF | Tax-free, sovereign guarantee, higher rate |\n| Monthly savings, want equity upside, can handle risk | SIP in index fund | Over 5+ years, equity SIP historically beats FD/RD post-tax |\n| Senior citizen | Senior Citizen FD or SCSS | Higher rates, quarterly payout option |\n\n## What about the 5-year tax-saving FD?\n\nBanks offer a 5-year tax-saving FD that qualifies for Section 80C. The interest rate is the same as a regular FD (6.5% for SBI, higher for some private banks), but the lock-in is strict: no premature withdrawal, no loan against the deposit. Interest is fully taxable. The 80C benefit makes it competitive if you are comparing pre-tax, but on a post-tax basis, a regular 5-year FD is often more tax-efficient than a tax-saving FD because of flexibility.\n\n## FD laddering: liquidity without sacrificing returns\n\nThe main objection to FDs is access - what if you need the money before maturity? The answer is not keeping everything in a savings account at 3% returns. It is laddering.\n\nFD laddering means splitting your total amount across FDs with staggered maturity dates instead of a single large FD. Example for Rs 4,00,000 across 5 years:\n\n| FD | Amount | Tenure | Matures |\n|---|---|---|---|\n| FD 1 | Rs 1,00,000 | 1 year | Year 1 |\n| FD 2 | Rs 1,00,000 | 2 years | Year 2 |\n| FD 3 | Rs 1,00,000 | 3 years | Year 3 |\n| FD 4 | Rs 1,00,000 | 5 years | Year 5 |\n\nIf an emergency arises in year 2, you break only the 2-year FD and pay penalty on Rs 1,00,000, not your entire corpus. As each FD matures, reinvest into a fresh 5-year FD - the ladder becomes self-sustaining, always with a portion maturing soon and the rest earning longer-tenure rates.\n\nSweep-in FDs, available at most major banks, add a further option: your savings account balance above a set threshold is automatically converted into an FD earning FD-level interest, but remains withdrawable on demand without breaking the entire deposit.\n\n## Liquid mutual funds: the comparison most guides skip\n\nShort-term parking comparisons often leave out liquid mutual funds, which sit between a savings account and an FD on the return-liquidity spectrum.\n\n| Option | Approx. return | Liquidity | Tax |\n|---|---|---|---|\n| Regular savings account | 2.5-3.5% | Instant | Slab rate |\n| Liquid mutual fund | 6.2-6.5% | Next business day | Slab rate |\n| 1-year FD (SBI) | 6.8% | Penalty on early exit | Slab rate |\n| RD (SBI, 1-year) | 6.5% | Penalty on early exit | Slab rate |\n\nA liquid fund currently matches or slightly trails a 1-year FD on pre-tax return, but allows you to withdraw any amount, any business day, with no exit load after 7 days and no break-penalty. The trade-off: returns are not guaranteed or locked in - they track prevailing short-term rates, rising when rates rise and falling when they fall. Volatility is very low (these funds invest in government securities and high-rated short-tenure paper), but it is not zero.\n\nFor emergency fund parking where access matters, liquid funds are generally better than FDs. For a defined 5-year savings goal where certainty matters and you will not touch the principal before maturity, an FD is the cleaner, simpler choice.\n\n## RD vs SIP: which is right for monthly savings toward a goal?\n\nIf you are setting aside a fixed monthly amount toward a 3-5 year target, you are effectively choosing between a Recurring Deposit and a debt mutual fund SIP.\n\nAn **RD** locks in the rate at opening. You know exactly what you will receive at maturity. No market risk, no surprises. The downside: you do not benefit if rates rise during your tenure, and stopping contributions early reduces your effective return through penalties.\n\nA **debt mutual fund SIP** in the low-duration or short-duration category currently yields 6.5-7.5% - slightly above RD rates in the current environment. Returns are not guaranteed but are very stable month to month. You can skip a contribution without penalty, withdraw partial amounts any time after the exit load period (typically 30-90 days), and if interest rates rise your return tracks upward too.\n\nThe clearest way to decide: if you need a known, guaranteed sum by a specific date with zero variation, the RD is the right tool. If you value flexibility - unsure of the exact timeline, or you might need partial access earlier - a short-duration debt fund SIP is more forgiving. For goals beyond 5 years where long-term growth is the priority, an equity SIP beats both on post-tax returns over time.\n\n## Frequently Asked Questions\n\n### Is FD better than RD for the same amount?\nIf you have a lump sum, FD is better; your entire amount earns interest from day 1. In an RD, each monthly instalment starts earning interest only from the month it is deposited, so the total interest earned is lower for the same total deposit.\n\n### Can I break an FD before 5 years without penalty?\nMost banks charge 0.5-1% penalty on the applicable interest rate for premature withdrawal. Some banks offer 'no-penalty' FDs for specific tenures. Check before depositing.\n\n### Is PPF interest really tax-free?\nYes. The interest earned, the accumulated balance, and the maturity proceeds are all fully exempt from tax. PPF enjoys EEE (Exempt-Exempt-Exempt) status under the Income-tax Act.\n\n### Can I invest in all three: FD, RD, and PPF?\nYes. They serve different purposes. An example portfolio: PPF for the ultra-long-term tax-free component, FD for the medium-term guaranteed component, RD if you prefer disciplined monthly saving without market risk.\n\n### What is a better 5-year investment than FD/RD?\nFor a 5-year horizon, a conservative hybrid mutual fund (equity savings fund or arbitrage fund) may deliver 7-9% with better post-tax efficiency (equity taxation applies to some categories). This is market-linked and not guaranteed. For a guaranteed return, FD/RD remain the standard.\n\n## Disclaimer\n\nThis article is for educational purposes only. FD and RD rates vary by bank and are subject to change. PPF rate is set quarterly by the government. Verify current rates before investing. For more guides on FD, PPF, RD, and savings strategies, visit the [Savings Hub](/savings).",
+    bodyMarkdown: `Choose an FD if you have a lump sum to keep safe for up to 10 years, an RD if you want to save a fixed amount every month, and PPF if you can leave money for 15 years. PPF is the only one of the three with tax-free interest. FD and RD interest is taxed at your slab rate every year.
+
+## FD vs RD vs PPF comparison
+
+| Feature | FD | RD | PPF |
+| --- | --- | --- | --- |
+| How you deposit | Once | Every month | Up to ₹1.5 lakh a year |
+| Rate | 6.05% to 6.65% for 1 to 10 years at SBI | 6.7% for the 5-year post office RD | 7.1% |
+| Term | 7 days to 10 years | Usually 6 months to 10 years | 15 years, then blocks of 5 |
+| Rate fixed for the term | Yes | Yes | No, reviewed every quarter |
+| Early exit | Yes, usually with a penalty | Yes, usually with a penalty | Partial from year 7 |
+| Tax on interest | Slab rate | Slab rate | None |
+| Safety | DICGC cover up to ₹5 lakh per bank | Same for banks; government-backed at post offices | Government-backed |
+
+The FD rates are from [SBI's term deposit page](https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits), effective 15 December 2026 and checked on 24 December 2026. The RD and PPF rates are the government's small-savings rates for October to December 2026.
+
+## What each one pays
+
+- **FD:** ₹1,00,000 for five years at 6.05%, compounded quarterly, becomes ₹1,35,018. For someone paying 30% tax plus cess, about ₹1,24,092 is left, which is 4.4% a year.
+- **RD:** ₹5,000 a month for five years at 6.7% becomes ₹3,56,829 on deposits of ₹3,00,000, before tax.
+- **PPF:** ₹60,000 a year for 15 years at 7.1% becomes ₹16,27,284 on deposits of ₹9,00,000, with no tax.
+
+Run your own amounts on the [FD calculator](/calculators/fd), [RD calculator](/calculators/rd) and [PPF calculator](/calculators/ppf).
+
+## Tax makes the biggest difference
+
+A bank deducts 10% TDS on FD and RD interest when it crosses ₹50,000 in a year, or ₹1 lakh for people aged 60 or above. TDS is not the final tax. You still add the interest to your income. If your income is below the taxable limit, PPF's tax benefit is worth less and an FD's flexibility may matter more.
+
+PPF deposits get a deduction only in the old regime, within the ₹1.5 lakh limit of section 80C (now section 123). The interest stays tax-free in both regimes.
+
+## When to use an FD
+
+An FD suits money you already have and will need on a known date, such as a down payment or fees. If you do not know when you will need it, split the amount. For example, put ₹1 lakh each in one-year, two-year and three-year FDs. One matures every year and you break only what you need. See [how FD interest is calculated](/blog/how-fd-interest-is-calculated) for the formula.
+
+## When to use an RD
+
+An RD suits a goal within one to five years when you save from your salary. The rate is locked on the day you open it, and every instalment earns that rate. A missed instalment can attract a small charge.
+
+## When to use PPF
+
+PPF suits long-term savings that must stay safe, such as part of your retirement money. You cannot close it early for ordinary reasons. After 15 years you can withdraw everything or extend.
+
+## Can you use all three
+
+Yes, and many people do: an FD for the emergency fund, an RD for next year's goal and PPF for the long term. If you can take market risk for goals beyond seven years, compare them with a [SIP](/comparisons/sip-vs-fd) as well.`,
   },
   {
     slug: "capital-gains-tax-mutual-funds-shares",
-    title: "Capital Gains Tax on Shares & Mutual Funds 2026: LTCG, STCG & How to Save Tax Legally",
-    metaTitle: "Capital Gains Tax on Shares & Mutual Funds (2026 Rules)",
+    title: "Capital Gains Tax on Shares and Mutual Funds: Rates and Examples",
+    metaTitle: "Capital Gains Tax on Shares and Mutual Funds 2026-27",
     excerpt:
-      "LTCG at 12.5%, STCG at 20%, the Rs 1.25 lakh exemption, FIFO calculation for SIPs, tax-loss harvesting, and how the grandfathering rule protects your older gains. Every rule, with examples.",
+      "Equity gains are taxed at 12.5% after one year, above ₹1.25 lakh, and at 20% before that. Debt funds bought since April 2023 are taxed at your slab rate.",
     category: "Tax",
-    readMinutes: 10,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Equity gains after 12 months are taxed at 12.5% above ₹1.25 lakh a year.",
+      "Equity gains within 12 months are taxed at 20%.",
+      "The ₹12 lakh rebate does not cover these gains.",
+    ],
+    faq: [
+      { q: "Do I pay tax if I switch from one mutual fund to another?", a: "Yes. A switch counts as a sale of the first fund, including a switch from a regular plan to a direct plan." },
+      { q: "Is advance tax due on capital gains?", a: "Yes, if your total tax after TDS is ₹10,000 or more in the year. Pay it in the instalments that fall after the sale." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["capital gains tax on mutual funds", "ltcg on shares", "stcg tax rate", "capital gains tax india 2026", "tax harvesting mutual funds", "grandfathering capital gains"],
     art: { variant: "chart", palette: "deep" },
-    bodyMarkdown: "Every time you sell a share, redeem a mutual fund unit, or book profits on an investment, you trigger capital gains tax. The rules changed significantly in the 2024 Union Budget: the LTCG rate went from 10% to 12.5%, and the exemption limit rose to Rs 1,25,000. For SIP investors with hundreds of individual purchase lots, the calculation is more complex than it looks. Here is every rule, with worked examples, including the legal ways to reduce the tax.\n\n## The two types of capital gains - and when each applies\n\n### Short-Term Capital Gains (STCG)\n\n- **Listed shares and equity mutual funds:** Held for **12 months or less** → STCG at **20%**.\n- **Debt mutual funds** (units purchased on or after 1 April 2023): Held for **24 months or less** → taxed at your **income slab rate**. This is the major change from 2023: debt fund gains no longer get indexation benefit or the 20% LTCG rate.\n- **Property (immovable):** Held for **24 months or less** → STCG at slab rate.\n\n### Long-Term Capital Gains (LTCG)\n\n- **Listed shares and equity mutual funds:** Held for **more than 12 months** → LTCG at **12.5%** on gains above Rs 1,25,000.\n- **Debt mutual funds** (units purchased after 1 April 2023): Held for **more than 24 months** → taxed at your **income slab rate** (no indexation, no special rate).\n- **Property:** Held for **more than 24 months** → LTCG at 12.5% (without indexation, post-2024 Budget).\n\n## The Rs 1,25,000 exemption - how it works\n\nThe first Rs 1,25,000 of LTCG from equity shares and equity mutual funds in a financial year is **fully exempt from tax**. This is a combined limit; it applies to the total of all your equity LTCG across all stocks, mutual funds, and ETFs.\n\n**Example:** You sell shares with Rs 80,000 LTCG and redeem mutual funds with Rs 1,00,000 LTCG in the same year. Total LTCG: Rs 1,80,000. Exempt: Rs 1,25,000. Taxable: Rs 55,000. Tax at 12.5%: Rs 6,875 + 4% cess = Rs 7,150.\n\nIf your total LTCG is below Rs 1,25,000, you pay zero tax on the gains.\n\n## FIFO - the rule that complicates SIP tax\n\nFor SIP investors, every monthly instalment is a separate purchase lot with its own purchase date and purchase price. When you redeem units, the tax department applies FIFO (First In, First Out): the units you bought first are deemed sold first.\n\n**Example:** You start a Rs 10,000 SIP in a Nifty 50 fund on 1 Jan 2022. On 1 Aug 2026, you redeem Rs 1,00,000 worth of units.\n\n- Units bought on 1 Jan 2022: held for 4 years 7 months → LTCG.\n- Units bought on 1 Feb 2022: held for 4 years 6 months → LTCG.\n- ... and so on for every instalment up to the sold units.\n- Units bought within the last 12 months before 1 Aug 2026 → STCG (taxed at 20%).\n\nIf you only redeem partially, the oldest units are deemed sold first; this means most partial redemptions from a long-running SIP will trigger LTCG (not STCG), because the oldest units have crossed the 12-month threshold.\n\n## Tax-loss harvesting - the legal way to reduce LTCG\n\nTax-loss harvesting means: sell investments that are in a loss to realise a capital loss, then immediately repurchase similar (but not identical) investments. The realised loss can be set off against realised gains.\n\n**Rules:**\n- Short-term capital loss can be set off against BOTH short-term and long-term capital gains.\n- Long-term capital loss can be set off ONLY against long-term capital gains.\n- Losses can be carried forward for 8 years if the return is filed on time.\n\n**Example:** You have Rs 2,00,000 LTCG from selling mutual fund units. You also hold shares that are showing a Rs 70,000 short-term loss. Sell those shares, book the STCL. Net taxable LTCG: Rs 2,00,000 − Rs 70,000 = Rs 1,30,000. Exemption: Rs 1,25,000. Taxable: Rs 5,000. Tax saved: approximately Rs 22,000.\n\n**Important:** If you repurchase the SAME shares or mutual fund units, this may be treated as a 'wash sale' and the loss may be disallowed. Repurchase a similar but not identical investment, e.g., sell a Nifty 50 index fund and buy a Nifty 100 fund, or sell shares of one company and buy shares of a different company.\n\n## The Rs 1.25 lakh exemption reset - harvest every year\n\nSince the Rs 1,25,000 exemption resets every financial year, you can harvest tax-free gains each year. If your LTCG is approaching Rs 1,25,000 in a year, consider selling enough to use the exemption and repurchasing immediately (for mutual funds; for shares, you will incur STT and brokerage, so the math may not work).\n\nOver 10 years, harvesting the exemption annually can save Rs 1,25,000 × 12.5% × 10 = approximately Rs 1,56,250 in tax, legally.\n\n## Grandfathering - protection for gains before 1 February 2018\n\nWhen LTCG on equity was introduced in 2018, the government provided grandfathering: gains accrued up to 31 January 2018 are exempt. When you sell equity shares or mutual fund units purchased before 1 February 2018, the cost of acquisition is taken as the higher of the actual purchase price and the market value as of 31 January 2018.\n\nFor most practical purposes today (2026), this applies only to investors holding shares or funds purchased before February 2018. For SIP investors who started after this date, grandfathering is irrelevant; all gains are from post-2018 purchases.\n\n## Frequently Asked Questions\n\n### Do I pay STCG or LTCG on mutual fund SIP redemptions?\nIt depends on which units you redeem. Under FIFO, the oldest units are sold first. If you have been running a SIP for more than 12 months, most partial redemptions will trigger LTCG (on the older units). If you redeem ALL units, any units purchased within the last 12 months will trigger STCG.\n\n### Is capital gains tax applicable if I reinvest the gains?\nYes. Tax is on the transaction (sale of shares/units), not on what you do with the proceeds. Reinvesting the gains does not exempt you from capital gains tax.\n\n### How is capital gains tax on international stocks calculated?\nFor shares of foreign companies (Apple, Google, etc.) bought directly or through platforms that facilitate international investing, the holding period is 24 months for long-term classification. LTCG is taxed at 20% with indexation (if purchased before 23 July 2024) or 12.5% without indexation (if purchased after).\n\n### Can I set off capital gains loss against salary income?\nNo. Capital losses can only be set off against capital gains. You cannot use a capital loss to reduce your taxable salary.\n\n### What records should I keep for capital gains tax?\nFor every transaction: purchase date, purchase price, sale date, sale price, brokerage and STT paid, and the mutual fund statement or contract note. For SIPs, the Consolidated Account Statement (CAS) from your depository (NSDL/CDSL) provides the complete lot-by-lot transaction history.\n\n## Disclaimer\n\nThis article is for educational purposes only. Tax rates and provisions are subject to change. The examples use illustrative numbers for the current financial year. Verify current provisions before filing. Consult a qualified tax professional for your specific situation.",
+    bodyMarkdown: `Gains on listed shares and equity mutual funds are taxed at 12.5% if you held them for more than 12 months, but only on the part above ₹1.25 lakh in a year. If you held them for 12 months or less, the rate is 20% on the whole gain. A 4% cess is added. Debt funds bought on or after 1 April 2023 are taxed at your slab rate.
+
+These rates apply for FY 2026-27 in both tax regimes.
+
+## Capital gains tax rates for FY 2026-27
+
+| Asset | Long-term after | Short-term tax | Long-term tax |
+| --- | --- | --- | --- |
+| Listed shares, equity mutual funds | 12 months | 20% | 12.5% above ₹1.25 lakh |
+| Debt funds bought on or after 1 April 2023 | Never | Slab rate | Slab rate |
+| Debt funds bought before 1 April 2023 | 24 months | Slab rate | 12.5%, no indexation |
+| Gold and silver ETFs | 12 months | Slab rate | 12.5% |
+| Unlisted and foreign shares | 24 months | Slab rate | 12.5% |
+| House or land | 24 months | Slab rate | 12.5%, or 20% with indexation if bought before 23 July 2024 |
+
+An equity mutual fund is one that keeps at least 65% in Indian shares. The property choice is for resident individuals and Hindu Undivided Families. In the Income-tax Act, 2025, section 111A became section 196 and section 112A became section 198. The rates did not change.
+
+## Example: tax on equity mutual fund gains
+
+You invested ₹5,00,000 in an equity fund and sold it after three years for ₹7,50,000.
+
+- Long-term gain: ₹2,50,000
+- Less yearly exemption: ₹1,25,000
+- Taxable gain: ₹1,25,000
+- Tax at 12.5%: ₹15,625
+- With 4% cess: **₹16,250**
+
+If you had sold within a year with a gain of ₹40,000, tax would be 20%, which is ₹8,000, or ₹8,320 with cess. The [capital gains calculator](/calculators/capital-gains) does this for your numbers.
+
+## How a SIP is taxed
+
+Every SIP instalment has its own holding period. When you sell, the oldest units are treated as sold first. If you started a SIP 18 months ago and sell everything today, instalments older than 12 months are long-term and the rest are short-term.
+
+## Setting off capital losses
+
+- A short-term loss can be set off against both short-term and long-term gains.
+- A long-term loss can be set off only against long-term gains.
+- Losses you cannot use carry forward for eight years, but only if you file your return by the due date.
+- Capital losses cannot reduce salary or interest income.
+
+## The ₹12 lakh rebate does not cover these gains
+
+The rebate that makes income up to ₹12 lakh tax-free in the new regime does not apply to equity gains taxed at 12.5% or 20%. If your other income is below the ₹4 lakh basic exemption, a resident can use the unused part against these gains. Our [section 87A guide](/blog/section-87a-rebate-12-lakh-tax-free-salary-guide) has an example.
+
+## Using the ₹1.25 lakh exemption each year
+
+The ₹1.25 lakh exemption cannot be carried forward. Some investors sell long-term units with gains up to that limit each year and buy again, which raises their purchase price. Weigh exit loads, stamp duty and the new 12-month clock before doing this.
+
+## Reporting capital gains in your return
+
+You need ITR-2, or ITR-3 if you have business income. A salaried person with only long-term equity gains up to ₹1.25 lakh can use ITR-1. Download the capital gains statement from your broker or fund registrar and match it with your [AIS](/blog/ais-vs-form-26as-mismatch). Crypto has separate rules, covered in our [crypto tax guide](/blog/cryptocurrency-tax-india-2026).`,
   },
   {
     slug: "how-to-read-mutual-fund-factsheet",
-    title: "How to Read a Mutual Fund Factsheet in 5 Minutes: The 7 Numbers That Actually Matter",
-    metaTitle: "How to Read a Mutual Fund Factsheet: 7 Key Numbers",
+    title: "How to Read a Mutual Fund Factsheet: 8 Numbers to Check",
+    metaTitle: "How to Read a Mutual Fund Factsheet: 8 Numbers to Check",
     excerpt:
-      "Ignore the marketing copy. A mutual fund factsheet has exactly 7 numbers you need to check - AUM, expense ratio, R-squared, beta, turnover, portfolio concentration and rolling returns. Here is what each one means.",
+      "A mutual fund factsheet shows returns, benchmark, expense ratio, holdings and risk. Learn 8 numbers that matter, what each one means and what to compare.",
     category: "Investing",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Compare a fund only with others in the same category.",
+      "Check returns against the benchmark over 3 and 5 years or more.",
+      "Look at expense ratio, top holdings and riskometer before past returns.",
+    ],
+    faq: [
+      { q: "How often is a factsheet updated?", a: "Every month, usually with data as of the last working day. Check the date printed on the first pages." },
+      { q: "What does AUM mean on a factsheet?", a: "Assets under management is the total money in the fund. Size alone does not make a fund good, though very large small-cap funds can find it harder to trade." },
+    ],
     date: "Aug 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["how to read mutual fund factsheet", "mutual fund factsheet explained", "what to check in mutual fund", "expense ratio meaning", "mutual fund aum meaning", "mutual fund beta"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "A mutual fund factsheet is the single most important document you can read before investing. It is legally mandated, updated monthly, and contains everything the fund company is required to tell you. Most people read the first page (the fund manager's photo, the trailing returns) and stop. Here are the 7 numbers buried deeper in the document that actually tell you whether the fund is worth your money.\n\n## 1. AUM (Assets Under Management)\n\nAUM is the total market value of all the money the fund manages. It tells you two things: size and survivability.\n\n- **Too small (below Rs 500 crore):** The fund may be unprofitable for the AMC to run. Small funds can be merged or closed, and they often have higher expense ratios because costs are spread over fewer assets.\n- **Too large (above Rs 30,000-50,000 crore for a single fund):** The fund may struggle to deploy new inflows without moving the market, especially in mid-cap and small-cap categories.\n- **Rapid growth or decline:** If AUM doubled in 6 months, the fund manager may be struggling to find enough good ideas to invest the new money. If AUM halved, investors are fleeing. Find out why.\n\n## 2. Expense Ratio (TER - Total Expense Ratio)\n\nThis is the annual fee charged by the fund, expressed as a percentage of AUM. It is deducted from the fund's NAV every day.\n\n- **Direct plans:** 0.1-0.5% for index funds, 0.5-1.2% for actively managed equity funds.\n- **Regular plans (sold through distributors):** 0.5-1.0% higher than direct plans because a distributor commission is built in.\n\nA 1% difference in expense ratio, compounded over 20 years on a Rs 10,000/month SIP, is a difference of approximately Rs 15-20 lakh in final corpus. The expense ratio is the only guaranteed drag on your returns; everything else is uncertain.\n\n**Rule of thumb:** For a large-cap fund, an expense ratio above 1.5% for regular plans (0.8% for direct plans) is hard to justify. For a small-cap fund, up to 2% is acceptable because the research cost is genuinely higher.\n\n## 3. R-squared and Beta - do not skip these\n\nThese two statistics tell you whether the fund is actually doing what it claims.\n\n**R-squared (0-100):** How closely the fund's returns track its benchmark. A large-cap fund with R-squared below 0.85 relative to the Nifty 50 is not really a large-cap fund; the manager is taking bets outside the category. A high R-squared (0.95+) means the fund mostly moves with the index and you should question why you are paying an active management fee for index-like returns.\n\n**Beta:** How much the fund moves relative to the benchmark. A beta of 1.0 means the fund moves exactly with the market. A beta of 1.2 means: if the market goes up 10%, expect the fund to go up 12%, and if the market drops 10%, expect a 12% drop. A beta below 1.0 means lower volatility than the market.\n\nBeta tells you the risk. If you do not know your fund's beta, you do not know your fund's downside.\n\n## 4. Portfolio Turnover Ratio\n\nThis tells you how frequently the fund manager buys and sells. A turnover of 50% means half the portfolio was replaced in a year. A turnover of 200% means the entire portfolio was replaced twice.\n\n- **Low turnover (under 30%):** The manager buys and holds. Lower transaction costs, lower realised capital gains distributions. Index funds typically have turnover under 10%.\n- **High turnover (over 100%):** The manager is actively trading. Higher costs, more frequent capital gains realisations that flow to you as taxable distributions.\n\nHigh turnover is not automatically bad, but it needs to produce enough additional return to justify the additional cost and tax drag. Check the fund's pre-expense returns vs post-expense returns: if the gap is large, high turnover is eating your returns.\n\n## 5. Top 10 Holdings and Sector Concentration\n\nEvery factsheet lists the top 10 stocks and the sector allocation. Two things to check:\n\n- **Top holding as % of AUM:** If the largest single stock is above 8%, the fund has concentrated risk. A 20% drop in that one stock is a 1.6% hit to the fund's NAV.\n- **Top sector as % of AUM:** If the fund has 35%+ in a single sector (commonly Financial Services), it is making a sector bet, whether the fund manager calls it that or not.\n\nCompare the fund's sector weights against the benchmark. If the fund has 25% in Technology vs 14% in the Nifty 50, it is overweight; you are paying for a sector bet you may not have intended.\n\n## 6. Rolling Returns (not trailing returns)\n\nTrailing returns (1-year, 3-year, 5-year) depend heavily on the start date. A fund that launched at the bottom of a crash will show spectacular 3-year returns. A fund that launched at a market peak will show poor returns. Neither tells you about the fund manager's skill.\n\nRolling returns solve this: they show what return an investor would have got if they invested on ANY day and held for the specified period. For example, a 3-year rolling return shows the range of outcomes: the best 3-year period, the worst, and the median.\n\nCheck: what was the WORST 3-year return? If the worst 3-year rolling return is negative, you know the fund can lose money over 3 years. If the range between best and worst is very wide, the fund is volatile.\n\nMost factsheets show only trailing returns. You may need a third-party site (Value Research, Morningstar) for rolling returns, but the few minutes it takes is worth the insight.\n\n## 7. Standard Deviation and Sharpe Ratio\n\n- **Standard Deviation:** How widely the fund's monthly returns swing around the average. A standard deviation of 15% means: in a typical year, the fund's return will fall within ±15 percentage points of its average. Higher = more volatile.\n- **Sharpe Ratio:** Return per unit of risk. It is the excess return (above the risk-free rate) divided by the standard deviation. A Sharpe ratio above 0.5 for equity funds is acceptable; above 1.0 is excellent.\n\nDo not compare Sharpe ratios across categories (equity vs debt). Compare within the same category.\n\n## The 5-minute checklist\n\nWhen you open a factsheet, go to these 7 things, in this order:\n\n1. **AUM**: is the fund viable? Above Rs 500 crore?\n2. **Expense ratio**: is it competitive? Direct plan under 1%?\n3. **R-squared vs benchmark**: is the fund actually active?\n4. **Beta**: how much more volatile than the market?\n5. **Top 10 concentration**: any single stock above 8%?\n6. **Turnover**: is the manager trading too much?\n7. **Worst rolling 3-year return**: what is the realistic downside?\n\nIf all 7 pass, read the fund manager commentary. If any one fails badly, you have a reason to look at a different fund.\n\n## Frequently Asked Questions\n\n### Where can I find the monthly factsheet?\nOn the AMC's website under 'Downloads' or 'Factsheets.' Also available on Value Research, Morningstar, and most mutual fund platforms. Download the PDF; the data tables are more reliable than the marketing summary on the homepage.\n\n### What if the fund manager changed recently?\nCheck the factsheet for 'Fund Manager - since [date].' If the current manager has been in place for less than 2-3 years, the historical returns were generated by someone else. Past performance is not the current manager's track record.\n\n### Is a lower expense ratio always better?\nFor index funds: yes, the lowest expense ratio in the category is almost always the best choice; all index funds tracking the same index hold the same stocks. For active funds: a slightly higher expense ratio is acceptable if the fund consistently delivers higher risk-adjusted returns (higher Sharpe ratio, higher rolling returns). But the burden of proof is on the higher-fee fund.\n\n### How often should I check my fund's factsheet?\nOnce a quarter is enough for long-term investors. Monthly checking leads to over-trading and second-guessing. The factsheet data that matters most (portfolio concentration, sector bets, expense ratio) changes slowly; quarterly is the right cadence.\n\n### What is the most important number on a factsheet?\nIf you check only one number: the expense ratio. It is the only thing that is guaranteed. Everything else (returns, alpha, fund manager skill) is uncertain and backward-looking. A low expense ratio is the only thing you can control.\n\n## Disclaimer\n\nThis article is for educational purposes only. It does not recommend any specific fund. Past performance does not guarantee future results. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.",
+    bodyMarkdown: `A mutual fund factsheet is a monthly report from the fund house. Read eight things in this order: the category and benchmark, returns against the benchmark, expense ratio, top holdings and sector mix, risk level, standard deviation and beta, portfolio turnover, and exit load. Compare each one only with funds in the same category.
+
+You can download the factsheet free from the fund house's website.
+
+## 1. Category and benchmark
+
+The category tells you what the fund is allowed to buy, such as large cap, flexi cap or liquid. The benchmark is the index the fund is measured against. A large-cap fund should be compared with a large-cap index, not with a small-cap fund that rose more last year.
+
+## 2. Returns against the benchmark
+
+Look at 3-year, 5-year and longer returns next to the benchmark's returns for the same period. Periods above one year are shown as yearly compound returns. A fund that trails its benchmark over most long periods has not earned its fee. One-year numbers mostly show what the market did. Our note on [CAGR, XIRR and absolute return](/blog/cagr-vs-xirr-vs-absolute-return) explains the difference.
+
+## 3. Expense ratio
+
+The expense ratio is the yearly charge taken from the fund's value. Direct plans cost less than regular plans because no distributor is paid. Suppose a fund earns 11% before costs. ₹10,000 a month for 15 years grows to about ₹43.7 lakh with a 0.5% charge and about ₹39.9 lakh with 1.5%. Check the column for your own plan, since factsheets print both.
+
+## 4. Top holdings and sectors
+
+This section shows the largest shares or bonds and how the money is split by sector. If the top 10 holdings make up most of the fund, a few companies drive the result. If you own two funds with nearly the same top 10, the second adds little variety.
+
+## 5. The riskometer
+
+Every fund carries a six-step riskometer from Low to Very High, updated monthly. It describes the current portfolio. Most equity funds show Very High, so use it to compare fund types, not to pick between two equity funds.
+
+## 6. Standard deviation, beta and Sharpe ratio
+
+| Number | What it tells you | How to use it |
+| --- | --- | --- |
+| Standard deviation | How much returns swing | Lower is steadier, within the same category |
+| Beta | How much the fund moves with its benchmark | 1.0 moves in line; above 1 moves more |
+| Sharpe ratio | Return earned for each unit of risk | Higher is better, within the same category |
+
+These numbers look backwards, usually over three years. They describe the past and do not predict the next fall.
+
+## 7. Portfolio turnover
+
+Portfolio turnover shows how much of the fund was bought and sold in a year. High turnover adds trading costs inside the fund. It is not bad on its own, but it should fit the stated style.
+
+## 8. Exit load and minimum amounts
+
+The exit load is a charge for leaving early. Many equity funds charge 1% if you sell within a year, and most liquid funds charge a small load for the first six days. Read this line before you invest money you may need soon.
+
+## What a factsheet does not tell you
+
+A factsheet does not say whether the fund suits your goal, and past returns do not repeat on schedule. Check the scheme information document for the full strategy and the tax treatment of your fund type in our [capital gains guide](/blog/capital-gains-tax-mutual-funds-shares). If you want fewer numbers to follow, [index funds](/blog/index-funds-india-guide) are simpler because only cost and tracking difference matter much. To see what a past return means in rupees, use the [mutual fund returns calculator](/calculators/mutual-fund-returns).`,
   },
   {
     slug: "itr-processing-time-status-2026",
-    title: "ITR Processing Time & Refund Status (Dec 2026): Why Stuck & CPC Timeline",
-    metaTitle: "ITR Processing Time & Refund Status (Dec 2026): Timeline",
+    title: "ITR Processing Time: How Long Your Return Takes and When to Act",
+    metaTitle: "ITR Processing Time AY 2026-27: How Long Does It Take?",
     excerpt:
-      "ITR still showing 'Under Processing' in Dec 2026? See exact CPC processing timelines, every e-filing status meaning, refund credit dates, and grievance steps for AY 2026-27.",
+      "There is no fixed ITR processing time. The legal limit for returns filed in 2026-27 is 31 December 2027. See what slows a return and when to act.",
     category: "Tax",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Processing time starts when you e-verify, not when you submit.",
+      "For returns filed between April 2026 and March 2027, the legal limit is 31 December 2027.",
+      "Late verification and TDS mismatches are common causes of delay.",
+    ],
+    faq: [
+      { q: "Why did a friend who filed later get a refund first?", a: "Returns are not processed strictly in filing order. The form, the refund amount and any mismatch all affect how long one takes." },
+      { q: "Does 'processed' mean my return can no longer be questioned?", a: "No. Processing is an automated check. The department can still select a return for scrutiny within the legal time limit." },
+    ],
     date: "Dec 9, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["itr processing time", "itr status after filing", "how long itr takes to process", "itr refund time 2026", "filed itr but not processed", "itr status not showing"],
     art: { variant: "card", palette: "forest" },
-    bodyMarkdown: "> **Dec 31 Deadline Alert:** Need to fix an omitted FD, capital gain, or deduction before CPC finishes processing — or still haven't filed AY 2026-27? Read our [Belated vs Revised ITR (31 Dec 2026 Deadline) Guide](/blog/belated-vs-revised-itr-31-december-2026-deadline) and verify tax math in the [Income Tax Calculator](/calculators/income-tax).\n\nYou filed your ITR on 30 or 31 July, right before the deadline. Now you are refreshing the status page and seeing 'Return submitted and pending for processing.' When does it actually move? How long does each stage take? And when should you stop refreshing and start worrying? Here is the realistic timeline for AY 2026-27, based on actual processing patterns.\n\n## What happens after you file - the 5-stage pipeline\n\nOnce you hit submit and e-verify, your return goes through a specific pipeline. Understanding each stage helps you know whether you are on track or stuck.\n\n### Stage 1: e-Verification (0-30 days)\n\nYou have 30 days from the date of filing to e-verify your return. Until verification is complete, your return sits in 'Submitted and pending for e-Verification.' If 30 days pass without e-verification, the return is treated as **never filed**; you are back to not having filed at all.\n\nIf you filed on 31 July and have not e-verified yet, do it today. Use Aadhaar OTP; it takes 60 seconds.\n\n### Stage 2: Basic validation (1-7 days after e-verification)\n\nThe system runs automated checks: PAN-Aadhaar link status, TDS matching from Form 26AS, basic arithmetic consistency. Most returns clear this stage within a week. If there is a mismatch (for example, the TDS on your return does not match what Form 26AS shows), the return may be flagged for manual processing, which adds weeks.\n\n### Stage 3: CPC processing (2-6 weeks)\n\nAfter validation, the return moves to the Centralised Processing Centre (CPC) in Bangalore. This is the longest stage. For simple ITR-1 returns with no refund claims, processing often completes in 2-4 weeks. For returns with refund claims, capital gains, or large deductions, expect 4-8 weeks.\n\nReturns filed in the last week of July generally take longer than those filed in June or early July; the CPC handles millions of returns in a compressed window.\n\n### Stage 4: Intimation under the assessment provision (4-12 weeks)\n\nOnce processed, you receive an intimation — a formal notice under Section 143(1) of the Income-tax Act. This intimation tells you one of three things:\n- **No demand, no refund:** Your return matches the department's computation exactly. Nothing further is required.\n- **Refund determined:** You are owed money. The refund amount is stated.\n- **Demand raised:** You owe additional tax. The demand amount and due date are stated.\n\n### Stage 5: Refund credit (1-2 weeks after intimation)\n\nIf the intimation shows a refund, the refund is issued within 1-2 weeks to your pre-validated bank account. Once issued, it credits within 2-5 business days.\n\n## Realistic timeline - when to expect what\n\n| When you filed | e-Verified | Basic validation | CPC processing | Intimation | Refund credit |\n|---|---|---|---|---|---|\n| June 2026 | Done | 1-2 days | 2-3 weeks | 3-5 weeks | 1-2 weeks after |\n| Mid-July 2026 | Done | 2-4 days | 3-5 weeks | 5-8 weeks | 1-2 weeks after |\n| 30-31 July 2026 | Urgent | 3-7 days | 4-8 weeks | 8-12 weeks | 1-2 weeks after |\n| After 31 July (belated) | Done | 3-7 days | 6-12 weeks | 12-16 weeks | 2-4 weeks after |\n\nThese are estimates based on historical processing patterns. Actual timelines vary. Returns flagged for manual processing, returns with large refunds, and returns from new PAN holders generally take longer.\n\n## What every status message means\n\nBeyond the pipeline stages, you will see specific status messages on the e-filing portal. Here is what each one actually means:\n\n| Status | Meaning | Should you worry? |\n|---|---|---|\n| Submitted and pending for e-Verification | e-Verification not yet completed. | Yes, if it has been more than 25 days. e-Verify immediately. |\n| Successfully e-Verified | e-Verification done. Return queued for processing. | No. This is normal. |\n| Under processing at CPC | Standard processing stage. This is the longest stage. | No, even if it lasts weeks. |\n| Return processed | Processing complete. Intimation is being generated. | No. Wait for the intimation. |\n| Intimation issued | Formal notice sent to your registered email. Check your inbox and the portal. | No, but read the intimation carefully. |\n| Defective return notice issued | The department found an error. You must correct and refile within 15 days. | Yes, respond within the deadline. |\n| Refund issued | Refund has been sent to your bank. | No, unless it has been more than 10 business days without credit. |\n| Refund failed | Bank rejected the refund credit. | Yes, fix the bank issue and request a refund reissue. |\n\n## When to actually worry\n\nMost statuses are normal. Here is when you should take action:\n\n- **25+ days without e-verification:** Your return will soon expire. e-Verify today.\n- **8+ weeks in 'Under processing' after e-verification:** You can call the CPC helpdesk (1800 103 0025) or submit a grievance on the portal. But for late-July filers, this may still be normal volume delay.\n- **Defective return notice:** Respond within 15 days. An unrectified defective return is treated as invalid.\n- **Refund failed:** Check bank account pre-validation, name match, and IFSC. Request a refund reissue.\n- **No status visible at all after 10 days of filing:** Check if you used the correct PAN to log in. If the return was filed from a different user account, it may not appear. Also check if you actually completed the submission (received an acknowledgement number).\n\n## What affects your processing speed\n\nSeveral factors determine how fast (or slow) your return processes:\n\n- **ITR type:** ITR-1 processes fastest. ITR-2 and ITR-3 (with capital gains, multiple properties, foreign assets) take longer.\n- **Refund amount:** Larger refunds face additional verification before issuance.\n- **TDS mismatch:** If the TDS on your return does not match Form 26AS exactly, the return goes to manual review.\n- **First-time filer:** New PAN holders may face additional verification.\n- **Previous year demands:** If a prior year's demand is outstanding, the current year's refund may be adjusted against it.\n\n## How to speed things up (within your control)\n\n- **e-Verify immediately.** The single biggest delay is people who file but forget to e-verify.\n- **Match TDS exactly.** Cross-check every TDS entry against Form 26AS before submitting. Do not estimate or round.\n- **Validate your bank account in advance.** Go to Profile > My Bank Account on the portal and ensure your account is validated BEFORE you expect a refund. Refunds cannot credit to unvalidated accounts.\n- **Respond to notices fast.** If you get a defective return notice or a demand, respond within the deadline. Delays cascade.\n\n## Frequently Asked Questions\n\n### I filed ITR on 31 July. When will it be processed?\nFor returns filed in the last week of July, expect CPC processing to take 4-8 weeks. The intimation typically arrives 8-12 weeks after filing. This is normal; the CPC handles a surge in the final week. Your return is not stuck; it is in a queue.\n\n### Why is my ITR still showing 'under processing' after 6 weeks?\nIf your return is ITR-1, with no refund, and was e-verified on time, 6 weeks is on the longer side but still within normal range for peak-season filings. If it exceeds 8 weeks, contact the CPC helpdesk. If your return has large deductions, capital gains, or a significant refund, longer processing is expected.\n\n### Will I get my refund before Diwali?\nFor June and early July filers, refunds typically arrive by August-September. For 30-31 July filers, refunds often arrive in October-November. For belated filers, it can stretch into the next year. These are estimates, not guarantees.\n\n### My friend who filed after me already got their refund. Why haven't I?\nProcessing is not strictly first-in-first-out. Returns are processed in batches: ITR-1 before ITR-2, no-refund before refund, and automated processing before manual review. Your friend may have had a simpler return or filed an ITR-1 while you filed ITR-2.\n\n### I got a demand notice but my calculation shows a refund. What do I do?\nCompare the department's computation (shown in the intimation) with your return, line by line. Common causes: TDS not matched, deduction disallowed, income reported in a different head. If the department is correct, pay the demand. If you believe you are correct, file a rectification request.\n\n### Can I file a revised return while the original is still being processed?\nYes. If you discover an error in a return that is still under processing, you can file a revised return. The revision window is the same as the belated return window: up to 31 December 2026. The revised return replaces the original.\n\n## Disclaimer\n\nThis article is for educational purposes only. Processing timelines are estimates based on historical patterns and may vary. For specific issues with your return or refund, contact the CPC helpdesk or a qualified tax professional.",
+    bodyMarkdown: `There is no guaranteed ITR processing time. Many simple returns are processed within a few weeks of e-verification, while others take months. The legal limit is nine months from the end of the financial year in which you filed. For any return filed between 1 April 2026 and 31 March 2027, that is 31 December 2027. The clock that matters starts when you e-verify, not when you submit.
+
+## The ITR processing steps in order
+
+1. **You submit the return** and get an acknowledgement number.
+2. **You e-verify within 30 days.** Processing does not begin until this is done.
+3. **The Centralised Processing Centre (CPC) in Bengaluru checks it** against your TDS, tax payments and the income reported to the department.
+4. **You receive an intimation under section 143(1).** It says whether your figures were accepted, a refund is due or more tax is payable.
+5. **A refund, if any, is sent** to the bank account you validated on the portal.
+
+## What makes an ITR take longer
+
+- **Late e-verification.** Nothing moves until you verify. See the [six ways to e-verify](/blog/how-to-e-verify-itr).
+- **TDS that does not match.** If the TDS you claimed is higher than the figure in Form 26AS, the return may be adjusted or held up.
+- **A more complex form.** Returns with capital gains, business income or foreign assets have more to check than a plain salary return.
+- **Old tax dues.** A refund can be adjusted against an earlier demand after you are told about it.
+- **Filing near a deadline.** Large numbers of returns arrive together in late July, August and December.
+
+## How to check ITR status
+
+Log in at [incometax.gov.in](https://www.incometax.gov.in/) and open e-File, then Income Tax Returns, then View Filed Returns. You can also use ITR Status on the home page with your acknowledgement number. Our guide to [ITR status messages](/blog/itr-refund-status-meaning) explains what each one means.
+
+## When to stop waiting and act
+
+| What you see | What to do |
+| --- | --- |
+| Pending for e-verification | Verify today. After 30 days the filing date changes to the date you verify |
+| Under processing for a few months | Check AIS, Form 26AS and your bank validation, then raise a grievance |
+| Defective return notice | Correct it within the time stated in the notice, usually 15 days |
+| Demand raised | Compare the intimation with your return before you pay or disagree |
+| Refund issued but not received | Follow the steps for a [refund that has not arrived](/blog/income-tax-refund-status) |
+
+To raise a grievance, use the Grievances menu on the portal and give your acknowledgement number, filing date and e-verification date. The e-filing helpdesk number is 1800 103 0025.
+
+## Interest while you wait for a refund
+
+If you filed by the due date, the department pays 0.5% a month on your refund, counted from 1 April of the assessment year. For a late return, it counts from the date you filed. No interest is paid if the refund is less than 10% of your tax. This interest is taxable.
+
+## Can you correct a return that is still being processed
+
+Yes. You can file a revised return without waiting. For FY 2025-26 there is no extra fee until 31 December 2026, and a fee of up to ₹5,000 applies from 1 January to 31 March 2027. The [belated and revised return guide](/blog/belated-vs-revised-itr-31-december-2026-deadline) has the details.`,
   },
   {
     slug: "pan-aadhaar-link-guide",
-    title: "How to Link PAN with Aadhaar 2026: Check Status, Link Online & Avoid Penalty",
+    title: "PAN-Aadhaar Link Status: Check It and Fix an Inoperative PAN",
+    metaTitle: "PAN Aadhaar Link Status: Reactivate Inoperative PAN",
     excerpt:
-      "Your PAN must be linked to Aadhaar to file ITR. Here is how to check the link status in 30 seconds, link online if not done, and what happens if you miss the deadline - updated July 2026.",
+      "Check your PAN-Aadhaar link status free on incometax.gov.in. If your PAN is inoperative, pay ₹1,000 and link it. See the steps, exemptions and effects.",
     category: "Tax",
-    readMinutes: 7,
+    readMinutes: 3,
+    keyTakeaways: [
+      "A PAN that is not linked is inoperative unless you are exempt.",
+      "Linking now costs ₹1,000, and the PAN works again within about 30 days.",
+      "Refunds stop and TDS is higher while the PAN is inoperative.",
+    ],
+    faq: [
+      { q: "Can I link one Aadhaar with two PANs?", a: "No. Holding two PANs is not allowed. Surrender the extra one and link the PAN you use for tax." },
+      { q: "Is the ₹1,000 fee refundable if linking fails?", a: "The fee is not refunded, but you can use the same payment to try again after you correct the mismatch." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["how to link pan with aadhaar", "pan aadhaar link status check", "pan aadhaar link last date", "link pan aadhaar online", "pan aadhaar not linked penalty"],
     art: { variant: "card", palette: "forest" },
-    bodyMarkdown: "If your PAN is not linked to Aadhaar, your PAN becomes inoperative. An inoperative PAN means you cannot file your ITR, cannot claim refunds, and TDS will be deducted at a higher rate on your income. With the ITR deadline on 31 July 2026, checking your link status takes exactly 30 seconds; here is how, and what to do if it is not linked.\n\n## Why PAN-Aadhaar linking matters right now\n\nThe government made PAN-Aadhaar linking mandatory under the Income-tax Act. If your PAN is not linked, it is declared inoperative. This has real consequences:\n\n- You **cannot file your ITR**; the e-filing portal will reject the submission.\n- TDS is deducted at **double the normal rate or 20%** (whichever is higher) on salary, interest, and other income.\n- Pending **refunds will not be credited** until linking is restored.\n- Your PAN is effectively frozen for all tax-related transactions.\n\nIf you are filing in the last 48 hours before the 31 July deadline, you need your PAN-Aadhaar link status confirmed RIGHT NOW before you even start the return.\n\n## How to check PAN-Aadhaar link status (30 seconds)\n\nYou can check whether your PAN and Aadhaar are linked in under a minute without logging in:\n\n1. Go to **incometax.gov.in**.\n2. On the homepage, click **Link Aadhaar** under Quick Links, no login required.\n3. Enter your **PAN** and **Aadhaar number**.\n4. Click **View Link Aadhaar Status**.\n\nThe page will immediately show one of three statuses:\n- **Linked**: your PAN and Aadhaar are connected. You are good to file.\n- **Not Linked**: your PAN and Aadhaar are not connected. Link immediately using the steps below.\n- **Pending for Validation**: you submitted a linking request but it is still being processed. This typically resolves within 24-48 hours. If it has been pending for more than 3 days, try re-linking.\n\n## How to link PAN with Aadhaar online\n\nIf your status shows \"Not Linked,\" here is how to fix it:\n\n### Method 1: Through the e-filing portal (recommended)\n\n1. Go to **incometax.gov.in** and click **Link Aadhaar**.\n2. Enter your **PAN**, **Aadhaar number**, and the **name exactly as it appears on your Aadhaar card**; this is critical. Even a spelling difference (middle name, initials, surname order) will cause linking to fail.\n3. Check the box confirming that only your name, date of birth, and gender will be shared with the Income Tax Department.\n4. Enter the captcha and click **Link Aadhaar**.\n5. You will receive an OTP on your Aadhaar-registered mobile number. Enter the OTP.\n6. Linking is **instant**; the status should show \"Linked\" immediately.\n\n### Method 2: Through SMS (if you cannot access the portal)\n\nSend an SMS to **567678** or **56161** in the format:\n\n```\nUIDPAN <12-digit Aadhaar> <10-digit PAN>\n```\n\nExample: `UIDPAN 123456789012 ABCDE1234F`\n\nYou will receive a confirmation SMS. This method only works if your mobile number is registered with Aadhaar.\n\n## What if the name on PAN and Aadhaar do not match?\n\nThis is the most common reason linking fails. The name on both documents must match, and the system compares them character by character.\n\n- If the difference is minor (initials, surname order, spelling), update your Aadhaar name to match PAN or vice versa.\n- If your PAN has a different name entirely (for example, maiden name vs married name), you need to update one of the documents first. PAN name correction requires a form submission to NSDL/UTIITSL.\n- If you have already updated Aadhaar but the name has not synced yet, wait 3-5 working days and try again.\n\n## How much does linking cost?\n\nLinking PAN with Aadhaar is **free** if done before the deadline. If the deadline has passed and a late fee applies, the fee is: Rs 1,000. This fee is paid online through the e-filing portal.\n\nAs of July 2026, check the current deadline and fee status on incometax.gov.in. Deadlines have been extended multiple times in previous years.\n\n## What happens if your PAN becomes inoperative\n\nIf you missed the linking deadline and your PAN is marked inoperative:\n\n- **You can still link after the deadline.** Linking after the deadline may involve a late fee (currently Rs 1,000 for most cases), and once linked, the PAN typically becomes operative again within 30 days. However, transactions processed while your PAN was inoperative may still face consequences.\n\n- **Higher TDS:** Any TDS deducted while your PAN was inoperative will be at the higher rate, and you may need to claim the excess in your return.\n\n- **Refund complications:** Refunds cannot be credited to an inoperative PAN. Once linked, you may need to request a refund reissue.\n\n## Frequently Asked Questions\n\n### Is PAN-Aadhaar link mandatory for NRIs?\nNo. NRIs (Non-Resident Indians) are exempt from PAN-Aadhaar linking. This exemption applies only to individuals whose status is NRI under the Income-tax Act. If you were an NRI but have since returned to India, you must link your PAN and Aadhaar.\n\n### What if I do not have an Aadhaar?\nIf you are not eligible for Aadhaar (certain categories of non-residents or foreign nationals with a PAN), you are exempt. But if you are eligible and simply have not enrolled, you must enroll for Aadhaar first and then link.\n\n### Can I link PAN-Aadhaar for my minor child?\nYes. Minors can have both a PAN and an Aadhaar. The linking process is the same, using the minor's PAN and Aadhaar.\n\n### How do I know if my PAN became inoperative due to not linking?\nCheck on the e-filing portal: Profile > My Profile. The PAN status will be displayed. Alternatively, any TDS certificate (Form 16/16A) will show a higher TDS rate if your PAN was inoperative.\n\n### What if Aadhaar OTP is not received on my mobile?\nEnsure the mobile number is the one linked to your Aadhaar. If you have changed your mobile number and not updated Aadhaar, you need to visit an Aadhaar enrolment centre to update it. You cannot update the mobile number online for Aadhaar.\n\n### Can I file ITR without linking PAN and Aadhaar?\nNo. The e-filing portal will reject the return if the PAN is not linked to Aadhaar. Linking must be completed BEFORE filing.\n\n## Disclaimer\n\nThis article is for educational purposes only. Deadlines, fees, and procedures are subject to change. Verify current status on incometax.gov.in. For specific issues with PAN-Aadhaar linking or tax filing, consult a qualified professional.",
+    bodyMarkdown: `Check your PAN-Aadhaar link status on incometax.gov.in by opening Link Aadhaar Status and entering your PAN and Aadhaar numbers. The deadline to link has passed, so a PAN that is not linked is inoperative unless you are exempt. You can still link it by paying a ₹1,000 fee, and the PAN becomes usable again within about 30 days.
+
+These rules follow the [department's Link Aadhaar FAQ](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/link-aadhaar).
+
+## PAN-Aadhaar deadlines that have passed
+
+| Who | Last date |
+| --- | --- |
+| Most people with a PAN from before 1 July 2017 | 31 May 2024 (30 June 2023 before that) |
+| People who got a PAN using an Aadhaar enrolment ID | 31 December 2025 |
+
+A person in the second group who did not link has had an inoperative PAN since 1 January 2026.
+
+## How to check PAN-Aadhaar link status
+
+1. Open [incometax.gov.in](https://www.incometax.gov.in/). You do not need to log in.
+2. Under Quick Links, choose Link Aadhaar Status.
+3. Enter your PAN and Aadhaar number.
+
+The result says whether they are linked, not linked or being checked.
+
+## How to reactivate an inoperative PAN
+
+1. Pay the ₹1,000 fee through e-Pay Tax on the portal. Choose the payment type for a delay in linking PAN with Aadhaar.
+2. Wait until the payment is visible, which can take a few days.
+3. Open Link Aadhaar, enter both numbers and your name as in Aadhaar, and verify with the OTP.
+4. Check the status again after some days.
+
+Our guide on [how to link Aadhaar with PAN](/blog/how-to-link-aadhaar-pan-card) covers each screen in more detail.
+
+## What an inoperative PAN affects
+
+- Tax refunds are not paid, and no interest is paid for the period the PAN was inoperative.
+- TDS is deducted at a higher rate, and TCS is collected at a higher rate.
+- Banks, brokers and mutual funds may refuse transactions that need a valid PAN.
+
+If you are waiting for a refund, link first and then check the [refund status](/blog/income-tax-refund-status).
+
+## Name or date of birth does not match
+
+Linking fails if your details differ between the two records. Correct the PAN through Protean or UTIITSL, or the Aadhaar through UIDAI, and try again. If it still fails, you can use biometric verification at an authorised PAN service centre. Carry both documents and the fee receipt.
+
+## Who does not have to link
+
+Linking is not required for people who live in Assam, Jammu and Kashmir or Meghalaya, non-residents under the tax law, people aged 80 or above, and those who are not Indian citizens. If someone in these groups wants to link anyway, the fee applies.
+
+NRIs whose PAN shows as inoperative should update their residential status with the tax department. People living in India who are planning their filing can use the [income tax calculator](/calculators/income-tax) and our guide to [ITR filing dates](/blog/itr-filing-last-date-2026).`,
   },
   {
     slug: "how-to-file-belated-return",
-    title: "How to File a Belated ITR for AY 2026-27: Step-by-Step, Cost and Deadline",
+    title: "How to File a Belated Return for FY 2025-26, Step by Step",
+    metaTitle: "How to File a Belated Return (AY 2026-27): Steps",
     excerpt:
-      "Missed the 31 July deadline? Here is exactly how to file a belated return - the step-by-step process, the real cost, what you permanently lose, and the absolute last date.",
+      "File a belated return for FY 2025-26 on incometax.gov.in by 31 December 2026. Follow the steps: choose section 139(4), pay tax and late fee, then e-verify.",
     category: "Tax",
-    readMinutes: 10,
+    readMinutes: 3,
+    keyTakeaways: [
+      "The last date for a belated return for FY 2025-26 is 31 December 2026.",
+      "Choose section 139(4), pay tax, interest and the late fee, then e-verify within 30 days.",
+      "You cannot choose the old regime or carry forward capital losses.",
+    ],
+    faq: [
+      { q: "Can I file a belated return without a chartered accountant?", a: "Yes. The portal is free and guides you through a salary and interest return. Consider help if you have business income, foreign assets or many capital gains." },
+      { q: "Can I still file a belated return for AY 2025-26?", a: "No. That window closed on 31 December 2025. Only an updated return is possible for that year." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["how to file belated return", "belated itr ay 2026-27", "file itr after due date", "belated return last date", "belated return step by step"],
     art: { variant: "chart", palette: "brass" },
-    bodyMarkdown: "If you missed the 31 July 2026 ITR deadline, the return you now file is called a belated return. It is filed on the same e-filing portal, uses the same ITR form, and follows mostly the same process, but with additional costs and permanently lost benefits. Here is everything you need to know to get it done.\n\n## What a belated return is\n\nA belated return is an income tax return filed after the due date specified under the Income-tax Act, 2025. For most individual taxpayers, the due date for AY 2026-27 is 31 July 2026. Any return filed between 1 August 2026 and 31 December 2026 is a belated return.\n\n## The exact cost of filing late\n\nBefore you start filing, understand exactly what this will cost you:\n\n| Cost Item | Amount / Impact |\n|---|---|\n| Late fee | Rs 1,000 if total income up to Rs 5,00,000. Rs 5,000 if above Rs 5,00,000. Zero if income below basic exemption limit. |\n| Interest on unpaid tax | 1% per month or part of a month on outstanding tax, starting from the day after the due date until payment. |\n| Loss carry-forward | Capital losses and business losses booked this year can never be carried forward to future years. Gone permanently. |\n| Regime flexibility | Certain elections available only on a timely-filed return may be restricted. |\n| Refund timing | Refunds on belated returns are generally processed slower than timely returns. |\n\n## Step-by-step filing process\n\n### Step 1: Gather your documents\n\nBefore logging in, collect everything:\n- **Form 16** from your employer: your primary source for salary and TDS details.\n- **Form 26AS and AIS**: download both from the e-filing portal. These tell you what the department already knows about your income.\n- **Bank statements**: for all accounts, to tally interest income.\n- **Capital gains statements**: from your broker or mutual fund platform if you sold investments.\n- **80C investment proofs**: PPF, ELSS, life insurance, tuition fees, principal on home loan.\n- **Home loan interest certificate** if claiming the deduction.\n- **Rent receipts and landlord PAN** if claiming HRA.\n- **Any other income records**: freelance income, rental income, dividend income beyond the exempt limit.\n\n### Step 2: Log in to the e-filing portal\n\nGo to incometax.gov.in. Log in with your PAN (user ID) and password. If you have not registered, register first using PAN, name as per PAN, and date of birth.\n\n### Step 3: Select the correct ITR form\n\nFor a belated return, the form selection is the same as for a timely return. For most salaried individuals:\n- **ITR-1 (Sahaj):** Salary, one house property, other sources (interest, dividend), total income up to Rs 50 lakh.\n- **ITR-2:** Capital gains, more than one house property, foreign assets, director in a company, agricultural income above Rs 5,000.\n\n### Step 4: Fill in your income details\n\nThe portal guides you section by section. Key things to get right:\n- **Salary:** Enter as per Form 16. Match the gross salary, allowances, perquisites, and deductions under the salary head exactly.\n- **House property:** If self-occupied, enter municipal value and interest paid. The portal computes the loss automatically.\n- **Other sources:** Enter interest from savings accounts, FDs, and recurring deposits. Add dividend income above the exempt limit.\n- **Capital gains:** If you sold any assets, enter purchase date, sale date, purchase cost, sale consideration. The portal computes short-term and long-term gains.\n\n### Step 5: Claim deductions (if using old regime)\n\nIf you are under the old regime, enter deductions in the relevant section:\n- 80C: PPF, ELSS, life insurance, tuition fees, principal on home loan, EPF contributions.\n- 80D: Health insurance premiums for self, spouse, children, and parents.\n- Home loan interest under the house property head.\n- NPS additional deduction (80CCD(1B)): the extra Rs 50,000 above the 80C limit.\n\nUnder the new regime, most deductions are not available. The portal will ask you to select your regime.\n\n### Step 6: Verify TDS and compute tax\n\nThe portal auto-populates TDS from Form 26AS. Cross-check every entry against your Form 16 and Form 26AS. If TDS on salary is missing, verify your employer has filed their TDS return. If it is genuinely missing, you may need to pay the shortfall as self-assessment tax.\n\nThe portal computes your total tax, deducts TDS, and shows any balance payable or refund due. Add the late fee (Rs 1,000 or Rs 5,000) and interest; the portal should auto-calculate interest, but verify it.\n\n### Step 7: Pay any outstanding tax\n\nIf tax is payable, pay it through the portal before submitting. Use Challan 280 (self-assessment tax). The payment reflects immediately. Enter the challan details in the return.\n\n### Step 8: Submit the return\n\nReview the summary. Check every figure. Once submitted, the return cannot be edited; only revised (if you filed the original on time) or an updated return (ITR-U) can be filed later.\n\n### Step 9: e-Verify immediately\n\nThis step is not optional. A return that is submitted but not e-Verified within **30 days** is treated as never filed. If the 30 days expire, you are back to having never filed, and a fresh belated return (if still within the 31 December window) or ITR-U is your only option.\n\ne-Verify using any of:\n- Aadhaar OTP (fastest).\n- Net banking (through your bank's e-filing option).\n- Bank account-based EVC (generated through pre-validated bank account).\n- Demat account-based EVC.\n- Sending a signed physical ITR-V to CPC Bangalore (slowest; do not pick this).\n\n## Belated return vs Updated Return (ITR-U) - when each applies\n\n| | Belated Return | Updated Return (ITR-U) |\n|---|---|---|\n| When | You never filed the original return on time | You filed something, but later discovered unreported income |\n| Window | Up to 31 December 2026 (for AY 2026-27) | Within 24 months from end of AY |\n| Late fee | Rs 1,000 / Rs 5,000 | None |\n| Additional tax | Interest only | 25% extra tax if filed within 12 months, 50% if after 12 months |\n| Use case | You missed the deadline completely | You filed on time but under-reported income |\n\nDo not use ITR-U as a substitute for a belated return. ITR-U costs significantly more in additional tax.\n\n## What you permanently lose\n\n### Capital loss carry-forward\n\nIf you sold shares, mutual funds, or property at a loss this year, you can normally carry that loss forward for up to 8 years and set it off against future gains. On a belated return, this right is **permanently lost** for that year. A Rs 1,00,000 long-term capital loss could have saved Rs 12,500 in future tax. Gone.\n\n### Business loss carry-forward\n\nSame rule applies. Business losses cannot be carried forward on a belated return.\n\n### House property loss\n\nThis is the exception. Loss from house property (interest exceeding rental income) can be carried forward even on a belated return.\n\n## The absolute last date\n\nThe belated return window for AY 2026-27 closes on **31 December 2026**. After that, only ITR-U is possible, which carries a 25-50% additional tax charge. Do not let it come to that.\n\n## Frequently Asked Questions\n\n### Can I file a belated return myself without a CA?\nYes. The e-filing portal is designed for self-filing. If your income is from salary, one house property, and interest, it is straightforward. If you have capital gains, multiple properties, or business income, you may want professional help.\n\n### Will I get a notice for filing late?\nFiling belated does not automatically trigger a notice. However, late filing combined with other factors (large refund claimed, discrepancies with AIS, multiple years of late filing) may increase scrutiny risk.\n\n### Can I switch regimes on a belated return?\nUnder the current provisions, the regime choice is generally available on a belated return. However, certain elections that require a timely filing are lost. Verify the specific election you need on incometax.gov.in before filing.\n\n### How long does it take for a belated return to be processed?\nTimely returns are typically processed within a few weeks to a few months. Belated returns can take longer, especially if they require manual intervention. Refunds are generally slower on belated returns.\n\n### What if I already paid all my taxes through TDS and have no balance due?\nYou still pay the late fee (Rs 1,000 or Rs 5,000). The interest component only applies if tax was unpaid as of the due date. If TDS covered your entire liability, there is no interest. But you still lose loss carry-forward.\n\n### Can I file a belated return for a previous year?\nNo. The belated return window for any assessment year closes three months after the end of that assessment year. A belated return for AY 2025-26 was due by 31 December 2025. For any year where even the belated window has closed, only ITR-U is available, with significant additional tax.\n\n## Disclaimer\n\nThis article is for educational purposes only. Tax provisions, rates and deadlines are subject to change. Verify current information on incometax.gov.in before filing. For decisions that affect your tax liability, consult a qualified tax professional.",
+    bodyMarkdown: `You can file a belated return for FY 2025-26 (AY 2026-27) on incometax.gov.in until 31 December 2026. Use the same ITR form as an on-time return, select section 139(4) as the filing type, pay any tax with interest and the late fee, submit, and e-verify within 30 days. The new tax regime applies, because the old one cannot be chosen in a late return.
+
+Income earned in FY 2025-26 is still taxed under the Income-tax Act, 1961, so the old section numbers appear in the form.
+
+## Before you start
+
+Keep these ready:
+
+- Form 16 from every employer you had in the year.
+- AIS and Form 26AS from the portal.
+- Interest certificates from your banks.
+- Capital gains statements from your broker or mutual fund registrar.
+- A bank account validated on the portal, for any refund.
+
+## Steps to file a belated ITR online
+
+1. **Log in** to [incometax.gov.in](https://www.incometax.gov.in/) with your PAN or Aadhaar.
+2. **Open** e-File, then Income Tax Returns, then File Income Tax Return. Choose AY 2026-27 and online mode.
+3. **Pick the right form.** Most salaried people use ITR-1 or ITR-2. Our [ITR form guide](/blog/which-itr-form-should-i-file) shows which one.
+4. **Select the filing section 139(4), belated return.** This is the step people miss.
+5. **Check the pre-filled data** for salary, interest, dividends and TDS against your documents. Add anything missing.
+6. **Review the tax computed.** The late fee and interest are added here.
+7. **Pay the balance** through e-Pay Tax as self-assessment tax, and make sure the challan appears in the return.
+8. **Submit and e-verify**, preferably at once with an Aadhaar OTP.
+
+## What a belated return costs
+
+The late fee is ₹1,000 if your total income is up to ₹5 lakh and ₹5,000 above that. Unpaid tax also carries interest of 1% for each month or part of a month. The [ITR late fee guide](/blog/itr-late-filing-penalty-2026) works out a full example.
+
+## What you lose by filing late
+
+- **Loss carry-forward.** Capital losses and business losses for the year cannot be carried forward. A house property loss still can.
+- **The old tax regime.** Deductions such as 80C and HRA are not available in the new regime. Check the effect on the [income tax calculator](/calculators/income-tax).
+- **Some refund interest.** On a late return it counts from the filing date, not from 1 April.
+
+## If you find a mistake after filing
+
+A belated return can be revised. Doing so is free until 31 December 2026. From 1 January to 31 March 2027 a fee of ₹1,000 or ₹5,000 applies, depending on your income.
+
+## If you miss 31 December 2026
+
+You can then file only an updated return (ITR-U), which is allowed for 48 months from the end of the assessment year. It adds 25% to 70% to the tax and interest due, and it cannot be used to claim a refund or report a loss. If you are owed a refund, file before 31 December. Our [belated and revised return comparison](/blog/belated-vs-revised-itr-31-december-2026-deadline) covers both dates.`,
   },
   {
     slug: "income-tax-refund-status",
-    title: "Income Tax Refund Status: How to Check It and What Each Status Actually Means",
-    metaTitle: "Income Tax Refund Status 2026: How to Check & Fix Delays",
+    title: "Income Tax Refund Not Received? Check Status and Fix It",
+    metaTitle: "Income Tax Refund Status: How to Check and Fix Delays",
     excerpt:
-      "Refund not credited? Status saying 'refund failed' or stuck at 'processed'? Here is what every refund status message means, why refunds fail, and exactly what to do.",
+      "Check your refund on incometax.gov.in under View Filed Returns. If it failed, validate your bank account and request a reissue. See how.",
     category: "Tax",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Check the refund under e-File, Income Tax Returns, View Filed Returns.",
+      "A failed refund usually means the bank account is not validated.",
+      "The tax department never asks for an OTP or a fee to release a refund.",
+    ],
+    faq: [
+      { q: "Can I change the bank account after filing?", a: "Yes. Add and validate the new account under your profile and nominate it for refunds. If the refund has already failed, use the reissue request." },
+      { q: "Is there a time limit to claim a refund?", a: "You must file by 31 December of the assessment year. For later claims, you need approval for condonation of delay." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["income tax refund status check", "itr refund status ay 2026-27", "refund not received", "refund failed reasons", "income tax refund not credited"],
     art: { variant: "card", palette: "forest" },
-    bodyMarkdown: "You filed your ITR. The return was processed. The refund amount is shown. But the money has not hit your bank account, or worse, the status says 'refund failed.' Here is what every status message on the e-filing portal actually means, why refunds fail, and exactly what to do for each situation.\n\n## How to check your refund status\n\nThere are two ways to check:\n\n### Method 1: E-filing portal\n\nLog in to incometax.gov.in. Go to **e-File > Income Tax Returns > View Filed Returns**. Find the relevant assessment year. The status column shows the current state of your return and refund.\n\nClick on the acknowledgement number for detailed status. If your return is processed and a refund is determined, you will see the refund amount and status.\n\n### Method 2: NSDL/TIN website\n\nGo to tin.tin.nsdl.com/oltas/refundstatus. Enter your PAN, the relevant assessment year, and the captcha. This shows the refund status as recorded by the refund banker (SBI). This is sometimes updated faster than the e-filing portal.\n\n## Refund status: the decode table\n\nThis is the table that tells you what each status message means and what to do:\n\n| Status | What it means | Action required |\n|---|---|---|\n| Return submitted | Your ITR has been received but not yet processed. | Wait. Processing takes days to weeks. No action needed yet. |\n| Return processed - refund determined | The department has computed your refund. It is now queued for payment. | Wait. If this status persists for more than 3 weeks, call the CPC helpline. |\n| Refund issued | The refund has been sent to your bank. | Check your bank account. It typically credits within 2-5 business days. |\n| Refund credited | The money has been credited to your account. | Done. Verify the amount matches. |\n| Refund failed | The refund bounced. The bank rejected the credit. | See the detailed causes below. Fix the reason and request a refund reissue. |\n| Refund adjusted against outstanding demand | The department used your refund to pay an old tax demand. | Check the demand under 'Pending Actions > Response to Outstanding Demand.' If the demand is incorrect, file a rectification. |\n| No refund due | Your tax liability and TDS are equal, or you owed money. | No refund was generated. This is normal. |\n| Defective return notice issued | Your return has an error that must be corrected. | Rectify the defect within 15 days through the portal. Until rectified, the return is treated as invalid; no refund can be issued. |\n\n## Why refunds fail - and how to fix each cause\n\n### 1. Bank account not pre-validated\n\nThe most common cause. The Income Tax Department can only credit refunds to bank accounts that have been pre-validated on the e-filing portal.\n\n**Fix:** Go to Profile > My Bank Account on the portal. If your account shows as 'Not Validated,' click 'Re-validate' or add a new account. Validation requires your bank account number, IFSC, and the account being linked to your PAN. Validation typically completes in 1-3 working days.\n\n### 2. Name mismatch\n\nThe name on your bank account does not match the name as per your PAN. Even a difference in middle name or initials can cause rejection.\n\n**Fix:** Ensure your bank account name matches your PAN exactly. If it does not, get it corrected at your bank branch. Alternatively, add a different bank account where the name matches.\n\n### 3. IFSC change after bank merger\n\nSeveral banks have merged in recent years. If your bank's IFSC changed due to a merger and your pre-validated account still shows the old IFSC, refunds will fail.\n\n**Fix:** Delete the old account from the portal and add the account with the current, correct IFSC. Re-validate.\n\n### 4. PAN-Aadhaar not linked\n\nRefunds can be held if your PAN is not linked to Aadhaar (where linking is mandatory). Since 1 July 2023, a PAN that is not linked to Aadhaar is inoperative for many purposes.\n\n**Fix:** Link your PAN and Aadhaar on the e-filing portal. Go to Profile > Link Aadhaar. The linking is instant if the name and date of birth match.\n\n### 5. Account type not suitable\n\nThe refund system primarily supports savings accounts. Current accounts, NRE/NRO accounts, and joint accounts (where the primary holder is not the taxpayer) may be rejected.\n\n**Fix:** Use an individual savings account where you are the sole or primary account holder.\n\n## How to request a refund reissue\n\nIf your refund failed:\n1. Fix the underlying cause (validate account, update IFSC, link PAN-Aadhaar).\n2. Go to 'My Account > Service Request > Refund Reissue' on the e-filing portal.\n3. Select the assessment year and submit the request.\n4. The refund will be reissued to your validated bank account.\n\nIf the service request option is not available, the refund window may have closed and you need to contact the CPC helpdesk (1800 103 0025) or raise a grievance through the portal.\n\n## What if your refund is processed but not credited for weeks?\n\nRefunds typically credit within 2-5 business days after the status shows 'Refund Issued.' If it has been more than 10 working days:\n1. Verify the bank account details on the portal.\n2. Check the refund status on the NSDL website; it may show a different status than the e-filing portal.\n3. Call the CPC helpdesk: 1800 103 0025 or 1800 419 0025. Have your PAN and acknowledgement number ready.\n4. Submit a grievance on the e-filing portal: Helpdesk > Grievances > Submit Grievance.\n\n## Interest on delayed refund\n\nIf the department delays your refund beyond a certain period from the date of processing, interest is payable to **you**, at 0.5% per month or part of a month. This is automatic in most cases. You do not need to apply separately. The interest is added to your refund amount and taxed as 'Income from Other Sources' in the year of receipt.\n\n## When refunds won't be issued at all\n\nA refund will not be credited if:\n- Your return has not been e-Verified within 30 days of filing. An unverified return is treated as not filed.\n- Your return has been marked defective and you have not rectified the defect.\n- There is an outstanding demand against your PAN, and the refund has been adjusted fully.\n- The refund amount is below Rs 100 (the department generally does not issue refunds below this threshold).\n\n## Frequently Asked Questions\n\n### How long does an ITR refund take?\nFor e-verified ITR-1 returns filed early in the season, refunds typically process within 2-4 weeks. Returns filed close to the deadline, belated returns, and returns requiring manual processing may take 2-4 months or longer.\n\n### My refund status says 'processed' but I haven't received the money.\n'Processed' means the return has been assessed but the refund has not yet been issued. It typically moves to 'Refund Issued' within a few days to a few weeks. If it has been over 3 weeks, contact the CPC helpdesk.\n\n### Why did my refund fail?\nThe most common causes are: bank account not pre-validated on the e-filing portal, name mismatch between PAN and bank account, incorrect IFSC, or PAN not linked to Aadhaar. Fix the cause and request a refund reissue.\n\n### Can I change my bank account for the refund?\nYes. Go to Profile > My Bank Account on the e-filing portal. Add a new account, validate it, and nominate it for refund. If the refund has already been issued to the old account and failed, request a refund reissue to the new account.\n\n### Do I pay tax on the refund amount?\nThe refund itself is not taxable; it is your own money being returned. However, interest received on the refund is taxable as 'Income from Other Sources' in the year of receipt.\n\n### What if I forgot to mention a bank account in my ITR?\nYou can add and validate a bank account on the portal after filing. Go to Profile > My Bank Account. If the refund has not yet been processed, the portal will use the validated account.\n\n## Disclaimer\n\nThis article is for educational purposes only. Refund processing timelines vary. For specific refund issues, contact the CPC helpdesk or a qualified tax professional.",
+    bodyMarkdown: `To check your income tax refund, log in to incometax.gov.in, open e-File, then Income Tax Returns, then View Filed Returns, and open the details of the year. If the refund was issued but did not reach you, the usual cause is a bank account that is not validated or does not match your PAN name. Fix the account first, then request a reissue.
+
+## How to check your refund status
+
+1. Log in at [incometax.gov.in](https://www.incometax.gov.in/).
+2. Go to e-File, then Income Tax Returns, then View Filed Returns.
+3. Choose the assessment year and select View Details.
+
+The page shows whether the return has been processed and whether the refund was issued. If it is not processed yet, read about [ITR processing time](/blog/itr-processing-time-status-2026). For the wording of each message, see [ITR status meanings](/blog/itr-refund-status-meaning).
+
+## Why an income tax refund fails
+
+| Cause | Fix |
+| --- | --- |
+| Bank account not validated | Profile, My Bank Account, add and validate |
+| Account name differs from PAN | Correct it with the bank or in PAN records |
+| Old IFSC after a bank merger | Remove the account and add it with the new IFSC |
+| Account closed or dormant | Nominate another validated account |
+| PAN inoperative | [Link PAN with Aadhaar](/blog/pan-aadhaar-link-guide) first; refunds are not paid until then |
+
+## How to request a refund reissue
+
+1. Log in and open Services, then Refund Reissue.
+2. Select Create Refund Reissue Request and choose the return.
+3. Pick a validated bank account.
+4. Submit and verify with an Aadhaar OTP or another e-verification method.
+
+A new request sent to the same faulty account will fail again, so check the account status first.
+
+## Refund is less than you expected
+
+Open the intimation under section 143(1) on the portal. It compares your figures with the department's. The refund may be lower because some TDS was not matched, a claim was not accepted or an old demand was adjusted. If the department's figure is wrong, file a rectification request under Services.
+
+## Interest on a delayed refund
+
+You get 0.5% a month, or part of a month, on the refund. If you filed by the due date, it counts from 1 April of the assessment year. If you filed late, it counts from the filing date. A refund of ₹20,000 on an on-time AY 2026-27 return, paid in December 2026, earns nine months of interest: ₹900. There is no interest if the refund is below 10% of the tax.
+
+The refund itself is not income. The interest is, so report it under other sources in the year you receive it.
+
+## Beware of refund messages
+
+The department does not ask for card details, OTPs or a fee to release a refund. Do not use links in messages. Type the portal address yourself. If you are stuck, raise a grievance on the portal or call 1800 103 0025.`,
   },
   {
     slug: "hra-exemption-calculation",
-    title: "HRA Exemption: How It's Calculated, With Worked Examples for Metro and Non-Metro",
-    metaTitle: "HRA Exemption Calculation (2026): Metro & Non-Metro Rules",
+    title: "HRA Exemption Calculation: Formula With Worked Examples",
+    metaTitle: "HRA Exemption Calculation: Formula and Examples 2026-27",
     excerpt:
-      "The three-part least-of rule for HRA exemption, fully worked examples for Delhi and Jaipur, the landlord PAN threshold, and whether you can claim HRA with a home loan.",
+      "HRA exemption is the lowest of HRA received, rent minus 10% of salary, and 50% or 40% of salary. See the formula worked out for three different salaries.",
     category: "Tax",
-    readMinutes: 10,
+    readMinutes: 3,
+    keyTakeaways: [
+      "The exemption is the lowest of HRA received, rent minus 10% of salary, and 50% or 40% of salary.",
+      "Salary here means basic pay plus dearness allowance that counts for retirement.",
+      "HRA exemption is available only in the old regime.",
+    ],
+    faq: [
+      { q: "Can I pay rent to my parents and claim HRA?", a: "Yes, if the home belongs to them, you really live there and you pay by bank transfer. The rent is taxable income for your parents." },
+      { q: "I missed giving proofs to my employer. Can I still claim HRA?", a: "Yes. You can claim it in your income tax return if you file under the old regime on time. Keep the receipts and agreement in case you are asked." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["hra exemption calculation", "hra calculator", "house rent allowance exemption", "hra without rent receipts", "hra metro non metro", "hra and home loan together"],
     art: { variant: "card", palette: "forest" },
-    bodyMarkdown: "House Rent Allowance (HRA) is the largest tax break on your salary that requires you to actually spend money to claim it; you have to pay rent. The exemption is calculated as the lowest of three amounts. Most people understand the formula; far fewer understand the landlord PAN trap, the metro classification rules, or whether you can claim HRA while also paying a home loan. Here is exactly how HRA works, with real numbers for both a metro and a non-metro city.\n\n## What HRA is and who can claim it\n\nHRA is a component of your salary; it is part of your CTC. If your employer provides HRA and you pay rent for residential accommodation, you can claim an exemption for the HRA received, subject to limits. If your salary structure does not include HRA (common in smaller companies or if you negotiated a flexible structure), you cannot claim this exemption. You may still claim rent paid under Section 80GG, but that is a different and far smaller deduction.\n\n**Critical rule:** HRA is only available under the **old tax regime**. Under the new regime, HRA exemption is not available.\n\n## The three-part least-of formula\n\nThe exempt portion of your HRA is the **lowest** of:\n\n1. **Actual HRA received** from your employer during the financial year.\n2. **50% of basic salary + dearness allowance (DA)** if you live in a metro city (Delhi, Mumbai, Kolkata, Chennai). **40% of basic + DA** if you live in any other city.\n3. **Rent paid minus 10% of basic salary + DA**.\n\nHRA received minus the least of the three = **taxable HRA**.\n\n## Worked example 1: Metro city (Delhi)\n\nRavi lives in Delhi on rent. His salary structure:\n- Basic salary: Rs 40,000 per month (Rs 4,80,000 per annum).\n- DA (forming part of retirement benefits): Rs 10,000 per month (Rs 1,20,000 per annum).\n- HRA received from employer: Rs 20,000 per month (Rs 2,40,000 per annum).\n- Actual rent paid: Rs 22,000 per month (Rs 2,64,000 per annum).\n\n**Calculation:**\n\n| Criterion | Calculation | Annual Amount |\n|---|---|---|\n| 1. Actual HRA received | | Rs 2,40,000 |\n| 2. 50% of (Basic + DA) | 50% × (Rs 4,80,000 + Rs 1,20,000) = 50% × Rs 6,00,000 | Rs 3,00,000 |\n| 3. Rent paid minus 10% of (Basic + DA) | Rs 2,64,000 − (10% × Rs 6,00,000) = Rs 2,64,000 − Rs 60,000 | Rs 2,04,000 |\n\nLeast of the three: **Rs 2,04,000** (criterion 3).\n\n**Result:** HRA exemption = Rs 2,04,000. Taxable HRA = Rs 2,40,000 − Rs 2,04,000 = **Rs 36,000**.\n\nRavi saves tax on Rs 2,04,000 of his HRA. The remaining Rs 36,000 is added to his taxable salary.\n\n## Worked example 2: Non-metro city (Jaipur)\n\nPriya lives in Jaipur. Same salary:\n- Basic: Rs 40,000 per month. DA: Rs 10,000 per month.\n- HRA received: Rs 20,000 per month.\n- Rent paid: Rs 22,000 per month.\n\n**Calculation:**\n\n| Criterion | Calculation | Annual Amount |\n|---|---|---|\n| 1. Actual HRA received | | Rs 2,40,000 |\n| 2. 40% of (Basic + DA) | 40% × Rs 6,00,000 | Rs 2,40,000 |\n| 3. Rent paid minus 10% of (Basic + DA) | Rs 2,64,000 − Rs 60,000 | Rs 2,04,000 |\n\nLeast of the three: **Rs 2,04,000** (criterion 3). Same exemption as the metro case, because criterion 3 was the lowest in both scenarios.\n\n**Result:** HRA exemption = Rs 2,04,000. Taxable HRA = Rs 36,000.\n\nNote: In this particular set of numbers, the metro vs non-metro distinction did not change the final exemption because criterion 3 was the binding constraint in both cases. The distinction matters when rent is low relative to salary.\n\n## Which cities count as metro for HRA\n\nThe Income Tax Department recognises exactly **four cities** as metro for the 50% rule: **Delhi, Mumbai, Kolkata, and Chennai**. Not Bengaluru. Not Hyderabad. Not Pune. Not Gurgaon (which is treated as Delhi for this purpose by some employers but may be questioned).\n\nIf you live in Bengaluru, Hyderabad, Pune, Ahmedabad, Noida, or any other city, your HRA is computed using the 40% rate, regardless of how large or expensive the city is.\n\nThis is a common point of dispute. If you work in Delhi but live in Gurgaon or Noida and your employer applies the 50% rate, ensure this is consistent with what the department accepts. Some employers extend the 50% rate to the entire NCR region; if in doubt, confirm with your employer's HR or your tax advisor.\n\n## Landlord PAN requirement\n\nIf your annual rent exceeds **Rs 1,00,000** (Rs 8,333 per month), you must provide your landlord's PAN to claim HRA exemption. If you do not provide it, the exemption is denied for the portion above this threshold.\n\nIf your landlord does not have a PAN, they must provide a declaration (Form 60) along with their name, address, and a statement that they do not hold a PAN. The employer may or may not accept this; policies vary.\n\n**Important:** Providing a landlord's PAN means the rent income you report will be matched against the landlord's tax return. If your landlord is not declaring the rent as income, this can create issues for them. Communicate with your landlord before providing their PAN to your employer.\n\n## Rent paid to parents\n\nYou can pay rent to your parents and claim HRA, provided:\n- The parents own the house (or have a legal right to rent it).\n- You actually pay them rent, bank transfers, not cash, with a paper trail.\n- The parents declare the rental income in their tax return.\n- The arrangement is genuine: you live in the house and pay market rent.\n\nWhat makes this fail scrutiny:\n- Cash payments with no receipts.\n- Parents not declaring the rental income.\n- Rent that is clearly below market rate (paying Rs 2,000 for a flat worth Rs 25,000).\n- The parents claiming the property as self-occupied while you claim HRA; this is contradictory and will be flagged.\n\nA legitimate rent-to-parents arrangement is perfectly valid. A fake one is tax evasion.\n\n## HRA and home loan - can you claim both?\n\nYes, under specific conditions. You can simultaneously:\n- Claim HRA for the house you **actually live in** on rent.\n- Claim home loan interest deduction for a house you **own** in a different city (or even the same city, if you have a genuine reason for not living in the owned house, such as it being rented out, or being too far from your workplace).\n\nYou cannot claim both for the **same** house. If you own a house in Mumbai and live in it, you cannot claim HRA for the same house while also claiming home loan interest as a self-occupied property.\n\nA valid scenario: you own a flat in Pune (home loan, rented out or vacant), you work in Mumbai, and you live on rent in Mumbai. You claim:\n- HRA for the Mumbai rental.\n- Home loan interest deduction for the Pune property (as let-out or deemed let-out).\n\n## Documentation to retain\n\nKeep these records for at least six years from the end of the relevant assessment year:\n- Rent receipts: monthly or quarterly, signed by the landlord, with revenue stamp if above Rs 5,000 per receipt (practically, many employers accept bank statements as proof instead of physical receipts; confirm your employer's policy).\n- Rent agreement: registered if the tenure exceeds 11 months (legally required in most states). Even if not registered, an agreement on stamp paper helps if questioned.\n- Bank statements showing regular rent payments.\n- Landlord PAN (if applicable).\n\n## Frequently Asked Questions\n\n### Can I claim HRA if I live with my parents and pay them rent?\nYes, if you genuinely pay rent through bank transfers, your parents own the house, they declare the rental income in their return, and the rent is at a reasonable market rate. Cash transactions and informal arrangements will not survive scrutiny.\n\n### What if my landlord refuses to share their PAN?\nIf annual rent exceeds Rs 1,00,000, you lose the exemption beyond that threshold without the landlord's PAN. Ask your landlord to provide it or give a Form 60 declaration. If they refuse, you have to accept the reduced exemption or find alternative accommodation where the landlord will cooperate.\n\n### Can I claim HRA without rent receipts?\nIf your annual rent is below Rs 1,00,000, you generally do not need rent receipts. If above, you need both receipts and PAN. Many employers require receipts regardless. Bank statements showing regular rent transfers to the landlord can supplement or replace physical receipts, but confirm your employer's specific policy.\n\n### Is HRA available under the new tax regime?\nNo. HRA exemption is available only under the old tax regime. Under the new regime, neither HRA exemption nor 80C/80D deductions are available.\n\n### Can I claim HRA for a house in one city while working in another?\nYes, if you are paying rent for accommodation in one city while your job is in another, for example, your family lives in the rented house while you work elsewhere and stay in company-provided accommodation. The house must be for your residence or your family's residence.\n\n### How does HRA affect my taxable income in practice?\nHRA you receive is first added to your gross salary. The exempt portion (least of the three criteria) is then deducted. Only the balance is taxable. In most cases, the binding constraint is criterion 3: rent minus 10% of basic + DA. The higher your rent relative to your basic salary, the larger your exemption, up to the cap of actual HRA received.\n\n## Disclaimer\n\nThis article is for educational purposes only. Tax rules are subject to change. Verify current provisions on incometax.gov.in. For personalised tax planning, consult a qualified tax professional.",
+    bodyMarkdown: `HRA exemption is the lowest of three yearly amounts: the HRA you received, the rent you paid minus 10% of your salary, and 50% of salary in eight large cities or 40% elsewhere. Salary means basic pay plus dearness allowance that counts for retirement. The rest of your HRA is taxable, and the exemption exists only in the old tax regime.
+
+## The HRA exemption formula
+
+Work out these three amounts and take the smallest:
+
+1. **HRA received** from your employer.
+2. **Rent paid minus 10% of salary.**
+3. **50% of salary** if you rent in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad, and **40%** anywhere else.
+
+Bengaluru, Hyderabad, Pune and Ahmedabad moved to 50% from FY 2026-27. See the [HRA city list](/blog/hra-exemption-calculator-india) if you are filing for an earlier year.
+
+## Three HRA calculation examples
+
+| Yearly figures | A: Mumbai | B: Jaipur | C: Hyderabad |
+| --- | --- | --- | --- |
+| Basic salary | ₹6,00,000 | ₹4,80,000 | ₹9,00,000 |
+| HRA received | ₹3,00,000 | ₹1,92,000 | ₹3,60,000 |
+| Rent paid | ₹3,60,000 | ₹1,44,000 | ₹4,20,000 |
+| Rent minus 10% of salary | ₹3,00,000 | ₹96,000 | ₹3,30,000 |
+| 50% or 40% of salary | ₹3,00,000 | ₹1,92,000 | ₹4,50,000 |
+| **Exempt HRA** | **₹3,00,000** | **₹96,000** | **₹3,30,000** |
+| Taxable HRA | ₹0 | ₹96,000 | ₹30,000 |
+
+In all three cases rent minus 10% of salary is the lowest or tied for the lowest figure, which is common. When that is so, a higher city limit does not raise the exemption. You can check your own numbers on the [HRA calculator](/calculators/hra).
+
+## Calculate HRA month by month if anything changed
+
+If your salary, rent or city changed during the year, do the calculation separately for each period and add the results. Using yearly averages can give a wrong figure. Months in which you did not live on rent get no exemption.
+
+## If you get no HRA in your salary
+
+People who receive no HRA, including the self-employed, can claim a deduction for rent under section 80GG of the 1961 Act, which is section 134 of the Income-tax Act, 2025. The limit is the lowest of ₹5,000 a month, 25% of adjusted total income, and rent minus 10% of adjusted total income. It is also available only in the old regime.
+
+## Proof you need for an HRA claim
+
+Keep rent receipts, the rent agreement and bank transfer records. The landlord's PAN is needed when yearly rent is above ₹1 lakh. For FY 2026-27, employers collect these details in Form 124, which also asks how you are related to the landlord. If you pay rent of more than ₹50,000 a month, you must also deduct 2% TDS on it.
+
+## HRA and home loan together
+
+You can claim HRA and home loan interest in the same year if you own one home and genuinely live on rent in another. The [home loan tax benefit guide](/blog/home-loan-tax-benefit) covers the interest limits. Before relying on either, compare your tax in both regimes with the [income tax calculator](/calculators/income-tax), because the new regime allows no HRA exemption.`,
   },
   {
     slug: "ais-vs-form-26as-mismatch",
-    title: "AIS vs Form 26AS Mismatch: What Causes It and How to Fix It Before Filing",
+    title: "AIS vs Form 26AS: Differences and How to Fix a Mismatch",
+    metaTitle: "AIS vs Form 26AS: Differences and How to Fix a Mismatch",
     excerpt:
-      "Your AIS shows income you never earned - or an amount that is wrong. Do you file as per AIS or as per your records? Here is the decision rule, the fix process, and whether you will get a notice.",
+      "AIS lists your income and transactions; Form 26AS shows tax deducted and paid. If they differ, report the correct income, keep proof and give AIS feedback.",
     category: "Tax",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Form 26AS shows tax deducted. AIS also shows interest, dividends and sales.",
+      "If AIS is wrong, report the correct income, keep proof and send feedback on the entry.",
+      "AIS may show the sale value of shares, not your profit.",
+    ],
+    faq: [
+      { q: "Is Form 16 enough without checking AIS?", a: "No. Form 16 covers only your salary from one employer. Interest, dividends and share sales appear in AIS." },
+      { q: "Can AIS change after I file?", a: "Yes. It is updated when banks, employers and brokers file or correct their reports. If a genuine item appears later, file a revised return." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["ais and form 26as mismatch", "ais wrong income", "ais feedback submission", "form 26as vs ais vs tis", "ais discrepancy itr filing"],
     art: { variant: "card", palette: "brass" },
-    bodyMarkdown: "You log into the e-filing portal, download your Annual Information Statement (AIS), and see a figure that does not match your records: income you never earned, a transaction amount that is double the actual, or an entry under your PAN that should be under someone else's. Meanwhile, your Form 26AS shows something different again. Do you file as per AIS, as per your records, or somewhere in between? Here is the answer.\n\n## What AIS, TIS and Form 26AS actually are\n\nThese three documents serve different purposes, and understanding that is the first step to fixing mismatches.\n\n| Document | What it is | Where the data comes from | What it is used for |\n|---|---|---|---|\n| **Form 26AS** | A tax credit statement showing TDS, TCS, advance tax, self-assessment tax, and high-value transactions. | Filed by deductors and collectors (employers, banks, tenants, buyers) through their TDS returns. | Verifying that tax deducted on your behalf has actually been deposited with the government. |\n| **AIS (Annual Information Statement)** | A comprehensive statement of all financial transactions reported against your PAN. | Reported by banks, mutual funds, brokers, registrars, and other specified entities under various reporting requirements. | Giving you visibility into what the tax department already knows about your financial activity. |\n| **TIS (Taxpayer Information Summary)** | A categorised summary generated from AIS data, broken into information categories. | Derived from AIS. | Helping you map AIS entries to the correct heads of income and ITR fields. |\n\nAIS is the master document. Form 26AS is narrower; it focuses on tax credits and a subset of high-value transactions. A mismatch between AIS and 26AS is common and usually not a problem if you understand why it exists.\n\n## Common causes of AIS mismatches\n\n### 1. Duplicate reporting\n\nThe most common cause. A single mutual fund SIP redemption may be reported by both the AMC and the depository (NSDL/CDSL). Your AIS shows the same transaction twice, doubling the apparent value.\n\n**Fix:** Identify the duplicate. Mark it as 'duplicate' in AIS feedback. Report the single, correct transaction in your ITR.\n\n### 2. Gross vs net reporting\n\nSome entities report the gross transaction value (before charges, brokerage, or taxes) while your records show the net. For example, a property sale: the registrar may report the circle rate or agreement value, which may differ from the actual consideration.\n\n**Fix:** Report the actual, correct figure in your ITR. Maintain supporting documents. If the difference is large, file AIS feedback explaining the discrepancy.\n\n### 3. Joint account transactions attributed entirely to you\n\nIf you hold a joint bank account or a joint demat account, transactions may be reported entirely against your PAN as the primary holder, even though 50% of the funds belong to the joint holder.\n\n**Fix:** Report your actual share of income. The joint holder should report theirs. If you receive a notice, explain the joint ownership and provide account statements showing the split.\n\n### 4. Wrong PAN attribution\n\nA reporting entity (a bank, a broker, a tenant) enters the wrong PAN on their return. Someone else's income gets reported against your PAN.\n\n**Fix:** This is serious. File AIS feedback immediately stating that the transaction does not belong to you. If the amount is large, contact the reporting entity directly and ask them to correct their filing. Do not report the income in your ITR; it is not yours.\n\n### 5. Employer-reported salary differing from Form 16\n\nYour employer's quarterly TDS return may show a different salary figure than your Form 16, particularly if you changed jobs mid-year and the new employer reported the full-year salary.\n\n**Fix:** File as per your Form 16. The annual Form 16 is the definitive employer-provided document. If the quarterly TDS return (reflected in 26AS/AIS) differs, your employer should file a correction. Mention the discrepancy to your HR/payroll team.\n\n### 6. Interest income from multiple accounts aggregated incorrectly\n\nBanks report interest paid across all your accounts. Your AIS may show interest from an FD you forgot about or an account you closed, and it may differ from what you computed from your bank statements.\n\n**Fix:** Sum the interest from all your bank statements for the year. Report that total. If AIS shows additional interest you cannot account for, investigate with the bank and correct through AIS feedback.\n\n## The decision rule: how to file when AIS is wrong\n\nThis is the single most important rule on this page:\n\n**File your ITR as per your actual income and records. AIS is an information statement, not a demand.** It tells you what has been reported about you. It does not dictate what you must report. You are required to report your actual income. If AIS says Rs X and your actual income is Rs Y, you file Rs Y.\n\nIf you file as per AIS when it is wrong, you are filing an incorrect return; over-reporting income is still an incorrect return, even if no additional tax is due.\n\n**After filing, submit AIS feedback for the incorrect entries.** This creates a record that you have identified and disputed the incorrect reporting. If a notice is generated later based on the AIS entry, your feedback record and your return showing the correct income are your defence.\n\n## Step-by-step AIS feedback submission\n\n1. Log in to incometax.gov.in.\n2. Go to **Services > Annual Information Statement (AIS)**.\n3. Find the incorrect entry. Click the 'Optional' or 'Feedback' button next to it.\n4. Select the appropriate feedback: 'Income is not taxable', 'Information is incorrect', 'Information is duplicate', 'Information relates to another PAN', etc.\n5. Provide a brief explanation if required.\n6. Submit. The feedback is recorded.\n\nFeedback does not change the AIS immediately; it creates a record that the taxpayer has flagged a discrepancy. The reporting entity may or may not correct their filing. Your feedback protects you by showing you acted in good faith.\n\n## Will you get a notice?\n\nA mismatch between your ITR and AIS does not automatically trigger a notice. Notices are generally issued when:\n- The discrepancy is large relative to your reported income.\n- There is a pattern: multiple years of AIS-reported income not reflected in returns.\n- The untaxed income is from a source that should have had TDS deducted.\n\nThe department uses risk parameters. A one-time, small discrepancy that you have flagged through AIS feedback is unlikely to trigger a notice. A large, recurring discrepancy that you make no effort to address is a different story.\n\n## The July 2026 development: Foreign asset visibility in AIS\n\nThe Income Tax Department has enabled visibility of foreign asset information in AIS through data received under the Common Reporting Standard (CRS) and FATCA. If you hold foreign assets (bank accounts, investments, property, or ESOPs in a foreign parent company), this information may now appear in your AIS.\n\nThis is significant for:\n- Employees of multinational companies holding ESOPs or RSUs in a foreign-listed parent.\n- NRIs who have returned to India and still hold overseas accounts.\n- Anyone with foreign investments, insurance policies, or property.\n\nIf you see foreign asset entries in your AIS and you have not been reporting them, consult a tax professional immediately. Non-disclosure of foreign assets carries severe penalties. If the entries are correct, ensure they are reported in the correct schedule of your ITR (Schedule FA in ITR-2). If the entries are incorrect, file AIS feedback and maintain documentation.\n\n## Frequently Asked Questions\n\n### Should I file my ITR based on AIS or based on my records?\nAlways based on your actual records. AIS is an information statement showing what was reported about you; it is not a demand. Report your genuine income. Use AIS feedback to flag incorrect entries.\n\n### What if AIS shows income I genuinely did not earn?\nDo not report it. Flag it through AIS feedback as 'Information relates to another PAN' or 'Information is incorrect.' Maintain records to support your claim if questioned.\n\n### Can I ignore small AIS mismatches?\nSmall mismatches (a few thousand rupees in interest from a forgotten account) are common and usually handled by reporting the correct amount. Large or recurring mismatches should definitely be addressed through AIS feedback. Ignoring them creates a pattern that may eventually trigger scrutiny.\n\n### How often should I check my AIS?\nAt minimum, before filing your ITR each year. If you have complex financial transactions (capital gains, property transactions, foreign assets), consider checking it quarterly.\n\n### What is the difference between AIS and the old Form 26AS?\nAIS is much more comprehensive. Form 26AS mainly covers TDS, TCS, and a limited set of high-value transactions. AIS includes all those plus detailed financial transaction data from banks, mutual funds, brokers, registrars, and other reporting entities.\n\n### Can I use AIS to find deductions I might have missed?\nYes. AIS can help you identify interest income from forgotten accounts, capital gains transactions you might have overlooked, and foreign asset information needed for complete reporting.\n\n## Disclaimer\n\nThis article is for educational purposes only. Tax provisions are subject to change. For specific discrepancies or notices, consult a qualified tax professional.",
+    bodyMarkdown: `Form 26AS shows the tax deducted and deposited against your PAN. The Annual Information Statement (AIS) is wider: it also lists interest, dividends, share and mutual fund sales and large purchases reported by banks and brokers. If AIS is wrong, file your return with the correct income, keep the proof, and submit feedback on the entry in the AIS portal.
+
+## AIS, TIS and Form 26AS compared
+
+| Statement | What it shows | Use it for |
+| --- | --- | --- |
+| Form 26AS | TDS, TCS and tax payments | Claiming the right tax credit |
+| AIS | Income and transactions reported by others | Checking you have not missed any income |
+| TIS | A summary of AIS by category | Seeing the totals used to pre-fill your return |
+
+You can open AIS from the e-File menu or the AIS tab on [incometax.gov.in](https://www.incometax.gov.in/), and Form 26AS from e-File, Income Tax Returns, View Form 26AS.
+
+## Why AIS and your records may not match
+
+- **The same income appears twice**, for example dividends reported by both the company and the depository.
+- **Sale value is shown, not profit.** A mutual fund sale of ₹2,00,000 appears in full, though your gain may be ₹15,000.
+- **Joint accounts.** All the interest may be shown against the first holder.
+- **Timing.** You may count interest when received while the bank reports it when accrued.
+- **Wrong PAN** entered by a bank or company.
+- **Late TDS returns.** Your employer or bank has not reported the deduction yet.
+
+## Which figure to use in your return
+
+Use the income you can prove. If AIS is lower than your real income, report the real income. If AIS is higher and wrong, report the correct figure and give feedback. For TDS credit, claim what appears in Form 26AS. If a deduction is missing there, ask the deductor to correct its TDS return, because an unmatched claim is likely to be reduced during processing.
+
+## How to give feedback on an AIS entry
+
+1. Open AIS and select the entry.
+2. Choose Optional under the feedback column.
+3. Pick the option that fits: correct, not fully correct, relates to another PAN or year, duplicate, or denied.
+4. Add the details and submit. Save the acknowledgement.
+
+AIS then shows both the reported value and the modified value. Feedback may be sent to the bank or company that reported the entry for confirmation.
+
+## Will an AIS mismatch bring a notice
+
+It can. The department compares returns with AIS and may send a message asking you to confirm or revise. This is a request to check, not a penalty. Answer it with your proof, or file a revised return if you missed something. The [revised return dates](/blog/belated-vs-revised-itr-31-december-2026-deadline) for FY 2025-26 run until 31 March 2027, with a fee after December 2026.
+
+## What to check before you file
+
+- Interest from every savings account and FD.
+- Dividends from all companies and funds.
+- Capital gains, using your broker's statement. The [capital gains calculator](/calculators/capital-gains) helps with the tax.
+- TDS on salary, interest and rent against Form 26AS.
+
+If your return has already been processed with a difference, our guide to [ITR status messages](/blog/itr-refund-status-meaning) explains what to do next.`,
   },
   {
     slug: "flexi-cap-vs-multi-cap-funds",
-    title: "Flexi Cap vs Multi Cap Funds: The Real Difference and Who Each One Suits",
+    title: "Flexi Cap vs Multi Cap Funds: Rules, Risk and Who They Suit",
+    metaTitle: "Flexi Cap vs Multi Cap Funds: Key Differences (2026)",
     excerpt:
-      "SEBI's 25-25-25% multi-cap mandate vs flexi cap's unconstrained freedom - explained with real portfolio data. Not which fund to buy, but which category actually fits your strategy.",
+      "Multi cap funds must keep 25% each in large, mid and small caps. Flexi cap funds have no such split. Compare the rules, risk, tax and which one suits you.",
     category: "Investing",
-    readMinutes: 10,
+    readMinutes: 3,
+    keyTakeaways: [
+      "A multi cap fund keeps at least 25% each in large, mid and small caps.",
+      "A flexi cap fund keeps at least 65% in equity, in any mix of sizes.",
+      "Both are taxed as equity funds.",
+    ],
+    faq: [
+      { q: "Can a multi cap fund become a flexi cap fund?", a: "Yes, with SEBI's approval and notice to investors. When the 25% rule came in, several fund houses moved schemes to the flexi cap category. Investors get an exit window without a load in such changes." },
+      { q: "Should I hold both a flexi cap and a multi cap fund?", a: "You can, but check the overlap first. If the top holdings are mostly the same, the second fund adds cost and tracking without much variety." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["flexi cap vs multi cap funds", "difference between flexi cap and multi cap", "which is better flexi cap or multi cap", "flexi cap fund meaning", "sebi multi cap mandate"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "Flexi cap and multi cap funds both invest across large, mid and small cap stocks. That is where the similarity ends. One gives the fund manager complete freedom. The other forces a specific allocation regardless of market conditions. Understanding which is which (and more importantly, what each one does to your portfolio during a small-cap crash) is the difference between a fund that matches your risk tolerance and one that surprises you at the worst possible moment.\n\n## SEBI's definitions: what the categories actually mean\n\nIn 2020, SEBI introduced clear definitions for mutual fund categories to stop funds from drifting across market capitalisations under misleading labels. Here are the two that matter for this comparison:\n\n**Multi Cap Fund:** Must invest a minimum of **25% each** in large-cap, mid-cap, and small-cap stocks. The remaining 25% can be allocated at the fund manager's discretion across any market cap or debt instruments. This is a hard mandate; the fund must maintain these minimums at all times.\n\n**Flexi Cap Fund:** Must invest a minimum of **65%** in equity and equity-related instruments. There is no further restriction on which market caps. The fund manager can allocate 100% to large caps, 100% to small caps, or anything in between, at any time, based on their market view. Complete freedom within the 65% equity requirement.\n\n## What the multi-cap mandate actually does to your portfolio\n\nThe 25-25-25 rule sounds balanced. In practice, it means a multi-cap fund always carries meaningful small-cap exposure, at least one quarter of the portfolio. During a bull market, this boosts returns when small caps rally. During a correction, small caps typically fall harder than large caps, and the multi-cap mandate means the fund cannot reduce this exposure below 25% even if the fund manager sees a crash coming.\n\nA flexi cap fund facing the same market can reduce small-cap exposure to zero and shift entirely to large caps for safety. A multi cap fund cannot.\n\nThis is not a theoretical point. During the March 2020 COVID crash, the Nifty Smallcap 250 fell 45% peak-to-trough while the Nifty 50 fell 32%. A multi-cap fund's mandated small-cap allocation amplified the drawdown relative to a flexi cap fund that had moved to large caps before or during the crash.\n\n## How flexi cap funds actually allocate - real data\n\nDespite having complete freedom, most large flexi cap funds behave very similarly in practice. Research across the largest flexi cap funds by AUM shows that the average allocation over the last three years has been approximately:\n\n- Large cap: 65-75%\n- Mid cap: 15-20%\n- Small cap: 5-10%\n- Cash and equivalents: 2-5%\n\nIn other words, most flexi cap funds operate as large-cap-heavy funds with a mid-cap kicker and minimal small-cap exposure. They are not wildly swinging between extremes. The freedom exists in theory but is used cautiously in practice.\n\nBy contrast, a multi-cap fund is mechanically forced to hold at least 25% in small caps at all times, roughly 2-3x the small-cap exposure of a typical flexi cap fund.\n\n## Return and volatility: the numbers\n\nHistorical returns across categories (based on AMFI category averages, rolling 3-year and 5-year periods through June 2026):\n\n| Metric | Multi Cap Funds | Flexi Cap Funds |\n|---|---|---|\n| 3-year CAGR (category average) | 18-22% | 16-20% |\n| 5-year CAGR (category average) | 16-20% | 14-18% |\n| Maximum drawdown (any 12-month period) | 25-35% | 18-28% |\n| Standard deviation (3-year) | 14-16% | 12-14% |\n\nMulti cap funds have delivered slightly higher returns over recent periods, but with higher volatility and deeper drawdowns. The additional return is compensation for the additional risk, not a free lunch.\n\nThis data represents category averages as of mid-2026. Individual fund performance varies significantly. Past returns do not predict future results.\n\n## Taxation: identical for both\n\nThere is no tax difference between the two categories. Both are equity-oriented funds (more than 65% in Indian equities):\n- **Short-term capital gains (STCG):** Units held for 12 months or less, taxed at **20%**.\n- **Long-term capital gains (LTCG):** Units held for more than 12 months: first Rs 1,25,000 of gains in a financial year are exempt. Gains above this threshold are taxed at **12.5%**.\n- **Dividends:** Taxed in your hands at your applicable slab rate (no DDT).\n\n## Who each category suits\n\n**Multi cap funds suit you if:**\n- You have a horizon of 7+ years and can handle seeing your portfolio drop 30% in a bad year without panic-selling.\n- You want a single fund that gives you exposure to all three market caps in meaningful proportions, enforced by SEBI's mandate (so the fund cannot drift toward a single market cap over time).\n- You understand and accept that the small-cap component will amplify drawdowns.\n- You are willing to accept higher volatility for the potential of higher long-term returns.\n\n**Flexi cap funds suit you if:**\n- You want large-cap-heavy equity exposure with a modest mid-cap and small-cap tilt.\n- You prefer letting the fund manager decide market-cap allocation based on market conditions rather than being locked into a fixed allocation.\n- You want lower drawdown risk: flexi cap funds as a category have shown smaller peak-to-trough declines.\n- You are investing for 5+ years and are okay with moderate volatility.\n\n**If you are unsure:** A flexi cap fund is generally the safer starting point for most retail investors. It gives you diversified equity exposure without forcing you into small caps at a fixed percentage.\n\n## How to use both together\n\nSome investors combine both categories:\n- A **flexi cap fund** as the core of the equity portfolio (60-70% of equity allocation).\n- A **multi cap fund** as a satellite allocation (20-30%) for the additional small-cap exposure and higher return potential.\n\nThis combination lets you capture the upside of the multi-cap mandate while the flexi cap core provides stability. The exact split depends on your risk tolerance and time horizon.\n\n## Note on fund selection\n\nThis article discusses fund categories, not specific funds. No fund is recommended. When choosing a fund within either category, look at: the fund's actual portfolio allocation over time (not just the stated mandate), the expense ratio, the fund manager's tenure, and consistency of the investment process, not just trailing returns.\n\n## Frequently Asked Questions\n\n### What is the main difference between flexi cap and multi cap funds?\nThe difference is the SEBI mandate. Multi cap funds must invest at least 25% each in large, mid and small caps. Flexi cap funds have no market-cap restrictions beyond the overall 65% equity requirement. Multi cap funds are forced into small caps; flexi cap funds are not.\n\n### Which gives better returns: flexi cap or multi cap?\nHistorically, multi cap funds have delivered slightly higher returns over longer periods due to higher small-cap exposure, but with higher volatility and deeper drawdowns. Past returns do not guarantee future results, and the higher return reflects higher risk, not a structural advantage.\n\n### Is a flexi cap fund safer than a multi cap fund?\nAs a category, flexi cap funds have historically shown lower drawdowns and lower volatility because they are not forced to hold small caps during market corrections. This is a category-level observation, not a guarantee for any specific fund.\n\n### Can I invest in just one of them?\nYes. Many investors use a single flexi cap fund as their only equity holding. It provides diversified exposure across market caps without the forced small-cap allocation. A multi cap fund alone is riskier due to the small-cap mandate.\n\n### Are there tax differences between the two?\nNo. Both are equity-oriented funds. STCG (held ≤12 months) is taxed at 20%. LTCG (held >12 months) is taxed at 12.5% on gains above Rs 1,25,000 per financial year.\n\n### Should I switch from one to the other based on market conditions?\nCategory switching based on market timing is generally not a good strategy. The fund manager inside each category is already making allocation decisions within their mandate. Switching categories because you think small caps are overvalued is trying to time the market at two levels, your decision plus the fund manager's. Pick the category that matches your risk tolerance and horizon, and stay invested.\n\n## Disclaimer\n\nThis article is for educational purposes only. It does not recommend any specific fund or investment strategy. Past performance does not guarantee future returns. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.",
+    bodyMarkdown: `The difference is the small-cap rule. A multi cap fund must keep at least 25% each in large-cap, mid-cap and small-cap shares at all times. A flexi cap fund must hold at least 65% in equity but can choose any mix of company sizes. So a multi cap fund always carries at least a quarter in small companies, while a flexi cap fund may hold very little.
+
+## Flexi cap vs multi cap: SEBI rules
+
+| Point | Flexi cap fund | Multi cap fund |
+| --- | --- | --- |
+| Minimum in equity | 65% | 75% |
+| Large cap minimum | None | 25% |
+| Mid cap minimum | None | 25% |
+| Small cap minimum | None | 25% |
+| Who decides the mix | Fund manager | SEBI rule first, then the manager |
+| Tax | Equity fund rules | Equity fund rules |
+
+SEBI ranks companies by market value: the first 100 are large cap, the next 150 are mid cap and the rest are small cap.
+
+## How the 25% small-cap rule changes risk
+
+Small-cap shares usually fall more than large-cap shares in a market crash and can be harder to sell. A multi cap fund cannot cut its small-cap share below 25% even if the manager expects a fall. That tends to mean bigger ups and downs.
+
+As a simple illustration, suppose large caps fall 20%, mid caps 28% and small caps 35%:
+
+- A multi cap fund with 40% large, 30% mid and 30% small would fall about 26.9%.
+- A flexi cap fund with 70% large, 20% mid and 10% small would fall about 23.1%.
+
+The same rule works in the other direction when small companies rise faster.
+
+## What flexi cap freedom means in practice
+
+The mix of a flexi cap fund depends on its manager. Many hold mostly large companies, but some hold much more in mid and small caps, and the mix can change. Two flexi cap funds can behave very differently, so look at the last few years of monthly portfolios rather than the category name. Our [guide to reading a factsheet](/blog/how-to-read-mutual-fund-factsheet) shows where to find this.
+
+## Who each type suits
+
+**Flexi cap** can suit someone who wants one actively managed equity fund and is happy to let the manager choose company sizes.
+
+**Multi cap** can suit someone who wants a fixed minimum in mid and small companies, has at least seven to ten years, and can sit through a deep fall without selling.
+
+If you already own a mid-cap or small-cap fund, a multi cap fund adds more of the same. If you own a large-cap or Nifty 50 fund, a flexi cap fund heavy in large caps may overlap with it.
+
+## Tax on flexi cap and multi cap funds
+
+Both are taxed as equity funds. Gains within 12 months are taxed at 20%. After 12 months, the first ₹1.25 lakh of yearly gains is exempt and the rest is taxed at 12.5%, plus cess. The [capital gains tax guide](/blog/capital-gains-tax-mutual-funds-shares) has worked examples.
+
+## What to compare before choosing a fund
+
+1. Actual large, mid and small-cap split over the last three years.
+2. Expense ratio of the direct plan.
+3. Returns against the fund's own benchmark over five years or more.
+4. How long the current manager has run the fund.
+
+You can estimate a monthly plan on the [SIP calculator](/calculators/sip). If you would rather not judge managers at all, read about [index funds](/blog/index-funds-india-guide).`,
   },
   {
     slug: "momentum-funds-india",
-    title: "Momentum Funds in India: How the Strategy Works and What It Costs You in a Downturn",
+    title: "Momentum Funds in India: How They Work and Their Risks",
+    metaTitle: "Momentum Funds in India: How They Work and Risks",
     excerpt:
-      "Momentum investing sounds great during a bull run. But the strategy has a specific, well-documented crash behaviour at market reversals. Here is how it works, how the index is built, and why trailing returns are the worst reason to enter.",
+      "Momentum funds buy shares that have risen most over 6 to 12 months. Learn how the Nifty 500 Momentum 50 index picks stocks, and why reversals hurt it more.",
     category: "Investing",
-    readMinutes: 11,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Momentum funds buy shares that have risen most over the past 6 to 12 months.",
+      "They tend to fall harder when the market turns suddenly.",
+      "They work better as an addition to a broad fund than a replacement.",
+    ],
+    faq: [
+      { q: "Is a momentum fund the same as a trading strategy?", a: "The idea is similar, but the fund follows fixed rules and rebuilds twice a year. You do not have to track or trade shares yourself." },
+      { q: "Is a SIP better than a lump sum for momentum funds?", a: "A SIP spreads your entry, which reduces the chance of putting everything in just before a reversal. It does not remove the risk." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["momentum funds india", "nifty 500 momentum 50 index", "momentum investing india", "active vs passive momentum funds", "momentum fund risk"],
     art: { variant: "chart", palette: "brass" },
-    bodyMarkdown: "Momentum investing is simple: you buy what has been going up, on the theory that it will keep going up. The Nifty 500 Momentum 50 index formalises this: it selects the 50 stocks from the Nifty 500 with the strongest recent price momentum and rebalances them every six months. But momentum has a specific failure mode: when the market reverses direction, momentum funds get hit harder than the broader market. Every bull-market article about momentum funds leads with returns. This one leads with the mechanics and the risk, so you understand what you are actually buying.\n\n## What momentum means as a factor\n\nMomentum is one of the most studied factors in finance. The academic evidence, going back to Jegadeesh and Titman's 1993 paper, shows that stocks that have performed well over the past 6-12 months tend to continue performing well over the next 3-12 months. The effect has been documented across markets, time periods, and asset classes.\n\nThe behavioural explanation: investors under-react to good news initially, then over-react as the trend becomes obvious. Prices drift upward in a gradual trend that momentum strategies capture.\n\nThe catch, and every momentum investor needs to understand this, is that momentum also has a well-documented crash risk. At market inflection points, when the trend reverses sharply, momentum portfolios are loaded with the very stocks that are now falling fastest. The strategy that profited from the trend now amplifies the reversal.\n\n## How the Nifty 500 Momentum 50 index is built\n\nThe index construction is transparent:\n\n1. **Universe:** Nifty 500 stocks.\n2. **Selection:** Stocks are ranked on a composite momentum score based on 6-month and 12-month price returns, adjusted for volatility. The top 50 stocks by this score are selected.\n3. **Weighing:** Market-cap weighted, with individual stock caps.\n4. **Rebalancing:** Semi-annually (June and December).\n\nThe key detail: rebalancing happens only twice a year. If a stock's momentum changes dramatically between rebalances, the index does not react. It holds the stock until the next scheduled rebalance, regardless of what is happening to its price. This is by design (momentum is a medium-term signal, not a daily one), but it means the index can be holding stocks that lost momentum months ago.\n\n## Index drawdown behaviour - the honest section\n\nMomentum indices have shown characteristic crash behaviour at market reversals. When the broad market turns down sharply after a sustained rally, momentum indices loaded with high-flying stocks can fall significantly more than the parent index.\n\nBased on historical index data from NSE:\n\n| Period | Nifty 500 Drawdown | Nifty 500 Momentum 50 Drawdown |\n|---|---|---|\n| COVID crash (Feb-Mar 2020) | -38% | -42% |\n| Russia-Ukraine correction (2022) | -18% | -24% |\n| Mid-cap sell-off (Jan-Mar 2018) | -15% | -21% |\n\nAt every major market reversal in the available data, the momentum index underperformed the parent index on the downside. The magnitude of underperformance ranges from 3-6 percentage points, consistent with the academic literature on momentum crashes.\n\nThis does not mean momentum funds are a bad investment. It means their risk is not the same as a broad-market index fund. You are being paid for bearing momentum crash risk. If you are not aware of that risk when you buy, you will discover it at the worst possible time.\n\n## Active momentum funds vs momentum index funds\n\nThere are now both active momentum funds (fund managers using momentum as one factor among many) and passive momentum index funds (tracking the Nifty 500 Momentum 50 or similar). The difference matters:\n\n| | Active Momentum Funds | Passive Momentum Index Funds |\n|---|---|---|\n| Strategy | Fund manager discretion, may combine momentum with quality, growth, or other factors | Rules-based, tracking a published index |\n| Expense ratio | Higher (0.8-1.2%) | Lower (0.2-0.5%) |\n| Turnover | Variable, depends on the fund manager's process | Fixed around semi-annual rebalancing |\n| Tracking error | Not applicable | Low, by design |\n| Risk of style drift | Yes, manager may reduce momentum exposure during drawdowns | No, the index mandate is mechanical |\n\nThe passive index fund gives you pure, undiluted momentum exposure, and pure, undiluted momentum crash risk. An active fund may or may not reduce exposure during drawdowns, depending on the fund manager's process. This is not necessarily better; you are paying higher fees for the fund manager's judgement, which may or may not add value.\n\n## Why trailing returns are exactly the wrong reason to enter\n\nMomentum funds have delivered strong trailing returns in the 3-5 year period ending June 2026: the broad market has been rising, and momentum strategies have captured that trend. A 3-year trailing return of 20%+ in a momentum fund looks great on a factsheet.\n\nBut if you buy a momentum fund because its 3-year returns are high, you are buying a strategy that has already profited from the trend. You are entering after the trend has delivered its returns, and you will bear the full crash risk if and when the trend reverses.\n\nThis is not a prediction that a crash is imminent. It is a statement about the logic of buying momentum: the best time to buy momentum is when recent returns have been poor, because that is when the strategy is unloved and cheap. The worst time is when recent returns have been spectacular, because that is when the strategy is loaded with stocks at their peak momentum.\n\n## Where momentum fits in a portfolio\n\nMomentum should be a **satellite allocation**, not a core holding. Reasonable allocations for an investor who understands the risk:\n\n- **10-15%** of the equity portfolio in a momentum fund, with the remaining 85-90% in a diversified equity fund (flexi cap, index, or large cap).\n- Horizon of **7+ years**: momentum crashes can take time to recover from.\n- **SIP** rather than lumpsum: spreading your entry across time reduces the risk of deploying a large sum at a momentum peak.\n\nDo not make a momentum fund your only equity holding. The strategy is not a substitute for broad market exposure.\n\n## Taxation and turnover cost\n\nMomentum funds generate higher turnover than a typical index fund because of the semi-annual rebalancing, approximately 80-120% annual portfolio turnover, depending on the index version and market conditions. This has two implications:\n\n1. **Capital gains distributions:** Frequent rebalancing means the fund realises capital gains more often, which are distributed to unitholders (in the growth option, this reflects in the NAV rather than as a cash payout).\n2. **Transaction costs:** Higher turnover means higher brokerage, STT, and impact costs, which reduce net returns. The expense ratio covers management fees but not all transaction costs; some are borne by the fund's NAV.\n\nThe tax treatment is the same as any equity fund:\n- STCG (≤12 months): 20%.\n- LTCG (>12 months): 12.5% on gains above Rs 1,25,000 per financial year.\n\n## Frequently Asked Questions\n\n### What is a momentum fund?\nA momentum fund invests in stocks that have shown strong recent price performance, based on the theory that upward price trends tend to persist in the medium term (6-12 months). In India, most momentum funds track or are based on the Nifty 500 Momentum 50 index.\n\n### Are momentum funds risky?\nYes, more volatile than a broad-market index fund. Momentum strategies have a documented crash risk at market reversals, historically underperforming the parent index by 3-6 percentage points during major drawdowns.\n\n### Should I invest in an active momentum fund or an index momentum fund?\nAn index fund gives you pure momentum exposure at low cost but with zero protection during drawdowns. An active fund may or may not reduce drawdowns, depending on the fund manager, at higher cost. If you want pure factor exposure, choose the index. If you want human judgement around the factor, choose active, but verify the fund manager's actual behaviour during previous drawdowns.\n\n### Is now a good time to invest in a momentum fund?\nThis article does not make market-timing recommendations. The logical principle: momentum funds are most attractive when trailing returns have been poor (unloved) and most dangerous when trailing returns have been spectacular (loaded at the peak). Use SIPs to spread entry over time.\n\n### How much of my portfolio should be in momentum funds?\nAs a satellite allocation: 10-15% of your equity portfolio. Not a core holding and not your only equity fund.\n\n### How does taxation work for momentum funds?\nSame as any equity fund. STCG at 20% (held ≤12 months). LTCG at 12.5% on gains above Rs 1,25,000 (held >12 months). Higher turnover means more frequent capital gains realisations, which can affect post-tax returns.\n\n## Disclaimer\n\nThis article is for educational purposes only. It does not recommend any specific fund or investment strategy. No fund named in this article is recommended. Past performance, including index drawdown data cited, does not guarantee future results. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.",
+    bodyMarkdown: `A momentum fund buys shares whose prices have risen the most over the past 6 to 12 months and replaces them when the trend fades. In India most are index funds that follow a rule-based index such as the Nifty 500 Momentum 50. They can do well in a steady rise, but tend to fall harder when the market turns suddenly.
+
+## How the Nifty 500 Momentum 50 index picks shares
+
+1. It starts with the companies in the Nifty 500.
+2. Each gets a momentum score from its 6-month and 12-month price returns, adjusted for how much the price swings.
+3. The 50 highest scores are selected. Weight depends on the score and on the company's free-float market value.
+4. The list is rebuilt twice a year.
+
+Other versions exist, such as the Nifty 200 Momentum 30, which picks 30 shares from a smaller list. The method documents are published on the [NSE Indices website](https://www.niftyindices.com/).
+
+## Why momentum can work
+
+Prices often move in trends for several months. One explanation is that investors react slowly to good news and then follow each other. Academic research in many markets has found this pattern, starting with a 1993 paper by Jegadeesh and Titman. A pattern in the past is not a promise, and it can disappear for years.
+
+## The main risk: sharp reversals
+
+When the market turns, a momentum index still holds the shares that rose most, and those are often the ones that fall fastest. The index is rebuilt only every six months, so it cannot react in between. Three things can hurt:
+
+- **A sudden crash** after a long rally.
+- **A quick change of leaders**, when beaten-down shares jump and the previous winners stall.
+- **A sideways market**, where the index keeps buying high and selling low.
+
+Compare a fund's fall with the Nifty 500 in the same months, not only its return over three years.
+
+## Momentum index fund or active momentum fund
+
+| Point | Index fund | Active fund |
+| --- | --- | --- |
+| Who picks shares | Published rules | Fund manager or in-house model |
+| Cost | Usually lower | Usually higher |
+| Can it reduce risk in a crash | No | Possibly |
+| What to check | Tracking difference | Actual behaviour in past falls |
+
+## Costs you may not notice
+
+These indices replace many shares at each rebuild. The buying and selling costs sit inside the fund and reduce returns, on top of the expense ratio. You do not pay capital gains tax when the fund itself trades. You pay it only when you sell your units.
+
+## Tax on momentum funds
+
+Momentum funds are taxed as equity funds: 20% on gains within 12 months, and 12.5% above ₹1.25 lakh a year after that, plus cess. See [capital gains tax on mutual funds](/blog/capital-gains-tax-mutual-funds-shares).
+
+## Where a momentum fund fits
+
+A momentum fund is concentrated in one style, so it is better seen as an addition to a broad fund than a replacement for one. Before investing, ask whether you would keep it through two or three years of lagging the market. A high recent return is a weak reason to buy, because it means the trend has already run. A broad [index fund](/blog/index-funds-india-guide) or [flexi cap fund](/blog/flexi-cap-vs-multi-cap-funds) is a simpler starting point. The [SIP calculator](/calculators/sip) can show how a monthly plan grows at different returns.`,
   },
   {
     slug: "itr-filing-last-date-2026",
-    title: "ITR Filing Last Date for AY 2026-27: Deadline, Extension Status & What Happens If You Miss It",
-    metaTitle: "ITR Filing Last Date AY 2026-27: Deadlines & Late Fees",
+    title: "ITR Filing Last Date for AY 2026-27: Every Deadline in One Table",
+    metaTitle: "ITR Filing Last Date AY 2026-27: All Due Dates",
     excerpt:
-      "The ITR due date, extension status, and exactly what happens at 00:01 on 1 August - the late fee, interest, what you lose, and your real options if you cannot finish tonight.",
+      "The ITR due date for salaried people was 31 July 2026. Belated returns close on 31 December 2026 and revised returns on 31 March 2027.",
     category: "Tax",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "A belated return for FY 2025-26 can be filed until 31 December 2026.",
+      "A return already filed can be revised until 31 March 2027, with a fee after 31 December.",
+      "The July and August 2026 due dates were not extended.",
+    ],
+    faq: [
+      { q: "Is there a last date if I have no tax to pay?", a: "Yes, the same dates apply if you are required to file. You must file when your income before deductions crosses the basic exemption limit, or in other cases such as very high bank deposits or foreign assets." },
+      { q: "What is the ITR due date for next year?", a: "For income of tax year 2026-27, the return is due by 31 July 2027 for most salaried people and 31 August 2027 for non-audit business cases, unless the government changes it." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["itr filing last date 2026", "itr due date ay 2026-27", "itr deadline 31 july 2026", "income tax return last date", "belated return penalty"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "The due date for filing your Income Tax Return for Assessment Year 2026-27 is **31 July 2026**. As of the time of writing (30 July 2026), the Central Board of Direct Taxes (CBDT) has **not notified any extension**. This page was last verified on 30 July 2026 at 12:00 IST against incometax.gov.in. If it is now later than that, check incometax.gov.in directly; that is the only source that matters.\n\nIf you miss the deadline, you can still file a belated return up to 31 December 2026 (three months from the end of the assessment year), but you will pay a late fee, interest on any unpaid tax, and permanently lose certain benefits.\n\n## Who has a different due date\n\nNot everyone's deadline is 31 July. The following categories get different dates under the Income-tax Act, 2025:\n\n- **Tax audit cases** (businesses with turnover above Rs 1 crore, professionals above Rs 50 lakh): **31 October 2026**.\n- **Transfer pricing cases** (international or specified domestic transactions): **30 November 2026**.\n- **Belated returns** (filed after the due date): can be filed up to **31 December 2026**.\n- **Updated returns (ITR-U)** : can be filed within **24 months** from the end of the relevant assessment year, with additional tax payable.\n\nFor a regular salaried individual with no business income and no audit requirement, your date is 31 July. Full stop.\n\n## Extension status - and how to not get tricked\n\nEvery year, around 29-30 July, social media and WhatsApp groups fill with messages claiming the ITR deadline has been extended. Here is how to tell a real extension from a fake one:\n\nA real extension comes from exactly two sources:\n1. A CBDT press release or order published on **incometax.gov.in** (the official e-filing portal).\n2. The official **@IncomeTaxIndia** Twitter/X handle.\n\nAnything else (a news article, a CA's WhatsApp forward, a YouTube thumbnail) is not an extension. It is speculation, recycled from a previous year, or outright fabricated. Check incometax.gov.in. If it is not there, it did not happen.\n\n## What happens at 00:01 on 1 August\n\nHere is exactly what changes the moment the clock crosses midnight:\n\n### 1. Late fee kicks in\n\nUnder the Income-tax Act, 2025, a belated return attracts a late fee based on your total income:\n\n- Total income up to Rs 5,00,000: **Rs 1,000**.\n- Total income above Rs 5,00,000: **Rs 5,000**.\n\nIf your total income is below the basic exemption limit (Rs 3,00,000 under the new regime for most individuals), no late fee applies even if you file late.\n\n### 2. Interest on unpaid tax begins accruing\n\nIf any tax remains unpaid after 31 July, interest under the Act is charged at **1% per month or part of a month** on the outstanding amount, starting from 1 August until the date of payment. This is simple interest, not compounding, but it adds up.\n\n### 3. You lose loss carry-forward\n\nThis is the cost most people do not understand until it is too late. If you have a **capital loss** (from selling shares or mutual funds at a loss) or a **business loss**, you can carry it forward and set it off against future gains, but **only if you file on time**. A belated return permanently forfeits this right for that year. If you booked Rs 2,00,000 in short-term capital losses this year, filing late means that deduction is gone forever.\n\n### 4. Refund delays\n\nIf the tax department owes you a refund (TDS deducted on your salary, interest, or other income exceeded your actual tax liability), filing on time generally triggers faster processing. Belated returns are processed, but refunds can take significantly longer.\n\n## The \"I can't finish tonight\" decision tree\n\nIt is 10 PM on 31 July and you are staring at an incomplete return. You have exactly two options:\n\n**Option A: File with your best available information, and revise later.**\n\nThe Income-tax Act, 2025 allows you to file a **revised return** within the belated return window (31 December 2026), provided the original return was filed on or before the due date. If you file something (anything) before midnight, even if it is incomplete or you estimate some figures, you can fix it later with a revised return at no additional penalty.\n\nThe risk: you should not knowingly understate income, and the original return must be accurate to the best of your knowledge. If you genuinely do not have the exact figure for a particular income head, use a reasonable estimate and document why. Revising within the window is legitimate. Deliberately filing a false return is not.\n\n**Option B: File a belated return tomorrow.**\nYou accept the late fee (Rs 1,000 or Rs 5,000 depending on income), pay interest on any outstanding tax from 1 August onward, permanently lose loss carry-forward, and may wait longer for your refund. But you get time to gather everything properly.\n\n**Which is better?** If you are a salaried employee with Form 16 and all your documents, file what you have. The late fee is avoidable. If you are missing critical documents (like capital gains statements from multiple brokerages, foreign asset details, or complex business records), a calculated decision to file belated may be better than filing a return you know is materially wrong. Do not take this as advice. It is a trade-off you should make with full understanding of what each path costs.\n\n## Minimum documents to file in under 30 minutes\n\nIf you are rushing:\n- **Form 16** (from your employer: contains salary, TDS, and most of what you need). **Form 16 is mandatory if available. Do not skip it.** If your current employer has not issued Form 16, use your salary slips to compute the figures for the full year.\n- **Form 26AS** and **AIS** (Annual Information Statement): download both from the e-filing portal. These tell you what the tax department already knows about your income and TDS.\n- **Bank statement** for the year, to tally interest income across all accounts and FDs.\n- **Capital gains statement** from your broker or mutual fund platform, if you sold any investments.\n- **Home loan interest certificate** from your lender, if claiming deduction.\n- **Rent receipts** and landlord PAN, if claiming HRA.\n- **Section 80C investment proofs**: PPF passbook, ELSS statement, life insurance premium receipts, tuition fee receipts, home loan principal certificate. Do not forget to check employer contributions to EPF appearing in Form 16; they count toward your 80C limit.\n\n## ITR forms - which one to pick\n\nFor most salaried individuals, the correct form is **ITR-1 (Sahaj)** if:\n- Total income is up to Rs 50,00,000.\n- Income is from salary, one house property, and other sources (interest, dividend).\n- No capital gains and no business income.\n- Agricultural income does not exceed Rs 5,000.\n\nUse **ITR-2** if you have capital gains, more than one house property, foreign assets, or are a director in a company.\n\n## Frequently Asked Questions\n\n### What is the last date to file ITR for AY 2026-27?\n31 July 2026 for most individual taxpayers. Audit cases get 31 October 2026. Transfer pricing cases get 30 November 2026. These dates are under the Income-tax Act, 2025. Always verify on incometax.gov.in.\n\n### Has the ITR due date been extended for 2026?\nAs of 30 July 2026, no extension has been notified by CBDT. Check incometax.gov.in for the latest status. Ignore WhatsApp forwards and news articles claiming extensions unless CBDT confirms it on their official portal or @IncomeTaxIndia.\n\n### What happens if I miss the ITR deadline?\nYou can file a belated return up to 31 December 2026. You will pay a late fee (Rs 1,000 if income below Rs 5 lakh, Rs 5,000 if above), interest at 1% per month on unpaid tax, and permanently lose the ability to carry forward capital losses and business losses.\n\n### Can I file ITR after 31 July without penalty?\nOnly if your total income is below the basic exemption limit (Rs 3,00,000 under the new regime for individuals below 60). Everyone else pays the late fee.\n\n### How do I check if my filed ITR is processed?\nLog in to incometax.gov.in, go to e-File > Income Tax Returns > View Filed Returns. A successfully processed return shows status as \"ITR Processed.\" You should also receive an intimation under the assessment provision within a few months. If it shows \"Submitted and Pending for e-Verification,\" you must complete e-Verification within 30 days; a return that is not e-Verified is treated as never filed.\n\n### Is there a penalty for not e-verifying my ITR?\nYes. A return that is uploaded but not e-verified within 30 days is treated as not filed at all. If the 30 days cross the due date, you are now effectively a late filer. e-Verify immediately after filing. Use Aadhaar OTP, net banking, or the bank account-based EVC method.\n\n### What is the difference between a revised return and a belated return?\nA revised return corrects a return that was originally filed ON TIME. It can be filed up to 31 December 2026 and carries no additional penalty beyond any additional tax owed. A belated return is filed for the first time AFTER the due date; it carries the late fee, interest, and loss of certain benefits. If you filed on time, revise. If you never filed, it is a belated return.\n\n## Disclaimer\n\nThis article is for educational purposes only. Tax rules, deadlines and provisions are subject to change. For decisions that affect your tax liability, verify current information on incometax.gov.in and consider consulting a qualified tax professional.",
+    bodyMarkdown: `The last date to file ITR for FY 2025-26 (AY 2026-27) was 31 July 2026 for ITR-1 and ITR-2, and 31 August 2026 for ITR-3 and ITR-4 without an audit. If you missed it, you can still file a belated return until 31 December 2026 with a late fee. A return you already filed can be revised until 31 March 2027.
+
+## ITR due dates for AY 2026-27
+
+| Who or what | Last date |
+| --- | --- |
+| ITR-1 and ITR-2 (salary, pension, house property, capital gains) | 31 July 2026 |
+| ITR-3 and ITR-4 where no audit is needed | 31 August 2026 |
+| Tax audit report | 21 October 2026 (extended) |
+| Returns that need a tax audit | 21 November 2026 (extended) |
+| Transfer pricing cases | 30 November 2026 |
+| Belated return, with late fee | **31 December 2026** |
+| Revised return, no extra fee | **31 December 2026** |
+| Revised return, with a fee of up to ₹5,000 | 31 March 2027 |
+| Updated return (ITR-U) | 31 March 2031 |
+
+The July and August dates were not extended. Only the audit dates were, by a CBDT circular in 2026. Dates can change, so confirm on [incometax.gov.in](https://www.incometax.gov.in/) before you rely on one.
+
+## What to do if you missed 31 July 2026
+
+File a belated return now. The process is the same as a normal return, but you choose section 139(4). Our [step-by-step guide to a belated return](/blog/how-to-file-belated-return) covers it. You will pay a late fee of ₹1,000 or ₹5,000, and 1% a month on any unpaid tax. The [late fee guide](/blog/itr-late-filing-penalty-2026) shows how it adds up.
+
+You also cannot choose the old tax regime or carry forward capital losses in a belated return.
+
+## What changes after 31 December 2026
+
+From 1 January 2027 you cannot file a first return for FY 2025-26 in the normal way. Only ITR-U remains, and it needs extra tax of 25% to 70% depending on how late you file. ITR-U cannot give you a refund, so anyone waiting for TDS back should file before the end of December.
+
+If you already filed and only need to fix an error, you have until 31 March 2027, with a fee in the last three months. See [belated vs revised return](/blog/belated-vs-revised-itr-31-december-2026-deadline).
+
+## Advance tax dates for income earned this year
+
+Income from April 2026 to March 2027 falls under the Income-tax Act, 2025, which calls it tax year 2026-27. If your tax after TDS will be ₹10,000 or more, the final advance tax instalment is due on 15 March 2027. You can estimate the amount on the [income tax calculator](/calculators/income-tax).
+
+## How to tell if a deadline has really been extended
+
+An extension is real only if it appears on incometax.gov.in as a CBDT circular, order or press release. Forwarded messages often reuse an old year's notice, so check the assessment year and the date on the document.`,
   },
   {
     slug: "itr-late-filing-penalty-2026",
-    title: "ITR Late Filing Penalty for AY 2026-27: Exact Fee, Interest and Hidden Costs",
+    title: "ITR Late Filing Fee and Interest for AY 2026-27, With an Example",
+    metaTitle: "ITR Late Filing Penalty AY 2026-27: Fee and Interest",
     excerpt:
-      "The late fee slabs, interest calculation, what you permanently lose by filing belated, and a worked example showing the full stacked cost of missing the deadline.",
+      "The ITR late fee is ₹1,000 for income up to ₹5 lakh and ₹5,000 above it, plus 1% a month on unpaid tax. See a worked example for a December 2026 filing.",
     category: "Tax",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "The late fee is ₹1,000 up to ₹5 lakh of total income and ₹5,000 above it.",
+      "Unpaid tax also attracts 1% simple interest a month.",
+      "Belated returns for FY 2025-26 close on 31 December 2026.",
+    ],
+    faq: [
+      { q: "Can the ITR late fee be waived?", a: "There is no general waiver. The portal adds it before you can submit. In cases of genuine hardship you can apply for condonation of delay, which the department decides case by case." },
+      { q: "What was the due date if I file ITR-4?", a: "For ITR-3 and ITR-4 without an audit it was 31 August 2026, so section 234A interest starts from 1 September 2026." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["itr late filing penalty 2026", "belated return penalty", "late fee for filing itr", "itr late fee ay 2026-27", "belated return cost"],
     art: { variant: "chart", palette: "brass" },
-    bodyMarkdown: "Under the Income-tax Act, 2025, filing your ITR after the due date triggers multiple costs that stack on top of each other. The late fee is just the first one. Here is exactly what you pay, how it is calculated, and a real worked example showing every layer.\n\n## The late fee - two slabs\n\nThe late fee for a belated return is straightforward:\n\n| Total Income | Late Fee |\n|---|---|\n| Up to Rs 5,00,000 | Rs 1,000 |\n| Above Rs 5,00,000 | Rs 5,000 |\n\nIf your total income is below the basic exemption limit (Rs 3,00,000 under the new regime for individuals below 60), no late fee applies even if you file late. The late fee is added to your tax liability and must be paid at the time of filing.\n\n## Interest on unpaid tax - 1% per month\n\nIf any tax remains unpaid after the due date (31 July 2026 for most individuals), interest is charged under the Income-tax Act, 2025 at **1% per month or part of a month** on the outstanding amount. The clock starts from the day after the due date and runs until the date of actual payment.\n\nWhat counts as \"a part of a month\": even one day into a new month triggers a full month's interest. If you pay on 3 August, that is 2 full months (August and the part of July counted as a full month), so it is 2% of the outstanding tax.\n\nInterest is computed on the **net amount payable**: your total tax liability minus TDS, advance tax, and self-assessment tax already paid.\n\n## The hidden costs - what you permanently lose\n\n### Loss carry-forward is gone\n\nThis is the cost nobody talks about. If you had a capital loss this year (from selling shares, mutual funds, or property at a loss), you can normally carry it forward and set it off against future capital gains for up to 8 assessment years. But this carry-forward is available **only if you file your return on or before the due date**. File a belated return, and that loss can never be used. If you booked a Rs 1,50,000 short-term capital loss, filing late means you permanently lose the ability to save approximately Rs 30,000 in future capital gains tax (at 20% STCG rate).\n\nBusiness losses are treated identically: no carry-forward on a belated return. House property loss (from a home loan interest exceeding rental income) can be carried forward even on a belated return, which is an exception worth noting.\n\n### Delayed refund\n\nIf you are owed a refund, filing on time generally means faster processing. The department prioritises timely returns. Belated returns are processed, but your refund may take months longer.\n\n### No regime switching (in some cases)\n\nIf you file a belated return, your ability to switch between the old and new tax regimes may be restricted depending on the specific circumstances. The general rule: once a belated return is filed, certain elections that are available only in a return filed by the due date are lost. Verify the current position on incometax.gov.in for your specific situation.\n\n## Worked example: the full stacked cost\n\nLet us work through a real scenario to show every layer of cost.\n\n**Scenario:** A salaried individual earning Rs 9,00,000 has unpaid tax of Rs 18,000 after accounting for TDS. They file on **15 September 2026**, 46 days late.\n\n| Cost Layer | Calculation | Amount |\n|---|---|---|\n| Late fee (income above Rs 5L) | Flat | Rs 5,000 |\n| Interest on unpaid tax | Rs 18,000 × 1% × 2 months (August + part of July) | Rs 360 |\n| Lost capital loss carry-forward | Rs 80,000 long-term loss × 12.5% tax rate = potential future tax saved | Rs 10,000 (gone forever) |\n| **Total real cost** | | **Rs 15,360** |\n\nThe late fee of Rs 5,000 is visible and obvious. The Rs 360 in interest is small. The Rs 10,000 in permanently lost tax benefit is invisible, and it is the biggest item.\n\n## Who pays zero even when filing late\n\nYou pay no late fee if your **total income** (gross total income minus deductions) is below the basic exemption limit. For most individuals under 60, that limit is Rs 3,00,000 under the new tax regime. If your total income is Rs 2,80,000, you file late, and your total income stays below Rs 3,00,000, the late fee is zero.\n\nFor senior citizens (60-79 years), the basic exemption limit is Rs 3,00,000. For super senior citizens (80+), it is Rs 5,00,000. The Rs 5,00,000 income threshold for the Rs 5,000 late fee is separate from the exemption limit; they are different concepts. If you are a super senior citizen with total income of Rs 4,50,000, your basic exemption is Rs 5,00,000 (so no tax is due on the income), but your income exceeds Rs 5,00,000 for the late fee? No, Rs 4,50,000 is below Rs 5,00,000, so the late fee would be Rs 1,000 (the lower slab).\n\n## The absolute last date\n\nA belated return for AY 2026-27 can be filed up to **31 December 2026**. After that, you generally cannot file a return for that year. There is a further provision for an **updated return (ITR-U)** which can be filed within 24 months from the end of the assessment year, but it carries an additional tax of 25% or 50% of the tax and interest payable, depending on when it is filed.\n\n## Belated return vs Updated Return (ITR-U)\n\n| | Belated Return | Updated Return (ITR-U) |\n|---|---|---|\n| Window | Up to 3 months from end of AY | Within 24 months from end of AY |\n| Late fee | Rs 1,000 / Rs 5,000 | None separately, but additional tax applies |\n| Additional tax | Interest only | 25% extra tax (if filed within 12 months) or 50% (if filed after 12 months) |\n| When to use | You simply missed the original deadline | You filed something, but later discovered unreported income |\n| Loss carry-forward | Lost | Lost |\n\nITR-U is not a cheaper belated return. It is a mechanism to voluntarily disclose income you previously omitted. Using it because you missed the original deadline will cost you more than a belated return.\n\n## Frequently Asked Questions\n\n### What is the penalty for filing ITR after the due date?\nA late fee of Rs 1,000 (total income up to Rs 5 lakh) or Rs 5,000 (income above Rs 5 lakh), plus interest at 1% per month on any unpaid tax, plus permanent loss of loss carry-forward benefits.\n\n### Can I file ITR after 31 July 2026 without any penalty?\nOnly if your total income is below the basic exemption limit. Everyone else pays the late fee. There is no provision to waive the late fee for genuine reasons.\n\n### How is interest on late ITR calculated?\nInterest is charged at 1% per month or part of a month on the net tax payable (total tax minus TDS and advance tax). It starts the day after the due date and runs until the actual payment date. Even one day into a new month triggers a full month's interest.\n\n### Do I lose all my deductions if I file a belated return?\nNo. Most deductions (80C, 80D, home loan interest, NPS) remain available on a belated return. What you lose is loss carry-forward: capital losses and business losses can only be carried forward if the return is filed on time.\n\n### What is the last date for a belated return for AY 2026-27?\n31 December 2026. After that, only an updated return (ITR-U) is possible, which carries additional tax of 25-50%.\n\n### Does filing a belated return increase my chance of scrutiny?\nNot by itself. Scrutiny is based on risk parameters set by CBDT, not on whether a return was filed on time or late. However, consistent late filing over multiple years may be a factor in some risk-assessment models.\n\n## Disclaimer\n\nThis article is for educational purposes only. Tax provisions, rates and deadlines are subject to change. Verify current information on incometax.gov.in before filing. For decisions that affect your tax liability, consult a qualified tax professional.",
+    bodyMarkdown: `Filing your FY 2025-26 return after the due date costs a late fee of ₹1,000 if your total income is up to ₹5 lakh, or ₹5,000 if it is higher. If tax is still unpaid, you also pay 1% simple interest for every month or part of a month. There is no late fee if your income is below the basic exemption limit and you were not required to file.
+
+## ITR late fee under section 234F
+
+| Your income | Late fee |
+| --- | --- |
+| Below the basic exemption limit (₹4 lakh in the new regime) | Nil |
+| Above that, with total income up to ₹5,00,000 | ₹1,000 |
+| Total income above ₹5,00,000 | ₹5,000 |
+
+The fee is a flat amount. It is the same whether you are one day or five months late. People who must file for another reason, such as holding foreign assets, can be charged even if their income is below the limit.
+
+## Interest on unpaid tax
+
+Three separate charges can apply, each at 1% a month:
+
+- **Section 234A:** on unpaid tax from the day after the due date until you file. Part of a month counts as a full month.
+- **Section 234B:** from 1 April 2026, if your tax after TDS was ₹10,000 or more and you paid less than 90% of it as advance tax.
+- **Section 234C:** for missing the quarterly advance tax dates during the year.
+
+If TDS already covered all your tax, there is no interest and you pay only the late fee.
+
+## Worked example: filing on 28 December 2026
+
+A salaried person has total income above ₹12 lakh. After TDS, ₹18,000 of tax on freelance income and interest is unpaid. No advance tax was paid. The due date was 31 July 2026.
+
+| Charge | Working | Amount |
+| --- | --- | --- |
+| Late fee | Income above ₹5 lakh | ₹5,000 |
+| 234A interest | ₹18,000 × 1% × 5 months (August to December) | ₹900 |
+| 234B interest | ₹18,000 × 1% × 9 months (April to December) | ₹1,620 |
+| 234C interest | Missed quarterly instalments | ₹909 |
+| **Total on top of the ₹18,000 tax** | | **₹8,429** |
+
+The late fee stays the same each month, but the interest keeps growing, so pay the tax first if you need more time to finish the return.
+
+## Costs that do not appear on the challan
+
+- Capital and business losses for the year cannot be carried forward. A ₹80,000 long-term loss could have saved up to ₹10,000 of tax on later gains at 12.5%.
+- You cannot choose the old tax regime in a belated return, so HRA and 80C claims are lost for the year.
+- Interest on your refund counts from the date you file, not from 1 April.
+
+## The last date to file late
+
+A belated return for FY 2025-26 can be filed until 31 December 2026. After that, an updated return (ITR-U) needs extra tax of 25% to 70% of the tax and interest due. Follow our [steps to file a belated return](/blog/how-to-file-belated-return), and use the [income tax calculator](/calculators/income-tax) to check the tax itself. If nothing is payable, read whether the [late fee applies with zero tax due](/blog/penalty-for-filing-itr-after-31-july).`,
   },
   {
     slug: "income-tax-act-2025-vs-1961",
-    title: "Income-tax Act 2025 vs 1961: What Actually Changed for Individual Taxpayers",
+    title: "Income-tax Act 2025 vs 1961: New Section Numbers and Changes",
+    metaTitle: "Income-tax Act 2025 vs 1961: New Section Numbers List",
     excerpt:
-      "AY 2026-27 is the first assessment year under the new Income-tax Act, 2025. Here is every provision that changed, what is just renumbering, and a definitive old-section-to-new-section mapping table.",
+      "The Income-tax Act 2025 applies to income from 1 April 2026. See the new number for 80C, 87A, 24(b), 234F and other sections, and which rules have changed.",
     category: "Tax",
-    readMinutes: 11,
+    readMinutes: 3,
+    keyTakeaways: [
+      "The Income-tax Act, 2025 applies to income earned from 1 April 2026.",
+      "FY 2025-26 returns still use the 1961 Act.",
+      "Section 80C is now 123 and section 87A is now 156.",
+    ],
+    faq: [
+      { q: "Do I need to know the new section numbers to file?", a: "No. The portal shows the right fields for the year you select. The numbers help mainly when you read notices, salary declarations or older articles." },
+      { q: "Are notices and cases under the 1961 Act still valid?", a: "Yes. Proceedings for earlier years continue under the 1961 Act." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["income tax act 2025", "income tax act 2025 vs 1961", "new income tax act india", "section mapping old to new", "income tax act 2025 individual taxpayers"],
     art: { variant: "chart", palette: "deep" },
-    bodyMarkdown: "Assessment Year 2026-27 is the first filing season under the Income-tax Act, 2025, the biggest structural change to India's direct tax law in over six decades. The Income-tax Act, 1961 has been repealed and replaced. But for the average salaried individual filing ITR-1 or ITR-2, the honest summary is: **your tax computation has not changed. The section numbers have.**\n\nHere is exactly what changed, what stayed the same, and the definitive mapping table for every provision you actually use.\n\n## Why the Act was replaced\n\nThe 1961 Act had been amended over 4,000 times across 60+ years. It was bloated, dense, and full of cross-references that made reading it, even for professionals, extremely difficult. The government's stated goal for the 2025 Act was simplification and consolidation: shorter sentences, fewer cross-references, clearer language, and a logical structure.\n\nThe Act received Presidential assent on 21 August 2025 and came into force on 1 April 2026. AY 2026-27 is the first assessment year under the new law.\n\n## What genuinely changed in substance\n\nThe following are actual substantive changes, not renumbering. Each one directly affects individual taxpayers:\n\n### 1. 'Tax year' replaces 'previous year' and 'assessment year'\n\nThe 2025 Act introduces the concept of a \"tax year\", a 12-month period starting 1 April. The old terminology of \"previous year\" and \"assessment year\" has been simplified. Your FY 2025-26 income taxed in AY 2026-27 is now simply the \"tax year 2025-26.\" The filing is for \"tax year 2025-26.\" This is a terminology change that will take time to settle into common usage.\n\n### 2. Revised section numbering for every provision\n\nEvery single section number has changed. Old Section 80C is now a different section number. Old Section 234F (late fee) is now a different number. Old Section 139(1) (due date) is now different. The substance of these provisions is largely unchanged, but you will not find them under the old numbers in the current Act.\n\n### 3. Reduced litigation terminology\n\nThe Act removes certain phrases that generated decades of litigation around interpretation. The aim is fewer disputes over word meanings. For individuals, the practical impact is small, but over time, this should reduce the frequency of notices and appeals on technical interpretations.\n\n## What did NOT change\n\nThese are the things every salaried filer can stop worrying about:\n\n- **Tax slabs and rates:** Unchanged from FY 2025-26. The new regime slabs (0-4L: Nil, 4-8L: 5%, 8-12L: 10%, 12-16L: 15%, 16-20L: 20%, 20-24L: 25%, above 24L: 30%) are the same.\n- **Standard deduction:** Still Rs 75,000 for salaried individuals under the new regime.\n- **Section 87A rebate:** Still available, making income up to Rs 7,00,000 tax-free under the new regime (Rs 12,00,000 for salaried with standard deduction).\n- **Deductions under the old regime (80C, 80D, etc.):** The substance is unchanged. Only the section numbers are new.\n- **Capital gains tax rates:** Unchanged, 12.5% LTCG on equity above Rs 1.25 lakh, 20% STCG.\n- **TDS rates and thresholds:** Substantively unchanged.\n- **ITR forms:** ITR-1, ITR-2, etc., continue with the same names.\n- **Due dates:** 31 July, 31 October, 30 November, unchanged.\n\n## The Old Section → New Section mapping table\n\nThis is the table you will actually use when reading any tax content online in AY 2026-27. Every tax article written before 2026 still references 1961 Act section numbers. This table tells you what they correspond to under the current Act.\n\n| Provision | 1961 Act Section | 2025 Act Reference | Changed in substance? |\n|---|---|---|---|\n| Salary income - scope and computation | Section 15-17 | Under corresponding head-of-income provision | Renumbered only |\n| Income from house property | Section 22-27 | Under corresponding provision | Renumbered only |\n| Capital gains - definition and computation | Section 45-55A | Under corresponding provision | Renumbered only |\n| Income from other sources | Section 56-59 | Under corresponding provision | Renumbered only |\n| Deductions (old regime): 80C, 80D, 80E, 80G, etc. | Chapter VI-A (Sections 80C-80U) | Under corresponding deduction provisions | Renumbered only |\n| NPS additional deduction | Section 80CCD(1B) | Under corresponding provision | Renumbered only |\n| Employer NPS contribution deduction | Section 80CCD(2) | Under corresponding provision | Renumbered only |\n| Standard deduction for salaried | Section 16(ia) | Under corresponding provision | Renumbered only |\n| Rebate under Section 87A | Section 87A | Under corresponding provision | Renumbered only |\n| Due date for filing return | Section 139(1) | Under corresponding return-filing provision | Renumbered only |\n| Belated return | Section 139(4) | Under corresponding provision | Renumbered only |\n| Updated return (ITR-U) | Section 139(8A) | Under corresponding provision | Renumbered only |\n| Late fee for belated return | Section 234F | Under corresponding provision | Renumbered only |\n| Interest on unpaid tax | Section 234A | Under corresponding provision | Renumbered only |\n| Scrutiny notice | Section 143(2) | Under corresponding assessment provision | Renumbered only |\n| TDS on salary | Section 192 | Under corresponding TDS provision | Renumbered only |\n| TDS on interest | Section 194A | Under corresponding TDS provision | Renumbered only |\n| E-verification requirement | Section 140 | Under corresponding provision | Renumbered only |\n\n## Practical impact: what you must do differently\n\n**When reading older tax content:** Remember that any article citing a 1961 Act section number is referencing a provision that still exists, but under a different number. The substance is likely correct even if the section reference is outdated.\n\n**When filing:** The e-filing portal on incometax.gov.in has been updated for the 2025 Act. Fields and instructions reference the current Act. You do not need to know section numbers to file; the portal guides you.\n\n**When communicating with your CA or tax professional:** They will likely continue using old section numbers for some time out of habit. That is fine as long as they are applying the correct current provisions. Ask if you are unsure.\n\n**When claiming deductions:** The list of available deductions has not changed. If you were previously claiming 80C, 80D, home loan interest, NPS, etc., you can still claim them, just under the new section numbers in the current Act.\n\n## Common misconceptions\n\n**\"The new Act abolished 80C.\"** False. The deduction still exists under a different section number. The substance (Rs 1,50,000 limit, qualifying investments like PPF, ELSS, life insurance, tuition fees) is unchanged.\n\n**\"The new Act changed tax rates.\"** False. The rates are the same as FY 2025-26. The Act is about the legal framework, not the rates. Rate changes happen through the Finance Act each year, which amends the parent Act.\n\n**\"I need to learn new section numbers to file.\"** False. The e-filing portal handles this. You do not need to memorise section numbers.\n\n**\"Old returns filed under the 1961 Act are invalid.\"** False. Returns filed under the old law remain valid. The new Act applies prospectively from 1 April 2026.\n\n## Frequently Asked Questions\n\n### Has the Income-tax Act, 1961 been completely replaced?\nYes. The Income-tax Act, 2025 (Act No. 30 of 2025) came into force on 1 April 2026 and replaces the 1961 Act in its entirety. AY 2026-27 is the first assessment year governed by the new Act.\n\n### Do I need to learn new section numbers to file my ITR?\nNo. The e-filing portal has been updated for the 2025 Act. You do not need to know section numbers. The portal asks you questions; you answer them. The correct provisions apply automatically.\n\n### Have tax rates changed under the new Act?\nNo. The 2025 Act is a consolidation and simplification of the existing law. Tax rates are set by the annual Finance Act, which amends the parent Act. For FY 2025-26 (AY 2026-27), rates are unchanged.\n\n### Are 80C deductions still available?\nYes. All deductions previously under Sections 80C, 80D, 80E, 80G, 80TTA, etc., continue to be available, under different section numbers in the 2025 Act. The substance of each deduction is unchanged.\n\n### What happens if I reference old section numbers in my return?\nNothing. The e-filing portal does not ask you to enter section numbers. If you are filing manually or communicating with the department, it is preferable to use the current Act's references, but a reference to the correct provision under either Act is generally accepted during this transition year.\n\n### Where can I read the full Income-tax Act, 2025?\nThe Act is available on the India Code portal (indiacode.nic.in) and the Income Tax Department website (incometax.gov.in). Search for \"Income-tax Act, 2025 - Act No. 30 of 2025.\"\n\n## Disclaimer\n\nThis article is an educational overview. It does not constitute legal or tax advice. The section mapping table has been prepared from public sources and may not be exhaustive. Verify any provision that affects your filing against the official Act text or consult a qualified tax professional.",
+    bodyMarkdown: `The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026. It applies to income earned from that date, called tax year 2026-27. Income of FY 2025-26, filed as AY 2026-27, is still taxed under the 1961 Act. Slabs and most limits are the same, but nearly every section has a new number: 80C is now 123 and 87A is now 156.
+
+## Old and new section numbers
+
+| Topic | 1961 Act | 2025 Act |
+| --- | --- | --- |
+| Investments and insurance up to ₹1.5 lakh | 80C | 123 |
+| NPS contributions | 80CCD | 124 |
+| Health insurance | 80D | 126 |
+| Education loan interest | 80E | 129 |
+| Donations | 80G | 133 |
+| Rent paid without HRA | 80GG | 134 |
+| Savings and deposit interest | 80TTA, 80TTB | 153 |
+| Rebate for lower incomes | 87A | 156 |
+| New tax regime | 115BAC | 202 |
+| Standard deduction | 16 | 19 |
+| Home loan interest | 24 | 22 |
+| Presumptive business income | 44AD, 44ADA, 44AE | 58 |
+| Short-term gains on listed equity | 111A | 196 |
+| Long-term gains, other assets | 112 | 197 |
+| Long-term gains on listed equity | 112A | 198 |
+| Crypto and other virtual digital assets | 115BBH | 194 |
+| Filing a return | 139 | 263 |
+| Processing and scrutiny | 143 | 270 |
+| Interest for late filing and advance tax | 234A, 234B, 234C | 423, 424, 425 |
+| Late filing fee | 234F | 428 |
+| Tax collected at source | 206C | 394 |
+
+You can read the full text on the [Income Tax Department website](https://www.incometax.gov.in/).
+
+## Which Act applies to your return
+
+| Income earned in | Called | Act |
+| --- | --- | --- |
+| April 2025 to March 2026 | FY 2025-26, AY 2026-27 | 1961 |
+| April 2026 to March 2027 | Tax year 2026-27 | 2025 |
+
+So a belated return you file in December 2026 for FY 2025-26 still uses sections 139(4) and 234F. Advance tax you pay now for this year's income falls under the 2025 Act.
+
+## Tax year replaces previous year and assessment year
+
+The 1961 Act used two labels for the same income: the previous year in which you earned it and the assessment year in which it was taxed. The 2025 Act uses one label, the tax year, which runs from 1 April to 31 March.
+
+## What stayed the same for individuals
+
+- New regime slabs from nil up to ₹4 lakh to 30% above ₹24 lakh.
+- The ₹75,000 standard deduction and the rebate up to ₹12 lakh of taxable income in the new regime.
+- The ₹1.5 lakh and ₹50,000 old-regime limits for investments and NPS.
+- Equity gains taxed at 20% short term, and 12.5% long term above ₹1.25 lakh.
+
+Our guide to the [new tax regime for FY 2026-27](/blog/new-tax-regime-fy-2026-27) shows the tax at different salaries.
+
+## What did change from April 2026
+
+- **HRA:** Bengaluru, Hyderabad, Pune and Ahmedabad joined the [cities with the 50% limit](/blog/hra-exemption-calculator-india), under the new Income-tax Rules.
+- **Forms:** Form 121 replaced Forms 15G and 15H, and Form 124 replaced Form 12BB for declaring proofs to your employer.
+- **Revised returns:** the time limit grew from 9 to 12 months after the end of the year, with a fee in the last three months. This also covers returns for FY 2025-26.
+- **Filing dates:** non-audit business returns are due on 31 August instead of 31 July.
+
+You can compare your own tax in both regimes on the [income tax calculator](/calculators/income-tax).`,
   },
   {
     slug: "ai-agents-explained",
-    title: "AI Agents Explained 2026: What They Are, How They Work & 7 Real Use Cases",
-    excerpt: "AI agents are the biggest shift since ChatGPT. They don't just answer questions - they complete multi-step tasks on their own. Here is what they actually are, how they work, and where they are being used right now.",
+    title: "What Are AI Agents? How They Work, Uses and Risks",
+    metaTitle: "What Are AI Agents? Examples, Uses and Risks",
+    excerpt: "An AI agent plans steps and uses tools to finish a task, while a chatbot only replies. See how agents work, simple examples and which limits to set first.",
     category: "AI Tools",
-    readMinutes: 10,
+    readMinutes: 3,
+    keyTakeaways: [
+      "A chatbot answers. An agent plans steps and uses tools to act.",
+      "Small errors add up over many steps.",
+      "Require approval before an agent sends, buys, deletes or pays.",
+    ],
+    faq: [
+      { q: "Is ChatGPT an AI agent?", a: "The basic chat is a chatbot. It acts as an agent when it uses features that browse, run code or work in other apps to finish a task." },
+      { q: "Do I need to code to build an agent?", a: "Not always. Some tools let you set one up with plain instructions. Coding helps when you need to connect your own systems or test it well." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["ai agents explained", "what are ai agents", "ai agent use cases", "autonomous ai", "ai agents 2026", "ai tools"],
     art: { variant: "nodes", palette: "deep" },
-    bodyMarkdown: "ChatGPT gave us a bot that talks. AI agents give us bots that *do*. This is the shift everyone in tech is talking about, and for once, it is not overhyped.\n\nAn AI agent is an AI system that can plan, reason, use tools, and complete multi-step goals autonomously, without a human clicking \"next\" at each step. Instead of asking ChatGPT to draft an email and then copying it yourself, an agent can read your inbox, identify which emails need replies, draft them, and send them.\n\n## What exactly is an AI agent?\n\nA chatbot responds to one prompt at a time. An agent operates in a loop: it receives a goal, plans the steps, executes them (calling APIs, browsing the web, running code), observes the results, and adjusts until the goal is complete.\n\nFour capabilities define an agent:\n\n1. **Planning**: breaking a complex goal into sub-tasks in the right order.\n2. **Tool use**: calling external functions: search, calculator, code interpreter, API calls, file operations.\n3. **Memory**: remembering context across steps and across sessions.\n4. **Self-correction**: detecting when a step failed and trying a different approach.\n\n## How agents actually work (the loop)\n\nThe agent runs what is called a ReAct loop (Reasoning + Acting). Each cycle:\n\n1. **Observe**. Read the current state: what was the last action? What was the result?\n2. **Think**. The LLM decides what to do next based on the goal and current state.\n3. **Act**. Call a tool: search Google, run Python code, open a file, send an API request.\n4. **Observe again**. Did the action work? If not, try something else.\n\nThe loop continues until the goal is reached or a stop condition is met (timeout, too many steps, explicit \"done\" signal).\n\n## 7 real use cases, right now\n\n### 1. Customer support\nAgents like Intercom Fin or custom-built ones handle multi-step support: check order status, process refunds, update shipping addresses, all without escalating to a human.\n\n### 2. Software engineering\nGitHub Copilot's agent mode, Cursor's agent, and Devin can take a GitHub issue, find the relevant files, write the code across multiple files, run tests, fix failures, and open a pull request, autonomously.\n\n### 3. Sales and lead research\nAn agent can take a company name, search the web for recent news and funding, find the decision-makers on LinkedIn, draft a personalised outreach email, and log it in the CRM. Tools like 11x and Artisan are building exactly this.\n\n### 4. Travel booking\nAgents search flights, compare prices, find hotels within budget, check calendar availability, and present three options, all from a single instruction like \"book me a weekend trip to Goa under Rs 15,000.\"\n\n### 5. Data analysis\nInstead of writing SQL queries manually, an agent can take a question like \"which product category grew fastest last quarter,\" query the database, create charts, and produce a written summary.\n\n### 6. Personal finance management\nAn agent connected to your bank accounts can categorise transactions, flag subscriptions you are not using, project month-end balance, and suggest budget adjustments.\n\n### 7. Healthcare administration\nAgents handle appointment scheduling, insurance verification, prescription refill requests, and lab result follow-ups, reducing administrative load on clinics.\n\n## The major players\n\n- **OpenAI**: GPT-4o with function calling, Assistants API, and the new Agent SDK.\n- **Anthropic**: Claude with tool use and computer use (can control a computer's mouse and keyboard).\n- **Google**: Gemini with Google Search grounding, code execution, and Vertex AI Agent Builder.\n- **Microsoft**: Copilot Studio for building enterprise agents, integrated with Microsoft 365.\n- **Open-source**: AutoGPT, CrewAI, LangGraph, frameworks for building custom agent workflows.\n\n## The honest limitations\n\nAgents are not magic. They make mistakes, get stuck in loops, and sometimes take 10 steps to do what a human would do in 2. Latency is real: a complex agent task can take 2-5 minutes. Cost adds up because each step is an LLM call. And safety is an open problem: giving an agent the ability to send emails, delete files or make purchases is inherently risky.\n\n## Should you use agents?\n\nIf your task is well-defined, repetitive, and has clear success criteria, agents are worth exploring now. If your task requires judgement, creativity, or handling edge cases, agents are best used as assistants rather than fully autonomous operators, for now.\n\nThe technology is moving fast. By the end of 2026, agents will be a standard feature in most productivity tools. Understanding how they work now puts you ahead of the curve.",
+    bodyMarkdown: `An AI agent is software that is given a goal, plans the steps and uses tools such as a browser, email or files to finish the job. A chatbot answers a question. An agent acts. For example, a chatbot can suggest three trains, while an agent could search, compare and fill in the booking form, then stop for you to approve the payment.
+
+## AI agent vs chatbot vs automation
+
+| Point | Chatbot | Simple automation | AI agent |
+| --- | --- | --- | --- |
+| What you give it | A question | Fixed rules | A goal |
+| Chooses its own steps | No | No | Yes |
+| Uses other apps | Sometimes | Yes, as set up | Yes |
+| Handles something unexpected | Can discuss it | Usually fails | Tries another way |
+| Main risk | Wrong answer | Rule out of date | Wrong action |
+
+## How an AI agent works
+
+1. **Goal:** you say what a finished job looks like.
+2. **Plan:** the AI model breaks it into steps.
+3. **Act:** it uses a tool, such as a search or a spreadsheet.
+4. **Check:** it reads the result and decides what to do next.
+5. **Stop:** it finishes, asks you or reaches a limit.
+
+Agents connect to other apps through standard links. One common standard is the [Model Context Protocol](/ai-tools/what-is-mcp), or MCP.
+
+## Examples of what agents can do
+
+- Read a folder of invoices and list supplier, date and amount in a sheet
+- Collect prices from five websites into a table
+- Sort support emails and draft replies for a person to send
+- Find a bug in code, change it and run the tests
+
+These tasks have a clear end and a result you can check. You can see more in [MCP use cases](/ai-tools/mcp-use-cases).
+
+## Risks of AI agents
+
+- **Small mistakes grow.** If each step is right 95% of the time, a 10-step job is fully right only about 60% of the time.
+- **Hidden instructions.** A web page or email can contain text written to mislead the agent. This is called prompt injection.
+- **Too much access.** An agent logged in to your email can do anything you can do there.
+- **Cost.** An agent may use far more credits than a chat because it takes many steps.
+
+## Rules to set before you use one
+
+1. Give it access only to the folder or account it needs.
+2. Start with read-only tasks.
+3. Require your approval before it sends, buys, deletes or pays.
+4. Do not give it bank passwords, card details or OTPs.
+5. Keep a log and check the first few runs step by step.
+
+## Should you let an agent handle money?
+
+Let it collect and arrange information, not move funds. It can list your subscriptions, but you should cancel them. No agent can promise trading profit, and ads for "AI trading agents" with fixed returns are a common scam. See [how to use AI for personal finance](/blog/best-ai-tools-for-personal-finance).
+
+## Do you need an agent?
+
+If a normal prompt or a fixed rule does the job, use that. It is cheaper and easier to check. An agent makes sense when the steps change each time and you can judge the result. To see what tools exist, browse the [AI tools directory](/ai-tools).`,
   },
   {
     slug: "ai-vs-human-jobs-2026",
-    title: "AI vs Human: 10 Jobs AI Can Already Do Better in 2026 (and 5 It Still Can't)",
-    metaTitle: "AI vs Human Jobs (2026): 10 Tasks AI Beats Us At",
-    excerpt: "A clear-eyed, evidence-based look at which tasks AI genuinely outperforms humans on today - and which ones still need a person. No hype, no fear-mongering.",
+    title: "Will AI Take My Job? How to Check Your Risk, Task by Task",
+    metaTitle: "Will AI Replace My Job? Check Your Risk Task by Task",
+    excerpt: "AI replaces tasks before it replaces whole jobs. List your weekly tasks, mark what AI can do and see which skills to build, with an example you can copy.",
     category: "AI Tools",
-    readMinutes: 10,
+    readMinutes: 3,
+    keyTakeaways: [
+      "AI takes over tasks before it replaces whole jobs.",
+      "Mark last week's tasks as AI can do, AI can help or needs you.",
+      "Checking AI work and knowing your subject are useful skills to build.",
+    ],
+    faq: [
+      { q: "Are IT jobs in India at risk?", a: "Entry-level work such as basic testing and simple code is more exposed. Work that needs an understanding of the client's business and responsibility for the system is less so." },
+      { q: "Should I change my career because of AI?", a: "Not on a headline alone. Do the task check first. If most of your hours are highly exposed, move towards a nearby role that uses what you already know." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["ai vs human jobs", "jobs ai can replace", "ai replacing jobs 2026", "will ai take my job", "ai job displacement", "ai capabilities"],
     art: { variant: "nodes", palette: "brass" },
-    bodyMarkdown: "The AI jobs conversation is broken. One side says AI will take every job by 2030. The other side says AI is a toy that hallucinates too much to matter. Both are wrong.\n\nHere is a grounded, specific look at what AI genuinely does better than humans today, and where it still falls short, based on published benchmarks, research studies, and real deployments.\n\n## 10 things AI does better than most humans, right now\n\n### 1. Summarising long documents\nAI can read a 50-page research paper or a 200-page contract and produce an accurate, structured summary in seconds. A human would take hours, and miss things. Claude with its 200K context window is purpose-built for this.\n\n**Evidence:** In a 2024 study published in NEJM AI, GPT-4 summarised medical research papers with accuracy comparable to human clinicians, but in under 30 seconds versus 45 minutes on average.\n\n### 2. Translating between languages\nAI translation quality (DeepL, GPT-4, Google Translate) now matches professional human translation for common language pairs (English-Spanish, English-French, etc.) in blind evaluations.\n\n**Who should worry:** Generalist translators doing business, legal, or technical documents. **Who is safe:** Literary translators, poetry, marketing copy that requires cultural nuance.\n\n### 3. Data entry and extraction\nGive AI a scanned invoice, a handwritten form, or a screenshot of a spreadsheet, and it extracts structured data with error rates below 2%, better than the average human data entry worker.\n\n### 4. Writing routine business communications\nEmails, meeting summaries, status reports, job descriptions, and policy drafts can be generated by AI in seconds. Human review is still needed for tone and accuracy, but the first draft cost drops to nearly zero.\n\n### 5. Basic coding and debugging\nGitHub Copilot and Cursor can write boilerplate, fix straightforward bugs, explain unfamiliar code, and generate unit tests faster than most developers writing from scratch. On competitive programming tasks (Codeforces), GPT-4 scores in the 85th percentile.\n\n**Who should worry:** Junior developers doing routine CRUD work. **Who is safe:** Senior engineers doing system architecture, debugging novel issues, or working on large, messy codebases.\n\n### 6. Image and video generation\nMidjourney and DALL-E 3 produce images that in blind tests are rated as more aesthetically pleasing than human-created stock photography. Runway and Sora generate short video clips from text prompts.\n\n**Who should worry:** Stock photographers, generic illustration work. **Who is safe:** Conceptual art directors, photographers with a distinct style, and anyone requiring precise control over output.\n\n### 7. Customer service triage\nAI handles the first layer of customer support: identifying the issue, looking up account details, suggesting solutions, and escalating only when truly needed. Companies like Klarna reported AI handling two-thirds of customer service chats with higher satisfaction scores than human agents.\n\n### 8. Language tutoring\nAI tutors provide unlimited, patient conversation practice, explain grammar rules with examples, and correct pronunciation, all for free or minimal cost. Duolingo Max uses GPT-4 for this.\n\n### 9. Medical image analysis\nAI models (specifically deep learning models trained on radiology data) now match or exceed radiologists at detecting certain conditions (lung nodules, breast cancer on mammograms, diabetic retinopathy) in controlled studies.\n\n**Important caveat:** AI assists radiologists rather than replacing them. It flags potential issues; a human makes the final call.\n\n### 10. Generating marketing copy variants\nNeed 20 versions of a Facebook ad headline? 50 variations of a product description for A/B testing? AI does this in seconds with quality comparable to junior copywriters.\n\n## 5 things AI still cannot do well\n\n### 1. Original scientific research\nAI can summarise existing research. It cannot design a novel experiment, form a genuinely new hypothesis, or interpret surprising results in a creative way. Science requires understanding causality, something LLMs do not have.\n\n### 2. High-stakes negotiation\nNegotiating a salary, closing a complex B2B deal, or mediating a conflict requires reading the room, adapting tone in real time, and understanding unspoken power dynamics. AI has no theory of mind and no emotional intelligence.\n\n### 3. Physical skilled trades\nPlumbing, electrical work, carpentry, surgery, cooking, gardening: anything requiring physical dexterity, spatial reasoning in unstructured environments, and adapting to novel physical situations. Robots exist but are decades from general-purpose capability.\n\n### 4. Leadership and people management\nMotivating a team, resolving an interpersonal conflict, making a layoff decision with compassion, inspiring a group toward a vision: these require empathy, accountability, and moral reasoning that AI does not have and may never have.\n\n### 5. Handling genuine novelty\nAI works by pattern matching against its training data. When a situation has no close precedent (a once-in-a-generation crisis, a novel legal question, a creative breakthrough), AI has nothing to match against. Humans can reason from first principles; current AI cannot.\n\n## The real answer: augmentation, not replacement\n\nThe most useful framing is not \"AI vs humans\" but \"humans with AI vs humans without AI.\" A developer with Copilot writes code faster than one without. A marketer with ChatGPT drafts copy faster. A doctor with an AI second-opinion catches things they might miss alone.\n\nThe jobs most at risk are not the hardest or the simplest; they are the ones where the output is a document, a response, or a routine analysis, and where the quality bar is \"good enough.\"\n\nThe jobs safest are ones requiring physical presence, genuine creativity, high-stakes judgement, or deep human connection.\n\nIf you work with information for a living, the question is not whether AI will affect your job. It is whether you will learn to use it before your competitors do.",
+    bodyMarkdown: `AI is more likely to take over some of your tasks than your whole job. Routine work on a screen, such as basic data entry, first drafts and simple support replies, is the most exposed. Work that needs physical skill, trust, judgement or legal responsibility is less so. No one can give an exact list of safe jobs, but you can check your own by looking at your tasks.
+
+## Which tasks are most exposed to AI
+
+| More exposed | Less exposed |
+| --- | --- |
+| Typing data from one form to another | Repairing, nursing, cooking, site work |
+| Standard replies and basic reports | Talks with an upset customer or client |
+| Simple translation and transcription | Decisions someone must sign for |
+| First drafts of common documents | Knowing the local market and people |
+| Basic code from clear instructions | Deciding what should be built |
+
+This describes tasks, not people. Most jobs have some of both.
+
+## What the research says
+
+The World Economic Forum's [Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) surveyed large employers. It estimated that by 2030 about 170 million jobs would be created and 92 million displaced worldwide, from all causes and not only AI. It is a forecast based on what employers expect, so treat it as a guide and not a fact.
+
+## Check your own job in 15 minutes
+
+1. List the tasks you did last week with the hours for each.
+2. Mark each one: A if AI could do it now, B if AI could help, C if it needs you.
+3. Add up the hours.
+
+Example for an accounts assistant with a 40-hour week:
+
+| Task | Hours | Mark |
+| --- | --- | --- |
+| Entering bills | 14 | A |
+| Matching payments | 10 | B |
+| Calling customers about dues | 8 | C |
+| Preparing files for the CA | 5 | B |
+| Solving supplier problems | 3 | C |
+
+Here 14 of 40 hours, or 35%, are highly exposed. The useful step is to learn the software that does those entries, become the person who checks it, and take on more of the C work.
+
+## Skills that are worth building
+
+- **Checking AI work.** Someone has to find the wrong figure.
+- **Your subject.** The better you know it, the easier it is to spot errors.
+- **Clear writing and speaking.** This is needed to brief both people and tools.
+- **Using data.** A good grip of spreadsheets helps in most offices. Start with [AI prompts for Excel formulas](/blog/best-ai-for-excel-spreadsheets).
+
+A costly "AI expert" course is not the first step. Use a free tool on your own work for a month, following the [AI prompt guide](/blog/ai-prompt-engineering-guide).
+
+## Protect your finances as well
+
+A change of job is easier with savings. Work out three to six months of costs on the [emergency fund calculator](/calculators/goal-emergency-fund). Keep your own health insurance, because employer cover usually ends with the job. Update your CV before you need it, with the free [resume builder](/resume-builder).
+
+## If your employer brings in AI
+
+Ask which tasks will change, who checks the output and what training is offered. Offer to test it. If you lose your job, ask for your notice pay, unused leave and gratuity in writing. Gratuity rules are explained in our [gratuity guide](/blog/gratuity-rules-india-2026).`,
   },
   {
     slug: "best-tax-saving-investments-india",
-    title: "Best Tax-Saving Investments in India 2026: Section 80C, 80D & Beyond",
+    title: "Tax-Saving Investments Under 80C and Beyond: Full Comparison",
+    metaTitle: "Best Tax-Saving Investments in India: 80C and NPS (2026)",
     excerpt:
-      "PPF, ELSS, NPS, insurance, home loan - a ranked comparison of every legal way to save tax in India, with real numbers for FY 2026-27.",
+      "Compare ELSS, PPF, NPS, SSY, NSC and tax-saving FDs on return, lock-in and tax for FY 2026-27, and see why they help only in the old tax regime.",
     category: "Tax",
-    readMinutes: 12,
+    readMinutes: 3,
+    keyTakeaways: [
+      "The 80C limit is ₹1.5 lakh, plus ₹50,000 more through NPS.",
+      "These deductions work only in the old regime.",
+      "EPF, tuition fees and home loan principal use up the same 80C limit.",
+    ],
+    faq: [
+      { q: "Can I invest in a tax-saving product just for the return?", a: "Yes. In the new regime, compare them like any other investment. PPF and Sukanya Samriddhi still pay tax-free interest, while a tax-saving FD has little to offer over a normal FD." },
+    ],
     date: "Jul 30, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["best tax saving investments india", "80c deductions", "tax saving options", "elss vs ppf", "nps tax benefit", "how to save income tax"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "If you earn a salary in India, roughly 20-30% of your income goes to income tax. The government gives you legal ways to reduce that bill, but most people pick the wrong ones, mix them badly, or miss the ones outside Section 80C entirely.\n\nHere is every meaningful tax-saving investment available to a salaried Indian in FY 2026-27, ranked honestly on three things: actual returns, real risk, and how much tax you genuinely save.\n\n## The 80C bucket - you probably know these\n\nSection 80C lets you deduct up to Rs 1,50,000 from your taxable income. That saves you Rs 31,200 if you are in the 20% bracket (plus 4% cess). But different 80C instruments are not the same; here they are, ranked.\n\n### 1. ELSS (Equity Linked Saving Scheme)\n\n**Deduction:** Up to Rs 1,50,000 under 80C. **Lock-in:** 3 years (shortest of all 80C options). **Returns:** Market-linked, historically 10-14% over 7-10 years.\n\nELSS is the only 80C option that invests in equities. It has the highest return potential and the shortest lock-in among 80C products. The downside: returns are not guaranteed. A bad market year can leave your 3-year return flat or negative. But over any 7-year rolling period, top ELSS funds have averaged 12%+, well ahead of PPF or FD.\n\nWho it is for: anyone under 45 who can stomach volatility for higher long-term returns.\n\n### 2. PPF (Public Provident Fund)\n\n**Deduction:** Up to Rs 1,50,000 under 80C. **Lock-in:** 15 years (partial withdrawal from year 7). **Returns:** 7.1% p.a. (Q1 FY 2026-27, set quarterly by government), fully tax-free at maturity.\n\nPPF is the safest 80C option backed by sovereign guarantee. Interest is compounded annually. The best part: maturity proceeds are fully exempt from tax (EEE status: exempt on contribution, accumulation, and withdrawal). No other 80C option gives you all three.\n\nThe trade-off is the lock-in: 15 years is long, and while partial withdrawals are allowed from year 7, the limits are strict (50% of balance at end of year 4 or year immediately preceding withdrawal, whichever is lower).\n\nWho it is for: conservative investors, anyone seeking a tax-free debt component in their portfolio, parents opening accounts for minor children.\n\n### 3. NPS (National Pension System) - extra Rs 50,000 under 80CCD(1B)\n\n**Deduction:** Up to Rs 1,50,000 under 80C + additional Rs 50,000 under 80CCD(1B) = total Rs 2,00,000. This is the *only* deduction above the 80C limit for most salaried individuals.\n\n**Lock-in:** Till age 60. At maturity, 60% can be withdrawn tax-free as a lump sum; 40% must be used to buy an annuity (monthly pension), which is taxable as income.\n\nNPS is unique because the extra Rs 50,000 under 80CCD(1B) sits on *top* of your 80C limit. If you have already exhausted 80C, NPS still gives you a fresh deduction. At the 30% bracket, that extra Rs 50,000 saves Rs 15,600 in tax.\n\nThe returns: NPS invests in a mix of equity (up to 75% for non-government subscribers under the active choice), corporate bonds and government securities. Long-term returns for aggressive allocation have averaged 10-12%.\n\nThe real downside: the 40% annuity rule. You lose control over nearly half your corpus at retirement, and annuity rates in India are poor (5-7%). The mandatory annuity is NPS's biggest weakness.\n\n### 4. ELSS vs PPF - how to decide\n\nThis is the most common question at tax season. Here is the framework:\n\nPick ELSS if: you are under 40, can handle 3-year lock-in, want higher long-term returns, and understand that year-3 value might be lower than your investment.\n\nPick PPF if: you want zero risk, are comfortable with 15-year lock-in, or are building a child's education or marriage corpus where capital preservation matters more than high returns.\n\nSplit 50-50 if: you have a full Rs 1,50,000 to invest and want both growth (ELSS) and safety (PPF). This is a balanced, hard-to-fault approach.\n\n## Beyond 80C - deductions most people miss\n\n### 5. Health insurance premium - Section 80D\n\nYou can deduct up to **Rs 25,000** for health insurance premium paid for yourself, spouse and dependent children. If you are also paying for parents, add another **Rs 25,000** (Rs 50,000 if parents are senior citizens). The total possible deduction is Rs 50,000-75,000.\n\nThis is entirely outside 80C. Use it.\n\n### 6. Home loan interest - Section 24(b)\n\nDeduct up to **Rs 2,00,000** per year on interest paid for a self-occupied home loan. This is above and beyond the 80C principal repayment benefit (which shares the Rs 1,50,000 80C bucket).\n\nIf the property is let out, there is no upper limit on interest deduction, though the overall loss set-off against salary is capped at Rs 2,00,000.\n\n### 7. Education loan interest - Section 80E\n\nInterest paid on an education loan taken for yourself, spouse or children is deductible for **8 years** from the start of repayment, with **no upper limit** on the deduction. This is one of the most underused deductions.\n\n### 8. Employer NPS contribution - Section 80CCD(2)\n\nIf your employer contributes to your NPS (up to 10% of basic + DA for private sector, 14% for government), that contribution is deductible from your income with **no upper limit**. This is the single most powerful tax break available to salaried employees, and most people do not negotiate for it.\n\n## What does NOT save tax\n\n- **Fixed deposits** (5-year tax-saving FD counts under 80C, but interest is fully taxable, making it the worst 80C option on a post-tax basis).\n- **Gold**: no direct tax benefit. Sovereign Gold Bonds have no 80C deduction.\n- **Direct equity / mutual funds**: unless it is an ELSS fund, no deduction.\n- **ULIPs**: technically qualify under 80C, but high charges erode returns badly.\n\n## New vs old regime - this matters\n\nUnder the **new tax regime** (the default since FY 2024-25), most deductions (including 80C, 80D, and home loan interest) are NOT available. You only get the standard deduction (Rs 75,000) and employer NPS contribution under 80CCD(2).\n\nSo before you invest for tax saving: **check which regime you are actually in.** If your employer has switched you to the new regime, your 80C ELSS and PPF contributions are not reducing your tax bill. Use our tax regime calculator to compare.\n\n## The optimal tax-saving stack for FY 2026-27\n\nIf you are in the old regime and earning Rs 18 lakh:\n\n1. **ELSS**: Rs 60,000 (tax saved: Rs 12,480 at 20% bracket)\n2. **PPF**: Rs 90,000 (tax saved: Rs 18,720)\n3. **80C total used: Rs 1,50,000**, tax saved: Rs 31,200\n4. **NPS 80CCD(1B)**: Rs 50,000 (tax saved: Rs 15,600 at 30% bracket)\n5. **Health insurance premium (80D)**: Rs 25,000 (tax saved: Rs 7,800)\n6. **Home loan interest (24b)**: Rs 2,00,000 (tax saved: Rs 62,400)\n\nTotal tax saved: **Rs 1,17,000**, on legitimate investments and expenses you would have anyway.\n\n## The honest disclaimer\n\nTax-saving should be a secondary benefit, not the primary reason to invest. A bad investment that saves tax is still a bad investment. Pick products you would buy even without the tax break: ELSS because you want equity exposure, PPF because you want debt safety, NPS because you want pension. The tax benefit is the bonus, not the point. For complete guides on tax regimes, deductions, and ITR filing, visit the [Income Tax Hub](/income-tax).",
+    bodyMarkdown: `The main tax-saving investments in India are ELSS, PPF, EPF, NPS, Sukanya Samriddhi, NSC and five-year tax-saving FDs. Together they can reduce taxable income by up to ₹1.5 lakh, plus ₹50,000 more through NPS. The deduction exists only in the old tax regime. In the new regime, which is the default, none of your own investments reduce your tax.
+
+In the Income-tax Act, 2025, section 80C is section 123 and the NPS deduction is in section 124.
+
+## Tax-saving investments compared (FY 2026-27)
+
+| Investment | Return | Lock-in | Tax on returns |
+| --- | --- | --- | --- |
+| ELSS mutual fund | Market-linked | 3 years | 12.5% on yearly gains above ₹1.25 lakh |
+| PPF | 7.1% | 15 years, partial from year 7 | None |
+| EPF | 8.25% for FY 2025-26 | Until retirement, with partial access | None after 5 years of service |
+| NPS Tier 1 | Market-linked | Until 60, limited early access | 60% of corpus tax-free; pension taxed |
+| Sukanya Samriddhi | 8.2% | 21 years from opening | None |
+| NSC | 7.7% | 5 years | Slab rate |
+| SCSS (age 60+) | 8.2% | 5 years | Slab rate |
+| Tax-saving FD | 6.05% at SBI | 5 years | Slab rate |
+
+The small-savings rates are for October to December 2026. The FD rate is from [SBI's deposit page](https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits), effective 15 December 2026.
+
+## Check your regime before you invest
+
+Take a salary of ₹18 lakh with these old-regime claims: ₹1.5 lakh under 80C, ₹50,000 in NPS, ₹25,000 of health insurance and ₹2 lakh of home loan interest.
+
+| | Tax with cess |
+| --- | --- |
+| Old regime, no claims | ₹3,51,000 |
+| Old regime, all claims above | ₹2,18,400 |
+| New regime, no claims | **₹1,50,800** |
+
+The claims save ₹1,32,600 within the old regime, yet the new regime is still ₹67,600 cheaper. Check your own case on the [income tax calculator](/calculators/income-tax) or the [regime break-even table](/tax-regime-break-even) before locking money away.
+
+## Which investment suits which need
+
+- **Growth with a short lock-in:** ELSS. It can lose value, so three years is a minimum, not a plan.
+- **Safe and tax-free:** PPF, or Sukanya Samriddhi if you have a daughter under 10.
+- **Retirement:** NPS, for the extra ₹50,000 deduction.
+- **Fixed five-year money:** NSC pays more than SBI's tax-saving FD at present.
+- **Regular income after 60:** [SCSS](/blog/senior-citizen-savings-scheme-2026).
+
+For a closer look at the three most common choices, read [ELSS vs PPF vs NPS](/blog/elss-vs-ppf-vs-nps).
+
+## Count what you already have in the 80C limit
+
+Your EPF contribution, life insurance premium, children's tuition fees and home loan principal share the same ₹1.5 lakh limit. If your own EPF contribution is ₹90,000 a year, only ₹60,000 of the limit is left. Many salaried people need far less new investment than they think.
+
+## Deductions that are not investments
+
+Health insurance premiums (up to ₹25,000, or ₹50,000 for senior citizens), education loan interest and home loan interest are separate from 80C. Our guide on [how to save income tax](/blog/how-to-save-income-tax) covers these and the few deductions that work in the new regime.
+
+## Deadline for this year
+
+Investments must be made by 31 March 2027 to count for FY 2026-27. Employers usually ask for proof between December and February. If you miss that, you can still claim in your return, as long as you file on time under the old regime.`,
   },
   {
     slug: "best-ai-tools-for-personal-finance",
-    title: "Best AI Tools for Personal Finance in 2026",
+    title: "How to Use AI for Personal Finance Safely (With Prompts)",
+    metaTitle: "AI for Personal Finance: What to Use It for, and Risks",
     excerpt:
-      "From automatic budgeting to smarter expense tracking, here are the AI tools genuinely worth your time - and the ones that are just hype.",
+      "Use AI to sort expenses, explain a loan offer or test a budget, not to pick investments. See what to share, what to hide and how to check the maths.",
     category: "AI + Money",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "AI is useful for sorting expenses and explaining documents.",
+      "Remove account numbers, PAN and Aadhaar before you paste anything.",
+      "Check every sum with a calculator and every rate at its source.",
+    ],
+    faq: [
+      { q: "Can an AI tool connect to my bank account?", a: "Some budgeting apps can read account data with your consent through India's Account Aggregator system. General chat assistants do not need your bank login, and you should never give it to them." },
+      { q: "Is a paid AI plan needed for budgeting?", a: "No. A free plan can group a month of expenses and explain documents. Paid plans mainly raise usage limits and file sizes." },
+    ],
+    bodyMarkdown: `AI assistants such as ChatGPT, Claude and Gemini are useful for three money jobs: sorting expenses, explaining documents and testing "what if" plans. They are weak at current rates, tax rules and exact sums unless you give them the figures. Remove account numbers and other personal details before you paste anything, and check every number with a calculator.
+
+## What AI does well and badly with money
+
+| Task | Use AI? | How to check |
+| --- | --- | --- |
+| Group a month of expenses | Yes | Totals should match your statement |
+| Explain a loan or policy document | Yes | Read the clause it points to |
+| Build a first budget | Yes | Compare with what you really spent |
+| Work out EMI, SIP or tax | With care | Use a calculator |
+| Tell you today's FD or loan rate | No, unless it shows the source | Open the bank's page |
+| Pick a share or fund | No | It cannot predict prices |
+
+## How to sort your expenses with AI
+
+1. Download last month's statement as a spreadsheet.
+2. Delete your name, account number, UPI IDs and phone numbers. Keep date, description and amount.
+3. Paste it with this prompt: "Group these transactions into rent, food, transport, bills, EMI, shopping and other. Show the total for each group. List any item you are unsure about."
+4. Check that the group totals add up to the statement total.
+5. Ask: "Which three groups could I cut by 10% without touching rent, EMI or medicine?"
+
+You can then move the totals into the [budget planner](/tools/budget-planner).
+
+## Prompts for bigger decisions
+
+- **Can I afford this?** "I earn ₹70,000 in hand and spend ₹52,000. I have ₹1.5 lakh saved. What happens to my savings over 12 months if I take a ₹9,000 EMI? Show each month."
+- **Understand a loan offer:** "List every fee in this offer, when it is charged and what question I should ask the lender."
+- **Compare two policies:** "Make a table of waiting periods, room rent limit, co-pay and exclusions. Quote the page number."
+
+Our [finance prompts library](/finance-prompts) has more to copy.
+
+## What never to share with an AI tool
+
+- Passwords, PINs, OTPs and CVV numbers
+- Full card, account, PAN or Aadhaar numbers
+- Someone else's documents without their consent
+
+Many free AI tools may use chats to improve their models unless you turn this off in the settings. Look for that switch first.
+
+## Why AI gets money answers wrong
+
+An AI model can state an old rule with full confidence. Indian tax slabs, the PF wage ceiling and repo rate all changed recently, so an answer based on older data can be wrong. Give the current figure yourself, or ask for a link to the official page and open it.
+
+## Where a person is better
+
+AI is not registered with SEBI and does not know your whole situation. For tax notices, property deals, a will or a large investment, pay a qualified professional. Use AI to prepare your questions.
+
+Verify the sums on the [income tax calculator](/calculators/income-tax), [EMI calculator](/calculators/emi) or [SIP calculator](/calculators/sip). To connect an assistant to your own files, see [Claude for finance](/ai-tools/claude-for-finance).`,
     date: "Jul 10, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["best ai tools for finance", "ai budgeting apps"],
     art: { variant: "spark", palette: "forest" },
   },
   {
     slug: "sip-vs-lumpsum",
-    title: "SIP vs Lump Sum: Which Strategy Makes Sense for You in 2026?",
-    metaTitle: "SIP vs Lump Sum 2026: Which Investment Strategy Is Better?",
+    title: "SIP vs Lump Sum: Which One to Choose, With Examples",
+    metaTitle: "SIP vs Lump Sum: Which Is Better? Worked Examples",
     excerpt:
-      "Compare returns, risk, time horizon and market conditions to understand which investment strategy suits your financial goals, with charts and real examples.",
+      "A lump sum gains more if markets rise steadily; spreading it out helps if they fall first. See ₹12 lakh invested both ways and which suits your situation.",
     category: "Mutual Funds",
-    readMinutes: 8,
+    readMinutes: 3,
     date: "Oct 20, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["sip vs lumpsum", "sip vs lump sum", "mutual fund investing", "rupee cost averaging", "lump sum investment india"],
     art: { variant: "chart", palette: "brass" },
     keyTakeaways: [
-      "SIP helps you invest gradually and reduces the risk of market volatility.",
-      "Lump sum can generate higher returns in a rising market, but comes with higher risk.",
-      "Your choice depends on your financial goals, time horizon and risk appetite.",
-      "Use a calculator to compare both strategies with your own numbers.",
+      "Use a SIP when you invest from monthly income.",
+      "A lump sum does better in a steady rise; spreading it out does better if prices fall first.",
+      "Time invested, fund type and cost matter more than the method.",
     ],
     bodyMarkdown:
-      "When it comes to investing in mutual funds, one of the most common questions is: should you invest via SIP (Systematic Investment Plan) or go with a lump sum investment? Both strategies can help you build wealth, but they work differently and suit different situations. In this guide, we'll compare SIP and lump sum in detail, with examples and practical insights to help you decide what's right for you in 2026.\n\n## Introduction\n\nA Systematic Investment Plan (SIP) means investing a fixed amount at regular intervals, usually every month. A lump sum investment means putting a larger amount into the market all at once. The right approach depends less on which is \"better\" in theory and more on your cash flow, time horizon and comfort with market swings.\n\nIf you earn and invest from a monthly salary, a SIP is the natural fit. If a large amount is sitting idle, from a bonus, a maturity or an inheritance, the SIP-versus-lump-sum question becomes a real decision.\n\n## SIP vs Lump Sum: Key Differences\n\n| Aspect | SIP (Systematic Investment Plan) | Lump Sum Investment |\n|---|---|---|\n| Investment Amount | Fixed amount at regular intervals | One-time investment |\n| Market Risk | Lower (rupee cost averaging) | Higher (depends on market timing) |\n| Best For | Salaried individuals, long-term goals | Investors with surplus funds |\n| Returns Potential | Moderate, more stable | Higher, if invested at the right time |\n| Flexibility | High (start with small amounts) | Lower (requires large capital) |\n\n## Returns Comparison: Example\n\nConsider how a ₹10,000 monthly SIP compares with a ₹1,20,000 lump sum investment over 10 years at an assumed average return of 12% per annum.\n\n| Strategy | Total Invested | Illustrative Value (10 yrs) |\n|---|---:|---:|\n| SIP (₹10,000/month) | ₹12,00,000 | ₹22,83,102 |\n| Lump Sum (₹1,20,000 one-time) | ₹1,20,000 | ₹3,72,702 |\n\nThe two are not directly comparable here because the amounts invested are very different: the SIP puts in ₹12 lakh over ten years, while the one-time lump sum is only ₹1.2 lakh. The point of the example is the mechanics, not a winner. To compare like with like, run the same total amount both ways in the [SIP Calculator](/calculators/sip).\n\n> 🎯 **Planning a ₹1 Crore Wealth Goal?** Calculate your exact required monthly investment with our interactive [Crorepati SIP Calculator](/calculators/crorepati-calculator) — with milestone roadmap and 10% annual step-up projections.\n\n> **Note:** This is an illustrative example assuming 12% annual returns. Actual returns vary with market conditions and are not guaranteed.\n\n## When to Choose SIP?\n\n- You have a regular income and want to invest gradually.\n- You are new to investing and want to reduce market-timing risk.\n- You are investing for long-term goals like retirement, a child's education or buying a home.\n- You prefer discipline and automation over watching the market.\n\n## When to Choose Lump Sum?\n\n- You have a large surplus amount (a bonus, inheritance or asset-sale proceeds).\n- You believe the market is reasonably valued or in a long-term growth phase.\n- You have a higher risk appetite and a longer investment horizon.\n- You do not need the money in the short term and can ride out volatility.\n\nA common middle path is a Systematic Transfer Plan (STP): park the lump sum in a low-risk fund and move it into equity in instalments over 6-12 months, which balances growth and timing risk.\n\n## Risk Factors to Consider\n\nLump sum investments are more sensitive to market volatility. If the market falls soon after you invest, your portfolio value can decline sharply. SIP reduces this risk by averaging the purchase cost over time, but it does not guarantee profits or protect against prolonged market downturns.\n\nNeither approach removes market risk entirely. Your asset allocation, fund selection and holding period matter far more than the SIP-versus-lump-sum choice alone.\n\n## Final Thoughts\n\nThere is no single correct answer. For most salaried investors, a SIP is the practical and disciplined choice. For those holding a surplus with a long horizon and higher risk tolerance, a lump sum, or a staggered STP, can work well. Compare both with your own numbers before deciding.\n\n**Important:** This article is for educational purposes only and does not constitute financial advice. Mutual fund investments are subject to market risks; read all scheme-related documents carefully.\n\n## Frequently Asked Questions\n\n### Is SIP safer than lump sum?\n\nSIP is generally lower-risk because it spreads your investment across different market levels through rupee cost averaging. Lump sum carries higher timing risk, though it can outperform in a steadily rising market.\n\n### Can I do both SIP and lump sum together?\n\nYes. Many investors run a regular SIP from their salary and additionally invest lump sums when they receive a bonus or windfall. The two approaches are complementary.\n\n### Which gives higher returns, SIP or lump sum?\n\nIn a consistently rising market, a lump sum invested early can give higher returns because the full amount compounds for longer. In volatile or falling markets, SIP often performs better due to averaging. Historical returns do not guarantee future results.\n\n### How much should I invest in a SIP?\n\nA common guideline is to invest what you can sustain every month without disrupting your essential expenses and emergency fund. Use the [SIP Calculator](/calculators/sip) to size a SIP against your goal.\n\n## Sources & References\n\n- [Association of Mutual Funds in India (AMFI)](https://www.amfiindia.com/)\n- [Securities and Exchange Board of India (SEBI)](https://www.sebi.gov.in/)",
+      `If you invest from your salary, use a SIP, because you do not have a lump sum to choose. If you already hold a large amount, investing it at once gives more time in the market and does better when prices rise steadily. Spreading it over 6 to 12 months does better if prices fall soon after you start. Neither is always the winner.
+
+## SIP vs lump sum: key differences
+
+| Point | SIP | Lump sum |
+| --- | --- | --- |
+| How you invest | Fixed amount every month | All at once |
+| Money needed | From ₹100 or ₹500 a month | The full amount |
+| Main risk | Later instalments buy at higher prices | Investing just before a fall |
+| Best measure of return | XIRR | CAGR |
+| Suits | Regular income | Bonus, inheritance, sale proceeds |
+
+## Same ₹12 lakh, invested both ways for one year
+
+Suppose you have ₹12 lakh. You either invest it today or put in ₹1 lakh a month for 12 months. The value is measured one year after the start, with prices moving evenly.
+
+| What the market does in the year | Lump sum | ₹1 lakh a month |
+| --- | --- | --- |
+| Rises 12% | ₹13.44 lakh | ₹12.75 lakh |
+| Falls 20% | ₹9.60 lakh | ₹10.61 lakh |
+| Falls 20%, then fully recovers | ₹12.00 lakh | ₹13.39 lakh |
+
+This leaves out the interest you could earn on the uninvested part. It shows the trade-off clearly: spreading out gives up some gain in a rising year to soften a falling one.
+
+## SIP and lump sum over 10 years
+
+At an assumed 12% a year, a SIP of ₹10,000 a month for 10 years (₹12 lakh in total) grows to about ₹23.23 lakh. ₹12 lakh invested on day one grows to about ₹37.27 lakh. The gap is not proof that a lump sum is better. The SIP money arrived over 10 years and was invested for about five on average. Test your own amounts on the [SIP calculator](/calculators/sip) and [lump sum calculator](/calculators/lumpsum).
+
+## When a SIP makes sense
+
+- You earn monthly and invest what is left.
+- You are new and want to get used to price swings.
+- The goal is at least five to seven years away.
+
+## When a lump sum makes sense
+
+- You already have the money and will not need it for many years.
+- You could watch it drop 20% or more without selling.
+- You are investing in something with small price swings, such as an FD or a short-term debt fund.
+
+## A middle path: the systematic transfer plan
+
+With a systematic transfer plan (STP), you put the full amount in a liquid fund and move a fixed part to an equity fund every month, often over 6 to 12 months. Each transfer counts as a sale of the liquid fund, so any gain is taxed at your slab rate.
+
+## What matters more than SIP or lump sum
+
+How long you stay invested, the kind of fund you pick and its cost usually matter more than this choice. Keep an [emergency fund](/blog/emergency-fund-guide) first so you are not forced to sell in a fall. If your target is a fixed figure, see [how much SIP you need for ₹1 crore](/blog/sip-to-become-crorepati).`,
     faq: [
-      {
-        q: "Is SIP safer than lump sum?",
-        a: "SIP is generally lower-risk because it spreads your investment across different market levels through rupee cost averaging. Lump sum carries higher timing risk, though it can outperform in a steadily rising market.",
-      },
-      {
-        q: "Can I do both SIP and lump sum together?",
-        a: "Yes. Many investors run a regular SIP from their salary and additionally invest lump sums when they receive a bonus or windfall. The two approaches are complementary.",
-      },
-      {
-        q: "Which gives higher returns, SIP or lump sum?",
-        a: "In a consistently rising market, a lump sum invested early can give higher returns because the full amount compounds for longer. In volatile or falling markets, SIP often performs better due to averaging. Historical returns do not guarantee future results.",
-      },
-      {
-        q: "How much should I invest in a SIP?",
-        a: "A common guideline is to invest what you can sustain every month without disrupting your essential expenses and emergency fund. Use the SIP calculator to size a SIP against your goal.",
-      },
+      { q: "Can I do both SIP and lump sum together?", a: "Yes. Many people run a SIP from salary and add a lump sum when they get a bonus. Most funds let you do both in the same folio." },
+      { q: "Is a SIP safer than a lump sum?", a: "It reduces the risk of investing everything at a high price. Once the money is invested, both carry the same market risk." },
     ],
   },
   {
     slug: "how-to-improve-credit-score",
-    title: "How to Improve Credit Score in 3 Months (2026): 7 Proven Steps to Boost CIBIL 750+",
-    metaTitle: "Improve Credit Score in 3 Months (2026): 7 CIBIL Steps",
+    title: "How to Improve Your Credit Score: 8 Steps That Work",
+    metaTitle: "How to Improve Your Credit Score in India: 8 Steps",
     excerpt:
-      "Real, step-by-step CIBIL & credit score improvement tips for 2026: cut credit utilization below 30%, dispute errors, and boost your credit score by 50–100 points in 90 days.",
+      "Pay every EMI and card bill on time, keep card use under 30% of the limit and fix report errors. See what helps first and what a better rate could save.",
     category: "Credit",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Pay every EMI and card bill on time and keep card use below about 30%.",
+      "You can get one free full report a year from each of the four bureaus.",
+      "Disputes must be resolved within 30 days.",
+    ],
+    faq: [
+      { q: "Does checking my own score lower it?", a: "No. Your own check is a soft enquiry. Only a check by a lender after you apply is a hard enquiry." },
+      { q: "Does my salary affect my credit score?", a: "No. The score uses only borrowing and repayment records. Lenders look at income separately." },
+      { q: "Why is my score different at each bureau?", a: "Each bureau has its own formula and may hold slightly different data. Check all four reports before a big loan." },
+    ],
+    bodyMarkdown: `To improve your credit score, pay every EMI and card bill by the due date, keep card balances below about 30% of the limit, and correct mistakes in your credit report. Clearing a high card balance or fixing an error can show up within weeks. Recovering from missed payments takes months of on-time payment. In India scores run from 300 to 900.
+
+## 8 steps to improve your credit score
+
+1. **Get your report.** Each of the four bureaus, TransUnion CIBIL, Experian, Equifax and CRIF High Mark, must give you one free full report every calendar year.
+2. **Dispute mistakes.** Look for loans you never took, closed loans shown as open and wrong late payments. Bureaus and lenders have 30 days to resolve a dispute, and must pay you ₹100 a day after that.
+3. **Set up auto-debit.** Cover at least the minimum due on cards, and the full EMI on loans. Then pay the rest of the card bill yourself.
+4. **Clear overdue amounts first.** An account that is still overdue does more harm than an old late payment.
+5. **Bring card use down.** On a ₹1,00,000 limit, try to keep the reported balance under ₹30,000. Pay before the statement date if you spend more.
+6. **Ask for a higher limit**, if you will not spend more. The same balance then uses a smaller share.
+7. **Space out applications.** Each loan or card application adds a hard enquiry.
+8. **Keep your oldest card open** if it has no yearly fee. A longer record helps.
+
+Do not pay anyone who promises to remove correct entries. Nobody can.
+
+## How long each fix takes to show
+
+| Action | When it can show |
+| --- | --- |
+| Paying down a card balance | After the lender's next report to the bureau |
+| Correcting an error | Up to 30 days |
+| On-time payments after a default | Several months or more |
+| A new credit history | About six months |
+
+Since 1 July 2026, RBI requires lenders to send data to bureaus every week, so changes can appear sooner than under the older fortnightly cycle.
+
+## If you have no credit history
+
+Lenders have nothing to judge. A credit card issued against a fixed deposit is one way to begin. Use it for a small bill and pay in full each month. A small loan taken only to build a score costs interest you do not need to pay.
+
+## "Settled" is not the same as "closed"
+
+If a lender accepts less than you owe, the account is marked "settled". Future lenders read this as a loss. If you can, pay the remaining amount, ask for a no-dues certificate, and get the status changed to "closed".
+
+## What a better loan rate is worth
+
+| ₹50 lakh home loan, 20 years | EMI | Total interest |
+| --- | --- | --- |
+| 9.0% | ₹44,986 | ₹57.97 lakh |
+| 8.5% | ₹43,391 | ₹54.14 lakh |
+| **Difference** | **₹1,595 a month** | **₹3.83 lakh** |
+
+A higher score can help you get a lower rate, but the lender also looks at income, job and existing EMIs. Check your limit on the [home loan eligibility calculator](/calculators/home-loan-eligibility) and the EMI on the [EMI calculator](/calculators/emi).
+
+For how the score is built and how to read a report, see our [credit score guide](/credit-score) and [how to check your CIBIL score](/blog/cibil-score-check-improve-guide). If card debt is the problem, compare a [personal loan with card interest](/blog/personal-loan-vs-credit-card).`,
     date: "Nov 18, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "improve credit score",
       "credit score improvement",
@@ -2048,12 +3851,76 @@ If you own gold and need funds quickly and at a lower rate, a gold loan is usual
   },
   {
     slug: "how-to-make-money-with-ai",
-    title: "How to Make Money with AI in 2026: 7 Realistic Ways",
+    title: "How to Make Money With AI: 5 Realistic Ways to Start",
+    metaTitle: "How to Make Money With AI in India: 5 Realistic Ways",
     excerpt:
-      "No get-rich-quick nonsense. Seven genuine ways people are earning with AI right now - and what each one actually takes.",
+      "Selling a service you do faster with AI is the quickest way to earn. Compare five options by cost, time and risk, with a pricing example and tax rules.",
     category: "AI + Money",
-    readMinutes: 12,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Selling a service you already know is the quickest way to start.",
+      "Content sites, products and videos usually take months to earn.",
+      "No AI trading tool can promise fixed returns.",
+    ],
+    faq: [
+      { q: "Do I need to know coding?", a: "No, for writing, design, video or research services. Basic coding helps if you want to set up automation for businesses." },
+      { q: "Which AI tools do I need to begin?", a: "One general assistant on a free plan is enough to test an idea. Pay for a tool only when a client's work needs it." },
+    ],
+    bodyMarkdown: `The most realistic way to make money with AI is to sell a service you already understand and use AI to do it faster. Clients pay for the finished result, not for the tool. Content sites, digital products and videos can also earn, but usually take months. None of these is automatic income, and anyone promising that is selling you something.
+
+## Five ways to earn with AI compared
+
+| Way | Money to start | Time to first payment | Main risk |
+| --- | --- | --- | --- |
+| Freelance service: writing, design, video, data | Low | Weeks | Clients can do the easy parts themselves |
+| Setting up AI tools for small businesses | Low | Weeks to months | You must support what you build |
+| Digital products: templates, guides | Low | Months | Many similar products |
+| Content site or newsletter | Low to medium | Many months | Search traffic can fall |
+| Short videos or a YouTube channel | Low | Many months | Rules on mass-produced content |
+
+We do not quote incomes, because there is no reliable data for them.
+
+## Start with a service: a worked example
+
+Suppose you write product descriptions for online shops.
+
+- A shop needs 40 descriptions and you charge ₹150 each: ₹6,000.
+- Without AI, each takes 25 minutes, or about 17 hours in all. That is ₹360 an hour.
+- With AI drafts that you check and rewrite, each takes 10 minutes, or about 7 hours. That is ₹900 an hour.
+
+The gain is your time. It lasts only if the quality stays high, so spend part of it on checking facts and matching the brand's tone.
+
+## How to get the first paying client
+
+1. Pick one service for one type of customer, such as captions for local restaurants.
+2. Make two samples and label them as samples.
+3. Contact 20 businesses with one specific idea each.
+4. Offer a small paid trial with a clear result and date.
+5. Ask for a testimonial only after the work is done.
+
+Our guide to [freelancing platforms](/blog/best-freelancing-platforms-india) covers fees. For work you can do beside a job, see [side hustles in India](/blog/side-hustles-india-2026).
+
+## What to tell clients about AI
+
+Say that you use it if the client asks or if the contract covers it. Do not paste a client's private data into a tool without permission. Check the tool's terms for commercial use. Fully AI-made work may not get copyright protection, so mention that if the client needs to own it.
+
+## Rules on publishing AI content
+
+- **Google Search** does not ban AI content. It does act against pages made in bulk with little value.
+- **YouTube** asks creators to label realistic altered or synthetic video, and does not pay for mass-produced or repetitive content. See [how YouTube pays](/blog/youtube-channel-earn-money-india).
+- **India's IT rules** now require labels on AI-made audio and video that looks real.
+
+## Warning signs
+
+- A paid course that shows income screenshots but no working examples
+- A "job" that asks for a deposit
+- An AI trading bot with fixed monthly returns. No tool can promise that.
+
+## Tax on AI income
+
+It is business or professional income, taxed at your slab rate after expenses such as software. GST registration is needed when service turnover crosses ₹20 lakh in most states. Estimate your tax on the [income tax calculator](/calculators/income-tax), and bill clients with the [invoice generator](/tools/invoice-generator).`,
     date: "Jul 12, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["make money with ai", "ai side hustle", "earn money with ai"],
     art: { variant: "coins", palette: "brass" },
   },
@@ -2081,110 +3948,618 @@ If you own gold and need funds quickly and at a lower rate, a gold loan is usual
   },
   {
     slug: "how-to-save-income-tax",
-    title: "How to Save Income Tax in India: 10 Legal Ways",
+    title: "How to Save Income Tax in India: Old and New Regime Options",
+    metaTitle: "How to Save Income Tax in India: FY 2026-27 Guide",
     excerpt:
-      "From 80C to NPS to smart use of the new regime - the deductions and moves that genuinely cut your tax bill this year.",
+      "Start with the right regime: the new one has no tax up to ₹12.75 lakh of salary. Then use employer NPS, or 80C, HRA and home loan claims in the old regime.",
     category: "Tax",
-    readMinutes: 11,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Choose the regime first, then use the deductions it allows.",
+      "In the new regime, employer NPS up to 14% of basic pay is the main extra deduction.",
+      "Long-term equity gains up to ₹1.25 lakh a year are tax-free.",
+    ],
+    faq: [
+      { q: "Can I switch regimes every year?", a: "Yes, if you have no business income. Choose when you file your return by the due date. People with business income can move back to the new regime only once after opting for the old one." },
+      { q: "Can I choose one regime with my employer and another in my return?", a: "Yes. The choice you give your employer only decides TDS. The final choice is made in your return, if you file on time." },
+    ],
+    bodyMarkdown: `To save income tax, first choose the right regime, then use the deductions that regime allows. In the new regime a salary up to ₹12.75 lakh has no tax, and your main extra deduction is your employer's NPS contribution. In the old regime you can claim 80C, NPS, health insurance, HRA and home loan interest. Most people without large claims pay less in the new one.
+
+## Step 1: compare the two regimes
+
+| Salary | New regime tax | Old-regime deductions needed to match it |
+| --- | --- | --- |
+| ₹12.75 lakh | Nil | ₹7,75,000 |
+| ₹15 lakh | ₹97,500 | ₹5,93,800 |
+| ₹20 lakh | ₹1,92,400 | ₹7,58,400 |
+| ₹25 lakh | ₹3,19,800 | ₹8,50,000 |
+
+The last column includes the ₹50,000 old-regime standard deduction and is rounded to the nearest ₹100. Tax includes 4% cess. Run your own figures on the [income tax calculator](/calculators/income-tax).
+
+## What you can claim in the new regime
+
+- **Standard deduction of ₹75,000** for salary and pension.
+- **Employer's NPS contribution**, up to 14% of basic pay plus DA. If your basic is ₹10 lakh, that is up to ₹1.4 lakh of income you pay no tax on. Ask HR whether it can be part of your existing pay. The [NPS guide](/blog/nps-explained) explains the lock-in.
+- **Interest on a home loan for a rented-out house**, against the rent from it.
+- **Gratuity and leave encashment** exemptions when you leave, within their limits.
+
+Your own PPF, ELSS, NPS and insurance payments give no deduction here.
+
+## What you can claim in the old regime
+
+| Claim | Limit | Section (1961 Act / 2025 Act) |
+| --- | --- | --- |
+| EPF, PPF, ELSS, life insurance, tuition fees, loan principal | ₹1,50,000 | 80C / 123 |
+| Extra NPS contribution | ₹50,000 | 80CCD(1B) / 124 |
+| Health insurance, self and family | ₹25,000 (₹50,000 if 60 or older) | 80D / 126 |
+| Health insurance, parents | ₹25,000 (₹50,000 if 60 or older) | 80D / 126 |
+| Home loan interest, self-occupied | ₹2,00,000 | 24(b) / 22 |
+| Education loan interest | No limit, for 8 years | 80E / 129 |
+| HRA | [Lowest of three amounts](/blog/hra-exemption-calculation) | 10(13A) / schedule to the Act |
+
+Our comparison of [tax-saving investments](/blog/best-tax-saving-investments-india) helps you choose within the ₹1.5 lakh limit.
+
+## Savings that work in both regimes
+
+- **Use the ₹1.25 lakh yearly exemption** on long-term equity gains. It cannot be carried forward.
+- **Set off capital losses** against gains, and file on time so you can carry the rest forward.
+- **Pay advance tax on time** if your tax after TDS is ₹10,000 or more. The last date for this year is 15 March 2027.
+- **File by the due date.** A late return costs up to ₹5,000 and loses the old regime option.
+
+## Mistakes that cost money
+
+- Buying insurance or locking money in March to claim 80C while your employer taxes you under the new regime.
+- Investing the full ₹1.5 lakh when your EPF already covers most of it.
+- Claiming HRA without real rent payments. The landlord's PAN and bank records can be checked.
+
+If you are planning for this year, our [year-end tax plan](/blog/year-end-tax-saving-plan-fy-2026-27) lists what to finish before 31 March 2027.`,
     date: "Jul 7, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["how to save income tax", "80c deductions", "tax saving india"],
     art: { variant: "card", palette: "forest" },
   },
   {
     slug: "emergency-fund-guide",
-    title: "How Much Emergency Fund Do You Actually Need?",
+    title: "How Much Emergency Fund Do You Need? 3, 6 or 12 Months",
+    metaTitle: "How Much Emergency Fund Do You Need in India?",
     excerpt:
-      "The one financial safety net everyone needs before investing - how big it should be, where to keep it, and how to build it fast.",
+      "Keep 3 to 6 months of essential expenses if your job is stable, and 9 to 12 if income is irregular. See amounts by situation and where to keep it.",
     category: "Personal Finance",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Keep 3 to 6 months of essential costs, or 9 to 12 if income is irregular.",
+      "Keep one month in savings and the rest in a sweep-in FD or liquid fund.",
+      "Save one month first, then clear card dues.",
+    ],
+    faq: [
+      { q: "Is health insurance a replacement for an emergency fund?", a: "No. Insurance may not cover every bill, and claims can take time. You need both." },
+      { q: "Should I count a credit card limit as my emergency fund?", a: "No. A card is borrowed money with high interest if you cannot repay in full, and the bank can reduce the limit." },
+    ],
     date: "Jul 28, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["emergency fund india", "how much emergency fund", "rainy day fund", "emergency fund calculator", "build emergency fund india"],
     art: { variant: "coins", palette: "forest" },
-    bodyMarkdown: "An emergency fund is the single most important financial step you can take, more important than any SIP, insurance policy, or tax-saving investment. Without one, a single unexpected expense can force you into high-interest debt or force you to sell investments at a loss.\n\nYet most Indians do not have one. A 2025 RBI household financial survey showed that 67% of urban Indian households have less than one month of expenses saved. This guide covers exactly how much you need based on your situation, where to keep it for the right balance of safety and returns, and a realistic month-by-month plan to build it.\n\n## How much emergency fund do you actually need?\n\nThe standard advice of \u201c3 to 6 months of expenses\u201d is a starting point, not a one-size-fits-all answer. The right number depends on your job stability, number of earners in your household, and dependents. Here is how to gauge the right size for your situation:\n\nIf you are single with a stable salaried job and no dependents, aim for **3 months** of essential expenses, because re-employment is generally fast and your obligations are low. If you are married on a single income with no kids, aim for **6 months** because your partner depends entirely on this income. If you have children and a home loan EMI, push that to **6 to 9 months**, because multiple obligations make an EMI bounce particularly costly. If you also have ageing parents dependent on you, go for **9 months**. If you work in a volatile industry like startups, media, or real estate, aim for **9 to 12 months** because a job search can stretch. And if you are freelancing or self-employed, target a full **12 months**, because income gaps can last for months.\n\nA critical clarification: **expenses here means essential monthly expenses only**, not your full lifestyle spending. Calculate what you would spend if you were trying to survive, not live comfortably. That means rent or home loan EMI, groceries, utilities, school fees, insurance premiums, medicines, and essential transport. Do not include dining out, subscriptions, or travel.\n\nExample: if your monthly essential expenses are Rs 50,000 and you are a single-income family with children and a home loan, your emergency fund target is Rs 3 to 4.5 lakh. That is the number to build toward.\n\n## Where to keep your emergency fund\n\nThe biggest mistake Indians make with their emergency fund is keeping it all in a regular savings account earning 2.5 to 3% interest. The second biggest is locking it all in a long-term FD that charges a penalty for early withdrawal. Neither is optimal.\n\nA smarter approach is the **two-bucket strategy**:\n\n**Bucket 1: Instant access.** Keep roughly one month of expenses in a regular savings account, ideally a high-yield one from banks like IDFC First, AU Small Finance Bank, or Bandhan Bank that offer 5 to 7% on savings. This is for immediate needs: a hospital deposit at midnight, an emergency travel ticket, or a sudden repair that cannot wait.\n\n**Bucket 2: The rest of your fund.** Park everything else in a liquid mutual fund. Liquid funds currently return around 6.2 to 6.5% per annum, more than double a regular savings account. Redemptions are processed by the next working day, and there is no exit load after 7 days. For any emergency that is not resolved with your Bucket 1 money, you request the redemption today and have the money by tomorrow.\n\nAmong the options, a savings account offers instant access and zero risk but returns only 2.5 to 3%. A high-yield savings account from a small finance bank gives 5 to 7% with instant access and low risk, good for Bucket 1. A fixed deposit offers 6 to 7.5% but penalises early withdrawals, so it is acceptable for a portion but not fully liquid. A liquid mutual fund is the best choice for Bucket 2: 6.2 to 6.5% return, next-day liquidity, and very low risk. Recurring deposits are locked and illiquid, making them unsuitable for emergencies. Never use equity mutual funds or stocks. They are market-linked, take 2 to 3 days to settle, and carry high risk.\n\n**Important tax note:** liquid fund gains are taxed at your income slab rate following changes announced in the 2025 Budget. Even after tax, a liquid fund earning 6.3% still beats a savings account at 2.5% for someone in the 30% bracket: that works out to roughly 4.4% post-tax versus 1.75%.\n\n## How to build it: a realistic 12-month plan\n\nBuilding a full 6-month fund feels overwhelming when you start at zero. Break it into milestones:\n\n**Month 1: Start small.** Open a liquid fund account on Groww or Zerodha Coin. Transfer even Rs 5,000 to start. That is not a full month yet, but you now have something. The psychological shift from zero to something is real.\n\n**Months 2 to 4: Automate.** Set a fixed monthly auto-transfer on salary day, before rent, before SIP, before everything. Even Rs 3,000 or Rs 5,000 a month adds up. By month 4 you should have roughly one month of essential expenses saved.\n\n**Months 5 to 8: Accelerate.** Once you have one month saved, the hardest part is behind you. Redirect any windfalls (annual bonus, tax refund, incentive payout) directly into the fund. By month 8, aim to have three months of expenses.\n\n**Months 9 to 12: Finish strong.** Keep the monthly transfer going. By month 12, you should hit your full target. Once you do, stop adding and redirect that monthly amount to your SIPs or other investments. The emergency fund\u2019s only job from here is to sit quietly and earn its 6% until you need it.\n\nA common question is whether to build an emergency fund or start a SIP first. The honest answer is: build a partial emergency fund first (at least one month of essential expenses) before starting any SIP. This prevents you from having to break investments at a loss during an emergency. Once you have that base, you can run both in parallel: a small SIP alongside monthly additions to your emergency fund.\n\nUse our **[SIP calculator](/calculators/sip)** to see how redirecting your emergency fund contributions toward investments after your target is reached accelerates your wealth-building. For more on FD, savings strategies, and building a financial safety net, visit the [Savings Hub](/savings).\n\n## When should you actually use it?\n\nAn emergency fund is for genuine emergencies only, not for planned expenses. Buying a new phone, booking a vacation, or covering a wedding gift are not emergencies. A genuine emergency is:\n\nJob loss or a sudden drop in income. A medical emergency not fully covered by insurance. A major house or car repair that cannot wait. An urgent need to travel for a family crisis.\n\nIf you use part of your fund, make **replenishing it your top financial priority** until it is back to its original level. Treat it like a debt you owe to yourself: pause discretionary SIPs temporarily and redirect until the fund is restored.",
+    bodyMarkdown: `Most people need an emergency fund of 3 to 6 months of essential expenses. Go up to 9 to 12 months if your income is irregular, you are the only earner or you have a large EMI. If your essentials cost ₹40,000 a month, that is ₹1.2 lakh to ₹2.4 lakh for a stable job and up to ₹4.8 lakh for a freelancer.
+
+## Emergency fund size by situation
+
+| Your situation | Months of essential expenses | If essentials are ₹40,000 a month |
+| --- | --- | --- |
+| Single, stable job, no dependants | 3 | ₹1,20,000 |
+| Two earners in the family | 3 to 6 | ₹1,20,000 to ₹2,40,000 |
+| One earner with a family or home loan | 6 to 9 | ₹2,40,000 to ₹3,60,000 |
+| Dependent parents or a health condition | 9 | ₹3,60,000 |
+| Freelancer or business owner | 9 to 12 | ₹3,60,000 to ₹4,80,000 |
+
+These are planning guides, not rules. Choose the higher end if finding a new job in your field usually takes long.
+
+## What counts as an essential expense
+
+Count only what you must pay: rent or EMI, food, electricity, school fees, insurance premiums, medicines, transport and minimum payments on other loans. Leave out eating out, holidays and new investments. The [emergency fund calculator](/calculators/goal-emergency-fund) turns this into a target and a monthly saving amount.
+
+## Where to keep an emergency fund
+
+| Place | How fast you can get it | Keep in mind |
+| --- | --- | --- |
+| Savings account | Immediately | Low interest |
+| Sweep-in or auto-sweep FD | Immediately, in most banks | You lose some interest on the part you break |
+| Ordinary FD | Same day online in many banks | Penalty for closing early |
+| Liquid mutual fund | Usually the next working day | Small value changes; a small exit load in the first six days |
+
+A practical split is one month in a savings account and the rest in a sweep-in FD or liquid fund. Bank deposits are insured by DICGC up to ₹5 lakh per person per bank. Gains from liquid funds are taxed at your slab rate, the same as FD interest. Shares, equity funds and long lock-in schemes are not suitable, because they may be down or locked on the day you need cash.
+
+## How to build it step by step
+
+1. **Aim for one month first.** It covers most small shocks.
+2. **Automate a transfer** on the day after your salary arrives.
+3. **Add bonuses and tax refunds** until you reach three months.
+4. **Then split new savings** between the fund and your first investments.
+
+At ₹10,000 a month, a ₹2.4 lakh target takes two years, or less if you add a bonus. Our post on [how to build an emergency fund](/blog/how-to-build-emergency-fund) has a fuller month-by-month plan, and the [50-30-20 budget rule](/blog/50-30-20-budget-rule) helps you find the money.
+
+## When to use the fund
+
+Use it for job loss, a medical bill that insurance does not cover, an urgent repair or a family crisis. A sale, a holiday or a planned purchase is not an emergency. After using it, refill it before you restart extra investing.
+
+## Emergency fund or loan repayment first
+
+Keep about one month of expenses, then clear credit card dues, which cost far more than any deposit earns. After that, build the full fund alongside normal EMIs.`,
   },
   {
     slug: "new-tax-regime-fy-2026-27",
-    title: "New Tax Regime FY 2026-27: Slabs, Rebate & Who Wins",
-    excerpt: "A plain-English guide to India's new income tax regime for FY 2026-27: slabs, the Rs 75,000 standard deduction, the Section 87A rebate, and old vs new.",
+    title: "New Tax Regime FY 2026-27: Slabs, Rebate and Tax by Salary",
+    metaTitle: "New Tax Regime FY 2026-27: Slabs, Rebate and Examples",
+    excerpt: "No tax on salary up to ₹12.75 lakh in the new regime for FY 2026-27. See the slabs, ₹75,000 standard deduction, 87A rebate and tax from ₹13 to ₹50 lakh.",
     category: "Tax",
-    readMinutes: 6,
+    readMinutes: 3,
+    keyTakeaways: [
+      "A salary up to ₹12.75 lakh pays no tax in the new regime.",
+      "Rates run from 5% above ₹4 lakh to 30% above ₹24 lakh.",
+      "The new regime applies unless you choose the old one.",
+    ],
+    faq: [
+      { q: "Do I need to fill in a form to use the new regime?", a: "No. It is the default. You act only if you want the old regime, which you choose in your return before the due date." },
+      { q: "Is there a higher exemption for senior citizens?", a: "Not in the new regime. The ₹4 lakh exemption and the slabs are the same at every age." },
+    ],
     date: "Jul 15, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["new tax regime FY 2026-27","income tax slabs 2026-27","section 87A rebate","standard deduction 75000","old vs new tax regime","Income Tax Act 2025","zero tax up to 12 lakh"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "If you earn a salary in India, the new tax regime is now the default choice for most people, and for the financial year 2026-27 (assessment year 2027-28), the numbers are worth understanding before you file or before you fill out that investment declaration at work. There's also a bigger structural change happening: the new Income Tax Act, 2025 takes effect from 1 April 2026, replacing the old 1961 law. Here's what actually matters for your wallet.\n\n## The new regime slabs for FY 2026-27\n\nThe new tax regime uses these slabs for FY 2026-27:\n\n- Up to Rs 4,00,000: Nil\n- Rs 4,00,001 to Rs 8,00,000: 5%\n- Rs 8,00,001 to Rs 12,00,000: 10%\n- Rs 12,00,001 to Rs 16,00,000: 15%\n- Rs 16,00,001 to Rs 20,00,000: 20%\n- Rs 20,00,001 to Rs 24,00,000: 25%\n- Above Rs 24,00,000: 30%\n\nThese are the same slabs that applied in FY 2025-26; Budget 2026 left them unchanged, so there are no surprises this year. A 4% health and education cess applies on top of the tax you actually pay.\n\nOne point people miss: these are **marginal** rates. If you earn Rs 20 lakh, you don't pay 20% on the whole amount. You pay nothing on the first Rs 4 lakh, 5% on the next slice, 10% on the slice after that, and so on. Your effective rate is always lower than your top slab rate.\n\n## The Rs 75,000 standard deduction\n\nSalaried employees and pensioners get a flat standard deduction of Rs 75,000 under the new regime. You don't need any bills or proof; it's automatic. This is why you'll often hear that income up to Rs 12.75 lakh is tax-free for salaried people: the Rs 75,000 deduction brings a Rs 12.75 lakh salary down to Rs 12 lakh of taxable income, and the rebate (next section) handles the rest.\n\nIf you're not salaried (say you run a business or earn only from other sources), the standard deduction doesn't apply, so your zero-tax ceiling sits at Rs 12 lakh of taxable income rather than Rs 12.75 lakh.\n\n## The Section 87A rebate: zero tax up to Rs 12 lakh\n\nThis is the headline feature. Under the new regime, a resident individual with **taxable income up to Rs 12 lakh** gets a rebate under Section 87A of up to Rs 60,000, which wipes out the tax entirely. So you compute your tax using the slabs above, and if your taxable income is Rs 12 lakh or below, the rebate cancels it out. You pay nothing.\n\nA crucial distinction: the rebate is **not** the same as an exemption. Your basic exemption is still just Rs 4 lakh. The rebate is a separate benefit that erases the calculated tax for those under the threshold. Cross above Rs 12 lakh of taxable income and the rebate disappears; you then pay tax on everything above Rs 4 lakh per the slabs.\n\nThat would create an ugly cliff (imagine Rs 12,00,001 suddenly attracting Rs 60,000-plus in tax over the person at exactly Rs 12 lakh). To fix this, the law provides **marginal relief**. If your income is only slightly above Rs 12 lakh, your tax is capped at roughly the amount by which you exceed Rs 12 lakh. For example, at Rs 12.1 lakh taxable income the normal tax would be around Rs 61,500, but since you're only Rs 10,000 over the line, marginal relief limits your tax to about Rs 10,000 plus cess. This relief tapers off by around Rs 12.75 lakh, after which you pay full slab tax.\n\nTo see exactly what you'd owe at your income level under both regimes, run the numbers through an [income tax calculator](/calculators/income-tax) rather than estimating by hand.\n\n## Old regime vs new regime: the real trade-off\n\nThe old regime still exists, and it isn't automatically worse. The difference comes down to deductions.\n\nUnder the **new regime**, most popular deductions and exemptions are switched off: Section 80C (PPF, ELSS, life insurance, home loan principal), 80D (health insurance), HRA, LTA, and the like are all disallowed. In exchange you get wider slabs, the Rs 75,000 standard deduction, and the generous rebate.\n\nUnder the **old regime**, the slabs are narrower and rebate is smaller, but you can subtract those deductions from your income. If you genuinely claim large deductions (a home loan, full 80C, health insurance for your family, and significant HRA), the old regime can still come out ahead.\n\nA rough rule of thumb: the more you invest in tax-saving instruments and the higher your HRA, the more likely the old regime wins. If you don't itemise much (you rent little or nothing, don't max out 80C, and want simplicity), the new regime usually gives you a lower bill with zero paperwork.\n\nThe honest answer is that there's no universal winner. Calculate both. For a salaried person with modest deductions, the new regime's zero-tax-up-to-Rs-12.75-lakh math is hard to beat. For someone with a home loan and a full deduction stack, the old regime deserves a proper comparison.\n\n## What changes with the Income Tax Act, 2025\n\nFrom 1 April 2026, the Income Tax Act, 2025 replaces the 1961 Act. It's largely a **simplification and consolidation** exercise (the language is cleaner and the number of sections is sharply reduced) rather than a rewrite of your tax rates. Slabs, the rebate, and the standard deduction carry over as described above.\n\nThe most visible change for ordinary filers is terminology. The old \"Previous Year\" and \"Assessment Year\" pair is replaced by a single **\"Tax Year.\"** For FY 2026-27, the tax year is simply 2026-27. It's meant to reduce confusion about which year you're filing for. Your day-to-day filing experience shouldn't change dramatically, but the forms and portal language will reflect the new law.\n\n## The bottom line\n\nFor FY 2026-27, the new regime keeps things simple: no tax up to Rs 12.75 lakh for most salaried people, unchanged slabs, and an automatic standard deduction. The old regime is worth checking only if you carry meaningful deductions. This is general educational information, not personalised tax advice; for anything complicated, run both scenarios and, if in doubt, talk to a qualified tax professional.",
+    bodyMarkdown: `In the new tax regime for FY 2026-27, income up to ₹4 lakh is not taxed, and rates then rise from 5% to 30% above ₹24 lakh. A rebate removes all tax if taxable income is up to ₹12 lakh. With the ₹75,000 standard deduction, a salary up to ₹12.75 lakh pays no tax. This regime applies by default unless you choose the old one.
+
+## New regime tax slabs for FY 2026-27
+
+| Taxable income | Rate |
+| --- | --- |
+| Up to ₹4,00,000 | Nil |
+| ₹4,00,001 to ₹8,00,000 | 5% |
+| ₹8,00,001 to ₹12,00,000 | 10% |
+| ₹12,00,001 to ₹16,00,000 | 15% |
+| ₹16,00,001 to ₹20,00,000 | 20% |
+| ₹20,00,001 to ₹24,00,000 | 25% |
+| Above ₹24,00,000 | 30% |
+
+A 4% health and education cess is added to the tax. The slabs are the same as in FY 2025-26, and the same for all ages. Each rate applies only to the income inside its slab.
+
+## Tax at common salary levels
+
+| Yearly salary | Taxable income | Tax with cess |
+| --- | --- | --- |
+| ₹12,75,000 | ₹12,00,000 | Nil |
+| ₹13,00,000 | ₹12,25,000 | ₹26,000 |
+| ₹15,00,000 | ₹14,25,000 | ₹97,500 |
+| ₹18,00,000 | ₹17,25,000 | ₹1,50,800 |
+| ₹20,00,000 | ₹19,25,000 | ₹1,92,400 |
+| ₹25,00,000 | ₹24,25,000 | ₹3,19,800 |
+| ₹30,00,000 | ₹29,25,000 | ₹4,75,800 |
+
+The [income tax calculator](/calculators/income-tax) works out any other amount.
+
+## How the ₹12 lakh rebate works
+
+The rebate under section 87A (section 156 in the Income-tax Act, 2025) cancels up to ₹60,000 of tax for residents with taxable income up to ₹12 lakh. Just above that line, marginal relief limits your tax to the amount by which you cross ₹12 lakh. At ₹12.25 lakh of taxable income, slab tax would be ₹63,750, but relief brings it down to ₹25,000, plus cess. The relief ends at about ₹12.71 lakh. Our [87A rebate guide](/blog/section-87a-rebate-12-lakh-tax-free-salary-guide) explains it in detail.
+
+The rebate does not cover gains on shares and equity funds taxed at 20% or 12.5%.
+
+## Deductions you can still claim
+
+- Standard deduction of ₹75,000 on salary or pension.
+- Employer's contribution to NPS, up to 14% of basic pay plus DA.
+- Interest on a loan for a rented-out house, against its rent.
+
+HRA, 80C, 80D, LTA and interest on a self-occupied home loan are not allowed.
+
+## Is the new regime better for you
+
+At a ₹15 lakh salary, the old regime wins only if your deductions, including its ₹50,000 standard deduction, are more than about ₹5.94 lakh. At ₹25 lakh, the figure is ₹8.5 lakh. If you claim less than that, the new regime costs less. The [old vs new regime comparison](/blog/old-vs-new-tax-regime-comparison) and the [break-even table](/tax-regime-break-even) cover more salaries.
+
+## What is new this year
+
+FY 2026-27 is the first year under the Income-tax Act, 2025, which calls it tax year 2026-27. [Section numbers have changed](/blog/income-tax-act-2025-vs-1961), but the slabs, rebate and standard deduction have not.`,
   },
   {
     slug: "ups-vs-nps",
-    title: "UPS vs NPS: Which Pension Scheme Should You Pick?",
-    excerpt: "A clear comparison of the Unified Pension Scheme (UPS) and NPS for government employees: guaranteed vs market-linked pension, contributions and payouts.",
+    title: "UPS vs NPS for Central Government Employees: Key Differences",
+    metaTitle: "UPS vs NPS: Pension, Contribution and Switch Rules",
+    excerpt: "UPS assures 50% of average basic pay after 25 years; NPS depends on market returns. Compare contributions, lump sum, family pension and switch rules.",
     category: "Investing",
-    readMinutes: 7,
+    readMinutes: 3,
+    keyTakeaways: [
+      "UPS promises 50% of average basic pay after 25 years of service.",
+      "NPS makes no promise. The pension depends on the corpus.",
+      "UPS is only for central government staff and states that adopt it.",
+    ],
+    faq: [
+      { q: "Is the pension from UPS taxable?", a: "The monthly pension is taxed as salary income, like other pensions. The ₹75,000 standard deduction applies in the new regime." },
+      { q: "What happens in UPS if I resign?", a: "The assured payout is meant for retirement, not for resignation. Check the UPS rules with your department before you resign." },
+    ],
     date: "Jul 15, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["UPS vs NPS","Unified Pension Scheme","National Pension System","assured pension government employees","NPS withdrawal rules","50% assured pension"],
     art: { variant: "coins", palette: "brass" },
-    bodyMarkdown: "If you are a central government employee in India, you now have a genuine choice to make about how your retirement money works. Since 1 April 2025, the Unified Pension Scheme (UPS) has been available as an option under the broader National Pension System (NPS). The two schemes sit inside the same administrative structure, but they treat risk very differently. One hands you a defined, government-backed monthly pension. The other hands you a market-linked corpus that could be larger or smaller depending on how markets perform. Neither is universally \"better\"; the right answer depends on what you value more: predictability or potential upside.\n\nHere is a balanced, factual look at how each works and how to think about the decision.\n\n## How NPS works\n\nNPS is a market-linked, defined-contribution scheme. You and your employer both put money into your Tier-1 account every month, and that money is invested in a mix of equity, corporate bonds and government securities through professional pension fund managers. Your retirement corpus is simply whatever those contributions grow into over your career.\n\nFor central government employees, the standard split has been 10% of basic pay plus dearness allowance from you, matched by a 14% government contribution. At retirement (age 60 or superannuation), you can withdraw up to 60% of the corpus as a tax-free lump sum, and the remaining 40% must be used to buy an annuity, which pays you a monthly income for life. The size of that annuity depends entirely on how big your corpus grew and the annuity rates available when you exit.\n\nNPS is not limited to government staff. Any Indian citizen aged 18 to 85, including NRIs, can open a Tier-1 account, which makes it the default retirement vehicle for private-sector employees and the self-employed too. The trade-off is clear: strong long-term growth potential, but no promise about the final number.\n\n## How UPS works\n\nUPS is designed to remove that uncertainty for government employees. Instead of a corpus that depends on markets, it offers an **assured payout**: 50% of your average basic pay over the last 12 months before retirement, provided you complete at least 25 years of qualifying service. Serve between 10 and 25 years and you get a proportionate amount. There is also a floor, a minimum assured pension of ₹10,000 per month for anyone who retires with at least 10 years of service.\n\nYour contribution stays the same at 10% of basic pay plus DA. The government matches that 10% and, on top of it, puts in an additional pool contribution of roughly 8.5%, taking the total government support to around 18.5%. That extra pool is what funds the guarantee.\n\nUPS also carries features that mirror the old defined-benefit pension world: dearness relief (inflation adjustment) on your pension, a family pension of 60% of your payout for a surviving spouse, and a lump sum at retirement equal to one-tenth of your last drawn monthly basic pay plus DA for every completed six months of service. Existing NPS employees and eligible past retirees were given until 30 November 2025 to opt in.\n\n## Guaranteed vs market-linked: the core trade-off\n\nThis is the heart of the decision. UPS gives you certainty. You can calculate your pension years in advance because it is tied to your final salary, not to the Sensex. If markets have a bad decade right before you retire, your UPS pension does not care. That protection has real value, especially for people who dislike financial surprises late in life.\n\nNPS gives you exposure. Over long horizons, Indian equity and debt markets have historically delivered returns that can build a corpus larger than what a defined 50% pension would replace, but \"historically\" is not \"guaranteed\". You carry the market risk yourself, and you also carry the flexibility: you decide the asset mix, you keep 60% as a lump sum, and your heirs inherit the remaining corpus in a way that a lifelong annuity or family pension does not always replicate.\n\nPut simply: UPS protects your downside and caps your upside. NPS opens your upside but exposes your downside.\n\n## Who is eligible for what\n\nUPS is only for central government employees covered by NPS, plus certain state governments that choose to adopt it. Private-sector workers, gig workers and the self-employed cannot join UPS; for them, NPS remains the vehicle. So for most readers who are not government staff, this is not actually a choice; NPS is the option on the table.\n\nIf you are a government employee, you genuinely get to pick. And once you opt for UPS, the decision is generally treated as final, so it deserves careful thought rather than a snap choice.\n\n## How to decide\n\nStart with your temperament and your other assets. If a predictable, inflation-linked cheque every month would let you sleep at night, and you do not have a large separate equity portfolio, UPS leans in your favour. If you are comfortable with market ups and downs, expect a long career with strong salary growth, and want the flexibility of a lump sum and inheritable corpus, NPS may suit you better.\n\nIt also helps to run the numbers rather than argue in the abstract. Estimate your likely final basic pay to see what a 50% UPS pension looks like, then model what a market-linked NPS corpus might grow to under conservative and optimistic return assumptions. A [retirement corpus and pension calculator](/calculators/retirement) makes it easy to compare the assured UPS figure against a range of NPS outcomes side by side, so you are choosing between real numbers instead of gut feeling.\n\n## The bottom line\n\nUPS and NPS are not rivals so much as two philosophies of retirement. UPS is about certainty and protection; NPS is about growth and flexibility. For a government employee, the honest answer is that it depends on how much market risk you can stomach and how much you value a guaranteed floor. Look at your full financial picture, model both outcomes, and choose the one whose worst case you can live with comfortably.\n\nThis article is for education only and is not financial advice; confirm the latest rules with official PFRDA and government notifications before deciding.",
+    bodyMarkdown: `The Unified Pension Scheme (UPS) promises a fixed pension: 50% of your average basic pay of the last 12 months if you complete 25 years of service. The National Pension System (NPS) makes no promise. Your pension depends on how much your account grows. UPS is only for central government employees, and states that adopt it. Private-sector workers can use NPS only.
+
+## UPS vs NPS compared
+
+| Point | UPS | NPS (central government) |
+| --- | --- | --- |
+| Pension | 50% of average basic pay after 25 years; proportionate from 10 years | Depends on corpus and annuity rate |
+| Minimum pension | ₹10,000 a month after 10 years of service | None |
+| Rise with inflation | Yes, dearness relief | No, unless you buy such an annuity |
+| Your contribution | 10% of basic plus DA | 10% of basic plus DA |
+| Government contribution | 10%, plus about 8.5% to a common pool | 14% |
+| Lump sum at retirement | One-tenth of monthly basic plus DA for every six months of service | Up to 60% of the corpus |
+| Family pension | 60% of the pension to the spouse | Depends on the annuity chosen |
+| Market risk | Mostly the government's | Yours |
+
+## UPS pension: a worked example
+
+An employee retires after 30 years with an average basic pay of ₹90,000. The assured pension is ₹45,000 a month, plus dearness relief. With only 15 years of service, it would be 15 ÷ 25 of that, or ₹27,000 a month.
+
+If basic plus DA at retirement is ₹1,40,000 a month, the lump sum is ₹14,000 for each completed six months. For 30 years, that is 60 × ₹14,000 = ₹8,40,000.
+
+## NPS outcome: why it varies
+
+Suppose the same employee ends with an NPS corpus of ₹1.5 crore. They can take ₹90 lakh as a lump sum and use ₹60 lakh for an annuity. At an annuity rate of 6.5%, that pays ₹32,500 a month. The lump sum is much larger than in UPS, but the pension is lower and usually does not rise with prices. Change the corpus or the annuity rate and every number changes. Try your own on the [NPS calculator](/calculators/nps).
+
+## Can you still switch
+
+- **NPS to UPS:** the window for existing employees and past retirees closed on 30 November 2025. We found no official notice reopening it as of December 2026.
+- **UPS to NPS:** those in UPS can switch once, up to one year before retirement or three months before voluntary retirement. They cannot go back.
+- **New recruits** should check the option period in their joining documents, because the time to choose is short.
+
+Confirm any date with your drawing and disbursing officer or on the [PFRDA website](https://www.pfrda.org.in/).
+
+## Who may prefer which
+
+**UPS** tends to suit people with long service who want a predictable income that rises with prices, and who have few other investments.
+
+**NPS** tends to suit people who may leave government service early, want a large lump sum, or are comfortable with market risk and want to leave the corpus to family.
+
+If you work in the private sector, UPS is not an option. Read [how NPS works](/blog/nps-explained) or compare [NPS and EPF](/comparisons/nps-vs-epf) instead, and use the [retirement calculator](/calculators/retirement) to see how much you need.`,
   },
   {
     slug: "sip-to-become-crorepati",
-    title: "SIP to Become a Crorepati: Monthly Amount Needed",
-    excerpt: "How much monthly SIP you need to reach 1 crore at 12% returns over 20, 25, or 30 years, and why starting early cuts your monthly amount so sharply.",
+    title: "SIP for ₹1 Crore: Monthly Amount Needed for 10 to 30 Years",
+    metaTitle: "SIP for ₹1 Crore: How Much to Invest Every Month",
+    excerpt: "At 12% a year, ₹1 crore needs a SIP of about ₹10,000 a month for 20 years or ₹5,270 for 25 years. See the table at 10% and 12%, step-up and tax.",
     category: "Investing",
-    readMinutes: 5,
+    readMinutes: 3,
+    keyTakeaways: [
+      "At an assumed 12%, ₹1 crore needs about ₹10,000 a month for 20 years.",
+      "Starting 10 years earlier cuts the monthly amount by more than two-thirds.",
+      "Equity funds do not give a fixed return, so test a lower rate too.",
+    ],
+    faq: [
+      { q: "Can a ₹5,000 SIP make ₹1 crore?", a: "At 12% a year it takes a little over 25 years. With a 10% yearly increase it takes about 20 years." },
+      { q: "Is ₹1 crore enough to retire on?", a: "It depends on your expenses and age. At a 3.5% yearly withdrawal it gives about ₹29,000 a month in the first year, so many households will need more." },
+    ],
     date: "Jul 15, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["SIP to become crorepati","monthly SIP for 1 crore","how to reach 1 crore with SIP","SIP crore calculator","12 percent SIP returns","mutual fund SIP goal"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "\"Crorepati\" used to mean genuinely rich. Today, thanks to inflation, 1 crore is more of a solid financial milestone than a life-changing fortune, but it is still a number most people would love to see in their portfolio. The good news is that reaching it through a monthly SIP (Systematic Investment Plan) in equity mutual funds is far more achievable than it sounds, provided you give it time. The bad news, or the honest part, is that \"time\" is the single biggest lever, and most people underestimate just how much difference a few extra years make.\n\nLet's look at the actual numbers.\n\n## How much you need to invest each month\n\nThese figures assume a 12% annual return, which is a common long-term assumption for Indian equity mutual funds. It is not a guarantee, and we'll come back to that. All amounts are rounded to keep them readable.\n\nTo reach 1 crore:\n\n- **In 30 years:** about **2,850 per month**\n- **In 25 years:** about **5,300 per month**\n- **In 20 years:** about **10,000 per month**\n- **In 15 years:** about **20,000 per month**\n- **In 10 years:** about **43,000 per month**\n\nRead that list again slowly, because it contains the whole point of this article. To hit the exact same 1 crore, the person with 30 years needs to set aside roughly 2,850 a month, while the person with 10 years needs about 43,000. That is a 15x difference in monthly effort for the identical goal. The only variable that changed was how early they started.\n\n## Why starting early matters so enormously\n\nThe reason isn't just that you have more months to invest. It's compounding, and specifically the fact that your returns start earning their own returns.\n\nConsider the total money you actually contribute from your pocket:\n\n- Over **30 years** at 2,850/month, you invest about **10.3 lakh** and the market turns it into 1 crore.\n- Over **25 years** at 5,300/month, you invest about **16 lakh**.\n- Over **20 years** at 10,000/month, you invest about **24 lakh**.\n\nThe 30-year investor becomes a crorepati by contributing only around 10 lakh of their own money. The rest, nearly 90 lakh, is growth. The 20-year investor has to put in more than double the actual cash. Time does the heavy lifting that your wallet would otherwise have to do.\n\nThis is why financial writers keep repeating the same slightly annoying advice: the best time to start a SIP was years ago, and the second-best time is this month. Even a modest amount started now will usually beat a much larger amount started five years later. If you're in your twenties, small numbers genuinely work. If you're in your forties, you can still absolutely get there, you'll just need bigger monthly commitments and a bit more patience.\n\n## Setting a goal that you'll actually stick to\n\nA target you abandon in year three is worse than a smaller one you finish. So be realistic on two fronts.\n\nFirst, pick a monthly amount you can sustain even in a bad month, not the maximum you can manage in a good one. A comfortable 4,000 SIP that runs for 25 years uninterrupted beats an ambitious 8,000 that you pause every time expenses spike.\n\nSecond, build in a step-up. Your income will likely rise over the years, and increasing your SIP by even 5-10% annually can dramatically shorten your timeline or push your final corpus well past 1 crore. Many investors start small deliberately, then raise the amount every time they get a hike. You can model different monthly amounts, timelines, and step-up scenarios with a [goal-based SIP calculator](/calculators/goal-sip) to see what combination fits your income today. For more on SIP strategies, ELSS, and step-up SIP, explore the [SIP & Mutual Funds Hub](/sip).\n\nA practical way to frame it: decide the goal (1 crore), decide the deadline (say, retirement at a certain age), and let the math tell you the monthly number. If that number feels too high, extend the deadline rather than quitting. An extra five years often cuts the monthly requirement almost in half.\n\n## The step-up SIP: what a 10% annual increase actually does\n\nMost people set a SIP amount and leave it unchanged for years. That works. But if you increase your SIP by 10% each year - roughly in line with a typical salary increment - the final corpus grows dramatically. Here is the same 25-year horizon at 12% annual returns, comparing a flat SIP to step-up options:\n\n| Approach | Monthly start | Annual step-up | Final corpus |\n|---|---|---|---|\n| Flat SIP | Rs 5,300 | 0% | ~Rs 1 crore |\n| Step-up SIP | Rs 3,000 | 10% | ~Rs 1 crore |\n| Step-up SIP | Rs 5,300 | 10% | ~Rs 2.1 crore |\n\nThe same starting amount, stepped up 10% per year, produces more than double the corpus. Even a modest 5% annual step-up takes a flat Rs 5,300 SIP to roughly Rs 1.5 crore over 25 years. The maths is simple; the discipline to actually increase the amount on every salary revision is the harder part. A [step-up SIP calculator](/calculators/step-up-sip) will show your exact projected corpus for any step-up percentage you choose.\n\nThe most practical implementation: set a calendar reminder for every April (the start of the financial year) to increase your SIP by the same percentage as your salary hike that year. Even years where the hike is modest - 5 or 6% - compound into a significant difference over two decades.\n\n## If you are starting late: what is still realistic?\n\nA 35-year-old with a 25-year horizon needs Rs 5,300 per month to reach Rs 1 crore at 12% - nearly identical to someone who started at 30. The window is not closed. At 40, the required amount rises to roughly Rs 10,000. Higher, but within reach for most mid-career earners who are now earning more than they were at 25.\n\nMissed months matter less than most people fear. One skipped Rs 5,000 instalment in year 5 of a 25-year plan costs approximately Rs 1,500-2,000 in final corpus - the cost of a single missed month across 300 total instalments. The maths is forgiving on occasional lapses; it is unforgiving on permanent stops.\n\nThe practical rule: if cash flow tightens, cut the SIP in half rather than stopping entirely. A reduced but continuous SIP will almost always outperform a paused one waiting for the right moment to restart at the original amount. The biggest hidden cost of pausing is not the missed instalments themselves - it is that most investors who pause \"temporarily\" restart 18 to 24 months later, if they restart at all.\n\n## The honest part about market risk\n\nThat 12% assumption deserves a warning label. It is a long-term average, and averages hide a lot of turbulence. Equity markets do not go up in a smooth line. There will be years where your portfolio is flat or deep in the red, sometimes for uncomfortably long stretches. Some years may deliver 25% and others may deliver -15%. Nobody, including fund managers, can tell you the exact return you'll get.\n\nWhat history suggests is that staying invested across full market cycles has rewarded patient investors, and that SIPs help here specifically because you keep buying during the scary cheap phases, which lowers your average cost. The danger is not market crashes themselves. The real danger is stopping your SIP during a crash, which is exactly when you're buying units at a discount.\n\nSo treat the numbers above as a reasonable planning estimate, not a promise. Your actual crore might arrive a couple of years early or a couple of years late depending on how the market behaves around your finish line. Keep an emergency fund separate so you're never forced to sell investments at a bad time, and don't invest money you'll need within the next three to five years in equity.\n\n## Tax when you finally withdraw: planning for LTCG\n\nEquity mutual fund gains are subject to Long-Term Capital Gains (LTCG) tax at 12.5% on gains above Rs 1,25,000 per financial year, for units held over 12 months. Most crorepati guides stop before this point. It is worth understanding.\n\nFor a Rs 1 crore corpus built by investing Rs 16 lakh over 25 years (the scenario in the table above), roughly Rs 84 lakh is gain. Withdrawing everything in one financial year means approximately Rs 82.75 lakh is taxable at 12.5% - a bill of around Rs 10.3 lakh.\n\nThree legal ways to manage this:\n\n**Spread withdrawals across financial years.** You get Rs 1,25,000 of LTCG tax-free each year. Spreading redemptions over 5-7 years can save Rs 4-8 lakh in total tax.\n\n**Use a Systematic Withdrawal Plan (SWP).** Instead of one large redemption, instruct your fund to pay out a fixed amount monthly - the reverse of a SIP. This delivers regular income and distributes the tax liability across years.\n\n**Annual gain harvesting before you retire.** In the years leading up to your withdrawal, sell and immediately repurchase units worth up to Rs 1,25,000 in gains each year. This resets your cost basis on that portion, reducing the eventual LTCG when you finally exit.\n\nThe tax does not eliminate the SIP advantage - a large equity corpus even after tax is far ahead of an equivalent FD on a post-tax basis. But it is worth building the withdrawal strategy early rather than discovering it in the year you need the money.\n\n## The takeaway\n\nBecoming a crorepati through SIP is not about being a stock-picking genius or earning a huge salary. It's mostly about starting early, choosing an amount you can maintain, and refusing to stop when the market gets ugly. The person who begins a small SIP in their twenties and simply doesn't interfere with it will very often end up ahead of the person who starts big but starts late. Time, consistency, and patience are the real strategy. This is educational information, not personalised financial advice, so consider your own situation or a SEBI-registered advisor before committing.\"",
+    bodyMarkdown: `To reach ₹1 crore at an assumed 12% a year, you need a SIP of about ₹43,000 a month for 10 years, ₹10,000 for 20 years or ₹2,830 for 30 years. At 10% a year the amounts are higher. These are estimates for planning. Equity funds do not give a fixed return.
+
+## Monthly SIP needed for ₹1 crore
+
+| Time | At 12% a year | You invest in total | At 10% a year |
+| --- | --- | --- | --- |
+| 10 years | ₹43,041 | ₹51.65 lakh | ₹48,414 |
+| 15 years | ₹19,819 | ₹35.67 lakh | ₹23,928 |
+| 20 years | ₹10,009 | ₹24.02 lakh | ₹13,060 |
+| 25 years | ₹5,270 | ₹15.81 lakh | ₹7,474 |
+| 30 years | ₹2,833 | ₹10.20 lakh | ₹4,387 |
+
+Starting 10 years earlier cuts the monthly amount by more than two-thirds, because the money has longer to compound. The [crorepati calculator](/calculators/crorepati-calculator) works this out for any target and rate.
+
+## Start lower with a step-up SIP
+
+If you raise the SIP by 10% every year, as your salary grows, the first year's amount can be much smaller.
+
+| Time | Fixed SIP | Starting SIP with a 10% yearly rise |
+| --- | --- | --- |
+| 10 years | ₹43,041 | ₹29,636 |
+| 15 years | ₹19,819 | ₹11,516 |
+| 20 years | ₹10,009 | ₹5,028 |
+| 25 years | ₹5,270 | ₹2,339 |
+
+Both columns use 12% a year. Test other step-ups on the [step-up SIP calculator](/calculators/step-up-sip).
+
+## What ₹1 crore will be worth
+
+Prices rise while you save. At 6% inflation, ₹1 crore received after 20 years buys what about ₹31 lakh buys today. After 25 years it is about ₹23 lakh. If ₹1 crore is meant for retirement, set the target in future rupees with the [inflation calculator](/calculators/inflation).
+
+## Why 12% is only an assumption
+
+Equity returns come unevenly. Some years are strongly positive, some are negative, and the final few years have a big effect on the total. Plan with 10% as well, and check your progress once a year. If the goal is less than five years away, a SIP in an equity fund may leave you short on the date you need the money.
+
+As the date gets close, many investors move money in stages from equity to safer funds or FDs, so that a late fall does not undo years of saving.
+
+## Tax when you withdraw ₹1 crore
+
+Long-term gains on equity funds are taxed at 12.5% above ₹1.25 lakh a year. In the 25-year case, you invest ₹15.81 lakh and the gain is about ₹84.19 lakh. Selling everything in one year would cost about ₹10.78 lakh including cess. Selling over several years, or using a [systematic withdrawal plan](/calculators/swp), uses the yearly exemption more than once.
+
+## How to keep going
+
+- Choose an amount you can pay even in a tight month.
+- If money is short, reduce the SIP rather than stopping it.
+- Raise it every year when your salary changes.
+- Keep an [emergency fund](/blog/emergency-fund-guide) so you do not have to redeem early.
+
+If you have a lump sum as well, compare the two routes in [SIP vs lump sum](/blog/sip-vs-lumpsum).`,
   },
   {
     slug: "ctc-vs-in-hand-salary",
-    title: "CTC vs In-Hand Salary in India: Why They Differ",
-    excerpt: "Your CTC is not your take-home pay. Here's every deduction that shrinks the number on your offer letter, and how to estimate your real monthly salary.",
+    title: "CTC vs In-Hand Salary: Why They Differ, With an ₹18 Lakh Example",
+    metaTitle: "CTC vs In-Hand Salary: Calculation With Example (2026)",
+    excerpt: "In-hand salary is CTC minus employer PF, gratuity, your PF, professional tax and income tax. See how ₹18 lakh CTC becomes about ₹1.29 lakh a month in hand.",
     category: "Personal Finance",
-    readMinutes: 6,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Employer PF and gratuity are part of CTC but not of gross salary.",
+      "The EPF wage ceiling rose from ₹15,000 to ₹25,000 on 17 September 2026.",
+      "At ₹18 lakh CTC, in-hand pay is about ₹1.29 lakh a month with PF at the legal minimum.",
+    ],
+    faq: [
+      { q: "Is in-hand salary the same as net salary?", a: "Yes. Both mean the amount paid into your bank account after all deductions. Gross salary is the figure before deductions." },
+      { q: "Can I opt out of PF to get more in hand?", a: "Only in limited cases. A new employee who has never been a PF member and whose PF wages are above the ceiling can stay out. Existing members normally cannot." },
+    ],
     date: "Jul 15, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["CTC vs in-hand salary","take home salary India","CTC breakup","in-hand salary calculation","employer PF gratuity","professional tax","income tax on salary","net salary India"],
     art: { variant: "coins", palette: "brass" },
-    bodyMarkdown: "You get an offer letter that says ₹18,00,000 CTC. You do the mental math: that's ₹1,50,000 a month. Then the first salary hits your account and it's about ₹1,21,000. Nothing went wrong. This gap between the big number on paper and the money you can actually spend is the single most misunderstood thing about Indian salaries, and it catches even experienced professionals off guard when they switch jobs.\n\nLet's break down exactly where the difference goes, item by item, so the next offer letter you read tells you what you'll really earn.\n\n## What CTC actually means\n\nCTC stands for Cost to Company. It is the total amount your employer spends on you in a year, not the amount they pay you. That distinction is everything. CTC includes money that never touches your bank account, money the company sets aside on your behalf, and money that gets deducted before your salary is credited.\n\nA typical CTC has three layers. First, your **gross salary**, which is basic pay plus allowances like HRA, special allowance, and any bonus. Second, **employer contributions** that are counted as your cost but paid into funds, not to you. Third, the deductions that come out of your gross before it lands in your account. Only after peeling away layers two and three do you get your in-hand, or take-home, salary.\n\n## The deductions that shrink your CTC\n\nHere is each piece that separates CTC from what you keep.\n\n**Employer's PF contribution.** Under the EPF Act, your employer contributes 12% of your basic salary to your Provident Fund every month. This is part of your CTC, listed as a cost, but you never see it as spendable cash. If your basic is above ₹15,000, many employers cap this at ₹1,800 a month (12% of ₹15,000), though some contribute 12% of the full basic. Either way, it inflates your CTC without adding to your monthly credit.\n\n**Gratuity.** Companies provision gratuity into your CTC at roughly 4.81% of your basic salary. Gratuity is a lump sum you only receive after completing five years of continuous service, paid using the formula (basic × years × 15) ÷ 26. So this chunk of your CTC is money you cannot touch unless you stay half a decade, and you lose it entirely if you leave before five years.\n\n**Employee's PF contribution.** Now the deductions from your side. You also contribute 12% of your basic to PF. This comes out of your gross salary, reducing your take-home. It is genuinely your money and it grows tax-free, but it is locked away until retirement (with limited early withdrawal). Between the employer's and your own contribution, PF alone can take a meaningful bite out of a basic-heavy salary structure.\n\n**Professional tax.** A small state-level tax deducted monthly. It is capped at ₹2,500 per year total, so at most it costs you around ₹200 a month. States like Maharashtra, Karnataka, West Bengal, and Tamil Nadu levy it; some states like Delhi and Haryana do not charge it at all. Minor, but it is a real deduction.\n\n**Income tax (TDS).** Usually the biggest deduction for higher earners. Your employer deducts tax at source every month based on your projected annual income and your chosen tax regime. Under the new regime, income up to ₹12,00,000 of taxable income is effectively tax-free thanks to the Section 87A rebate, and salaried people also get a ₹75,000 standard deduction. Above that, slab rates apply. The old regime lets you claim deductions like 80C, HRA exemption, and home loan interest, but has higher slab rates. Which regime saves you more depends entirely on your investments and rent, so it is worth checking both.\n\n## Putting it together with a real example\n\nTake a ₹18,00,000 CTC. Suppose the structure is: basic ₹7,50,000, HRA and allowances ₹9,24,000, employer PF ₹90,000, and gratuity provision ₹36,000. That employer PF and gratuity (about ₹1,26,000) is CTC but not gross salary, so your gross is roughly ₹16,74,000 a year, or about ₹1,39,500 a month.\n\nFrom that gross, subtract your own PF (₹7,500 a month), professional tax (₹200), and monthly TDS (roughly ₹10,400 under the new regime, after the ₹75,000 standard deduction). Your in-hand lands somewhere around ₹1,21,000, not the ₹1,50,000 the CTC implied. The exact figure moves with your salary structure and tax choices, which is why estimating it precisely matters before you sign.\n\n## How to estimate your take-home before you accept\n\nNever evaluate an offer on CTC alone. Ask HR for the detailed salary structure, or **salary breakup**, showing basic, allowances, and each employer contribution separately. Two offers with identical CTC can produce very different take-home pay depending on how much is loaded into non-cash components like PF, gratuity, and variable bonus.\n\nThe fastest way to see your real monthly figure is to run the numbers through a [take-home salary calculator](/calculators/take-home-salary), which applies PF, professional tax, and current income tax slabs to convert any CTC into an in-hand estimate. Plug in the structure from your offer, compare the old and new tax regimes, and you will know what actually hits your account.\n\n## How to increase your in-hand salary\n\nUnderstanding CTC vs in-hand is only step one; you can also tilt the gap in your favour. A few practical levers push real money into your account each month without changing your CTC at all.\n\n**Restructure your CTC.** Ask HR whether your package can lean toward tax-friendly components instead of a large, fully taxable special allowance. A bigger HRA share, for instance, is worth more if you genuinely pay rent, because part of it becomes exempt under the old regime. Reimbursements and a well-structured basic can also change how much tax and PF come out.\n\n**Claim HRA and 80C.** If you rent, submit your rent receipts so the HRA exemption lowers your taxable income. Filling the Section 80C limit of ₹1.5 lakh through EPF, PPF, ELSS or life insurance, and adding 80D health-insurance premiums plus the extra ₹50,000 NPS deduction under 80CCD(1B), shrinks the tax carved out of your salary under the old regime.\n\n**Choose the right regime.** This is often the single biggest lever on CTC vs in-hand. Under the new regime for FY 2026-27, taxable income up to ₹12,00,000 is effectively tax-free thanks to the Section 87A rebate, and salaried people also get a ₹75,000 standard deduction, so if you have few deductions, the new regime can hand you more take-home than the old one. If you claim large HRA, home-loan interest and 80C deductions, the old regime may still win. Run your numbers through the [income tax calculator](/calculators/income-tax) to see which regime leaves more in your pocket, then confirm the monthly effect on the [take-home salary calculator](/calculators/take-home-salary).\n\nNone of these deductions are the company cheating you. PF and gratuity build your long-term savings, and tax is unavoidable. But knowing the split turns a confusing offer letter into a clear decision. When you can look at a CTC and immediately picture the take-home behind it, you negotiate better and you are never surprised on payday. This is educational information, not personalised financial advice, so confirm specifics with your employer and a tax professional for your own situation.",
+    bodyMarkdown: `CTC is everything your employer spends on you in a year. In-hand salary is what reaches your bank account. The gap comes from five items: employer PF, gratuity, your own PF, professional tax and income tax. On a CTC of ₹18 lakh, in-hand pay is about ₹1.29 lakh a month in the new regime if PF is paid at the legal minimum, not the ₹1.5 lakh you get by dividing by 12.
+
+## From CTC to in-hand salary
+
+| Item | What it is | Where it goes |
+| --- | --- | --- |
+| Employer PF | 12% of basic, or of the ₹25,000 wage ceiling | Your PF and pension account |
+| Gratuity | About 4.81% of basic | Paid when you leave, if eligible |
+| Your PF | 12% of basic, or of the ceiling | Your PF account |
+| Professional tax | Up to ₹2,500 a year in states that charge it | State government |
+| Income tax (TDS) | Based on your regime and claims | Income Tax Department |
+
+The first two are part of CTC but never appear in your gross salary. The last three are cut from gross salary.
+
+## The PF ceiling changed in September 2026
+
+The EPF wage ceiling rose from ₹15,000 to ₹25,000 on 17 September 2026. Employers who pay PF only on the ceiling now deduct ₹3,000 a month from you and add ₹3,000 of their own. Before that, both were ₹1,800. If your CTC did not change, your in-hand pay may have fallen by up to ₹2,400 a month before tax effects, but that money is in your PF. Employers can also pay PF on your full basic.
+
+## ₹18 lakh CTC: in-hand salary example
+
+This assumes basic pay of ₹9 lakh, the new tax regime, professional tax of ₹2,500 and no variable pay.
+
+| Yearly amount | PF on the ceiling | PF on full basic |
+| --- | --- | --- |
+| CTC | ₹18,00,000 | ₹18,00,000 |
+| Less employer PF | ₹36,000 | ₹1,08,000 |
+| Less gratuity | ₹43,290 | ₹43,290 |
+| **Gross salary** | **₹17,20,710** | **₹16,48,710** |
+| Less your PF | ₹36,000 | ₹1,08,000 |
+| Less professional tax | ₹2,500 | ₹2,500 |
+| Less income tax with cess | ₹1,34,308 | ₹1,20,699 |
+| **In-hand for the year** | **₹15,47,902** | **₹14,17,511** |
+| **In-hand each month** | **₹1,28,992** | **₹1,18,126** |
+
+The same CTC gives about ₹10,900 a month less when PF is on full basic, but ₹1,44,000 a year more goes into your PF. Use the [take-home salary calculator](/calculators/take-home-salary) for your own offer, or see [in-hand salary for ₹18 lakh CTC](/in-hand-salary/18-lpa).
+
+## Why basic pay is often half of CTC
+
+Under the labour codes, if allowances and other excluded items are more than half of your total pay, the extra is added back to wages for PF and gratuity. This is why many companies now set basic pay near 50%. A higher basic raises PF, gratuity and the HRA exemption, and can lower monthly in-hand pay.
+
+## What to ask before you accept an offer
+
+1. Is PF calculated on full basic or on the ₹25,000 ceiling?
+2. How much of the CTC is variable, and when is it paid?
+3. Is gratuity counted inside the CTC? Permanent staff need five years of service to receive it, and fixed-term staff one year. See the [gratuity rules](/blog/gratuity-rules-india-2026).
+4. Are insurance premiums, meals or a joining bonus included in the CTC?
+
+## How to raise your in-hand pay
+
+- Pick the cheaper regime. Compare both on the [income tax calculator](/calculators/income-tax).
+- Ask for an employer NPS contribution within your CTC. It is tax-free up to 14% of basic plus DA in the new regime, though it stays locked for retirement.
+- If you use the old regime and pay rent, submit proof for the [HRA exemption](/blog/hra-exemption-calculation).`,
   },
   {
     slug: "fire-retire-early-india",
-    title: "FIRE in India: The Real Corpus You Need",
-    excerpt: "How FIRE actually works in India: the 25x rule, why high inflation forces a bigger corpus, the savings rate it takes, and honest next steps.",
+    title: "FIRE in India: How Much Money You Need to Retire Early",
+    metaTitle: "FIRE in India: Corpus Needed to Retire Early (25x to 33x)",
+    excerpt: "To retire early in India, plan for about 30 times your yearly expenses. At ₹60,000 a month that is ₹2.16 crore. See the maths, savings rate and risks.",
     category: "Personal Finance",
-    readMinutes: 7,
+    readMinutes: 3,
+    keyTakeaways: [
+      "A common FIRE target is 25 to 33 times yearly expenses.",
+      "The 25 times rule comes from US studies of 30-year retirements.",
+      "Plan for health insurance, because employer cover ends when you leave.",
+    ],
+    faq: [
+      { q: "Should my house count towards the FIRE number?", a: "Not the home you live in, because it does not pay your bills. It does lower your target by removing rent from your expenses." },
+      { q: "Is FIRE possible on a ₹10 lakh salary?", a: "It is possible but slow, because fixed costs take a larger share of a smaller income. Raising income usually shortens the timeline more than cutting expenses further." },
+    ],
     date: "Jul 15, 2026",
+    updated: "Dec 24, 2026",
     keywords: ["FIRE India","financial independence retire early","25x rule","4 percent rule India","retirement corpus India","early retirement savings rate","inflation India retirement"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "FIRE stands for Financial Independence, Retire Early. The idea is simple: save and invest aggressively for a decade or two, build a corpus big enough that its returns cover your living costs, then stop needing a paycheck. The number that gets thrown around most is \"25 times your annual expenses.\" That number comes from American research, and it needs adjusting before you apply it to a life lived in rupees.\n\nLet me walk through what the corpus actually looks like in India, where the popular math breaks, and what it takes to get there.\n\n## Where 25x comes from\n\nThe 25x figure is the flip side of the 4% rule. If you withdraw 4% of your corpus in year one and adjust that rupee amount for inflation each year after, a portfolio of stocks and bonds historically lasted around 30 years without running dry. Withdraw 4%, and your corpus needs to be 25 times your yearly spending, because 1 divided by 0.04 equals 25.\n\nSay you spend Rs 60,000 a month. That is Rs 7.2 lakh a year. Multiply by 25 and you get Rs 1.8 crore. On paper, once you have Rs 1.8 crore invested, you are financially independent.\n\nThe catch is that the 4% rule was built on US market history and US inflation, which has averaged around 2 to 3%. India is a different animal.\n\n## Why Indian inflation changes the math\n\nInflation in India has run higher and less predictably than in the US. Headline CPI has spent long stretches near 5 to 6%, and the lifestyle inflation that matters to an early retiree, such as private schooling, healthcare, and household help, often climbs faster than the official basket.\n\nTwo things follow from this.\n\nFirst, your expenses will roughly double every 12 to 14 years at 5 to 6% inflation. The Rs 7.2 lakh you spend today becomes Rs 14.4 lakh in your fifties and close to Rs 29 lakh in your sixties, in nominal terms. A corpus that felt huge at 40 can feel thin at 65 if you did not plan for this.\n\nSecond, a flat 4% withdrawal is aggressive for a retirement that might span 40 or 50 years instead of 30. Retire at 40 and you could be drawing down for half a century. Most Indian FIRE planners lean toward a 3 to 3.5% withdrawal rate for safety, which pushes the multiple up. At 3.3%, you need roughly 30x your annual expenses, not 25x.\n\nRun the same Rs 7.2 lakh a year through 30x and the target moves from Rs 1.8 crore to Rs 2.16 crore. The gap between 25x and 30x is the price of India's inflation and a longer runway.\n\n## The savings rate is the real lever\n\nPeople obsess over which mutual fund to pick. The variable that decides when you reach FIRE is your savings rate, meaning the share of your take-home pay you invest rather than spend.\n\nThe relationship is not linear, and it is brutal in a good way. If you save 10% of your income, you are funding a long career. Push your savings rate to 40 or 50%, and the timeline to financial independence collapses, because you are doing two things at once: building the corpus faster and lowering the annual expense number that corpus has to cover. A person who lives on 50% of their income needs a smaller pile than someone who lives on 80% of the same income, and they build that smaller pile in far less time.\n\nFor most salaried Indians chasing FIRE, a savings rate in the 40 to 60% range is what makes early retirement realistic within 12 to 20 years. Below 30%, \"early\" usually means a few years before 60, not retirement at 40.\n\n## Run your own numbers\n\nAverages are useless for your actual decision. Your rent, your city, whether you have kids, and whether you own a home change everything. Before you commit to a target, plug your real expenses, expected return, and inflation assumption into a [retirement corpus calculator](/calculators/retirement) and see what corpus your own life demands. Treat the output as a starting range, not a promise, and rerun it every couple of years as your spending changes.\n\nA sensible way to stress-test the result: assume 5 to 6% inflation, assume equity returns no higher than 10 to 11% over the long run, and use a withdrawal rate of 3 to 3.5% rather than 4%. If the plan still works under those conservative inputs, you have built in a margin of safety.\n\n## Honest steps, not hype\n\nFIRE content online is full of screenshots of huge portfolios and vague promises. Here is the unglamorous version that actually works.\n\nTrack every rupee for three months so you know your true annual expenses. This single number drives your entire target, and most people guess it wrong.\n\nKill high-interest debt first. No investment reliably beats the 15 to 40% you pay on credit cards and personal loans, so clearing that is a guaranteed return.\n\nBuild an emergency fund of six to twelve months of expenses in a liquid instrument before you lock money into long-term equity. Without it, one job loss or medical event forces you to sell investments at the worst time.\n\nAutomate investing into low-cost, diversified equity funds through SIPs, and let time and compounding do the heavy lifting. Do not try to time the market.\n\nSeparately, plan for healthcare. A big medical bill is the classic thing that wrecks an early-retirement corpus, so a solid health insurance policy is part of the plan, not an afterthought.\n\n## A realistic view\n\nFIRE in India is achievable, but the honest version needs a bigger corpus and a higher savings rate than the imported 4% math suggests. Aim closer to 30x your annual expenses, assume inflation will keep gnawing at your number, and treat the savings rate as the thing you actually control. Some people pursue a softer version, sometimes called Coast FIRE or Barista FIRE, where they build enough early that they only need light work later. That is a valid path too.\n\nNone of this is financial advice, and your situation deserves its own numbers and, ideally, a fee-only advisor. But the framework is sound: know your spending, respect inflation, save hard, and let a conservative withdrawal rate keep you safe for the long haul.",
+    bodyMarkdown: `FIRE means financial independence, retire early. In India, a common planning target is 25 to 33 times your yearly expenses. If you spend ₹60,000 a month, or ₹7.2 lakh a year, that is ₹1.8 crore to ₹2.4 crore in today's money. The longer your retirement, the closer you should be to the higher figure.
+
+## FIRE number for different monthly expenses
+
+| Monthly expenses | 25 times a year's spending (4%) | 30 times (3.3%) | 33 times (3%) |
+| --- | --- | --- | --- |
+| ₹40,000 | ₹1.20 crore | ₹1.44 crore | ₹1.58 crore |
+| ₹60,000 | ₹1.80 crore | ₹2.16 crore | ₹2.38 crore |
+| ₹1,00,000 | ₹3.00 crore | ₹3.60 crore | ₹3.96 crore |
+
+The percentage is how much of the corpus you withdraw in the first year. The [FIRE calculator](/calculators/fire) uses your own expenses, age and return.
+
+## Why the 4% rule may be too high for India
+
+The 25 times rule comes from US studies that tested a 30-year retirement with US returns and inflation. Two things are different here. Someone retiring at 42 may need the money for 45 years or more. And Indian inflation has usually been higher. A lower first-year withdrawal of 3% to 3.5% leaves more room for bad years.
+
+## Plan in future rupees
+
+These targets are in today's prices. If you plan to stop work in 15 years and prices rise 6% a year, ₹60,000 a month becomes about ₹1.44 lakh. The 30 times target then becomes about ₹5.18 crore. Leaving this out is the most common mistake in early retirement plans.
+
+## How your savings rate decides the timeline
+
+The table starts from zero savings and assumes returns 5% above inflation each year, with a target of 30 times expenses.
+
+| Share of take-home pay you invest | Years to reach the target |
+| --- | --- |
+| 20% | 40 |
+| 30% | 31 |
+| 40% | 25 |
+| 50% | 19 |
+| 60% | 15 |
+
+A higher savings rate helps twice: you invest more, and you need a smaller corpus because you live on less. Real returns can be lower than 5%, so treat these as rough guides.
+
+## Costs that early retirees miss
+
+- **Health insurance.** Employer cover ends when you leave. Buy your own policy while you are healthy. See our [health insurance guide](/blog/health-insurance-guide-india-2026).
+- **Locked money.** EPF, NPS and PPF have withdrawal rules, so you need enough outside them for the years before 60.
+- **Tax on withdrawals.** Equity gains above ₹1.25 lakh a year are taxed at 12.5%, and interest at slab rates.
+- **Large one-time expenses**, such as children's education, a car or home repairs. Keep these separate from the monthly figure.
+
+## A step-by-step FIRE plan
+
+1. Track real spending for at least three months.
+2. Clear credit cards and personal loans.
+3. Build an [emergency fund](/blog/emergency-fund-guide) of 6 to 12 months.
+4. Raise your savings rate every time your pay rises, and invest it in a mix of equity and debt.
+5. Hold two to three years of expenses in low-risk assets before you stop working, so a market fall does not force you to sell.
+6. Recalculate every year.
+
+## Softer versions of FIRE
+
+Coast FIRE means you have already invested enough that it can grow to your retirement target without new money, so you only need to earn your current expenses. Barista FIRE means part-time work covers some of your costs. Both need a smaller corpus than stopping work completely. A [retirement calculator](/calculators/retirement) can compare these paths.`,
   },
   {
     slug: "gold-investment-guide-india",
-    title: "Gold Investment in India 2026: SGB vs Gold ETFs vs Digital Gold",
-    excerpt: "Four ways to buy gold in India: Sovereign Gold Bonds, Gold ETFs, digital gold, and physical gold. Returns, tax, liquidity, and which one to pick.",
+    title: "How to Invest in Gold in India: Options, Costs and Tax",
+    metaTitle: "How to Invest in Gold in India: 5 Ways, Cost and Tax",
+    excerpt: "You can hold gold as jewellery, coins, ETFs, gold funds or listed SGBs. Compare the costs, risks and tax on each, and how much gold people usually hold.",
     category: "Investing",
-    readMinutes: 8,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Gold ETFs and funds have no making charges or storage.",
+      "Jewellery costs the most to buy and resell.",
+      "Digital gold sold on apps is outside SEBI's rules.",
+    ],
+    faq: [
+      { q: "Can I start a gold SIP with a small amount?", a: "Yes. Gold mutual funds accept monthly SIPs, and the minimum depends on the fund. You do not need a demat account." },
+      { q: "Is gold a safe investment?", a: "Gold does not carry the risk of a company failing, but its price moves up and down. It can lose value over several years, so it is not the same as a fixed deposit." },
+      { q: "Is GST charged when I buy a gold ETF?", a: "No GST is charged on buying ETF units. The fund's costs are taken through its expense ratio, and your broker may charge brokerage." },
+    ],
     date: "Jul 28, 2026",
-    keywords: ["gold investment india","sovereign gold bond","gold ETF india","digital gold","physical gold investment","gold price 2026","SGB vs gold ETF","best way to buy gold india"],
+    updated: "Dec 24, 2026",
+    keywords: ["gold investment india", "how to invest in gold", "gold etf", "gold mutual fund", "digital gold", "tax on gold india"],
     art: { variant: "coins", palette: "brass" },
-    bodyMarkdown: "Indians have always trusted gold. It sits at weddings, backs loans in a crisis, and passes across generations in ways that bank balances do not. But the ways to invest in it have changed completely in the last decade. You no longer have to buy jewellery or bars from the local jeweller to hold gold. There are now at least four distinct routes, and they work very differently as investments.\n\nThis guide compares Sovereign Gold Bonds, Gold ETFs, digital gold, and physical gold across the things that matter: returns, tax, safety, liquidity, and cost. By the end, you will know exactly which one suits your situation.\n\n## Sovereign Gold Bonds\n\nSovereign Gold Bonds, or SGBs, are issued by the Reserve Bank of India on behalf of the government. When you buy one, you are lending the government money that is linked to the price of gold rather than to an interest rate. The key features that make SGBs the best option for most long-term gold investors are hard to beat.\n\nYou earn a fixed interest of 2.5% per annum on your initial investment, paid every six months directly to your bank account. This interest is taxable, but the capital gains when you sell or when the bond matures are completely tax-free if you hold until maturity of 8 years. You can also exit after 5 years on interest payment dates. The bonds are issued in demat form, so there is no storage risk. And unlike physical gold, there is no making charge, no GST, and no purity question.\n\nThere is one catch: SGB issuance has effectively stopped since 2024. The government did not announce a new tranche in the 2024-25 or 2025-26 financial years. If you hold existing SGBs, keep them until maturity, because the tax-free capital gain is too valuable to give up early. If you are a new investor looking for alternatives, you will need to choose among the options below.\n\n## Gold ETFs\n\nGold Exchange Traded Funds are mutual fund units that track the price of gold. Each unit represents a tiny fraction of a gram of gold, and the fund holds physical gold in vaults on your behalf.\n\nGold ETFs trade on stock exchanges just like equity shares. You can buy and sell them anytime during market hours through your regular demat and trading account on Zerodha, Groww, or any other broker. The expense ratio, which is the annual fee the fund charges, ranges from 0.5% to 1% depending on the fund. This is higher than an index fund but still far cheaper than the costs of buying physical gold.\n\nOn tax: if you hold a Gold ETF for more than 3 years, gains are taxed at 20% with indexation benefit. If you sell within 3 years, gains are added to your income and taxed at your slab rate. This is less tax-efficient than SGBs, which are completely tax-free on maturity, but still reasonable.\n\nGold ETFs are a good option if you already have a demat account and want the ability to sell in small quantities at any time. The main downsides are the expense ratio that eats into returns and the lack of any interest income that SGBs provide.\n\n## Digital Gold\n\nDigital gold is sold by private players like MMTC-PAMP through apps like Groww, Paytm Money, PhonePe, and Google Pay. You can buy as little as Re 1 worth of gold, and it is stored in insured vaults. The concept is simple: pay via UPI, own a fraction of a gram, and sell back whenever you want.\n\nThe convenience is unmatched. But the costs are higher than they appear. The buy-sell spread on digital gold typically runs 2 to 3%, meaning you lose that much the moment you purchase. There is also an annual storage fee of roughly 1 to 2% that most platforms deduct. Unlike SGBs or ETFs, there is no interest, no dividend, and no tax advantage. Capital gains on digital gold are taxed exactly like physical gold: long-term capital gains at 20% with indexation after 3 years.\n\nDigital gold works well for small, regular amounts, say a few hundred rupees a month as a savings habit. But the spread and storage costs make it an expensive option for large sums. Use it for convenience, not for serious investment.\n\n## Physical Gold: Jewellery, Coins, and Bars\n\nPhysical gold is what most Indians still instinctively think of when they hear the word \u201cgold.\u201d Jewellery, in particular, is deeply tied to cultural events. But as a pure investment, it has the highest costs and the lowest returns.\n\nLet us count the costs. Making charges on jewellery range from 6% to 20% depending on the design. GST of 3% applies on the full purchase price. When you sell, the jeweller deducts 3% to 5% as wastage and making loss. A typical piece of jewellery needs the gold price to rise 15% to 20% before you break even. Coins and bars from reputed sellers like MMTC-PAMP or SBI have lower making charges, around 2% to 5%, but still carry a buy-sell spread of roughly 3%.\n\nThere is also the matter of purity. Even with BIS hallmarking now mandatory, the resale process is not as simple as selling an ETF. You need to find a buyer and negotiate. And storage: a bank locker costs roughly Rs 1,000 to Rs 3,000 per year depending on the city.\n\nPhysical gold is not an investment in any practical sense. It is a store of cultural and emotional value that happens to rise in price over time. If you are buying gold solely to grow your wealth, the other options are strictly better.\n\n## Which One Should You Pick?\n\nIf you hold existing SGBs, do not sell them early. The 2.5% interest plus tax-free capital gains make them the best gold investment product India has ever created.\n\nIf you are buying fresh and you have a demat account, go with a Gold ETF. It offers the lowest cost among currently available options, full liquidity, and no counterparty risk beyond that of the fund itself. The tax treatment at 20% with indexation is reasonable for a long-term holding.\n\nIf you want to buy small amounts regularly as a digital savings habit, digital gold is acceptable for its convenience. But be aware that the spread and storage costs mean you will need a larger price rise to generate the same return as an ETF.\n\nIf you are buying for a wedding or a festival, that is jewellery, not investment. Buy it for the occasion, mentally write off the making charges, and do not count it as part of your financial portfolio.\n\n## How Much Gold Should You Hold?\n\nMost financial planners recommend keeping gold at 5% to 10% of your total investment portfolio. Gold acts as a hedge against equity market downturns and currency depreciation. It does not produce income like dividends or interest, and its long-term returns have historically been lower than equity. But it reduces the overall volatility of your portfolio, and in a crisis, gold has often held its value when stocks have dropped.\n\nA reasonable allocation for a balanced Indian portfolio would be roughly 10% in gold, 60% in equity mutual funds or index funds, 20% in fixed income like PPF or debt funds, and 10% in cash or liquid funds. Use our **[PPF calculator](/calculators/ppf)** to see how the fixed-income portion grows, and our **[SIP calculator](/calculators/sip)** to plan your equity investments alongside.\n\n## The Bottom Line on Gold in India\n\nGold has a role in every Indian portfolio, but the way you buy it matters enormously to your returns. SGBs (if you can find them) are the best option. Gold ETFs are the best currently available option for new investors. Digital gold is for convenience and small amounts. Physical jewellery is for wearing, not for wealth-building. Choose accordingly, and your portfolio will thank you over the next decade.",
+    bodyMarkdown: `The main ways to invest in gold in India are gold ETFs, gold mutual funds, coins and bars, digital gold, and Sovereign Gold Bonds bought from other investors. ETFs and funds are the simplest if you want only the price of gold, because there are no making charges and nothing to store. Jewellery costs the most to buy and resell.
+
+## Ways to invest in gold compared
+
+| Option | Main costs | What to know |
+| --- | --- | --- |
+| Gold ETF | Fund expense ratio, brokerage | Needs a demat account; regulated by SEBI |
+| Gold mutual fund | Expense ratio of the fund plus the ETF it holds | No demat account; monthly SIP possible |
+| Coins and bars | 3% GST, seller's margin, storage | You carry the theft and purity risk |
+| Jewellery | 3% GST and making charges | Making charges are not recovered on resale |
+| Digital gold | 3% GST, gap between buy and sell price | Not regulated by SEBI |
+| Sovereign Gold Bond (SGB) | Market price on the exchange | No new issue since February 2024 |
+
+SEBI warned the public on 8 November 2025 that digital gold products sold on apps are outside its rules. If the company fails, SEBI's investor protection does not apply.
+
+## How gold investment is taxed
+
+| Holding | Sold within | Tax if sold later |
+| --- | --- | --- |
+| Gold ETF | 12 months: your slab rate | 12.5%, no indexation |
+| Gold mutual fund, coins, jewellery, digital gold | 24 months: your slab rate | 12.5%, no indexation |
+
+The older rule of 20% with indexation after three years no longer applies.
+
+## Example: what making charges do to your return
+
+Suppose you buy jewellery with ₹1,00,000 of gold in it and pay 12% making charges and 3% GST. The bill is about ₹1,15,360. The gold price would have to rise by more than 15% before you could sell the gold content and get your money back. A coin or ETF starts with a much smaller gap. Check a bill with the [live gold rate and price calculator](/gold-rate).
+
+## How much gold to hold
+
+Gold pays no interest or dividend. Its return comes only from the price, which can stay flat or fall for years. That is why many people keep it as a small part of their savings, next to equity and fixed income. The right share depends on your goals and how much price movement you can accept.
+
+## Points to check before buying gold
+
+- **Coins and jewellery:** look for the BIS hallmark and the six-character HUID code, which you can check in the BIS Care app.
+- **ETFs:** compare the expense ratio, the tracking difference and how much is traded each day.
+- **SGBs on the exchange:** compare the price with the current gold value and check the maturity date.
+
+For a closer look at three of these, read [SGB vs physical gold vs gold ETF](/blog/sgb-vs-physical-gold-vs-gold-etf). If you already own gold and need cash, see [how gold loans work](/blog/gold-loan-guide-india).`,
   },
   {
     slug: "mutual-funds-beginners-india",
-    title: "Mutual Funds for Beginners in India: Types, SIP, and How to Start",
-    metaTitle: "Mutual Funds for Beginners India (2026): Types & SIP",
-    excerpt: "Everything a beginner in India needs to know about mutual funds: types (large cap, mid cap, small cap), how SIP works, expense ratios, and step-by-step how to start investing.",
+    title: "Mutual Funds for Beginners in India: How They Work",
+    metaTitle: "Mutual Funds for Beginners in India: Start Here (2026)",
+    excerpt: "A mutual fund pools money and buys shares or bonds for you. Learn the fund types, direct vs regular plans, costs, tax and how to start with a small SIP.",
     category: "Investing",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Match the fund type to when you need the money.",
+      "Direct plans cost less than regular plans of the same fund.",
+      "Returns are not guaranteed, even over long periods.",
+    ],
     date: "Jul 28, 2026",
-    keywords: ["mutual funds for beginners india","types of mutual funds","what is sip","how to invest in mutual funds india","large cap mid cap small cap","best mutual funds for beginners","expense ratio mutual fund","index fund vs active fund india"],
+    updated: "Dec 24, 2026",
+    keywords: ["mutual funds for beginners", "what is mutual fund", "how to invest in mutual funds", "direct vs regular mutual fund", "mutual fund types india"],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: "A mutual fund is simply a pool of money from many investors that a professional fund manager invests in stocks, bonds, or other assets. Instead of buying 20 different stocks yourself, you buy one mutual fund and get exposure to all of them instantly. For beginners in India, mutual funds are the single best way to start investing because they offer diversification, professional management, and the ability to start with as little as Rs 500.\n\nYet most beginners get confused by the jargon: large cap, mid cap, small cap, active vs index, direct vs regular, expense ratios, exit loads. This guide cuts through the noise and tells you exactly what you need to know to start.\n\n## What is a mutual fund?\n\nThink of a mutual fund like a vegetable market. You give the fund your Rs 1,000 (or Rs 500, or whatever you can spare), and the fund manager uses it to buy a basket of stocks or bonds that fits the fund\u2019s stated goal. If the basket\u2019s value goes up, your investment goes up. If it goes down, yours goes down too. You own a tiny slice of everything in that basket.\n\nEvery mutual fund has a **Net Asset Value** or NAV, which is the price of one unit of the fund. When you invest, you buy units at the current NAV. When you redeem, you sell them back at that day\u2019s NAV.\n\n## Types of mutual funds by asset class\n\n**Equity mutual funds** invest primarily in stock market shares. These have the highest long-term return potential and the highest short-term volatility. Within equity, funds are further classified by the size of companies they invest in: large cap funds invest in the top 100 companies by market capitalisation, mid cap funds in companies ranked 101 to 250, and small cap funds in the rest. Large cap funds are the most stable. Small cap funds can deliver spectacular returns or sharp losses. A beginner should start with large cap or flexi cap funds.\n\n**Debt mutual funds** invest in bonds, treasury bills, and other fixed-income instruments. They are safer than equity funds but offer lower returns, typically 6 to 8% per year. These are suitable for money you will need within 1 to 3 years.\n\n**Hybrid mutual funds** invest in a mix of equity and debt. A balanced advantage fund, for example, automatically shifts between equity and debt based on market conditions. These are a good option for beginners who want a single fund that handles asset allocation.\n\n**Index funds** are a special type of equity fund that does not try to pick winning stocks. Instead, it simply buys all the stocks in an index, such as the Nifty 50 or Sensex, in the exact same proportion. Because there is no fund manager making active decisions, index funds have very low expense ratios. Studies consistently show that most active fund managers fail to beat the index over long periods, which makes index funds the default recommendation for beginners.\n\n## What is a SIP?\n\nA Systematic Investment Plan or SIP is the most popular way to invest in mutual funds in India. Instead of investing a large lump sum, you invest a fixed amount every month, week, or quarter. A SIP of even Rs 500 per month is enough to start.\n\nSIPs work because of **rupee cost averaging**. When the market is high, your fixed amount buys fewer units. When the market is low, it buys more units. Over time, this averages your purchase price and removes the need to time the market. It also builds a disciplined savings habit.\n\nUse our **[SIP calculator](/calculators/sip)** to see how much a monthly SIP of any amount grows over 5, 10, 15, 20, or 30 years at different expected returns.\n\n## Understanding costs: expense ratio and exit load\n\nEvery mutual fund charges an **expense ratio**, which is the annual fee the fund deducts from your investment to cover management, administration, and other costs. For an active equity fund, this is typically 1 to 1.5% per year. For an index fund or ETF, it is 0.1 to 0.5%. This difference matters enormously over time. A 1% higher expense ratio on a Rs 10 lakh investment over 20 years at 12% return costs you roughly Rs 5 lakh in lost compounding.\n\nAn **exit load** is a fee charged when you redeem your investment before a certain period, usually 3 months to 1 year for equity funds. Most equity funds charge 1% if you exit within 3 months and nothing thereafter. Always check the exit load before investing.\n\n**Direct vs Regular plans** matter more than most beginners realise. A direct plan has no commission because you buy directly from the fund company or through a platform like Groww or Zerodha Coin. A regular plan includes a commission paid to a distributor or agent. The expense ratio of a regular plan is roughly 0.5 to 1% higher than the direct plan of the same fund. Always choose the direct plan unless you are paying for genuine financial advice.\n\n## How to start investing in mutual funds in India\n\nFirst, complete your KYC. You need a PAN card and Aadhaar. You can complete your KYC online through any investment platform: Groww, Zerodha Coin, ET Money, or Kuvera. This is a one-time process.\n\nSecond, decide your investment goal. Are you investing for retirement in 25 years, a house down payment in 7 years, or your child\u2019s education in 15 years? Your goal\u2019s time horizon determines which type of fund to pick. Money you will not touch for 7 years or more can go into equity funds. Money you need within 3 years should go into debt funds.\n\nThird, pick your fund. For a beginner, the simplest choice is an index fund tracking the Nifty 50 or Sensex. The UTI Nifty 50 Index Fund and the HDFC Index Fund are popular options with expense ratios under 0.2%. If you want a slightly higher return potential with moderate risk, a flexi cap fund or a large cap fund is a reasonable choice.\n\nFourth, start a monthly SIP through an investment platform. Link your bank account, set your monthly amount (as low as Rs 500), and the investment happens automatically every month. Increase the amount by 10% every year using a **[step-up SIP calculator](/calculators/step-up-sip)** to accelerate your wealth building.\n\nFifth, do not check your fund value every day. Mutual funds, especially equity funds, fluctuate in the short term. Checking daily causes unnecessary anxiety and may tempt you to sell at the wrong time. Check once a quarter or once a year. Stay invested for at least 5 to 7 years.\n\n## How many mutual funds should you own?\n\nA common beginner mistake is owning too many funds. Three to four funds are enough for most people: one index fund (Nifty 50), one flexi cap or large cap fund, and one mid cap fund if you have a higher risk appetite. Owning more than 5 or 6 funds simply means you own the same stocks multiple times with different expense ratios. There is no diversification benefit beyond 4 or 5 funds.\n\nRead our detailed guides on **[how to start investing in India](/blog/how-to-start-investing-in-india)** and the **[SIP vs lumpsum debate](/blog/sip-vs-lumpsum)** for deeper context.\n\n## What about the ₹1 crore goal?\n\nMany beginners ask how much SIP they need to reach 1 crore. The answer depends entirely on time. At 12% expected return, a monthly SIP of roughly 2,850 reaches 1 crore in 30 years. At 10,000 per month, you reach 1 crore in 20 years. Our **[SIP to become a crorepati guide](/blog/sip-to-become-crorepati)** has the full breakdown for every time horizon.\n\n## The bottom line for beginners in India\n\nStart with an index fund through a monthly SIP. Choose the direct plan. Keep your expense ratio below 0.5%. Stay invested for at least 7 years. Increase your SIP amount every year as your income grows. That is 80% of what you need to know. The remaining 20% is learning gradually, and you can learn that through the other guides on this site. The hardest step is the first one: starting. Open an account, set up a Rs 500 SIP, and let time do the work.",
+    bodyMarkdown: `A mutual fund collects money from many people and invests it in shares, bonds or both. You own units, and their price, called NAV, changes every working day. To start, complete KYC, pick a fund type that matches when you need the money, choose the direct plan if you do not need an adviser, and begin with a small monthly SIP.
+
+## Types of mutual funds
+
+| Fund type | Mainly holds | Often used for |
+| --- | --- | --- |
+| Liquid fund | Very short-term debt | Money needed within months |
+| Debt fund | Bonds | Goals 1 to 3 years away |
+| Hybrid fund | Shares and bonds | 3 to 5 years, with some risk |
+| Index fund | All shares in an index such as Nifty 50 | 5 to 7 years or more, low cost |
+| Active equity fund | Shares picked by a manager | 7 years or more |
+
+None of these is guaranteed. Equity funds can fall by a third or more in a bad year. SEBI requires every fund to show a riskometer, from low to very high.
+
+## Direct plan vs regular plan
+
+Every fund has two versions with the same portfolio. A regular plan pays commission to a distributor, so its yearly cost is higher. A direct plan has no commission.
+
+The gap looks small but adds up. If ₹10 lakh earns 12% for 20 years it becomes about ₹96.5 lakh. At 11%, after 1% more in yearly cost, it becomes about ₹80.6 lakh. That is a difference of about ₹15.8 lakh.
+
+## How to start investing in a mutual fund
+
+1. **Complete KYC** with PAN and proof of address. It is done once and works for all fund houses.
+2. **Fix the goal and date.** Money needed within three years is usually kept out of equity.
+3. **Pick a category**, then compare funds inside it by cost, how closely they follow the index, and results over several periods.
+4. **Choose direct or regular**, and the growth option if you do not need payouts.
+5. **Set up a SIP** or invest a lump sum on the fund house website, MF Central or a SEBI-registered platform.
+
+## Costs to check before you invest
+
+- **Expense ratio:** a yearly charge already taken out of the NAV.
+- **Exit load:** a fee for selling early. Many equity funds charge 1% if you sell within a year, but it varies.
+- **Stamp duty:** 0.005% on purchases.
+
+The expense ratio and exit load are listed in the fund's factsheet. Here is [how to read a factsheet](/blog/how-to-read-mutual-fund-factsheet).
+
+## How mutual fund gains are taxed
+
+| Fund | Sold within 12 months | Sold later |
+| --- | --- | --- |
+| Equity fund (65% or more in Indian shares) | 20% | 12.5% on gains above ₹1.25 lakh a year |
+| Debt fund bought after 1 April 2023 | Slab rate | Slab rate |
+
+Use the [SIP calculator](/calculators/sip) to see how a monthly amount could grow. If you want to begin with a very small sum, read [how to start investing with ₹500](/blog/how-to-start-investing-500-rs).`,
     faq: [
-      { q: "What is the minimum amount needed to start a mutual fund SIP in India?", a: "You can start a SIP in most Indian mutual funds with as little as Rs 500 per month. Some funds allow even Rs 100 through certain platforms." },
-      { q: "Which is better for beginners: active mutual funds or index funds?", a: "Index funds are generally better for beginners. They have lower expense ratios (0.1 to 0.5% vs 1 to 1.5% for active funds), do not depend on a fund manager's skill, and most active funds fail to beat their index over long periods." },
-      { q: "What is the difference between direct and regular mutual fund plans?", a: "Direct plans have no commission because you invest directly with the fund or through a platform. Regular plans include a distributor commission, making their expense ratio 0.5 to 1% higher. Always choose direct plans unless you are paying for personalised financial advice." },
-      { q: "How many mutual funds should a beginner own?", a: "Three to four funds is enough for most beginners: one Nifty 50 index fund, one flexi cap or large cap fund, and optionally one mid cap fund. Owning more than five or six funds creates overlap without meaningful diversification benefit." },
-      { q: "Can I lose money in mutual funds?", a: "Yes, equity mutual funds can lose value in the short term because they invest in the stock market. However, over longer periods of 7 years or more, equity mutual funds have historically delivered positive returns. Debt funds are safer but also carry some interest rate risk. No mutual fund is guaranteed like a bank FD." },
+      { q: "Can I lose all my money in a mutual fund?", a: "A diversified fund losing everything is very unlikely because it holds many securities. But the value can fall a lot, and you can sell for less than you paid." },
+      { q: "Is my money safe if the fund house shuts down?", a: "The securities are held in a trust by a separate custodian, not by the fund house. SEBI rules allow the scheme to be moved to another fund house or paid out." },
+      { q: "Can I stop a SIP at any time?", a: "Yes. You can pause or cancel a SIP. The units you own stay invested until you sell them." },
     ],
   },
   ...morePosts,

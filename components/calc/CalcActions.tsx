@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { getShareUrl } from "@/lib/shareState";
 
 // Calculators that have a live embeddable widget at /widgets/<slug>, with the
 // iframe height that fits each one. Only these show the "Embed" button, which
-// hands a publisher the copy-paste snippet (iframe + a real credit link) — the
-// snippet is what earns CoinMind a backlink when they paste it on their site.
+// hands a publisher the copy-paste snippet. The optional credit links only the word
+// "CoinMind", with nofollow: Google treats keyword links in widgets as link spam.
 const WIDGET_HEIGHTS: Record<string, number> = {
   sip: 500,
   emi: 500,
@@ -23,9 +24,8 @@ export default function CalcActions({ title, url }: { title: string; url: string
   const [showEmbed, setShowEmbed] = useState(false);
   const [embedCopied, setEmbedCopied] = useState(false);
 
-  // The live window URL carries the calculator's current state in its query
-  // params, so sharing sends the exact result the user is looking at.
-  const liveUrl = () => (typeof window !== "undefined" ? window.location.href : url);
+  // Carries the current inputs, so sharing sends the result the user is looking at.
+  const liveUrl = () => (typeof window !== "undefined" ? getShareUrl() : url);
 
   // Derive the slug + origin from the canonical calculator URL (e.g.
   // https://coinmind.in/calculators/sip), so the embed snippet always points at
@@ -35,7 +35,7 @@ export default function CalcActions({ title, url }: { title: string; url: string
   const height = WIDGET_HEIGHTS[slug];
   const embedCode =
     `<iframe src="${base}/widgets/${slug}" width="100%" height="${height}" frameborder="0" loading="lazy" style="border:0;border-radius:12px;max-width:680px;"></iframe>\n` +
-    `<p style="font:13px/1.5 system-ui,sans-serif;text-align:center;margin:6px 0;">Free <a href="${base}/calculators/${slug}" target="_blank" rel="noopener">${title}</a> by CoinMind</p>`;
+    `<p style="font:13px/1.5 system-ui,sans-serif;text-align:center;margin:6px 0;">Calculator by <a href="${base}" target="_blank" rel="nofollow noopener">CoinMind</a></p>`;
 
   const handleWhatsApp = () => {
     trackEvent("calculator_share", { method: "whatsapp", slug });
@@ -126,7 +126,7 @@ export default function CalcActions({ title, url }: { title: string; url: string
         <div className="mt-3 rounded-xl border border-line bg-paper-2 p-4">
           <div className="flex items-center justify-between gap-3">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
-              Embed this calculator — free
+              Embed this calculator for free
             </p>
             <button
               type="button"
@@ -140,7 +140,7 @@ export default function CalcActions({ title, url }: { title: string; url: string
             {embedCode}
           </pre>
           <p className="mt-2 text-xs text-ink-faint">
-            Paste the whole snippet on your site. Free to use — the small credit line keeps the widget free.
+            Paste the code on your site. The credit line is optional.
           </p>
         </div>
       )}

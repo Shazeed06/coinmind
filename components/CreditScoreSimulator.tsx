@@ -6,11 +6,11 @@ import { ArrowRight, CheckCircle2, Sparkles, TrendingUp } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 function getTier(score: number): { label: string; badge: string } {
-  if (score >= 780) return { label: "Excellent (Best Loan Rates)", badge: "bg-gold text-ink border-gold" };
-  if (score >= 750) return { label: "Very Good (Instant Approvals)", badge: "bg-gold-soft text-gold-ink border-gold/40" };
-  if (score >= 700) return { label: "Good (Approval Ready)", badge: "bg-paper-2 text-ink border-line-strong" };
-  if (score >= 650) return { label: "Fair (Higher Interest)", badge: "bg-amber-50 text-amber-800 border-amber-200" };
-  return { label: "Needs Rebuild", badge: "bg-rose-50 text-rose-800 border-rose-200" };
+  if (score >= 780) return { label: "Excellent", badge: "bg-gold text-ink border-gold" };
+  if (score >= 750) return { label: "Very good", badge: "bg-gold-soft text-gold-ink border-gold/40" };
+  if (score >= 700) return { label: "Good", badge: "bg-paper-2 text-ink border-line-strong" };
+  if (score >= 650) return { label: "Fair", badge: "bg-amber-50 text-amber-800 border-amber-200" };
+  return { label: "Needs work", badge: "bg-rose-50 text-rose-800 border-rose-200" };
 }
 
 export default function CreditScoreSimulator() {
@@ -30,7 +30,8 @@ export default function CreditScoreSimulator() {
   };
 
   const sim = useMemo(() => {
-    // Realistic point gain model capped at 850 (standard CIBIL/FICO ceiling for consumer range)
+    // Illustrative weights only: bureaus do not publish their formulas. The result
+    // is capped at 845 and the copy below says it is not a prediction.
     const utilDrop = Math.max(0, currentUtil - targetUtil);
     let utilGain = 0;
     if (utilDrop > 0) {
@@ -69,16 +70,16 @@ export default function CreditScoreSimulator() {
     <div className="my-8 rounded-[28px] border border-line bg-white p-5 sm:p-7 not-prose">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3.5 py-1 text-xs font-semibold text-gold-ink">
-          <Sparkles className="h-3.5 w-3.5" /> Interactive 90-Day CIBIL Booster Simulator
+          <Sparkles className="h-3.5 w-3.5" /> Credit score what-if tool
         </span>
-        <span className="text-xs font-medium text-ink-faint">Instant · Private · No PAN needed</span>
+        <span className="text-xs font-medium text-ink-faint">Runs in your browser · No PAN needed</span>
       </div>
 
       <h3 className="mt-3 text-xl sm:text-2xl font-display text-ink">
-        See how many points you can add in 3 months
+        See which habits could move your credit score
       </h3>
       <p className="mt-1 text-sm text-ink-soft">
-        Slide your current score and credit card usage to estimate your realistic 90-day CIBIL/credit score boost.
+        An illustration, not a prediction. Credit bureaus do not publish their formulas, so the points below are our own rough weights. Your real score may change by more, less or not at all.
       </p>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12" onChange={trackSim}>
@@ -87,7 +88,7 @@ export default function CreditScoreSimulator() {
           <div className="rounded-2xl border border-line bg-paper-2/60 p-4">
             <div className="flex items-center justify-between text-sm">
               <label htmlFor="cibil-current" className="font-semibold text-ink">
-                Current Credit / CIBIL Score
+                Current credit score
               </label>
               <span className="rounded-lg border border-line bg-white px-3 py-1 font-bold tabular-nums text-ink">
                 {currentScore}
@@ -115,7 +116,7 @@ export default function CreditScoreSimulator() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-line bg-paper-2/60 p-4">
               <div className="flex items-center justify-between text-xs font-semibold text-ink">
-                <label htmlFor="cibil-cur-util">Current Card Usage</label>
+                <label htmlFor="cibil-cur-util">Card limit used now</label>
                 <span className="rounded-md bg-white px-2 py-0.5 font-bold tabular-nums text-ink">{currentUtil}%</span>
               </div>
               <input
@@ -137,7 +138,7 @@ export default function CreditScoreSimulator() {
 
             <div className="rounded-2xl border border-line bg-paper-2/60 p-4">
               <div className="flex items-center justify-between text-xs font-semibold text-ink">
-                <label htmlFor="cibil-tgt-util">Target Card Usage</label>
+                <label htmlFor="cibil-tgt-util">Card limit used later</label>
                 <span className="rounded-md bg-white px-2 py-0.5 font-bold tabular-nums text-gold-ink">{targetUtil}%</span>
               </div>
               <input
@@ -156,8 +157,8 @@ export default function CreditScoreSimulator() {
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {[
-              { checked: onTimeStreak, set: setOnTimeStreak, label: "3 months 100% on-time EMIs & bills" },
-              { checked: disputeError, set: setDisputeError, label: "Fix a wrong late mark / report error" },
+              { checked: onTimeStreak, set: setOnTimeStreak, label: "Pay every EMI and card bill on time for 3 months" },
+              { checked: disputeError, set: setDisputeError, label: "Correct a wrong late-payment entry" },
               { checked: noNewInquiries, set: setNoNewInquiries, label: "Pause new loan/card applications" },
               { checked: keepOldCards, set: setKeepOldCards, label: "Keep oldest credit card active" },
             ].map((item) => (
@@ -186,7 +187,7 @@ export default function CreditScoreSimulator() {
           <div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-ink-faint">
-                Projected 90-Day Score
+                Illustrated score after 3 months
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-ink">
                 <TrendingUp className="h-3.5 w-3.5" /> +{sim.totalGain} pts
@@ -219,7 +220,7 @@ export default function CreditScoreSimulator() {
               <div className="mt-1.5 flex justify-between text-[11px] text-ink-faint tabular-nums">
                 <span>300</span>
                 <span>650</span>
-                <span className="font-semibold text-gold">750+ Prime</span>
+                <span className="font-semibold text-gold">750+</span>
                 <span>900</span>
               </div>
             </div>
@@ -227,21 +228,21 @@ export default function CreditScoreSimulator() {
             {/* Breakdown */}
             <div className="mt-5 space-y-2 border-t border-white/15 pt-3.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-ink-soft">Lowering utilization ({currentUtil}% → {targetUtil}%)</span>
+                <span className="text-ink-soft">Using less of the card limit ({currentUtil}% → {targetUtil}%)</span>
                 <span className="font-semibold text-gold tabular-nums">+{sim.utilGain} pts</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-ink-soft">90-day on-time payment streak</span>
+                <span className="text-ink-soft">Three months of on-time payments</span>
                 <span className="font-semibold text-gold tabular-nums">+{sim.paymentGain} pts</span>
               </div>
               {sim.disputeGain > 0 && (
                 <div className="flex justify-between">
-                  <span className="text-ink-soft">Disputing report error</span>
+                  <span className="text-ink-soft">Correcting a report error</span>
                   <span className="font-semibold text-gold tabular-nums">+{sim.disputeGain} pts</span>
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-ink-soft">Zero inquiries &amp; card age</span>
+                <span className="text-ink-soft">No new applications, old card kept</span>
                 <span className="font-semibold text-gold tabular-nums">+{sim.otherGain} pts</span>
               </div>
             </div>
@@ -252,13 +253,13 @@ export default function CreditScoreSimulator() {
               href="/calculators/home-loan-eligibility"
               className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gold px-4 py-2.5 text-xs font-bold text-ink transition-colors hover:bg-white"
             >
-              Check Loan Eligibility <ArrowRight className="h-3.5 w-3.5" />
+              Check loan eligibility <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/calculators/emi"
               className="inline-flex items-center justify-center gap-1 rounded-full border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white hover:border-gold"
             >
-              <CheckCircle2 className="h-3.5 w-3.5 text-gold" /> EMI Calc
+              <CheckCircle2 className="h-3.5 w-3.5 text-gold" /> EMI calculator
             </Link>
           </div>
         </div>

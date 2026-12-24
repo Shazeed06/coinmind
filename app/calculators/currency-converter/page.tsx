@@ -1,13 +1,15 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import Link from "next/link";
 import CurrencyConverter from "@/components/calc/CurrencyConverter";
 import CalcPage from "@/components/calc/CalcPage";
 import { CURRENCY_PAIRS, pairSlug } from "@/lib/pseo-currency";
 import { Formula, Eq } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "currency-converter")!;
-export const metadata = calcMeta("currency-converter", CALC.title + " - Live Exchange Rates", CALC.blurb);
+export const metadata = calcMeta(
+  "currency-converter",
+  "Currency Converter: USD, EUR, GBP and More to INR",
+  "Convert between 20+ currencies using mid-market rates updated daily. See dollar to rupee and other pairs, and what your bank may add on top."
+);
 
 // Internal links to the "<X> to INR" programmatic pages. Without these the 17
 // currency pages are reachable only from each other and from the sitemap, so
@@ -20,7 +22,7 @@ function PopularCurrencyPairs() {
         Popular currency pairs
       </h2>
       <p className="mt-2 text-ink-soft leading-relaxed">
-        Each pair has its own page with the live rate, a conversion table for
+        Each pair has its own page with the latest rate, a conversion table for
         common amounts, and what actually moves that exchange rate.
       </p>
       <div className="mt-5 flex flex-wrap gap-2.5">
@@ -44,9 +46,13 @@ export default function Page() {
       extra={<PopularCurrencyPairs />}
       slug="currency-converter"
       title="Currency Converter"
-      subtitle="Convert between 20+ world currencies at live exchange rates."
+      subtitle="Convert between more than 20 currencies using reference rates updated once a day."
       calculator={<CurrencyConverter />}
-      intro="A currency converter tells you what an amount in one currency is worth in another, using the latest exchange rates. Whether you are shopping abroad, paying an overseas tuition bill, sending or receiving a remittance, budgeting a holiday, or just curious what the dollar is doing against the rupee, this free currency converter gives you an instant, up-to-date figure with no sign-up and no ads in your way. Rates shown are mid-market reference rates, the level at which currencies trade between banks, so they are the fairest benchmark for judging what your bank, card or transfer service is really charging you once its margin is added."
+      quickAnswer={{
+        title: "How do I convert one currency to another?",
+        text: "Pick the two currencies and enter an amount. The converter uses the mid-market rate, which sits between the buying and selling rates banks use with each other. On 24 December 2026, 1 US dollar was about ₹92.91. Your bank or card will usually give you a little less than this.",
+      }}
+      intro="Use the result to check a quote, not as the rate you will get. Banks, cards and transfer services add a margin, a fee or both. The time of the last update is shown under the result."
       how={{
         heading: "How the conversion works",
         body: (
@@ -61,45 +67,41 @@ export default function Page() {
               <Eq name="result">(amount ÷ rate_from) × rate_to</Eq>
             </Formula>
             <p>
-              Rates are pulled from a live feed and refresh regularly. Real-world
-              rates you get from a bank or card usually include a small margin, so
-              treat this as the mid-market reference rate.
+              Rates come from open.er-api.com, which updates once a day. For
+              example, 100 euros is first turned into dollars and then into
+              rupees.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "Are these live exchange rates?",
-          a: "Yes. Rates are fetched from a live currency feed and refreshed regularly. They reflect the mid-market rate, which is the 'real' rate before any bank or card markup.",
+          q: "How often are the rates updated?",
+          a: "Once a day. The time of the last update is shown under the result. Market rates move all day, so check the rate with your bank just before you send or change money.",
         },
         {
           q: "Why is the rate different from what my bank gives?",
-          a: "Banks, cards and money-transfer services add a margin (spread) and sometimes fees on top of the mid-market rate. The rate here is the reference rate; expect to receive slightly less in practice.",
+          a: "Banks, cards and transfer services add a margin to the mid-market rate, and some add a fee. To find the real cost, compare the rupees you pay or receive with the figure shown here.",
         },
         {
           q: "How many currencies can I convert?",
-          a: "You can convert between 20+ major world currencies including USD, INR, EUR, GBP, JPY, AUD, CAD, CNY, AED and SGD. Use the dropdowns to pick any pair.",
-        },
-        {
-          q: "Is this converter free?",
-          a: "Completely free, with no sign-up and no limits. Convert as many amounts and currency pairs as you like.",
+          a: "More than 20, including USD, INR, EUR, GBP, JPY, AUD, CAD, CNY, AED and SGD. You can pick any pair.",
         },
         {
           q: "Why do exchange rates change every day?",
-          a: "Currencies are traded continuously, so their prices move with supply and demand. The main drivers are interest rate differences between countries, inflation, trade and current account balances, crude oil prices (which matter a lot for the rupee since India imports most of its oil), foreign investor flows into and out of Indian markets, and occasional intervention by the Reserve Bank of India. A rate you see today can move by a fraction of a percent within hours.",
+          a: "Currencies are traded all day, so prices move with demand. Interest rates, inflation, trade and foreign investment all matter. For the rupee, the price of crude oil is important because India imports most of its oil. The RBI may also buy or sell dollars to limit sharp moves.",
         },
         {
           q: "What is the difference between the buying rate and the selling rate?",
-          a: "Banks and money changers quote two rates around the mid-market rate: the buying rate is what they pay when you sell them foreign currency, and the selling rate is what they charge when you buy it. The gap between them is the spread, and it is how they make money. On a mid-market rate of Rs 88 to the dollar you might be offered Rs 86.50 to sell and charged Rs 89.50 to buy. Always compare both quotes against the mid-market figure here.",
+          a: "The buying rate is what a bank pays when you sell it foreign money. The selling rate is what it charges when you buy. As an example, with a mid-market rate of ₹93, a bank might buy a dollar at ₹91.50 and sell it at ₹94.50. The ₹3 gap is its earning.",
         },
         {
           q: "Should I use a forex card, a credit card or cash abroad?",
-          a: "A prepaid forex card locks in a rate when you load it, which removes the risk of the rupee weakening mid-trip, but reloading and ATM withdrawals carry fees. Indian credit and debit cards typically add a cross-currency markup of roughly 2% to 3.5% on international spends, plus GST on that markup. Carrying a small amount of cash is useful for arrival costs, but airport counters usually give the worst rate. Check the exact charges in your card's schedule of fees.",
+          a: "A forex card fixes the rate when you load it, but reloads and cash withdrawals can cost extra. Many credit and debit cards add a foreign currency fee plus GST on that fee. Carry a little cash for arrival and avoid changing much at the airport, where rates are often poor. Compare the fees on your own card first.",
         },
         {
           q: "How much foreign currency can I send or take abroad from India?",
-          a: "Under the Reserve Bank of India's Liberalised Remittance Scheme, a resident individual can remit up to USD 250,000 per financial year for permitted purposes such as education, travel, medical treatment, gifts and overseas investment. Remittances above certain limits attract tax collected at source, and the rates and exemptions have been revised several times, so confirm both the LRS ceiling and the current TCS position on rbi.org.in and with your bank before you transfer.",
+          a: "A resident can send up to $250,000 in a financial year under the RBI's Liberalised Remittance Scheme. From 1 April 2026, tax collected at source is 2% on overseas tour packages, 2% above ₹10 lakh for education or medical care, and 20% above ₹10 lakh for most other uses. You can adjust it against your income tax.",
         },
       ]}
     />

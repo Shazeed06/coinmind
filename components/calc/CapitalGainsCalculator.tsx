@@ -8,81 +8,129 @@ import { Field, Stat, Donut } from "./shared";
 type Asset = {
   id: string;
   label: string;
+  /** Held for MORE than this many months → long-term. null → always at slab. */
+  longAfter: number | null;
   note: string;
 };
 
-// FY 2026-27 rules (India). Rates and thresholds change. Verify before filing.
+// Tax year 2026-27 rules (sections 196 to 198 of the Income-tax Act, 2025, which
+// replaced sections 111A, 112 and 112A). They apply to sales from 23 July 2024.
 const ASSETS: Asset[] = [
   {
     id: "equity",
-    label: "Listed equity / equity MF",
-    note: "Held over 12 months → LTCG at 12.5% on gains above the ₹1,25,000 yearly exemption. Held 12 months or less → STCG at 20%.",
-  },
-  {
-    id: "debt",
-    label: "Debt mutual fund",
-    note: "Debt fund gains are added to your income and taxed at your slab rate, with no LTCG benefit, regardless of how long you hold.",
+    label: "Listed shares / equity mutual fund",
+    longAfter: 12,
+    note: "Held for more than 12 months: 12.5% on gains above ₹1,25,000 a year. Held for 12 months or less: 20%. The ₹1,25,000 limit covers all your equity sales in the year together.",
   },
   {
     id: "property",
-    label: "Property",
-    note: "Held over 24 months → LTCG at 12.5% without indexation (post-2024 rule). Held 24 months or less → STCG added to income at your slab.",
+    label: "Land or building",
+    longAfter: 24,
+    note: "Held for more than 24 months: 12.5% without indexation. If a resident individual or HUF bought it before 23 July 2024, the tax cannot be more than 20% of the indexed gain. Held for 24 months or less: your slab rate.",
   },
   {
     id: "gold",
-    label: "Gold",
-    note: "Held over 24 months → LTCG at 12.5% without indexation. Held 24 months or less → STCG added to income at your slab.",
+    label: "Physical gold or jewellery",
+    longAfter: 24,
+    note: "Held for more than 24 months: 12.5% without indexation. Held for 24 months or less: your slab rate.",
+  },
+  {
+    id: "gold-etf",
+    label: "Gold ETF (listed)",
+    longAfter: 12,
+    note: "Listed units held for more than 12 months: 12.5% without indexation. Held for 12 months or less: your slab rate. A gold mutual fund that is not listed needs more than 24 months.",
+  },
+  {
+    id: "debt",
+    label: "Debt mutual fund bought from 1 April 2023",
+    longAfter: null,
+    note: "Units bought on or after 1 April 2023 are always treated as short-term, so the gain is taxed at your slab rate however long you hold them.",
+  },
+  {
+    id: "debt-old",
+    label: "Debt mutual fund bought before 1 April 2023",
+    longAfter: 24,
+    note: "Older units held for more than 24 months: 12.5% without indexation. Held for 24 months or less: your slab rate.",
   },
 ];
 
 const EQUITY_EXEMPTION = 125000;
+const CESS = 1.04; // 4% health and education cess on the tax
+
+// Cost inflation index notified by CBDT. Property bought before 1 April 2001 uses
+// its fair market value on that date as cost, with the 2001-02 index.
+const CII_SALE = 384; // 2026-27
+const CII: [string, number][] = [
+  ["2001-02 or earlier", 100],
+  ["2002-03", 105],
+  ["2003-04", 109],
+  ["2004-05", 113],
+  ["2005-06", 117],
+  ["2006-07", 122],
+  ["2007-08", 129],
+  ["2008-09", 137],
+  ["2009-10", 148],
+  ["2010-11", 167],
+  ["2011-12", 184],
+  ["2012-13", 200],
+  ["2013-14", 220],
+  ["2014-15", 240],
+  ["2015-16", 254],
+  ["2016-17", 264],
+  ["2017-18", 272],
+  ["2018-19", 280],
+  ["2019-20", 289],
+  ["2020-21", 301],
+  ["2021-22", 317],
+  ["2022-23", 331],
+  ["2023-24", 348],
+  ["2024-25 (before 23 July 2024)", 363],
+];
 
 export default function CapitalGainsCalculator() {
   const [assetId, setAssetId] = useState("equity");
   const [buy, setBuy] = useState(100000);
   const [sell, setSell] = useState(300000);
   const [months, setMonths] = useState(18);
+  // Index of the purchase year, or 0 when bought on or after 23 July 2024.
+  const [buyIndex, setBuyIndex] = useState(0);
 
   const asset = ASSETS.find((a) => a.id === assetId) ?? ASSETS[0];
 
   const result = useMemo(() => {
     const gain = sell - buy;
     const positive = Math.max(0, gain);
+    const { longAfter } = ASSETS.find((a) => a.id === assetId) ?? ASSETS[0];
+    const isLong = longAfter !== null && months > longAfter;
 
-    // Debt MF: always taxed at slab, no long/short split.
-    if (assetId === "debt") {
+    if (isLong) {
+      const exemption = assetId === "equity" ? Math.min(positive, EQUITY_EXEMPTION) : 0;
+      let taxable = positive - exemption;
+      let tax = taxable * 0.125 * CESS;
+      let rateLabel = "12.5% + 4% cess";
+      if (assetId === "property" && buyIndex > 0) {
+        const indexedGain = Math.max(0, sell - (buy * CII_SALE) / buyIndex);
+        const indexedTax = indexedGain * 0.2 * CESS;
+        if (indexedTax < tax) {
+          tax = indexedTax;
+          taxable = indexedGain;
+          rateLabel = "20% of the indexed gain + 4% cess";
+        }
+      }
       return {
         gain,
-        classification: "Taxed at your slab",
-        slabBased: true,
-        exemption: 0,
-        taxable: positive,
-        tax: NaN,
-        net: NaN,
-        rateLabel: "your slab",
+        classification: "Long-term (LTCG)",
+        slabBased: false,
+        exemption,
+        taxable,
+        tax,
+        net: sell - tax,
+        rateLabel,
       };
     }
 
-    const threshold = assetId === "equity" ? 12 : 24;
-    const isLong = months > threshold;
-
     if (assetId === "equity") {
-      if (isLong) {
-        const exemption = Math.min(positive, EQUITY_EXEMPTION);
-        const taxable = Math.max(0, positive - EQUITY_EXEMPTION);
-        const tax = taxable * 0.125;
-        return {
-          gain,
-          classification: "Long-term (LTCG)",
-          slabBased: false,
-          exemption,
-          taxable,
-          tax,
-          net: sell - tax,
-          rateLabel: "12.5%",
-        };
-      }
-      const tax = positive * 0.2;
+      const tax = positive * 0.2 * CESS;
       return {
         gain,
         classification: "Short-term (STCG)",
@@ -91,27 +139,13 @@ export default function CapitalGainsCalculator() {
         taxable: positive,
         tax,
         net: sell - tax,
-        rateLabel: "20%",
+        rateLabel: "20% + 4% cess",
       };
     }
 
-    // Property or gold.
-    if (isLong) {
-      const tax = positive * 0.125;
-      return {
-        gain,
-        classification: "Long-term (LTCG)",
-        slabBased: false,
-        exemption: 0,
-        taxable: positive,
-        tax,
-        net: sell - tax,
-        rateLabel: "12.5%",
-      };
-    }
     return {
       gain,
-      classification: "Short-term (STCG)",
+      classification: longAfter === null ? "Taxed at your slab" : "Short-term (STCG)",
       slabBased: true,
       exemption: 0,
       taxable: positive,
@@ -119,7 +153,7 @@ export default function CapitalGainsCalculator() {
       net: NaN,
       rateLabel: "your slab",
     };
-  }, [assetId, buy, sell, months]);
+  }, [assetId, buy, sell, months, buyIndex]);
 
   const hasGain = result.gain > 0;
   const showDonut = hasGain && !result.slabBased;
@@ -182,6 +216,31 @@ export default function CapitalGainsCalculator() {
             suffix="mo"
             hint="Number of months you held the asset before selling."
           />
+          {assetId === "property" && (
+            <div>
+              <label htmlFor="cg-buy-year" className="text-sm font-medium text-ink-soft">
+                Financial year you bought it
+              </label>
+              <select
+                id="cg-buy-year"
+                value={buyIndex}
+                onChange={(e) => setBuyIndex(Number(e.target.value))}
+                className="mt-2 w-full rounded-lg border border-line-strong bg-card px-3 py-2.5 text-sm font-medium text-ink outline-none focus:border-forest focus:ring-2 focus:ring-forest/25 transition-colors"
+              >
+                <option value={0}>On or after 23 July 2024</option>
+                {CII.map(([label, index]) => (
+                  <option key={label} value={index}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-2 text-xs text-ink-faint leading-relaxed">
+                For property bought before 23 July 2024, the result is the lower
+                of 12.5% of the gain and 20% of the indexed gain. This is for
+                resident individuals and HUFs.
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
@@ -264,10 +323,9 @@ export default function CapitalGainsCalculator() {
         </div>
 
         <p className="mt-3 text-xs text-ink-faint leading-relaxed">
-          Estimates based on FY 2026-27 rules and simplified for guidance
-          only. They ignore surcharge, cess, brokerage and carried-forward
-          losses. Rules and rates change often, so verify with the Income Tax
-          Department and a SEBI-registered adviser before acting.
+          Estimate for sales in FY 2026-27, including 4% cess. It leaves out
+          surcharge, brokerage, transfer costs, past losses and any unused
+          basic exemption limit. Check with a tax professional before filing.
         </p>
       </div>
     </div>

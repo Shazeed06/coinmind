@@ -1,28 +1,35 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import PercentageCalculator from "@/components/calc/PercentageCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import { Formula, Eq } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "percentage-calculator")!;
-export const metadata = calcMeta("percentage-calculator", CALC.title + " - % of a Number, Change & More", CALC.blurb);
+export const metadata = calcMeta(
+  "percentage-calculator",
+  "Percentage Calculator: % of a Number, Marks and Change",
+  "Find a percentage of a number, turn marks into a percentage, or work out percentage increase and decrease. 437 out of 500 marks is 87.4%."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="percentage-calculator"
       title="Percentage Calculator"
-      subtitle="Work out percentages, ratios and percentage change in one place, no formulas to remember."
+      subtitle="Find a percentage of a number, what percent one number is of another, or the change between two."
       calculator={<PercentageCalculator />}
-      intro="Percentages turn up everywhere: a 20% tip, a 15%-off sale, an exam score, a pay rise, or the return on an investment. This free percentage calculator handles the three questions people ask most: what is X% of a number, what percentage one number is of another, and how much a value has gone up or down. Type your numbers and the answer appears instantly, along with a plain-English sentence so you can see exactly what it means. No sign-up, no app, nothing to install."
+      quickAnswer={{
+        title: "How do I calculate a percentage?",
+        text: "Divide the part by the whole and multiply by 100. If you score 437 out of 500, that is 437 ÷ 500 × 100 = 87.4%. To find a percentage of a number, multiply and divide by 100: 15% of 200 is 15 × 200 ÷ 100 = 30.",
+        formula: "Percentage = part ÷ whole × 100",
+      }}
+      intro="Choose one of the three modes above and type two numbers. The answer appears at once with a sentence that explains it."
       how={{
         heading: "How to calculate a percentage",
         body: (
           <>
             <p>
-              A percentage is just a fraction out of 100. Every calculation on
-              this page comes down to one of three simple formulas, depending on
-              what you already know and what you want to find.
+              A percentage is a part out of 100. The calculator uses one of these
+              three formulas:
             </p>
             <Formula>
               <Eq name="% of a number: result">(X ÷ 100) × Y</Eq>
@@ -40,45 +47,36 @@ export default function Page() {
               The two are not the same, because the starting number is
               different each time.
             </p>
+            <p>
+              If you are working out a sale price, the <Link href="/calculators/discount" className="font-semibold text-forest hover:underline">discount calculator</Link> is quicker. For tax on a price, use the <Link href="/calculators/gst" className="font-semibold text-forest hover:underline">GST calculator</Link>. For yearly growth over several years, use the <Link href="/calculators/cagr" className="font-semibold text-forest hover:underline">CAGR calculator</Link>.
+            </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "How do I calculate a percentage of a number?",
-          a: "Divide the percentage by 100, then multiply by the number. For example, 15% of 200 is (15 ÷ 100) × 200 = 30. Use the first mode above and it does this for you automatically.",
-        },
-        {
-          q: "How do I find what percentage one number is of another?",
-          a: "Divide the first number by the second, then multiply by 100. For example, 30 out of 200 is (30 ÷ 200) × 100 = 15%. Switch to the second mode to calculate this instantly.",
-        },
-        {
           q: "How do I calculate a percentage increase?",
-          a: "Subtract the original value from the new value, divide by the original value, then multiply by 100. Going from 200 to 250 is ((250 − 200) ÷ 200) × 100 = 25% increase. The third mode labels the result as an increase or decrease for you.",
+          a: "Subtract the old value from the new one, divide by the old value and multiply by 100. A salary that goes from ₹40,000 to ₹46,000 has risen by 6,000 ÷ 40,000 × 100 = 15%.",
         },
         {
           q: "Why isn't a 25% increase cancelled out by a 25% decrease?",
-          a: "Because the base changes. A 25% increase on 200 gives 250, but a 25% decrease on 250 gives 187.5, not 200. The decrease is applied to a larger number. That's why raising then dropping a value by the same percentage never brings you back to where you started.",
+          a: "The second change is taken from a bigger number. Add 25% to 200 and you get 250. Take 25% off 250 and you get 187.50, not 200.",
         },
         {
           q: "What happens if I leave a field blank or divide by zero?",
-          a: "The calculator shows a dash instead of an error. Percentages that would require dividing by zero, such as asking what percent a number is of zero, have no defined answer, so nothing is shown until you enter valid values.",
+          a: "You see N/A until both numbers are filled in. You also see N/A when the sum would mean dividing by zero, because that has no answer.",
         },
         {
           q: "How do I calculate percentage marks in an exam?",
-          a: "Divide the marks you scored by the total marks, then multiply by 100. Scoring 437 out of 500 gives (437 ÷ 500) × 100 = 87.4%. For several subjects, add up all your marks and all the maximum marks first, then apply the same formula, rather than averaging the individual subject percentages. Use the second mode above and enter your score and the total.",
-        },
-        {
-          q: "How do I calculate a discount price?",
-          a: "Work out the discount amount as a percentage of the original price, then subtract it. On a ₹2,499 item at 30% off, the discount is (30 ÷ 100) × 2499 = ₹749.70, leaving ₹1,749.30. A quick shortcut is to multiply the price by 0.70, since paying 30% less means paying 70%. The first mode gives you the discount amount in one step.",
+          a: "Divide your marks by the total marks and multiply by 100. 437 out of 500 is 87.4%. For several subjects, add all your marks and all the maximum marks first, then do the same sum.",
         },
         {
           q: "What is the difference between percent and percentage points?",
-          a: "They measure different things. If an interest rate rises from 4% to 6%, that is an increase of 2 percentage points, but a 50% increase in relative terms, because 2 divided by 4 is 0.5. Percentage points describe the plain gap between two percentages; percent describes the change relative to the starting figure. News reports about rates and vote shares often confuse the two.",
+          a: "If a rate goes from 4% to 6%, it has risen by 2 percentage points. It has also risen by 50%, because 2 is half of 4. Use percentage points for the gap between two percentages.",
         },
         {
           q: "How do I reverse a percentage to find the original number?",
-          a: "Divide instead of multiply. If 30 is 15% of a number, the original is 30 ÷ (15 ÷ 100) = 200. If a price of ₹1,749 is what remains after a 30% discount, the original was 1749 ÷ 0.70 = ₹2,498.57. The key is to divide by the decimal form of the percentage that the figure you have represents, not to add the same percentage back on.",
+          a: "Divide by the percentage as a decimal. If ₹1,749 is the price after 30% off, it is 70% of the original, so the original was 1,749 ÷ 0.70 = ₹2,498.57.",
         },
       ]}
     />

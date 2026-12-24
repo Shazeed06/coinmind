@@ -101,6 +101,7 @@ export default function FdCalculator() {
         <div className="mt-6">
           <Stat label="Invested amount" value={formatCurrency(principal, currency)} accent="ink" />
           <Stat label="Interest earned" value={formatCurrency(interest, currency)} accent="brass" />
+          <Stat label="Effective yearly yield" value={`${((Math.pow(1 + rate / 100 / freq, freq) - 1) * 100).toFixed(2)}%`} accent="brass" />
           <Stat label="Maturity value" value={formatCurrency(maturity, currency)} accent="forest" />
         </div>
       </div>

@@ -5,7 +5,7 @@ import s from "./home.module.css";
 const ROADMAPS = [
   {
     title: "For Starters",
-    caption: "Just beginning your financial journey",
+    caption: "Your first salary or first savings",
     items: [
       { label: "Build an Emergency Fund", href: "/blog/emergency-fund-guide" },
       { label: "Start Your First SIP", href: "/calculators/sip" },
@@ -14,16 +14,16 @@ const ROADMAPS = [
   },
   {
     title: "For Growing",
-    caption: "Building wealth and diversifying",
+    caption: "You save every month and want it to grow",
     items: [
-      { label: "Diversify Beyond FDs", href: "/calculators/fd" },
+      { label: "Compare SIP and FD", href: "/comparisons/sip-vs-fd" },
       { label: "Plan Your Retirement", href: "/calculators/retirement" },
       { label: "Step-Up Your SIP", href: "/calculators/step-up-sip" },
     ],
   },
   {
     title: "For Retirement",
-    caption: "Securing your golden years",
+    caption: "Plan a monthly income after work",
     items: [
       { label: "NPS Calculator", href: "/calculators/nps" },
       { label: "EPF Maturity", href: "/calculators/epf" },
@@ -32,9 +32,9 @@ const ROADMAPS = [
   },
   {
     title: "For Advanced",
-    caption: "Deep dive into advanced planning",
+    caption: "Work out returns and goals in detail",
     items: [
-      { label: "CAGR & XIRR Explained", href: "/calculators/cagr" },
+      { label: "CAGR Calculator", href: "/calculators/cagr" },
       { label: "Goal SIP Planning", href: "/calculators/goal-sip" },
       { label: "Compound Interest", href: "/calculators/compound-interest" },
     ],
@@ -46,12 +46,8 @@ export default function FinancialRoadmaps() {
     <section className={`${s.wrap} ${s.sec}`}>
       <div className={s.mid}>
         <p className={s.kicker}>Journeys</p>
-        <h2 className={s.h2}>Your Financial Journey, Mapped Out</h2>
-        <p className={s.sub}>Start where you are. We will show you the next step.</p>
-        <details className={s.more}>
-          <summary>More about this</summary>
-          <p>Your financial needs change as your income, responsibilities, and goals evolve. These four roadmaps group calculators and guides by life stage, from building your first emergency fund to planning withdrawals in retirement, so you always know the right next step.</p>
-        </details>
+        <h2 className={s.h2}>Not sure where to start?</h2>
+        <p className={s.sub}>Pick the stage that fits you and open the right tool.</p>
       </div>
       <Tabs
         label="Life stage"

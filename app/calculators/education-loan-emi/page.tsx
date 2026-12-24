@@ -1,21 +1,27 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import Link from "next/link";
 import EmiCalculator from "@/components/calc/EmiCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import { Formula, Eq, Frac, Pow } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "education-loan-emi")!;
-export const metadata = calcMeta("education-loan-emi", CALC.title + " - Student Loan EMI", CALC.blurb);
+export const metadata = calcMeta(
+  "education-loan-emi",
+  "Education Loan EMI Calculator With Moratorium Cost",
+  "Find your education loan EMI. ₹10 lakh at 10% over 10 years is ₹13,215 a month, or ₹19,823 if 5 years of unpaid interest is added first."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="education-loan-emi"
       title="Education Loan EMI Calculator"
-      subtitle="Estimate the monthly EMI on a student loan and plan repayment around your course and moratorium period."
-      calculator={<EmiCalculator />}
-      intro="An education loan EMI is the fixed monthly instalment you repay on a student loan once regular repayment begins, covering both interest and principal. In India education loans are relatively affordable, typically 8-13% a year, and most come with a moratorium: a period during your studies plus a grace period after, when you pay nothing or only the interest. This education loan EMI calculator estimates your monthly EMI, total interest and total payment for the loan amount, rate and tenure you expect, so you can plan repayment before, during and after your course."
+      subtitle="See the EMI after your course ends and how the study period adds to the loan."
+      calculator={<EmiCalculator initialPrincipal={1000000} initialRate={10} initialYears={10} />}
+      quickAnswer={{
+        title: "What is the EMI on a ₹10 lakh education loan?",
+        text: "At 10% a year for 10 years, the EMI on ₹10 lakh is ₹13,215 a month. If you pay nothing during a 4-year course and 1 more year, about ₹5 lakh of simple interest builds up. The EMI on the resulting ₹15 lakh is ₹19,823 a month.",
+      }}
+      intro="Enter the amount you will owe when repayment starts, not only the amount borrowed. If you do not pay interest during the course, add it first using the steps below. The yearly schedule under the result shows how the balance falls."
       how={{
         heading: "How your education loan EMI is calculated",
         body: (
@@ -31,15 +37,19 @@ export default function Page() {
               Where <strong>M</strong> is the monthly EMI, <strong>P</strong> is
               the loan amount, <strong>r</strong> is the monthly interest rate
               (annual rate ÷ 12 ÷ 100) and <strong>n</strong> is the number of
-              monthly instalments. During the moratorium you usually pay nothing
-              or interest only; any interest left unpaid is added to the
-              principal, so <strong>P</strong>, and your EMI, can be larger
-              once repayment begins. Paying the interest during study keeps the
-              loan from growing. After graduating, the{" "}
-              <Link href="/calculators/emi" className="text-forest font-medium hover:underline">
-                general EMI calculator
-              </Link>{" "}
-              shows the full schedule for whatever balance you finish study with.
+              monthly instalments.
+            </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">How to add interest from the study period</h3>
+            <ol className="list-decimal pl-5 space-y-2 text-ink-soft">
+              <li>Count the years from the loan payment to the first EMI. This is the moratorium, often the course plus up to 1 year.</li>
+              <li>Find the simple interest: loan × rate × years. For ₹10 lakh at 10% for 5 years, it is ₹5 lakh.</li>
+              <li>Add it to the loan and enter the total above.</li>
+            </ol>
+            <p>
+              Banks release the money in parts each year, so your real figure will be lower than this example. You can check step 2 in the <Link href="/calculators/simple-interest" className="font-semibold text-forest hover:underline">simple interest calculator</Link>. Paying the interest while you study keeps the loan at its original size.
+            </p>
+            <p>
+              Parents who are still a few years away from college fees can plan with the <Link href="/calculators/goal-child-education" className="font-semibold text-forest hover:underline">child education calculator</Link>.
             </p>
           </>
         ),
@@ -47,38 +57,41 @@ export default function Page() {
       faqs={[
         {
           q: "What is a moratorium period on an education loan?",
-          a: "The moratorium is a repayment holiday that runs through your course plus a grace period of typically 6 to 12 months after you finish or land a job. During it you usually pay nothing, or only the interest. If you skip payments entirely, the interest that accrues is added to your principal, so your EMI is higher afterwards. Paying at least the interest during the moratorium keeps the loan from ballooning.",
+          a: "It is the time when you do not have to pay EMIs: the course, plus usually up to a year after it. Interest still builds up in this period unless a subsidy covers it, and it is added to the loan if you do not pay it.",
         },
         {
-          q: "What interest rate do education loans charge in India?",
-          a: "Education loan rates in India are generally around 8% to 13% a year, lower than unsecured personal loans because they are often backed by collateral or a co-applicant and sometimes subsidised. Loans for premier institutes, female students or those with a guarantor can attract lower rates. Enter the rate your bank quotes into the education loan EMI calculator to see the monthly EMI it produces.",
+          q: "What interest rate will I pay on an education loan?",
+          a: "It depends on the bank, the college, the loan size and whether you give security. Many loans have a floating rate, so the EMI can change. Ask for the current rate and any discount for women students or for paying interest during the course.",
         },
         {
           q: "Can I claim a tax benefit on education loan interest?",
-          a: "Yes. Under Section 80E of the Income Tax Act, the entire interest you pay on an education loan for higher studies is deductible from your taxable income, with no upper limit on the amount. The benefit is available for up to 8 years starting from the year you begin repayment, which effectively lowers the real cost of the loan below the headline interest rate.",
+          a: "Yes, but only in the old tax regime. The whole interest paid is deductible with no upper limit, for up to 8 years from the year you start paying it. It was section 80E in the earlier Act. The new regime does not allow it. The principal gets no deduction.",
         },
         {
-          q: "How long is the tenure on a student loan?",
-          a: "Education loans are usually repaid over 5 to 15 years after the moratorium ends, longer than car or personal loans so that a new graduate's EMI stays manageable. A longer tenure lowers the monthly EMI but raises the total interest paid over the life of the loan. Once you are earning, prepaying or shortening the tenure is an effective way to cut the total interest on your student loan.",
+          q: "How long do I get to repay an education loan?",
+          a: "Often up to 15 years after the moratorium ends. On ₹10 lakh at 10%, 15 years instead of 10 lowers the EMI from ₹13,215 to ₹10,746 but raises the interest from ₹5.86 lakh to ₹9.34 lakh.",
         },
         {
           q: "How much education loan can I get without collateral?",
-          a: "Under the Indian Banks' Association model education loan scheme, banks generally lend up to about Rs 4 lakh with no collateral and no third-party guarantee, take a guarantor for roughly Rs 4 lakh to Rs 7.5 lakh, and ask for tangible security above that. A central credit guarantee covers a slice of unsecured lending, which is why Rs 7.5 lakh is a common collateral-free ceiling. Limits differ by bank and by institute, so confirm with the lender.",
+          a: "Loans up to ₹7.5 lakh can be covered by a central credit guarantee, so banks can lend that much without security. Under PM-Vidyalaxmi, students admitted to listed quality institutions can get a loan without collateral or a guarantor. Other limits depend on the bank and the college.",
         },
         {
           q: "What is margin money on an education loan?",
-          a: "Margin money is the share of the course cost you fund yourself, with the bank lending the rest. Banks typically waive it on smaller loans and then ask for around 5% for study in India and around 15% for study abroad on larger amounts. Scholarships and assistantships are usually allowed to count towards your margin. Enter only the amount actually borrowed into the education loan EMI calculator, not the full course fee.",
+          a: "It is the part of the cost you pay yourself. Banks often ask for none on small loans and a small share on larger ones, with a higher share for study abroad. Scholarships can usually count towards it. Your bank's scheme document gives the exact figure.",
         },
         {
           q: "What expenses does an education loan cover?",
-          a: "Beyond tuition, most Indian education loans cover examination, library and laboratory fees, hostel charges, a caution deposit, books and equipment, a laptop where the course requires one, and for overseas study the airfare and travel costs. Some lenders also fund life insurance on the borrower. Ask the bank for its sanction letter breakdown, because anything outside the approved list must come from your own funds.",
+          a: "Tuition, exam and library fees, hostel charges, books and equipment, and travel for study abroad are usually covered. The sanction letter lists what your bank has approved. Anything else comes from your own money.",
         },
         {
           q: "Is there an interest subsidy on education loans in India?",
-          a: "The government has run interest subsidy schemes for economically weaker students, most notably a central scheme that pays the interest accruing during the moratorium for eligible professional and technical courses below a family income ceiling and a loan ceiling. Eligibility criteria, income limits and the schemes themselves have changed in recent years, so check the current scheme details with your bank and on the Department of Higher Education portal before assuming you qualify.",
+          a: "Yes. Under PM-Vidyalaxmi, students with family income up to ₹8 lakh a year can get a 3% interest subsidy on loans up to ₹10 lakh during the moratorium. A second central scheme pays the full moratorium interest for technical and professional courses if family income is up to ₹4.5 lakh. Check your eligibility on the PM-Vidyalaxmi portal.",
         },
       ]}
-      sources={[{ label: "Reserve Bank of India", href: "https://www.rbi.org.in" }]}
+      sources={[
+        { label: "Ministry of Education - PM-Vidyalaxmi scheme", href: "https://www.education.gov.in" },
+        { label: "Reserve Bank of India", href: "https://www.rbi.org.in" },
+      ]}
       extra={
         <div className="max-w-3xl">
           <h2 className="font-display text-2xl text-ink">

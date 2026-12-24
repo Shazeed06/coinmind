@@ -4,24 +4,27 @@ import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
 import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Oswal Cables IPO: Date, Price Band, Lot Size & Review | CoinMind" },
-  description:
-    "Oswal Cables IPO runs 28–30 Dec 2026 at ₹100–₹106. Lot 141 shares (₹14,946), ₹435 crore issue with ₹300 crore fresh, listing 4 Jan 2027. Financials and risks.",
-  keywords: ["Oswal Cables IPO", "Oswal Cables IPO date", "Oswal Cables IPO price band", "Oswal Cables IPO lot size", "Oswal Cables IPO GMP", "Oswal Cables IPO allotment status"],
+  title: { absolute: "Oswal Cables IPO: Date, Price Band & Lot Size | CoinMind" },
+  description: "Oswal Cables IPO: 28–30 Dec 2026, ₹100–₹106, lot of 141 shares (₹14,946). ₹435 crore issue, ₹300 crore of it fresh. Dates, financials and main risks.",
+  keywords: [
+    "Oswal Cables IPO",
+    "Oswal Cables IPO date",
+    "Oswal Cables IPO price band",
+    "Oswal Cables IPO lot size",
+    "Oswal Cables IPO allotment status",
+  ],
   alternates: { canonical: `${site.url}/ipos/oswal-cables-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Oswal Cables IPO: Date, Price Band, Lot Size & Review",
-    description:
-      "Oswal Cables IPO runs 28–30 Dec 2026 at ₹100–₹106. Lot 141 shares (₹14,946), ₹435 crore issue with ₹300 crore fresh, listing 4 Jan 2027. Financials and risks.",
+    title: "Oswal Cables IPO: Date, Price Band & Lot Size",
+    description: "Oswal Cables IPO: 28–30 Dec 2026, ₹100–₹106, lot of 141 shares (₹14,946). ₹435 crore issue, ₹300 crore of it fresh. Dates, financials and main risks.",
     url: `${site.url}/ipos/oswal-cables-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oswal Cables IPO: Date, Price Band, Lot Size & Review",
-    description:
-      "Oswal Cables IPO runs 28–30 Dec 2026 at ₹100–₹106. Lot 141 shares (₹14,946), ₹435 crore issue with ₹300 crore fresh, listing 4 Jan 2027. Financials and risks.",
+    title: "Oswal Cables IPO: Date, Price Band & Lot Size",
+    description: "Oswal Cables IPO: 28–30 Dec 2026, ₹100–₹106, lot of 141 shares (₹14,946). ₹435 crore issue, ₹300 crore of it fresh. Dates, financials and main risks.",
     images: ["/opengraph-image"],
   },
 };
@@ -33,14 +36,14 @@ const DATA: IpoPageConfig = {
   lastUpdated: "24 December 2026",
   datePublished: "2026-12-24",
   dateModified: "2026-12-24",
-  headline: "Oswal Cables IPO: Date, Price Band, Lot Size & Review",
-  articleDescription: "Oswal Cables IPO runs 28–30 Dec 2026 at ₹100–₹106. Lot 141 shares (₹14,946), ₹435 crore issue with ₹300 crore fresh, listing 4 Jan 2027. Financials and risks.",
+  headline: "Oswal Cables IPO: Date, Price Band & Lot Size",
+  articleDescription: "Oswal Cables IPO: 28–30 Dec 2026, ₹100–₹106, lot of 141 shares (₹14,946). ₹435 crore issue, ₹300 crore of it fresh. Dates, financials and main risks.",
   companyName: "Oswal Cables",
   statusLabel: "28–30 Dec 2026",
   dates: { open: "2026-12-28", close: "2026-12-30", allot: "2026-12-31", list: "2027-01-04" },
-  h1: "Oswal Cables IPO: Date, Price Band, Lot Size and Review",
-  subtitle: "The Jaipur maker of power conductors and cables is raising ₹435 crore from 28 to 30 December 2026, including ₹300 crore of new money for a second Jaipur plant and debt.",
-  quickAnswer: "The Oswal Cables IPO is open for bids from 28 to 30 December 2026 at ₹100–₹106 per share. One lot is 141 shares, or ₹14,946 at the upper price. The ₹435 crore issue is ₹300 crore fresh and ₹135 crore offer for sale. Allotment is expected on 31 December through MUFG Intime, and listing on BSE and NSE on 4 January 2027.",
+  h1: "Oswal Cables IPO: dates, price band and lot size",
+  subtitle: "The Jaipur maker of power conductors and cables has a ₹435 crore issue with bidding from 28 to 30 December 2026. It includes ₹300 crore of new money, mostly for a second Jaipur plant.",
+  quickAnswer: "The Oswal Cables IPO bidding window is 28 to 30 December 2026, with a price band of ₹100 to ₹106. One lot is 141 shares, or ₹14,946. The ₹435 crore issue is ₹300 crore fresh and ₹135 crore offer for sale. The timetable sets allotment for 31 December 2026 and listing on BSE and NSE for 4 January 2027.",
   heroMetrics: [
     { label: "Price band", value: "₹100 – ₹106", hint: "Face value ₹5" },
     { label: "One lot", value: "141 shares", hint: "₹14,946 at ₹106" },
@@ -53,7 +56,8 @@ const DATA: IpoPageConfig = {
     { label: "Lot size", value: "141 shares" },
     { label: "Fresh issue", value: "₹300 crore (2.83 crore shares)" },
     { label: "Offer for sale", value: "₹135 crore (1.27 crore shares, promoter group)" },
-    { label: "Market value at ₹106", value: "₹2,303.40 crore" },
+    { label: "Market value at ₹106", value: "₹2,303.40 crore, counting the new shares" },
+    { label: "Price to FY26 earnings at ₹106", value: "69.3 times before the issue, 79.6 times after" },
     { label: "Use of fresh money", value: "Jaipur Unit II ₹178.74 crore, debt repayment ₹48 crore, balance for general purposes and issue costs" },
     { label: "Anchor investors", value: "₹130.50 crore raised on 24 December 2026" },
     { label: "Promoter holding", value: "93.00% before, 75.04% after" },
@@ -83,60 +87,61 @@ const DATA: IpoPageConfig = {
   ],
   aboutTitle: "What Oswal Cables does",
   aboutParagraphs: [
-    "Oswal Cables, incorporated in 1971, makes the conductors and cables that carry electricity through transmission and distribution networks, for lines of up to 765 kV. It has plants at Jaipur and Medak, and a second Jaipur plant is being built with money from this issue. It sells across 20 Indian states and union territories and exports to 24 countries.",
-    "The key question is whether the latest six months are the new normal. Income was flat between FY25 and FY26, then the half-year to September 2026 brought in more than the whole of FY26, with profit of ₹44.23 crore.",
-    "That makes the valuation look very different depending on the period you use. At ₹106 the company is worth about 80 times FY26 profit after the issue, but about 26 times if the September half-year were repeated. Paying the lower multiple means assuming the recent pace lasts.",
+    "Oswal Cables, incorporated in 1971, makes the conductors and cables that carry electricity through transmission and distribution networks, for lines of up to 765 kV. It has plants at Jaipur and Medak. It sells across 20 Indian states and union territories and exports to 24 countries.",
+    "A second Jaipur plant is being built with money from this issue. The prospectus says it has started making some conductors, but several registrations are pending and orders for some machinery have not been placed.",
+    "Income was flat between FY25 and FY26. The six months to September 2026 then brought in ₹657.11 crore, more than the whole of FY26, with profit of ₹44.23 crore.",
+    "The valuation depends on the period used. At ₹106 the company is worth about 80 times FY26 profit after the issue. If the September 2026 half-year were repeated, the figure would be about 26 times. The prospectus puts the industry average at 36.15 times.",
   ],
   strengths: [
     "Income and profit in the six months to September 2026 both beat the whole of FY26.",
     "₹300 crore of the ₹435 crore goes into the company, mostly for new capacity.",
-    "Long history and more than 50 customer approvals, including from railway standards body RDSO.",
-    "Outside investors Malabar and ValueQuest hold about 7%.",
+    "It has more than 50 customer approvals, including from the railway standards body RDSO.",
   ],
   risks: [
     "Borrowings grew from ₹104.34 crore in FY24 to ₹314.13 crore by September 2026.",
     "Operating cash flow was negative by ₹52.50 crore in FY26.",
     "The ten largest customers brought in between 57.80% and 78.78% of revenue in recent periods.",
     "More than 80% of revenue depends on power transmission and distribution spending.",
-    "The first Jaipur plant handles over 80% of the business, so a shutdown there would hurt.",
+    "The first Jaipur plant produced 81.11% of revenue in the six months to September 2026, so a shutdown there would hurt.",
+    "The second Jaipur plant could be delayed: some approvals and machinery orders are outstanding.",
   ],
   registrar: {
     name: "MUFG Intime",
     url: OFFICIAL_REGISTRARS.linkintime.url,
     steps: [
-      "Open the MUFG Intime allotment page after allotment is finalised, expected on 31 December 2026.",
+      "Open the MUFG Intime allotment page. The offer timetable sets allotment for 31 December 2026, and the company appears in the list once results are loaded.",
       "Choose Oswal Cables Limited from the company list.",
       "Enter your PAN, application number or DP/Client ID.",
-      "If you were not allotted shares, the blocked money is released automatically. Contact your bank if it is still blocked after listing.",
+      "Money blocked for shares you did not get is released automatically. Contact your bank if it is still blocked after listing.",
     ],
   },
   faqs: [
     {
       q: "When does the Oswal Cables IPO open and close?",
-      a: "It opens on 28 December 2026 and closes on 30 December 2026. Allotment is expected on 31 December and listing on 4 January 2027.",
+      a: "The bidding window is 28 to 30 December 2026. The offer timetable sets allotment for 31 December 2026 and listing on BSE and NSE for 4 January 2027.",
     },
     {
-      q: "What is the minimum investment in the Oswal Cables IPO?",
-      a: "₹14,946, which buys one lot of 141 shares at the upper price of ₹106. Retail investors can apply for up to 13 lots, or ₹1,94,298.",
+      q: "What is the Oswal Cables IPO lot size?",
+      a: "141 shares, which costs ₹14,946 at the upper price of ₹106. Retail investors can apply for up to 13 lots, or ₹1,94,298.",
     },
     {
       q: "What will Oswal Cables do with the IPO money?",
       a: "It plans to spend ₹178.74 crore on its second Jaipur plant and ₹48 crore on repaying debt. The rest of the ₹300 crore fresh issue is for general purposes and issue costs. The ₹135 crore offer for sale goes to the promoter group.",
     },
     {
-      q: "How have other cable company IPOs performed recently?",
-      a: "On listing day, Lumino closed 34.62% above its issue price, Laser Power 22.83%, Johnsoncab 18.85% and Susan 53.78%, according to Chittorgarh. Past listings do not predict this one.",
+      q: "Why do sites quote different P/E ratios for Oswal Cables?",
+      a: "They use different profits and share counts. On FY26 earnings it is 69.3 times before the new shares and 79.6 times after them. A much lower figure usually assumes the profit of the September 2026 half-year continues.",
     },
     {
-      q: "What is the Oswal Cables IPO GMP today?",
-      a: "We do not publish a grey market premium for Oswal Cables, because the quotes come from unregulated dealers and cannot be checked. If you see a figure elsewhere, add it to the ₹106 upper band to get the implied listing price, and treat it as a rumour rather than a forecast.",
-    },
-    {
-      q: "How do I check Oswal Cables IPO allotment?",
-      a: "Go to the MUFG Intime public issues page after 31 December 2026, select the company, and enter your PAN or application number.",
+      q: "What is the Oswal Cables IPO GMP?",
+      a: "We do not publish a grey market premium for Oswal Cables. The quotes come from unregulated dealers and cannot be checked, and on 16 December 2026 SEBI told stock exchanges, brokers and other regulated entities not to publish them. The official figures are the ₹106 upper price, the subscription data on BSE and NSE, and the listing price.",
     },
   ],
   sources: [
+    {
+      label: "SEBI: Oswal Cables red herring prospectus",
+      href: "https://www.sebi.gov.in/filings/public-issues/dec-2026/oswal-cables-limited-rhp_106412.html",
+    },
     { label: "Chittorgarh: Oswal Cables IPO", href: "https://www.chittorgarh.com/ipo/oswal-cables-ipo/2677/" },
   ],
   relatedLinks: [

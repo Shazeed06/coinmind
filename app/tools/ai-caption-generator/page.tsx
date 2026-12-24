@@ -60,7 +60,7 @@ const faqs = [
   },
   {
     q: "Is my post description sent to a server?",
-    a: "Yes, it has to be. Your brief travels over an encrypted connection to the AI model that writes the captions, which is why this tool needs an internet connection and cannot work offline. CoinMind does not store the text, link it to an account or show it to anyone else, but avoid pasting unannounced launch details.",
+    a: "Your text goes through our server to an outside AI provider, which writes the reply. CoinMind does not save it, but the provider's own data rules apply to it. Do not paste passwords, bank details, PAN, Aadhaar or anything confidential.",
   },
 ];
 
@@ -242,7 +242,7 @@ export default function Page() {
               All tools
             </h3>
             <p className="mt-1.5 text-sm text-ink-soft">
-              Browse every free, private, browser-based tool on CoinMind.
+              See all of CoinMind&rsquo;s free tools.
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-forest">
               Browse &rarr;

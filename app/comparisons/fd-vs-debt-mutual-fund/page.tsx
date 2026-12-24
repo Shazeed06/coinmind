@@ -1,182 +1,92 @@
-import VsBand from "@/components/VsBand";
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
-import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
-import Link from "next/link";
-import FaqAccordion from "@/components/FaqAccordion";
+import ComparePage, { compareMetadata, CompareSection, InlineLink, type CompareMeta } from "@/components/compare/ComparePage";
 
-export const metadata: Metadata = {
-  title: "FD vs Debt Mutual Fund - Which is Better After Tax?",
-  description: "FD vs debt mutual fund: returns, tax treatment, liquidity and who should choose what. Post-tax comparison for Indian investors in 2026.",
+const META: CompareMeta = {
+  path: "/comparisons/fd-vs-debt-mutual-fund",
+  title: "FD vs Debt Mutual Fund: Tax and Return Compared",
+  desc: "FD vs debt mutual fund: both are taxed at your slab rate now. See ₹10 lakh for 3 years worked out after tax, plus safety, TDS and withdrawal rules.",
   keywords: ["fd vs debt mutual fund", "debt mutual fund taxation after 2023", "fd vs liquid fund", "post tax return fd vs debt fund"],
-  alternates: { canonical: `${site.url}/comparisons/fd-vs-debt-mutual-fund` },
-  openGraph: {
-    locale: "en_IN",
-    title: "FD vs Debt Mutual Fund - Which is Better After Tax?",
-    description: "FD vs debt mutual fund: returns, tax treatment, liquidity and who should choose what. Post-tax comparison for Indian investors in 2026.",
-    url: `${site.url}/comparisons/fd-vs-debt-mutual-fund`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "FD vs Debt Mutual Fund - Which is Better After Tax?",
-    description: "FD vs debt mutual fund: returns, tax treatment, liquidity and who should choose what. Post-tax comparison for Indian investors in 2026.",
-    images: ["/opengraph-image"],
-  },
 };
 
-const TABLE = [
-  { param: "Returns (typical)", fd: "6.5-7.5% p.a. (fixed)", dmf: "6-8% p.a. (variable, market-linked)" },
-  { param: "Safety", fd: "DICGC insured up to ₹5 lakh per bank", dmf: "Not insured; credit and interest rate risk" },
-  { param: "Tax treatment", fd: "Interest taxed as per income slab every year", dmf: "Gains taxed as per slab (post-April 2023 rule change)" },
-  { param: "Liquidity", fd: "Premature withdrawal allowed with ~0.5-1% penalty", dmf: "Exit loads (0-1%); T+1 to T+3 settlement" },
-  { param: "Minimum investment", fd: "₹1,000 (most banks)", dmf: "₹500 (direct plan)" },
-  { param: "TDS", fd: "10% TDS if interest > ₹40,000/year (₹50,000 for seniors)", dmf: "No TDS (self-reporting at ITR time)" },
-  { param: "Pre-mature penalty", fd: "0.5-1% reduction in interest rate", dmf: "Exit load (usually 0-1% within 30-180 days)" },
-  { param: "Types", fd: "Cumulative / non-cumulative, tax-saving (5-yr)", dmf: "Liquid, overnight, ultra-short, short, medium, gilt" },
-  { param: "Best use case", fd: "Emergency fund, senior citizens, capital protection", dmf: "Active investors, sweep accounts, parking surplus" },
-  { param: "Nomination / joint", fd: "Easy - standard banking process", dmf: "Possible but slightly more paperwork" },
-];
+export const metadata = compareMetadata(META);
 
-const FD_DMF_FAQS = [
+const FAQS = [
   {
-    q: "Do debt mutual funds still have an indexation tax advantage over FDs?",
-    a: "No. Since April 2023, all debt mutual fund gains are taxed at your income tax slab rate, making post-tax returns on ₹5L at 7.5% (~₹86,800 net after 30% tax over 3 years) identical to FDs.",
+    q: "Is a liquid fund as safe as a savings account?",
+    a: "No. A liquid fund holds very short-term debt and rarely falls, but it is not insured. A savings account is insured up to ₹5 lakh per person per bank, together with your other deposits there.",
   },
   {
-    q: "What is the main advantage of debt mutual funds over FDs in 2026?",
-    a: "Tax deferral and liquidity: FDs face annual 10% TDS and early-withdrawal penalties, whereas debt/liquid funds are taxed only upon redemption and offer instant liquidity without premature penalties.",
-  },
-  {
-    q: "When is a bank FD better than a debt mutual fund?",
-    a: "Choose bank FDs if you want DICGC safety up to ₹5 lakh per bank, monthly interest payouts, fixed predictable returns, or the extra +0.5% senior citizen interest rate.",
+    q: "Can I set off a loss against debt fund gains?",
+    a: "Yes. A debt fund gain is a capital gain, so a short-term capital loss from shares or funds can reduce it. FD interest is income from other sources and cannot be reduced this way.",
   },
 ];
 
 export default function FdVsDebtMutualFundPage() {
-  const schema = graph([
-    article(
-      "FD vs Debt Mutual Fund - Which is Better After Tax?",
-      "Post-April 2023 tax, liquidity, and safety comparison between Fixed Deposits and Debt Mutual Funds in India.",
-      "2026-11-25"
-    ),
-    breadcrumb([
-      { name: "Home", path: "/" },
-      { name: "Comparisons", path: "/comparisons" },
-      { name: "FD vs Debt Mutual Fund", path: "/comparisons/fd-vs-debt-mutual-fund" },
-    ]),
-    faqPage(FD_DMF_FAQS),
-  ]);
-
   return (
-    <main className="cmp container-main py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mb-2">
-        <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← Comparison Engine</Link>
-      </div>
-      <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">FD vs Debt Mutual Fund</h1>
-      <p className="mt-3 text-ink-soft">Both are safer alternatives to equity. But their tax treatment, risk and returns differ. Here's the post-2023 picture.</p>
-
-      <VsBand sides={["FD", "Debt Fund"]} />
-
-      {/* 2023 rule change callout */}
-      <div className="mt-6 rounded-xl border border-brass/40 bg-brass/10 p-4 text-sm">
-        <p className="font-semibold text-brass mb-1">Tax change: April 2023 onwards</p>
-        <p className="text-ink-soft">Before April 2023, debt mutual fund gains held 3+ years were taxed at 20% with indexation - making them far more tax-efficient than FDs for people in the 30% bracket. <strong>Since April 2023, all debt MF gains are taxed as per income slab</strong> - the indexation advantage is gone. The tax gap between FD and debt MF is now narrow.</p>
-      </div>
-
-      {/* Tax comparison */}
-      <section className="mt-8">
-        <h2 className="font-display text-xl text-ink mb-3">Post-tax returns: ₹5 lakh for 3 years at 7.5%</h2>
-        <div className="rounded-xl border border-line overflow-hidden">
-          <table className="w-full text-sm">
-            <thead><tr className="bg-paper-2">
-              <th className="text-left px-4 py-3 text-ink-soft">Scenario</th>
-              <th className="text-right px-4 py-3 text-ink">Gain (₹)</th>
-              <th className="text-right px-4 py-3 text-ink">Tax (30% slab)</th>
-              <th className="text-right px-4 py-3 text-ink">Post-tax gain</th>
-            </tr></thead>
-            <tbody>
-              {[
-                { s: "FD @ 7.5% (cumulative)", g: "₹1,24,000", t: "₹37,200/yr (TDS)", pt: "₹86,800" },
-                { s: "Debt MF @ 7.5% (post-2023)", g: "₹1,24,000", t: "₹37,200 (at redemption)", pt: "₹86,800" },
-                { s: "FD (20% slab)", g: "₹1,24,000", t: "₹24,800", pt: "₹99,200" },
-                { s: "Debt MF (20% slab)", g: "₹1,24,000", t: "₹24,800", pt: "₹99,200" },
-              ].map((r, i) => (
-                <tr key={r.s} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft">{r.s}</td>
-                  <td className="px-4 py-2.5 text-right text-ink">{r.g}</td>
-                  <td className="px-4 py-2.5 text-right text-ink">{r.t}</td>
-                  <td className="px-4 py-2.5 text-right font-semibold text-forest">{r.pt}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-xs text-ink-faint mt-2">Post April 2023, FD and debt MF have nearly identical post-tax returns. The remaining differences are liquidity, TDS timing and credit risk.</p>
-      </section>
-
-      {/* Verdict */}
-      <div className="mt-8 grid sm:grid-cols-2 gap-4">
-        <div className="rounded-2xl border-2 border-forest bg-forest-soft p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-forest-deep mb-2">Choose FD when…</p>
-          <ul className="text-sm text-forest-deep space-y-1.5">
-            <li>✓ Safety is the #1 priority (₹5L DICGC cover)</li>
-            <li>✓ You are a senior citizen (extra 0.5% rate)</li>
-            <li>✓ You want fixed, predictable returns</li>
-            <li>✓ You dislike mutual fund paperwork</li>
-            <li>✓ You need monthly interest payout</li>
-          </ul>
-        </div>
-        <div className="rounded-2xl border-2 border-brass bg-brass/10 p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-brass mb-2">Choose Debt MF when…</p>
-          <ul className="text-sm text-ink-soft space-y-1.5">
-            <li>✓ You want instant liquidity (liquid/overnight funds)</li>
-            <li>✓ No TDS auto-deduction</li>
-            <li>✓ Slightly higher potential returns via gilt/duration</li>
-            <li>✓ You want to park salary surplus each month</li>
-            <li>✓ You already have a demat/MF account</li>
-          </ul>
-        </div>
-      </div>
-
-      {/* Full comparison */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-4">Full comparison</h2>
-        <div className="rounded-xl border border-line overflow-hidden">
-          <table className="w-full text-sm">
-            <thead><tr className="bg-paper-2">
-              <th className="text-left px-4 py-3 text-ink-soft w-1/3">Parameter</th>
-              <th className="text-left px-4 py-3 text-forest font-semibold w-1/3">Fixed Deposit</th>
-              <th className="text-left px-4 py-3 text-brass font-semibold w-1/3">Debt Mutual Fund</th>
-            </tr></thead>
-            <tbody>
-              {TABLE.map((r, i) => (
-                <tr key={r.param} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft font-medium">{r.param}</td>
-                  <td className="px-4 py-2.5 text-ink">{r.fd}</td>
-                  <td className="px-4 py-2.5 text-ink">{r.dmf}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="mt-10 space-y-3">
-        <h2 className="font-display text-xl text-ink">FD vs Debt Mutual Fund FAQs</h2>
-        <FaqAccordion items={FD_DMF_FAQS} />
-      </section>
-
-      <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">
-        {[
-          { label: "FD Calculator", href: "/calculators/fd" },
-          { label: "PPF vs FD", href: "/comparisons/ppf-vs-fd" },
-          { label: "SIP vs FD", href: "/comparisons/sip-vs-fd" },
-        ].map((l) => (
-          <Link key={l.href} href={l.href} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors">{l.label}</Link>
-        ))}
-      </div>
-    </main>
+    <ComparePage
+      meta={META}
+      crumb="FD vs Debt Mutual Fund"
+      h1="FD vs debt mutual fund: which is better after tax?"
+      lead="After tax, an FD and a debt fund with the same return give almost the same result, because both are now taxed at your slab rate. An FD is better when you need a fixed amount and deposit insurance. A debt fund is better when you want to choose the year in which you pay tax, or take money out in parts."
+      sides={["FD", "Debt fund"]}
+      sources="Income Tax Department, ICICI Prudential AMC tax table for FY 2026-27, bank FD rate pages"
+      verdict={
+        <>
+          An <strong>FD</strong> suits most people who want certainty, and seniors who get about 0.50% more. A <strong>debt fund</strong> suits higher-slab investors who expect to be in a lower slab later, because tax is due only when they sell.
+        </>
+      }
+      example={{
+        heading: "₹10 lakh for 3 years at 6.5% in an FD and in a debt fund",
+        intro: "Tax is 30% plus cess. FD tax is paid every year. Debt fund tax is paid once, at the end.",
+        head: ["Option", "Value before tax", "Value after tax"],
+        rows: [
+          ["FD at 6.5%", "₹12,07,950", "₹11,40,249"],
+          ["Debt fund earns 6.5% after costs", "₹12,07,950", "₹11,43,069"],
+          ["Debt fund earns 6.1% after costs", "₹11,94,390", "₹11,33,740"],
+        ],
+        note: (
+          <>
+            Paying tax later adds only ₹2,820 over three years. A fund cost of 0.4% a year wipes that out. Check any deposit in the <InlineLink href="/calculators/fd">FD calculator</InlineLink>.
+          </>
+        ),
+      }}
+      table={{
+        heading: "FD vs debt mutual fund: main differences",
+        head: ["Point", "Fixed deposit", "Debt mutual fund"],
+        rows: [
+          ["Return", "Fixed when you book", "Changes with interest rates and the bonds held"],
+          ["Can the value fall?", "No", "Yes, if interest rates rise or a borrower defaults"],
+          ["Protection", "Insured up to ₹5 lakh per person per bank", "Not insured"],
+          ["Tax", "Slab rate, every year", "Slab rate, only when you sell (units bought from 1 April 2023)"],
+          ["TDS", "10% above ₹50,000 of interest a year per bank (₹1 lakh for seniors)", "None for residents"],
+          ["Taking money out", "Rate is usually cut by 0.5% to 1%", "Usually 1 to 3 working days; some funds charge an exit load"],
+          ["Taking out part", "Often means breaking the deposit", "Sell only the units you need"],
+          ["Running cost", "None", "Expense ratio, taken from the return"],
+        ],
+      }}
+      chooseHeading="When to choose an FD and when to choose a debt fund"
+      choose={[
+        { title: "An FD fits when", items: ["you know the date you need the money", "you are a senior citizen getting a higher rate", "you want interest paid into your account", "a small loss would be a problem"] },
+        { title: "A debt fund fits when", items: ["you expect a lower tax slab in a later year", "you want to withdraw in parts", "you have capital losses to set off", "you understand that its price can fall when rates rise"] },
+      ]}
+      faqHeading="FD vs debt mutual fund: common questions"
+      faqs={FAQS}
+      links={[
+        { label: "SIP vs FD", href: "/comparisons/sip-vs-fd" },
+        { label: "PPF vs FD", href: "/comparisons/ppf-vs-fd" },
+        { label: "Current FD rates", href: "/finance-today" },
+        { label: "Capital gains tax calculator", href: "/calculators/capital-gains" },
+        { label: "Savings guide", href: "/savings" },
+      ]}
+      note="Debt funds are subject to market risk."
+    >
+      <CompareSection heading="How debt funds are taxed now">
+        <p>Units of a debt fund bought on or after 1 April 2023 are taxed at your slab rate, however long you hold them. This applies to funds with more than 65% in debt and money market instruments.</p>
+        <p>Older units follow a different rule. If you bought them before 1 April 2023 and held them for more than 24 months, the gain is taxed at 12.5% without indexation. If you still hold such units, check the purchase date before you sell.</p>
+      </CompareSection>
+      <CompareSection heading="What rising interest rates do to debt funds">
+        <p>When interest rates go up, the price of existing bonds goes down. RBI raised the repo rate from 5.25% to 6.00% between October and December 2026, which hurts long-duration and gilt funds most. Liquid and overnight funds are affected far less, because their bonds mature within weeks.</p>
+        <p>Many liquid funds offer instant withdrawal of up to ₹50,000 a day or 90% of your balance, whichever is lower. Larger amounts usually arrive the next working day.</p>
+      </CompareSection>
+    </ComparePage>
   );
 }

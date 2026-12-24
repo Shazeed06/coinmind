@@ -1,20 +1,27 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import MortgageCalculator from "@/components/calc/MortgageCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import { Formula, Eq, Frac, Pow } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "mortgage")!;
-export const metadata = calcMeta("mortgage", CALC.title + " - Monthly Payment & Interest", CALC.blurb);
+export const metadata = calcMeta(
+  "mortgage",
+  "Mortgage Calculator: Monthly Payment for US and UK Loans",
+  "Estimate a US or UK mortgage payment from the home price, deposit, rate and term. $300,000 at 6% for 30 years is about $1,799 a month."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="mortgage"
       title="Mortgage Calculator"
-      subtitle="Estimate your monthly home loan payment and the total interest you will pay over the life of the loan."
+      subtitle="Estimate the monthly payment and total interest on a US or UK home loan."
       calculator={<MortgageCalculator />}
-      intro="A mortgage calculator turns a home price, down payment, loan term and interest rate into the one number that matters most: your monthly payment. Enter the details and this mortgage payment calculator works out the loan amount, the monthly principal-and-interest payment, the total interest over the full term and the total amount you will repay. It is built for US and UK buyers comparing 30-year and 25-year loans, but the currency toggle lets anyone run the numbers. Use it to see how a bigger down payment, a shorter term or a lower rate changes what you pay each month."
+      quickAnswer={{
+        title: "How much is the monthly payment on a mortgage?",
+        text: "A $300,000 mortgage at 6% for 30 years costs about $1,799 a month in principal and interest, and about $347,515 in total interest. A £250,000 mortgage at 5% for 25 years costs about £1,461 a month. Property tax and insurance are extra.",
+      }}
+      intro="Enter the home price, deposit, rate and term. This page is for US and UK mortgages. For a home loan in India, use our EMI calculator for the monthly payment and the home loan eligibility calculator for how much you can borrow."
       how={{
         heading: "How your mortgage payment is calculated",
         body: (
@@ -41,41 +48,40 @@ export default function Page() {
               charges and any private mortgage insurance are additional and depend
               on where you buy, so budget for them on top of this figure.
             </p>
+            <p>
+              Buying in India? Use the <Link href="/calculators/emi" className="font-semibold text-forest hover:underline">EMI calculator</Link> and the <Link href="/calculators/home-loan-eligibility" className="font-semibold text-forest hover:underline">home loan eligibility calculator</Link>, which use Indian lending limits.
+            </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "How does this mortgage calculator work?",
-          a: "The mortgage calculator subtracts your down payment from the home price to get the loan amount, then applies the amortisation formula M = P·i·(1+i)^n / ((1+i)^n − 1), where i is the monthly interest rate and n is the number of monthly payments. It returns your monthly principal-and-interest payment, the total interest and the total amount repaid over the term.",
-        },
-        {
           q: "What is included in the monthly mortgage payment?",
-          a: "This home loan calculator shows principal and interest only: the core repayment on the money you borrowed. It does not include property taxes, homeowners or buildings insurance, HOA or service charges, or private mortgage insurance. Those costs vary by location and lender, so add them separately to estimate your true monthly housing cost.",
+          a: "Principal and interest only. Property tax, home insurance, HOA or service charges and private mortgage insurance are not included. Add them to see your full monthly cost.",
         },
         {
           q: "How does the down payment affect my mortgage?",
-          a: "A larger down payment reduces the loan amount, which lowers both your monthly payment and the total interest you pay over the life of the loan. It can also help you avoid private mortgage insurance and may qualify you for a better interest rate. Use the mortgage payment calculator to compare different down payment amounts side by side.",
+          a: "A larger down payment means a smaller loan, so the monthly payment and the interest both fall. In the US, putting down 20% on a conventional loan usually avoids private mortgage insurance.",
         },
         {
           q: "Should I choose a 15, 25 or 30-year mortgage term?",
-          a: "A shorter term such as 15 or 25 years means higher monthly payments but far less total interest, while a 30-year term keeps monthly payments lower at the cost of more interest overall. The 30-year loan is the US standard and 25 years is common in the UK. Adjust the term in this monthly mortgage calculator to see the trade-off for your situation.",
+          a: "A shorter term costs more each month and less in total. On $300,000 at 6%, 15 years costs about $2,532 a month and $155,683 in interest. Over 30 years it is $1,799 a month and $347,515 in interest. Terms of 30 years are common in the US, and 25 years or longer in the UK.",
         },
         {
           q: "How much house can I afford on my income?",
-          a: "A common guideline is to keep your total monthly housing cost (mortgage payment plus taxes, insurance and any service charges) at or below about 28% of your gross monthly income, and all your debt payments at or below roughly 36%. Lenders apply their own affordability tests and stress-test you at a higher rate, so use those percentages as a starting filter, then work backwards in this calculator until the monthly payment fits comfortably inside your budget.",
+          a: "A common US guideline is to keep housing costs within about 28% of gross monthly income and all debt payments within about 36%. UK lenders look at a multiple of income and test whether you could pay at a higher rate. Each lender sets its own limits.",
         },
         {
           q: "Why is most of my early mortgage payment interest?",
-          a: "Because interest is charged on the balance you still owe, and that balance is largest at the start. On a 30-year loan of 300,000 at 6%, the first payment is roughly 1,500 of interest and only a few hundred of principal. As the balance falls, the interest share falls with it and the principal share rises, even though your monthly payment stays level. This is how amortisation works.",
+          a: "Interest is charged on what you still owe, and you owe the most at the start. On $300,000 at 6% for 30 years, the first payment of about $1,799 has $1,500 of interest and only about $299 of principal. The interest share falls every month.",
         },
         {
           q: "Do extra payments really save mortgage interest?",
-          a: "Yes, and the effect is larger than most people expect. Any extra amount goes straight against the principal, so every future month is charged interest on a smaller balance. Paying a modest amount extra each month on a 30-year loan can commonly cut several years off the term and save a large share of the total interest. Check your lender allows overpayments without an early repayment charge first.",
+          a: "Yes. On $300,000 at 6% for 30 years, paying $200 extra each month ends the loan about 6 years and 9 months early and saves about $91,000 in interest. Check for an early repayment charge first, which is common on UK fixed-rate deals.",
         },
         {
           q: "What is PMI and how do I avoid it?",
-          a: "Private mortgage insurance protects the lender, not you, and US lenders typically require it when your down payment is under 20% of the home price. It is charged as a yearly percentage of the loan and added to your monthly bill. Putting down 20% avoids it outright, and once your equity builds past that level you can usually ask for it to be removed. This calculator shows principal and interest only, so any PMI sits on top.",
+          a: "Private mortgage insurance protects the lender if you stop paying. US lenders usually ask for it on a conventional loan when the down payment is under 20%. You can ask to remove it once your loan falls to 80% of the home's original value.",
         },
       ]}
     />

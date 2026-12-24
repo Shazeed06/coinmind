@@ -26,7 +26,7 @@ export default function AuthorReviewBox({
         </span>
         <div>
           <p className="font-semibold text-ink">
-            Written &amp; reviewed by{" "}
+            Written by{" "}
             <Link href={`/authors/${site.author.slug}`} className="text-forest underline underline-offset-2 decoration-forest/40 transition-colors hover:decoration-forest">
               {site.author.fullName}
             </Link>
@@ -36,14 +36,24 @@ export default function AuthorReviewBox({
               panel fill, well under the 4.5:1 body-text minimum, and it is real
               prose rather than metadata. It moves up to the -soft step. */}
           <p className="mt-1 text-ink-soft leading-relaxed">
-            Every formula and figure is checked against official sources and
-            updated when rules change ·{" "}
+            {sources && sources.length > 0
+              ? "Rules and rates are taken from the sources below. "
+              : "Rules and rates are taken from official sources. "}
+            Found a mistake?{" "}
+            <Link
+              href="/contact"
+              className="text-forest underline underline-offset-2 decoration-forest/40 transition-colors hover:decoration-forest"
+            >
+              Tell us
+            </Link>
+            . See{" "}
             <Link
               href="/editorial-standards"
               className="text-forest underline underline-offset-2 decoration-forest/40 transition-colors hover:decoration-forest"
             >
-              How we ensure accuracy
+              how we work
             </Link>
+            .
           </p>
         </div>
       </div>

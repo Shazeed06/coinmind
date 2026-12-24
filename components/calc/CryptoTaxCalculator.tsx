@@ -14,13 +14,13 @@ const TXN_TYPES: { id: TxnType; label: string; note: string }[] = [
   },
   {
     id: "swap",
-    label: "Crypto-to-Crypto Swap",
-    note: "Swapping one crypto for another is a taxable event. The sell value of the outgoing crypto minus its buy cost is your gain.",
+    label: "Crypto-to-crypto swap",
+    note: "A swap counts as selling the coin you give up. Enter its value on the day of the swap as the sell price. That value becomes the cost of the new coin.",
   },
   {
     id: "gift",
-    label: "Gift / Airdrop Received",
-    note: "Gifted or airdropped crypto has a cost of zero. The entire fair market value at the time of sale is taxable.",
+    label: "Sold a gift or airdrop",
+    note: "Enter the value on which you already paid tax when you received the coin. If you paid no tax on receipt, 0 gives the highest possible tax. For a gift from a relative, the donor's cost may apply, so ask a tax professional.",
   },
 ];
 
@@ -30,6 +30,7 @@ const CESS_RATE = 0.04;
 export default function CryptoTaxCalculator() {
   const [txnType, setTxnType] = useState<TxnType>("buy-sell");
   const [buyPrice, setBuyPrice] = useState(50000);
+  const [giftCost, setGiftCost] = useState(0);
   const [sellPrice, setSellPrice] = useState(120000);
   const [quantity, setQuantity] = useState(1);
   const [tdsCredit, setTdsCredit] = useState(0);
@@ -38,7 +39,7 @@ export default function CryptoTaxCalculator() {
   const txn = TXN_TYPES.find((t) => t.id === txnType) ?? TXN_TYPES[0];
 
   const result = useMemo(() => {
-    const effectiveBuy = txnType === "gift" ? 0 : buyPrice;
+    const effectiveBuy = txnType === "gift" ? giftCost : buyPrice;
     const totalBuy = effectiveBuy * quantity;
     const totalSell = sellPrice * quantity;
     const profit = totalSell - totalBuy;
@@ -62,14 +63,14 @@ export default function CryptoTaxCalculator() {
       effectiveTaxRate,
       netProceeds,
     };
-  }, [txnType, buyPrice, sellPrice, quantity, tdsCredit]);
+  }, [txnType, buyPrice, giftCost, sellPrice, quantity, tdsCredit]);
 
   const hasGain = result.profit > 0;
 
   const handleCopy = useCallback(() => {
     const text = `Crypto Tax Calculator Results:
 Type: ${txn.label}
-Buy Price: ${formatCurrency(txnType === "gift" ? 0 : buyPrice)} x ${quantity} = ${formatCurrency(result.totalBuy)}
+Buy Price: ${formatCurrency(txnType === "gift" ? giftCost : buyPrice)} x ${quantity} = ${formatCurrency(result.totalBuy)}
 Sell Price: ${formatCurrency(sellPrice)} x ${quantity} = ${formatCurrency(result.totalSell)}
 Profit/Loss: ${formatCurrency(result.profit)}
 Taxable Gain: ${formatCurrency(result.taxableGain)}
@@ -80,13 +81,13 @@ TDS Credit: ${formatCurrency(tdsCredit)}
 Net Tax Payable: ${formatCurrency(result.netTaxPayable)}
 Net Proceeds: ${formatCurrency(result.netProceeds)}
 Effective Tax Rate: ${result.effectiveTaxRate.toFixed(2)}%
-Legal basis: Section 115BBH, Finance Act 2022`;
+Legal basis: Section 194 of the Income-tax Act, 2025 (earlier Section 115BBH)`;
     navigator.clipboard.writeText(text);
-  }, [txnType, txn.label, buyPrice, sellPrice, quantity, tdsCredit, result]);
+  }, [txnType, txn.label, buyPrice, giftCost, sellPrice, quantity, tdsCredit, result]);
 
   const tableRows = useMemo(() => {
     if (!showTable) return [];
-    const effectiveBuy = txnType === "gift" ? 0 : buyPrice;
+    const effectiveBuy = txnType === "gift" ? giftCost : buyPrice;
     return [
       { label: "Buy price per unit", value: formatCurrency(effectiveBuy) },
       { label: "Sell price per unit", value: formatCurrency(sellPrice) },
@@ -98,18 +99,18 @@ Legal basis: Section 115BBH, Finance Act 2022`;
       { label: "Tax at 30%", value: formatCurrency(result.tax30) },
       { label: "Health & education cess (4%)", value: formatCurrency(result.cess) },
       { label: "Total tax liability", value: formatCurrency(result.totalTax) },
-      { label: "TDS credit (Section 194S)", value: formatCurrency(tdsCredit) },
+      { label: "TDS credit (1% TDS)", value: formatCurrency(tdsCredit) },
       { label: "Net tax payable", value: formatCurrency(result.netTaxPayable) },
       { label: "Net proceeds after tax", value: formatCurrency(result.netProceeds) },
       { label: "Effective tax rate", value: `${result.effectiveTaxRate.toFixed(2)}%` },
     ];
-  }, [showTable, txnType, buyPrice, sellPrice, quantity, tdsCredit, result]);
+  }, [showTable, txnType, buyPrice, giftCost, sellPrice, quantity, tdsCredit, result]);
 
   return (
     <div className="calc-grid grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <h2 className="font-display text-xl text-ink">Transaction details</h2>
-        <p className="mt-1 text-sm text-ink-faint">Section 115BBH &middot; FY 2026-27 &middot; India</p>
+        <p className="mt-1 text-sm text-ink-faint">Old section 115BBH &middot; FY 2026-27 &middot; India</p>
 
         <div className="mt-5 space-y-6">
           <div>
@@ -128,7 +129,17 @@ Legal basis: Section 115BBH, Finance Act 2022`;
             </select>
           </div>
 
-          {txnType !== "gift" && (
+          {txnType === "gift" ? (
+            <Field
+              label="Value already taxed, per unit"
+              value={giftCost}
+              onChange={setGiftCost}
+              min={0}
+              max={50000000}
+              step={1000}
+              prefix="₹"
+            />
+          ) : (
             <Field
               label="Buy price per unit"
               value={buyPrice}
@@ -168,7 +179,7 @@ Legal basis: Section 115BBH, Finance Act 2022`;
             max={5000000}
             step={100}
             prefix="₹"
-            hint="1% TDS deducted by exchange under Section 194S. Enter 0 if none."
+            hint="The 1% TDS your exchange deducted. Enter 0 if none."
           />
         </div>
 
@@ -205,10 +216,10 @@ Legal basis: Section 115BBH, Finance Act 2022`;
           {txn.note}
         </div>
         <p className="mt-4 text-xs text-ink-faint leading-relaxed">
-          As per Section 115BBH of Finance Act 2022. No deduction or set-off
-          of any loss is allowed against VDA income. 1% TDS applies on
-          transfers above the threshold under Section 194S. Always verify
-          with a qualified tax professional before filing.
+          Crypto gains are taxed under section 194 of the Income-tax Act, 2025
+          (section 115BBH until March 2026). Only the purchase cost can be
+          deducted and a loss cannot reduce any other income. Surcharge on
+          income above ₹50 lakh is not included.
         </p>
       </div>
 

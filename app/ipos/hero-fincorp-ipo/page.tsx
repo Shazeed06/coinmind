@@ -3,32 +3,32 @@ import { site } from "@/lib/site";
 import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
 import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 
-export const revalidate = 3600;
+const TITLE = "Hero FinCorp IPO Date: SEBI Approval Lapsed";
+const DESCRIPTION =
+  "Hero FinCorp IPO has no date or price band. Its SEBI approval lapsed on 30 September 2026, so it must file again. See the planned size and results.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Hero FinCorp IPO Status (Dec 2026): SEBI Approval Expired, Re-filing Awaited | CoinMind" },
-  description:
-    "Hero FinCorp IPO update (Dec 2026): SEBI observation validity expired on 30 Sep 2026 without issue launch. Shares remain unlisted; track fresh filing & NBFC fundamentals.",
+  title: { absolute: `${TITLE} | CoinMind` },
+  description: DESCRIPTION,
   keywords: [
     "Hero FinCorp IPO",
-    "Hero FinCorp IPO status",
     "Hero FinCorp IPO date",
-    "Hero FinCorp share price",
+    "Hero FinCorp IPO price band",
     "Hero FinCorp SEBI approval",
+    "Hero FinCorp IPO size",
   ],
   alternates: { canonical: `${site.url}/ipos/hero-fincorp-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Hero FinCorp IPO Status (Dec 2026): Delayed After SEBI Window Expired",
-    description:
-      "Hero FinCorp's earlier SEBI observation validity lapsed on 30 Sep 2026 without opening an IPO. Full status update & NBFC overview.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${site.url}/ipos/hero-fincorp-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hero FinCorp IPO Status: SEBI Observation Expired Sep 2026",
-    description: "No public RHP date or price band active; shares trade only informally pre-IPO.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
 };
@@ -38,77 +38,95 @@ const DATA: IpoPageConfig = {
   slug: "hero-fincorp-ipo",
   category: "Mainboard",
   status: "Upcoming",
-  statusLabel: "Delayed · Re-filing Awaited",
-  lastUpdated: "18 December 2026",
-  h1: "Hero FinCorp IPO Status (Dec 2026): Delayed After SEBI Approval Lapsed",
+  statusLabel: "On hold · must file again",
+  lastUpdated: "24 December 2026",
+  h1: "Hero FinCorp IPO: Date, Size and Current Status",
   subtitle:
-    "Hero MotoCorp's NBFC arm Hero FinCorp did not launch its public issue before its SEBI observation validity expired on 30 September 2026, putting fresh IPO dates on hold.",
+    "Hero FinCorp is the lending company of the Hero MotoCorp group. Its shares are not listed on NSE or BSE.",
   quickAnswer:
-    "As of 18 December 2026, Hero FinCorp IPO has no active bidding dates, allotment status, or official price band. Its earlier SEBI observation clearance expired on 30 September 2026 without an RHP launch, so retail investors must await an updated SEBI filing before any public issue timeline is set.",
+    "Hero FinCorp has not announced an IPO date or price band. SEBI cleared the issue in May 2025, but that clearance lapsed on 30 September 2026 before the IPO opened. Hero FinCorp must file papers with SEBI again before it can launch. The last plan was for ₹3,358 crore.",
   heroMetrics: [
-    { label: "Current Status", value: "On Hold", hint: "SEBI approval lapsed 30 Sep" },
-    { label: "Earlier Issue Plan", value: "₹3,358–₹3,668 Cr", hint: "Subject to new filing" },
-    { label: "Listing Status", value: "Unlisted", hint: "Unlisted market only", highlight: true },
-    { label: "Next Milestone", value: "Fresh Filing", hint: "New DRHP / UDRHP needed" },
+    { label: "IPO date", value: "Not announced", hint: "As of 24 Dec 2026", highlight: true },
+    { label: "SEBI approval", value: "Lapsed", hint: "On 30 Sep 2026" },
+    { label: "Last planned size", value: "₹3,358 Cr", hint: "May change in a new filing" },
+    { label: "Price band", value: "Not announced", hint: "Lot size also not set" },
   ],
   liveBanner: {
-    badge: "Important Update",
-    title: "SEBI Validity Lapsed Sep 30 · Active NBFC Alternative Open Now",
+    badge: "On hold",
+    title: "Why the Hero FinCorp approval lapsed",
     summary:
-      "Because SEBI issue observations stay valid for 12 months, Hero FinCorp must submit refreshed filings to relaunch its IPO. Meanwhile, NBFC-MFI player Svatantra Microfin's ₹2,116.21 Cr IPO closes on 18 December 2026.",
-    ctaLabel: "See Svatantra Microfin IPO",
-    ctaHref: "/ipos/svatantra-microfin-ipo",
+      "A company has 12 months to open its IPO after SEBI's comments. Hero FinCorp got them on 22 May 2025. In April 2026 SEBI gave companies in this position extra time, up to 30 September 2026. Hero FinCorp did not launch by then.",
+    ctaLabel: "IPOs expected in 2027",
+    ctaHref: "/ipos/upcoming-ipo-2027",
   },
   details: [
-    { label: "Company Name", value: "Hero FinCorp Limited" },
-    { label: "Parent Group", value: "Hero Group / Hero MotoCorp" },
-    { label: "SEBI Observation Expiry", value: "30 September 2026 (lapsed without launch)" },
-    { label: "Price Band & Lot Size", value: "Not Announced (awaits fresh filing & RHP)" },
-    { label: "BSE / NSE Listing", value: "Not listed as of December 2026" },
-    { label: "Sector", value: "NBFC (Two-wheeler, SME & Retail Lending)" },
+    { label: "Company", value: "Hero FinCorp Limited" },
+    { label: "Business", value: "Loans for two-wheelers, personal needs, property and small firms" },
+    { label: "SEBI comments received", value: "22 May 2025" },
+    { label: "Approval lapsed", value: "30 September 2026" },
+    { label: "Last planned size", value: "₹3,358.14 crore" },
+    { label: "New shares in that plan", value: "Up to ₹1,790 crore" },
+    { label: "Offer for sale in that plan", value: "Up to ₹1,568.13 crore" },
+    { label: "Price band and lot size", value: "Not announced" },
+    { label: "Listed on NSE or BSE", value: "No" },
   ],
+  financials: [
+    { metric: "Revenue from operations (₹ crore)", fy24: "8,291", fy25: "9,833" },
+    { metric: "Profit after tax (₹ crore)", fy24: "637.05", fy25: "109.95" },
+  ],
+  aboutTitle: "What Hero FinCorp does",
   aboutParagraphs: [
-    "Hero FinCorp Limited is the non-banking financial arm of Hero MotoCorp, extending two-wheeler loans, personal credit, loan against property, and SME financing leveraging Hero's dealer footprint.",
-    "Although it previously sought SEBI approval for a ~₹3,358–₹3,668 crore combined fresh and OFS offering, market timing kept the issue on the sidelines through its 30 September 2026 observation expiry.",
+    "Hero FinCorp lends money for two-wheelers, personal needs, property and small businesses. It is an NBFC, which means it lends like a bank but has no current or savings accounts. Its loans added up to ₹58,163 crore on 30 September 2025.",
+    "Hero FinCorp's profit fell from ₹637 crore in FY24 to ₹110 crore in FY25, as more loans went bad. It then lost ₹130.76 crore in the six months to September 2025. Any new filing will have to show newer results.",
+    "The IPO plan was first ₹3,668 crore and was later cut to ₹3,358 crore. Investors AHVF II, Apis Growth II, Otter and Link Investment Trust planned to sell shares.",
   ],
   strengths: [
-    "Trusted Hero MotoCorp parentage and expansive nationwide two-wheeler dealership origination.",
-    "Diversified NBFC credit mix spanning vehicle, consumer, and secured MSME loans.",
+    "Hero FinCorp can reach buyers through Hero MotoCorp's two-wheeler dealers.",
+    "Hero FinCorp lends across vehicles, personal loans, property and small firms, not one product.",
   ],
   risks: [
-    "IPO remains delayed until fresh SEBI observations/DRHP are filed; no verified listing timeline.",
-    "Two-wheeler and small-ticket retail finance segments face cyclical delinquency sensitivity.",
-    "Informal pre-IPO / unlisted share quotes lack exchange liquidity and price transparency.",
+    "Hero FinCorp's bad loans rose to 5.05% of all loans in March 2025, from 4.02% a year before.",
+    "Hero FinCorp made a loss in the first half of FY26.",
+    "There is no new filing yet, so the size, price and timing can all change.",
   ],
   registrar: {
-    name: "MUFG Intime / BSE Public Issues",
+    name: "BSE status page",
     url: OFFICIAL_REGISTRARS.bse.url,
     steps: [
-      "Hero FinCorp has no active IPO allotment portal as the issue has not opened.",
-      "Do not enter PAN details on websites claiming active Hero FinCorp IPO allotment.",
+      "There is nothing to check yet, because the Hero FinCorp IPO has not opened.",
+      "Do not enter your PAN on any site that claims to show Hero FinCorp allotment.",
+      "If the IPO opens later, the registrar will be named in the final offer document (RHP).",
     ],
   },
   faqs: [
     {
-      q: "Why has the Hero FinCorp IPO not listed yet?",
-      a: "Hero FinCorp's earlier SEBI observation validity expired on 30 September 2026 without launching the issue. A fresh filing/clearance will be required before new dates are set.",
+      q: "Can I buy Hero FinCorp shares now?",
+      a: "Not on NSE or BSE. Some dealers sell unlisted shares privately, but those prices are not official, the shares are hard to sell, and shares bought before an IPO are usually locked in for six months after listing.",
     },
     {
-      q: "Can I check Hero FinCorp IPO allotment status online?",
-      a: "No—because the IPO has never opened for public subscription, no allotment exists.",
+      q: "Will Hero MotoCorp shareholders get a quota?",
+      a: "The earlier draft had a reserved portion for eligible Hero MotoCorp shareholders. Whether a new filing keeps it is not known.",
+    },
+    {
+      q: "Is there a Hero FinCorp IPO GMP?",
+      a: "No price band exists, so any grey market premium shown for Hero FinCorp has no real price to be measured against.",
     },
   ],
+  sources: [
+    { label: "SEBI: one-time extension of IPO approvals, 7 April 2026 (PDF)", href: "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1775561723309.pdf" },
+    { label: "IPO Guru: Hero FinCorp draft details and status", href: "https://www.ipoguru.in/ipo/hero-fincorp-ipo" },
+  ],
   relatedLinks: [
+    { label: "IPOs expected in 2027", href: "/ipos/upcoming-ipo-2027" },
     { label: "Svatantra Microfin IPO", href: "/ipos/svatantra-microfin-ipo" },
-    { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Upcoming 2027 Pipeline", href: "/ipos/upcoming-ipo" },
-    { label: "EMI Calculator", href: "/calculators/emi" },
+    { label: "PhonePe IPO", href: "/ipos/phonepe-ipo" },
+    { label: "IPO calendar", href: "/ipos" },
+    { label: "EMI calculator", href: "/calculators/emi" },
   ],
   datePublished: "2026-09-16",
-  dateModified: "2026-12-18",
-  headline: "Hero FinCorp IPO Status (Dec 2026): SEBI Validity Expired & Re-Filing Update",
-  articleDescription:
-    "Factual Dec 2026 status check for Hero FinCorp IPO: September 30 SEBI expiry, why no RHP price band exists yet & active NBFC comparison.",
+  dateModified: "2026-12-24",
+  headline: "Hero FinCorp IPO: Date, Size and Current Status",
+  articleDescription: DESCRIPTION,
 };
 
 export default function HeroFincorpIpoPage() {

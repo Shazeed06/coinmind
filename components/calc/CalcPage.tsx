@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ReactNode } from "react";
 import { calculators } from "@/lib/data";
-import { breadcrumb, faqPage, graph, howTo, webApp } from "@/lib/ld";
+import { breadcrumb, faqPage, graph, toolPage } from "@/lib/ld";
 import { IconArrow } from "@/components/icons";
 import AuthorReviewBox, { type Source } from "@/components/AuthorReviewBox";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -85,6 +85,7 @@ const HUB_LINKS: Record<string, { label: string; href: string }> = {
   "nps": HUB_RETIREMENT,
   "fire": HUB_RETIREMENT,
   "epf": HUB_RETIREMENT,
+  "epf-wage-ceiling": HUB_RETIREMENT,
   "gratuity": HUB_RETIREMENT,
   "age-calculator": HUB_RETIREMENT,
   "date-difference-calculator": HUB_RETIREMENT,
@@ -177,19 +178,19 @@ export default function CalcPage({
 }) {
   const category = calculators.find((c) => c.slug === slug)?.category;
 
-  // Related used to be a plain .slice(0, 3) over the raw array, so every one of
-  // these pages linked to the same first three calculators while the heading two
-  // blocks below promised "More free {category} calculators". /calculators/gst
-  // therefore offered SIP, EMI and Income Tax under a "tax calculators" heading.
-  // Same-category entries come first and anything else only fills the remaining
-  // slots, so a category with fewer than three live siblings still shows three
-  // cards. Both passes filter the module-level `calculators` array in its own
-  // order, which keeps the output deterministic for static generation.
-  const pool = calculators.filter((c) => c.live && c.slug !== slug);
+  // Same-category calculators first, starting with the one after this page and
+  // wrapping round. Taking the first four every time sent all the internal links
+  // to the same four pages and left the rest with almost none. The order is
+  // fixed, so static generation stays deterministic.
+  const after = (list: typeof calculators) => {
+    const i = list.findIndex((c) => c.slug === slug);
+    return i < 0 ? list : [...list.slice(i + 1), ...list.slice(0, i)];
+  };
+  const live = calculators.filter((c) => c.live);
   const related = [
-    ...pool.filter((c) => c.category === category),
-    ...pool.filter((c) => c.category !== category),
-  ].slice(0, 4);
+    ...after(live.filter((c) => c.category === category)),
+    ...after(live).filter((c) => c.category !== category),
+  ].slice(0, 5);
   const sameCategory =
     category !== undefined && related.length > 0 && related.every((c) => c.category === category);
 
@@ -210,12 +211,7 @@ export default function CalcPage({
       { name: "Calculators", path: "/calculators" },
       { name: title, path: `/calculators/${slug}` },
     ]),
-    webApp(title, `calculators/${slug}`, category ?? "", `Free ${title}: instant, private, no sign-up.`),
-    howTo(`How to Use the ${title}`, `Step-by-step guide to using the free ${title} on CoinMind.`, [
-      { name: "Enter your values", text: `Open the ${title} and enter the required numbers such as amount, rate, or duration.` },
-      { name: "Adjust parameters", text: "Use the sliders or input fields to fine-tune assumptions like interest rate, tenure, or inflation." },
-      { name: "Review the results", text: "The calculator instantly shows your projected outcome with charts and a detailed breakdown table." },
-    ]),
+    toolPage(title, `calculators/${slug}`, subtitle),
   ]);
 
   return (
@@ -247,7 +243,9 @@ export default function CalcPage({
         <p className="mt-4 text-base sm:text-lg text-ink-soft">{subtitle}</p>
         <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-gold-ink">
           <span>Free calculator</span>
-          <span className="text-ink-faint font-medium">Verified FY 2026-27</span>
+          {category === "Tax" && (
+            <span className="text-ink-faint font-medium">Rules for FY 2026-27</span>
+          )}
         </p>
         {quickAnswer && (
           <div className="mt-5 border-l-[3px] border-gold pl-4 text-sm text-text max-w-4xl">
@@ -295,8 +293,6 @@ export default function CalcPage({
 
           {/* FAQ */}
           <section className="mt-12" data-no-reveal>
-            {/* Keyword-bearing rather than generic: this single line puts the
-                page's primary keyword into an H2 on every calculator. */}
             <h2 className="font-display text-2xl text-ink">
               {title}: frequently asked questions
             </h2>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
+import { ORG_ID, PERSON_ID, WEBSITE_ID } from "@/lib/ld";
 import { indexablePosts as posts } from "@/lib/data";
 import { ShieldAlert } from "lucide-react";
 
@@ -18,7 +19,7 @@ const TOPICS = [
   "Loans, EMI and home loan eligibility",
   "GST and indirect tax basics",
   "Budgeting, saving and financial planning",
-  "AI tools and how to use them well",
+  "AI tools",
 ];
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const author = site.author;
   const title = `${author.fullName} - ${author.role} at ${site.name}`;
-  const description = `${author.fullName} is the ${author.role.toLowerCase()} of ${site.name} and a ${author.credential}. Read about his background, editorial approach and the finance guides and calculators he writes.`;
+  const description = `${author.fullName} founded ${site.name} and writes its calculators and guides. Read his background, what he covers and what he is not licensed to do.`;
   const canonical = `${site.url}/authors/${slug}`;
 
   return {
@@ -68,14 +69,16 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
     name: `${author.fullName} - ${author.role} at ${site.name}`,
     url: profileUrl,
     description: author.bio,
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntity: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: author.fullName,
       jobTitle: author.role,
       description: author.bio,
       url: profileUrl,
       knowsAbout: TOPICS,
-      worksFor: { "@type": "Organization", name: site.name, url: site.url },
+      worksFor: { "@id": ORG_ID },
       publishingPrinciples: `${site.url}/editorial-standards`,
     },
   };
@@ -101,52 +104,34 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
             <h2 className="h3 text-text">About {author.fullName}</h2>
             <p className="body text-text-muted mt-3">{author.bio}</p>
             <p className="body text-text-muted mt-3">
-              {site.name} started as a simple frustration. Most Indian finance content is either an advertisement in
-              disguise or a wall of jargon that assumes you already know what a rebate, a rolling return or a reducing
-              balance is. {author.fullName} built {site.name} to be the opposite: free calculators that show their
-              working, and guides that explain a concept once, properly, in plain English. There is no sign-up wall, no
-              paywall and no gated PDF anywhere on the site.
-            </p>
-            <p className="body text-text-muted mt-3">
-              {site.name} is a self-funded independent project. It does not take investment, sponsorship or paid
-              placement from any financial product or company, and no bank, broker, fund house or lender pays for
-              coverage, ratings or placement here. The site is funded through advertising and occasional affiliate
-              links, which are explained in full on the{" "}
+              He builds the calculators and writes the guides on {site.name}, which are free and need no sign-up. Google ads pay for the site. No bank, broker, fund house or lender pays for a review or a ranking. The{" "}
               <Link href="/affiliate-disclosure" className="text-brand underline underline-offset-2">
                 affiliate disclosure
               </Link>{" "}
-              page.
+              has the details.
             </p>
           </section>
 
           <section>
-            <h2 className="h3 text-text">Background and credentials</h2>
+            <h2 className="h3 text-text">Background</h2>
             <p className="body text-text-muted mt-3">
-              {author.fullName} is {author.education.charAt(0).toLowerCase() + author.education.slice(1)}, which is
-              where the tax, accounting and financial-reporting grounding behind the site comes from. He is based in{" "}
-              {author.location}.
+              {author.fullName} is a {author.credential} and lives in {author.location}. The CA (Final) is the last exam stage before qualifying as a Chartered Accountant in India, so he is not yet a Chartered Accountant.
             </p>
             <p className="body text-text-muted mt-3">
-              To be explicit about what that does and does not mean: he is not a SEBI-registered investment adviser,
-              and nothing on {site.name} is personalised financial advice. He does not recommend specific funds,
-              stocks, insurance policies or loan products, and he does not manage anyone else&apos;s money. What he
-              does is explain how the maths and the rules actually work, so you can make your own decision or ask a
-              licensed professional a much sharper question.
+              He is not a SEBI-registered investment adviser. He does not manage money for others or tell readers which fund, stock, policy or loan to choose.
             </p>
           </section>
 
           <section>
             <h2 className="h3 text-text">What he covers</h2>
             <p className="body text-text-muted mt-3">
-              His work on {site.name} spans four areas: the{" "}
+              The{" "}
               <Link href="/calculators" className="text-brand underline underline-offset-2">calculators</Link>{" "}
-              (SIP, EMI, income tax, FD, PPF, EPF, NPS, gratuity, HRA, capital gains and more), the{" "}
-              <Link href="/blog" className="text-brand underline underline-offset-2">guides and how-tos</Link>{" "}
-              covering investing, tax filing, credit, loans and side income, the{" "}
-              <Link href="/glossary" className="text-brand underline underline-offset-2">finance glossary</Link>, and
-              reviews of{" "}
-              <Link href="/ai-tools" className="text-brand underline underline-offset-2">AI tools</Link>{" "}
-              for people who want to use them for real work rather than novelty.
+              for SIP, EMI, income tax, PPF, EPF and more, the{" "}
+              <Link href="/blog" className="text-brand underline underline-offset-2">guides</Link>{" "}
+              on tax, investing, loans and side income, the{" "}
+              <Link href="/glossary" className="text-brand underline underline-offset-2">glossary</Link>, and pages about{" "}
+              <Link href="/ai-tools" className="text-brand underline underline-offset-2">AI tools</Link>.
             </p>
             <ul className="mt-3 grid sm:grid-cols-2 gap-2 text-sm text-text-muted">
               {TOPICS.map((t) => (
@@ -156,37 +141,25 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
           </section>
 
           <section>
-            <h2 className="h3 text-text">Editorial approach</h2>
+            <h2 className="h3 text-text">How he works</h2>
             <p className="body text-text-muted mt-3">
-              Every article and calculator on {site.name} is written, edited and fact-checked by a human before
-              publication. AI is used for research and drafting support only, and nothing is published unedited.
-              Content is regularly reviewed and updated, especially after Union Budgets and RBI policy announcements.
-            </p>
-            <p className="body text-text-muted mt-3">
-              Figures are verified against primary sources rather than second-hand blogs: the RBI, SEBI, the Income
-              Tax Department, AMFI, EPFO and the National Savings Institute. Each calculator&apos;s formula, source
-              and exclusions are documented publicly on the{" "}
+              He uses AI tools for research, drafting and code, and is responsible for what is published. Tax, savings and loan figures come from the government body that sets them. The{" "}
               <Link href="/methodology" className="text-brand underline underline-offset-2">methodology</Link>{" "}
-              page, and the wider process is set out in the{" "}
-              <Link href="/editorial-standards" className="text-brand underline underline-offset-2">editorial standards</Link>.
-              If a page does not add something genuinely useful, it does not get published.
+              page lists the formulas, and the{" "}
+              <Link href="/editorial-standards" className="text-brand underline underline-offset-2">editorial standards</Link>{" "}
+              explain the rest.
             </p>
           </section>
 
           <section>
             <h2 className="h3 text-text">Corrections and contact</h2>
             <p className="body text-text-muted mt-3">
-              Mistakes get fixed in public. When an error is found, it is logged with a date and an explanation on the{" "}
+              Errors that changed a figure are listed on the{" "}
               <Link href="/corrections" className="text-brand underline underline-offset-2">corrections</Link>{" "}
-              page rather than quietly edited away. If you spot a wrong number, an outdated tax slab or a formula that
-              looks off, please say so.
-            </p>
-            <p className="body text-text-muted mt-3">
-              Email{" "}
+              page. To report one, email{" "}
               <a href={`mailto:${site.email}`} className="text-brand underline underline-offset-2">{site.email}</a>{" "}
               or use the{" "}
-              <Link href="/contact" className="text-brand underline underline-offset-2">contact form</Link>. Every
-              genuine report is checked and answered.
+              <Link href="/contact" className="text-brand underline underline-offset-2">contact form</Link>.
             </p>
           </section>
 

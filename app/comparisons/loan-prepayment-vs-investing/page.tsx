@@ -1,162 +1,93 @@
-import VsBand from "@/components/VsBand";
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
-import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
-import Link from "next/link";
-import FaqAccordion from "@/components/FaqAccordion";
+import ComparePage, { compareMetadata, CompareSection, InlineLink, type CompareMeta } from "@/components/compare/ComparePage";
 
-export const metadata: Metadata = {
-  title: "Loan Prepayment vs Investing - Which is Better?",
-  description: "Should you prepay your home loan or invest the extra money? Data-driven comparison with break-even analysis, tax impact and verdict for Indian borrowers.",
-  keywords: ["home loan prepayment vs investing", "prepay home loan or invest in sip", "loan prepayment vs mutual fund india"],
-  alternates: { canonical: `${site.url}/comparisons/loan-prepayment-vs-investing` },
-  openGraph: {
-    locale: "en_IN",
-    title: "Loan Prepayment vs Investing - Which is Better?",
-    description: "Should you prepay your home loan or invest the extra money? Data-driven comparison with break-even analysis, tax impact and verdict for Indian borrowers.",
-    url: `${site.url}/comparisons/loan-prepayment-vs-investing`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Loan Prepayment vs Investing - Which is Better?",
-    description: "Should you prepay your home loan or invest the extra money? Data-driven comparison with break-even analysis, tax impact and verdict for Indian borrowers.",
-    images: ["/opengraph-image"],
-  },
+const META: CompareMeta = {
+  path: "/comparisons/loan-prepayment-vs-investing",
+  title: "Prepay Home Loan or Invest? ₹5 Lakh Compared",
+  desc: "Should you prepay your home loan or invest? With an 8.5% loan, ₹5 lakh must earn about 9.6% a year before tax to beat prepayment. See the full maths.",
+  keywords: ["prepay home loan or invest", "home loan prepayment vs investing", "prepay home loan or invest in sip", "loan prepayment vs mutual fund india"],
 };
 
-const LOAN_PREPAY_FAQS = [
+export const metadata = compareMetadata(META);
+
+const FAQS = [
   {
-    q: "Should I prepay an 8.5% home loan or invest ₹5L in Nifty 50?",
-    a: "Over 5 years, prepaying an 8.5% home loan saves a guaranteed ₹7.52L equivalent, whereas a Nifty 50 index fund at 12% CAGR grows to ~₹8.58L post-LTCG tax — beating prepayment slightly if equity delivers 12%, while beating an FD (₹6.41L at 30% slab) outright.",
+    q: "Is there a penalty for prepaying a home loan?",
+    a: "Not on a floating-rate home loan taken by an individual for personal use. RBI does not allow banks and housing finance companies to charge for it. A fixed-rate loan can carry a charge, so read the loan agreement.",
   },
   {
-    q: "How does the New vs Old Tax Regime affect home loan prepayment?",
-    a: "Under the Old Regime, Section 24(b) up to ₹2 lakh interest deduction cuts an 8.5% loan's effective cost to ~7.2% in the 30% slab. Under the New Regime there is no 24(b) deduction, keeping the effective cost at 8.5% and strengthening the case for prepayment.",
-  },
-  {
-    q: "When should you always prepay a loan before investing?",
-    a: "Always prioritize prepayment after building a 6-month emergency fund if your loan rate exceeds 9% (such as personal or car loans) or if carrying debt affects your peace of mind.",
+    q: "Should I reduce the EMI or the loan term after prepaying?",
+    a: "Reducing the term saves more interest, because you keep paying the same EMI on a smaller loan. Reducing the EMI helps if you need more money each month.",
   },
 ];
 
 export default function LoanPrepaymentVsInvestingPage() {
-  const schema = graph([
-    article(
-      "Loan Prepayment vs Investing - Which is Better?",
-      "Break-even comparison between prepaying an Indian home loan and investing surplus in equity mutual funds or FDs.",
-      "2026-11-25"
-    ),
-    breadcrumb([
-      { name: "Home", path: "/" },
-      { name: "Comparisons", path: "/comparisons" },
-      { name: "Loan Prepayment vs Investing", path: "/comparisons/loan-prepayment-vs-investing" },
-    ]),
-    faqPage(LOAN_PREPAY_FAQS),
-  ]);
-
   return (
-    <main className="cmp container-main py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mb-2">
-        <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← Comparison Engine</Link>
-      </div>
-      <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">Loan Prepayment vs Investing</h1>
-      <p className="mt-3 text-ink-soft">You have ₹5 lakh extra. Do you prepay your home loan or invest in equity? The math is clear - but so is the psychology.</p>
-
-      <VsBand sides={["Prepay", "Invest"]} />
-
-      {/* Rule of thumb */}
-      <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">
-        <p className="text-sm font-semibold text-forest-deep mb-1">The rule of thumb</p>
-        <p className="text-sm text-forest-deep">If your loan interest rate is <strong>higher</strong> than your expected post-tax investment return → prepay. If your expected investment return is <strong>higher</strong> → invest. For most home loans at 8-9% today, a diversified equity index fund at ~12% CAGR wins mathematically - but psychology matters.</p>
-      </div>
-
-      {/* Break-even analysis */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-3">Break-even: home loan at 8.5%</h2>
-        <p className="text-sm text-ink-soft mb-3">Home loan interest is effectively an 8.5% guaranteed return (tax-adjusted may be ~7.2% if you claim 24b deduction in old regime). Compare to post-tax equity returns:</p>
-        <div className="rounded-xl border border-line overflow-hidden">
-          <table className="w-full text-sm">
-            <thead><tr className="bg-paper-2">
-              <th className="text-left px-4 py-3 text-ink-soft">Scenario</th>
-              <th className="text-right px-4 py-3 text-ink">Return on ₹5L after 5 years</th>
-              <th className="text-right px-4 py-3 text-ink">Winner</th>
-            </tr></thead>
-            <tbody>
-              {[
-                { s: "Prepay home loan (8.5% saving)", r: "₹7.52L (guaranteed)", w: "Safe choice" },
-                { s: "Nifty 50 index fund @ 12% CAGR", r: "₹8.81L (pre-tax)", w: "Invest (if 12%)" },
-                { s: "Nifty 50 after LTCG tax (~11.5%)", r: "₹8.58L (post-tax)", w: "Invest (slightly)" },
-                { s: "Equity @ 9% (bad decade)", r: "₹7.69L", w: "Tie / Prepay" },
-                { s: "FD @ 7.0% (taxed at 30% slab)", r: "₹6.41L (post-tax)", w: "Prepay wins" },
-              ].map((r, i) => (
-                <tr key={r.s} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft">{r.s}</td>
-                  <td className="px-4 py-2.5 text-right font-semibold text-ink">{r.r}</td>
-                  <td className="px-4 py-2.5 text-right text-xs text-forest">{r.w}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* When to prepay vs invest */}
-      <section className="mt-10">
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="rounded-2xl border-2 border-forest bg-forest-soft p-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-forest-deep mb-2">Prepay the loan when…</p>
-            <ul className="text-sm text-forest-deep space-y-1.5">
-              <li>✓ Your loan rate is above 9% (personal/car loan)</li>
-              <li>✓ You are in the new tax regime (no 24b deduction)</li>
-              <li>✓ You lose sleep over debt</li>
-              <li>✓ You have less than 5 years left on the loan</li>
-              <li>✓ You want lower EMI to free up cash flow</li>
-            </ul>
-          </div>
-          <div className="rounded-2xl border-2 border-brass bg-brass/10 p-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-brass mb-2">Invest instead when…</p>
-            <ul className="text-sm text-ink-soft space-y-1.5">
-              <li>✓ Loan rate is under 8.5% (subsidised home loan)</li>
-              <li>✓ Old regime: claiming 24b deduction (reduces effective rate)</li>
-              <li>✓ You have no emergency fund yet - build that first</li>
-              <li>✓ You have 15+ years left and a long equity horizon</li>
-              <li>✓ Employer NPS contribution not yet maxed (80CCD-2)</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Tax section */}
-      <section className="mt-8 rounded-xl bg-paper-2 border border-line p-5">
-        <p className="font-semibold text-ink mb-3">Tax dimension - old regime only</p>
-        <div className="space-y-2 text-sm text-ink-soft">
-          <p><strong>Section 24(b):</strong> Deduction up to ₹2 lakh on home loan interest (self-occupied). At 30% tax slab: saves ₹60,000/year in tax → reduces effective interest rate from 8.5% to ~7.2%.</p>
-          <p><strong>New regime:</strong> No 24b deduction → effective rate stays at 8.5%. This tilts the math more towards prepayment for new-regime taxpayers.</p>
-        </div>
-      </section>
-
-      <section className="mt-6 rounded-xl border border-line bg-card p-5">
-        <p className="font-semibold text-ink mb-2">The practical answer for most Indians</p>
-        <p className="text-sm text-ink-soft">First ensure 6 months emergency fund. Then: if loan rate &gt; 9% → prepay aggressively. If loan rate &lt; 8.5% and you claim 24b → invest in equity via SIP. If unsure: split 50/50. The guaranteed peace of mind from being debt-free has real value that math doesn't capture.</p>
-      </section>
-
-      <section className="mt-10 space-y-3">
-        <h2 className="font-display text-xl text-ink">Loan Prepayment vs Investing FAQs</h2>
-        <FaqAccordion items={LOAN_PREPAY_FAQS} />
-      </section>
-
-      <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">
-        {[
-          { label: "EMI Calculator", href: "/calculators/emi" },
-          { label: "SIP Calculator", href: "/calculators/sip" },
-          { label: "FD vs Debt MF", href: "/comparisons/fd-vs-debt-mutual-fund" },
-          { label: "Financial Health Score", href: "/calculators/financial-health" },
-        ].map((l) => (
-          <Link key={l.href} href={l.href} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors">{l.label}</Link>
-        ))}
-      </div>
-    </main>
+    <ComparePage
+      meta={META}
+      crumb="Loan Prepayment vs Investing"
+      h1="Should you prepay your home loan or invest?"
+      lead="Prepaying a loan gives you a certain return equal to the loan rate. If your home loan costs 8.5%, an equity investment must earn about 9.6% a year for 10 years to match it after tax. An FD cannot match it. Prepaying is the safer choice, and investing pays only if markets do well."
+      sides={["Prepay", "Invest"]}
+      sources="RBI, SBI home loan page, Income Tax Department"
+      verdict={
+        <>
+          <strong>Prepaying</strong> suits people in the new regime, people with loans above 9%, and anyone who wants certainty. <strong>Investing</strong> suits people with 10 or more years ahead who can accept a loss in some years. Keep six months of expenses aside before you do either.
+        </>
+      }
+      example={{
+        heading: "₹5 lakh used both ways, after 10 years",
+        intro: "The loan costs 8.5% with no tax deduction. The first row shows what the interest you avoid is worth after 10 years. The equity rows are after 12.5% long-term tax and cess.",
+        head: ["What you do with ₹5 lakh", "Worth after 10 years", "Certain?"],
+        rows: [
+          ["Prepay the 8.5% home loan", "₹11.66 lakh", "Yes, if the rate stays the same"],
+          ["FD at 6.5%, 30% slab", "₹7.74 lakh", "Yes"],
+          ["Equity fund earns 6% a year", "₹8.60 lakh", "No"],
+          ["Equity fund earns 8% a year", "₹10.20 lakh", "No"],
+          ["Equity fund earns 10% a year", "₹12.10 lakh", "No"],
+          ["Equity fund earns 12% a year", "₹14.32 lakh", "No"],
+        ],
+        note: (
+          <>
+            At a loan rate of 8%, the equity fund needs about 9% a year to match prepayment. Check your loan in the <InlineLink href="/calculators/emi">EMI calculator</InlineLink> and an investment in the <InlineLink href="/calculators/lumpsum">lumpsum calculator</InlineLink>.
+          </>
+        ),
+      }}
+      table={{
+        heading: "Prepaying vs investing: main differences",
+        head: ["Point", "Prepay the loan", "Invest in an equity fund"],
+        rows: [
+          ["Return", "Equal to your loan rate", "Depends on the market"],
+          ["Risk", "None", "Value can fall, even over several years"],
+          ["Tax on the benefit", "None", "12.5% on yearly gains above ₹1.25 lakh"],
+          ["Getting the money back", "Hard; you would need a new loan or top-up", "Any working day"],
+          ["Effect on the household", "Loan ends sooner or the EMI falls", "Loan continues, with an investment beside it"],
+          ["Charges", "None on floating-rate home loans to individuals", "Fund expense ratio"],
+        ],
+      }}
+      chooseHeading="When to prepay and when to invest"
+      choose={[
+        { title: "Prepaying fits when", items: ["your loan rate is above 9%, as with most personal loans", "you are in the new regime and claim no interest deduction", "you are in the first half of the loan, when interest is highest", "the debt worries you"] },
+        { title: "Investing fits when", items: ["you will not need the money for 10 years or more", "your interest is fully deductible in the old regime", "you have an employer NPS option you have not used", "you would keep the investment through a fall"] },
+      ]}
+      faqHeading="Prepay or invest: common questions"
+      faqs={FAQS}
+      links={[
+        { label: "Home loan tax benefit", href: "/blog/home-loan-tax-benefit" },
+        { label: "Loans guide", href: "/loans" },
+        { label: "Rent vs buy calculator", href: "/calculators/rent-vs-buy" },
+        { label: "Old vs new tax regime", href: "/comparisons/old-vs-new-tax-regime" },
+        { label: "RBI repo rate history", href: "/research/rbi-repo-rate-history" },
+      ]}
+      note="Equity returns are examples, not forecasts."
+    >
+      <CompareSection heading="How much a ₹5 lakh prepayment saves">
+        <p>Take a ₹50 lakh loan at 8.5% for 20 years, with an EMI of ₹43,391. If you prepay ₹5 lakh at the start and keep the same EMI, the loan ends in about 15 years and 8 months. You save about ₹17.6 lakh in interest.</p>
+        <p>The saving is smaller if you prepay later, because less interest is left to avoid.</p>
+      </CompareSection>
+      <CompareSection heading="When the home loan tax deduction changes the answer">
+        <p>In the new regime there is no interest deduction on a home you live in, so the full 8.5% counts. In the old regime you can deduct up to ₹2 lakh of interest a year under Section 24(b), now Section 22.</p>
+        <p>The cap matters more than most guides say. A ₹50 lakh loan at 8.5% costs about ₹4.2 lakh in interest in the first year, so a prepayment cuts interest you were not deducting anyway. Only when yearly interest is ₹2 lakh or less, on a loan of about ₹23.5 lakh, does the real cost fall to about 5.85% in the 30% slab.</p>
+      </CompareSection>
+    </ComparePage>
   );
 }

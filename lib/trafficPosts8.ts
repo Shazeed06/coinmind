@@ -3,569 +3,333 @@ import type { Post } from "./data";
 export const trafficPosts8: Post[] = [
   {
     slug: "groww-vs-zerodha-vs-angel-one-2026",
-    title: "Groww vs Zerodha vs Angel One (2026): Which is Best for Beginners? [Charges & Review]",
+    title: "Groww vs Zerodha vs Angel One: charges compared for 2026",
+    metaTitle: "Groww vs Zerodha vs Angel One: Charges Compared (2026)",
     excerpt:
-      "A detailed comparison of Groww, Zerodha and Angel One covering brokerage charges, app usability, mutual fund options, IPO access and customer support to help you pick the right investment platform in 2026.",
+      "Zerodha charges ₹0 on delivery trades, Groww has no yearly demat fee, and Angel One is ₹20 or 0.1% per order. See what each costs over a full year.",
     category: "Investing",
-    readMinutes: 12,
+    readMinutes: 4,
     date: "Sep 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "groww vs zerodha",
-      "best investment app india 2026",
-      "angel one vs zerodha",
       "groww vs angel one",
-      "best demat account india",
+      "zerodha vs angel one",
+      "groww vs zerodha charges",
+      "demat account charges comparison",
     ],
     art: { variant: "chart", palette: "forest" },
-    bodyMarkdown: `Choosing the right investment app is one of the most impactful financial decisions you will make this decade. The platform you pick determines what you pay in brokerage, how smooth your trading experience is, what products you can access, and how quickly support responds when something goes wrong.
+    keyTakeaways: [
+      "Zerodha charges no brokerage on delivery trades. Groww and Angel One charge the lower of ₹20 or 0.1%, with a ₹5 minimum.",
+      "Groww has no yearly demat fee. Zerodha charges ₹300 plus GST a year and Angel One ₹240 plus GST, unless you qualify for a basic account.",
+      "Government taxes and exchange charges are the same at every broker.",
+    ],
+    bodyMarkdown: `Zerodha is cheapest per trade for buying and holding shares, because it charges no brokerage on delivery orders. Groww has no yearly demat fee, which suits people who trade rarely. Angel One charges like Groww per order and also has a yearly fee after the first year. For intraday and options trades, the three cost about the same.
 
-In India's discount broking space, three names dominate the conversation in 2026: Groww, Zerodha and Angel One. Together, they account for the majority of new [demat accounts](/glossary/demat-account) opened each quarter. But each platform has a distinct philosophy, fee structure and target audience.
+## Groww vs Zerodha vs Angel One charges
 
-This guide compares all three across the parameters that actually matter (charges, usability, product range, research tools, customer support and safety), so you can decide which one fits your investing style. To use any of them you open a [demat account](/glossary/demat-account), which holds your shares, alongside a [trading account](/glossary/trading-account), which places the buy and sell orders on the exchange.
+These charges come from each broker's own pricing page, checked in December 2026. GST of 18% is extra unless stated.
 
-## Company background and scale
-
-**Zerodha** launched in 2010 and pioneered the discount broking model in India. It is the largest stockbroker by active clients, with over 15 million active accounts as of 2026. Zerodha is profitable, bootstrapped and has never raised external funding, a rarity in the fintech world.
-
-**Groww** started as a mutual fund distribution platform in 2017 and added stocks and IPO access later. It has grown rapidly, especially among first-time investors under 30. Groww has raised significant venture capital and is now among the top three brokers by active clients.
-
-**Angel One** (formerly Angel Broking) is one of the oldest full-service brokers in India, founded in 1996. It transitioned to a discount broking model in recent years and has aggressively expanded its client base through its app-first approach. Angel One is a publicly listed company on the BSE and NSE.
-
-## Brokerage and fee comparison
-
-This is where most investors start their comparison, and rightly so. Even small differences in brokerage compound into lakhs over a decade of active investing.
-
-| Fee type | Zerodha | Groww | Angel One |
+| Charge | Groww | Zerodha | Angel One |
 |---|---|---|---|
-| Equity delivery | Zero | Zero | Zero |
-| Equity intraday | Rs 20 per order or 0.03% (whichever is lower) | Rs 20 per order or 0.05% (whichever is lower) | Rs 20 per order or 0.25% (whichever is lower) |
-| F&O (futures) | Rs 20 per order | Rs 20 per order | Rs 20 per order |
-| F&O (options) | Rs 20 per order | Rs 20 per order | Rs 20 per order |
-| Mutual funds | Zero | Zero | Zero |
-| Account opening | Rs 200-300 | Zero | Zero |
-| Annual maintenance (AMC) | Rs 300 per year | Zero (first year), Rs 150-300 thereafter | Rs 240 per year |
-| Commodity trading | Rs 20 per order | Not available | Rs 20 per order |
+| Account opening | ₹0 | ₹0 | ₹0 |
+| Yearly demat fee (AMC) | ₹0 | ₹300 | ₹240, free in year one |
+| Delivery brokerage | Lower of ₹20 or 0.1%, minimum ₹5 | ₹0 | Lower of ₹20 or 0.1%, minimum ₹5 |
+| Intraday brokerage | Lower of ₹20 or 0.1%, minimum ₹5 | Lower of ₹20 or 0.03% | Lower of ₹20 or 0.1%, minimum ₹5 |
+| Options, per order | ₹20 | ₹20 | ₹20 |
+| Fee when you sell from demat | ₹20 per company | ₹15.34 per company, GST included | ₹20 per company |
 
-**Key takeaway:** For equity delivery investors and mutual fund SIP investors, all three platforms are essentially free. The differences emerge in intraday and F&O trading, where Zerodha's lower percentage-based cap gives it a slight edge for high-volume traders. Groww wins on account opening and first-year AMC charges.
+Angel One also gives new customers zero brokerage for the first 30 days, up to ₹500.
 
-## App and platform usability
+Smaller investors may not pay the AMC at all. A Basic Services Demat Account (BSDA) has no yearly fee for holdings up to ₹4 lakh and costs ₹100 a year from ₹4 lakh to ₹10 lakh. You can use it if you hold only one demat account in your name.
 
-### Zerodha - Kite
+## What each broker costs in a year
 
-Zerodha's Kite platform is widely considered the gold standard for trading interfaces in India. It is fast, clean and responsive. The charting tools powered by TradingView are professional-grade, and the order placement flow is intuitive even for beginners.
+Take an investor who places 10 buy orders and 2 sell orders of ₹25,000 each in a year, all delivery. This table shows broker charges with GST and leaves out government taxes.
 
-However, Kite is primarily a trading platform. Mutual fund investments happen through a separate app called Coin. While Coin works well, the separation means you manage stocks and mutual funds in two different places, which can feel fragmented.
-
-### Groww
-
-Groww's app was designed for beginners from day one. The interface is colourful, simple and guides new investors through every step. Stocks, mutual funds, fixed deposits and IPOs all live inside one app, which is a significant convenience advantage.
-
-The downside is that Groww's charting and advanced order types lag behind Zerodha. If you are an active trader who relies on technical analysis, Groww may feel limiting. For a buy-and-hold investor running SIPs, the simplicity is actually a strength.
-
-### Angel One
-
-Angel One's app has improved substantially over the past two years. It now offers SmartAPI for algo traders, decent charting, and an integrated experience for stocks, mutual funds and IPOs. The app occasionally pushes notifications for trading tips and recommendations, which some users find helpful and others find intrusive.
-
-**Verdict:** Zerodha for serious traders, Groww for beginners and SIP investors, Angel One for those who want a middle ground with research recommendations built in.
-
-## Mutual fund experience
-
-All three platforms offer direct mutual fund plans with zero commission, but the experience varies.
-
-**Groww** has the best mutual fund interface. You can search, compare, start SIPs and track your portfolio seamlessly. Groww also offers curated collections and goal-based recommendations, which help new investors choose from thousands of schemes.
-
-**Zerodha Coin** is functional but no-frills. It does the job, but the separation from the main Kite app is a minor inconvenience. Coin holds mutual fund units in demat form, which means they show up in your consolidated account statement. Some investors prefer this, others do not mind either way.
-
-**Angel One** offers mutual funds within its main app and provides research-backed recommendations. The experience is adequate but not as polished as Groww's.
-
-For investors whose primary goal is SIP-based mutual fund investing, Groww is the clear winner in this category. You can estimate your SIP returns using our [SIP calculator](/calculators/sip).
-
-## IPO and corporate actions
-
-All three platforms support IPO applications through UPI-based ASBA. The IPO application process is straightforward on each platform.
-
-**Groww** and **Angel One** have slightly simpler IPO application flows. Groww notifies you about upcoming IPOs and lets you apply in under two minutes. Angel One provides IPO recommendations and analysis within the app.
-
-**Zerodha** also supports IPO applications through Console, its back-office platform. The process works well but involves switching between Kite and Console.
-
-For corporate actions like dividends, bonus shares and stock splits, all three platforms process these automatically through the depository system. There is no meaningful difference here.
-
-## Research and educational tools
-
-**Zerodha** stands out for its educational platform Varsity, which is arguably the best free stock market education resource in India. Varsity covers everything from basics of investing to advanced options strategies. However, Zerodha does not provide stock recommendations or buy/sell calls. It is a pure execution platform.
-
-**Angel One** provides research reports, stock recommendations and trading calls through its ARQ Prime engine and analyst team. If you want a platform that tells you what to buy and when, Angel One offers more hand-holding than the other two.
-
-**Groww** offers educational articles and basic stock analysis within the app, including screeners and fundamental data. It sits between Zerodha's education-only approach and Angel One's recommendation-driven model.
-
-## Customer support
-
-Customer support is often the deciding factor for long-term satisfaction, especially when you face issues during market hours.
-
-**Zerodha** relies primarily on email-based support through its ticketing system. Phone support is limited, and getting a quick resolution during peak hours can be challenging. Zerodha acknowledges this and has invested in self-service tools and a comprehensive support portal.
-
-**Groww** offers in-app chat support, email support and phone callbacks. Response times have improved with scale, but complaints about delayed responses still surface during volatile market sessions.
-
-**Angel One** has the most traditional support infrastructure, including phone support, branch offices and relationship managers for high-value clients. If you value the ability to speak with someone on the phone, Angel One has an advantage.
-
-## Safety and regulatory compliance
-
-All three brokers are registered with SEBI, are members of NSE and BSE, and hold depository participant licenses with CDSL or NSDL. Your shares and mutual fund units are held with the depository, not with the broker, so they remain safe even if the broker faces financial trouble.
-
-**Zerodha** and **Angel One** have longer operating histories, which provides some comfort regarding stability. Zerodha's profitability without external funding is a positive signal. Angel One being publicly listed means its financials are audited and disclosed quarterly.
-
-**Groww** is venture-funded and has not yet disclosed profitability publicly. This is not an immediate risk (your securities are held with the depository regardless), but it is worth noting for investors who prefer established institutions.
-
-## Who should choose which platform
-
-**Choose Zerodha if:** You are a serious trader or an intermediate-to-advanced investor who values a professional trading interface, excellent charting tools and the best educational resources. You do not need hand-holding or stock recommendations.
-
-**Choose Groww if:** You are a beginner or a passive investor focused on SIPs and long-term wealth building. You want the simplest, most intuitive app experience with everything (stocks, mutual funds, FDs and IPOs) in one place.
-
-**Choose Angel One if:** You want a blend of discount pricing and full-service features like research recommendations, trading calls and phone support. You value having a relationship manager and do not mind occasional promotional notifications.
-
-## Feature comparison summary
-
-| Feature | Zerodha | Groww | Angel One |
+| Cost | Groww | Zerodha | Angel One |
 |---|---|---|---|
-| Best for | Active traders | Beginners, SIP investors | Research-backed investing |
-| Account opening cost | Rs 200-300 | Free | Free |
-| AMC | Rs 300/year | Free first year | Rs 240/year |
-| All-in-one app | No (Kite + Coin) | Yes | Yes |
-| Charting tools | Excellent | Basic | Good |
-| Mutual fund UX | Good (separate app) | Excellent | Good |
-| Stock recommendations | No | Limited | Yes |
-| Phone support | Limited | Callback | Available |
-| Commodity trading | Yes | No | Yes |
-| Algo trading API | Yes (Kite Connect) | No | Yes (SmartAPI) |
+| Brokerage on 12 orders | ₹283 | ₹0 | ₹283 |
+| Selling fee on 2 sales | ₹47 | ₹31 | ₹47 |
+| Regular yearly demat fee | ₹0 | ₹354 | ₹283 |
+| **Total, regular account** | **₹330** | **₹385** | **₹614** |
+| **Total, basic account up to ₹4 lakh** | **₹330** | **₹31** | **₹330** |
 
-## Final recommendation
+Zerodha is cheapest here for someone with a basic account. With a regular account, Groww is slightly cheaper until you place more orders.
 
-There is no universally best platform. The right choice depends on your investing profile. If you are starting your investment journey with SIPs and want the lowest friction, Groww is hard to beat. If you plan to actively trade equities and derivatives, Zerodha remains the industry benchmark. If you want research guidance alongside competitive pricing, Angel One delivers good value.
+## Taxes that are the same at every broker
 
-Many experienced investors maintain accounts on two platforms, one for trading and one for long-term investments. This is perfectly fine and costs nothing extra on platforms with zero account opening fees.
+Government and exchange charges do not depend on the broker you pick. The main ones are:
 
-Whichever platform you choose, the most important step is to start investing consistently. Use our [SIP calculator](/calculators/sip) to see how even small monthly investments grow over time, and our [compound interest calculator](/calculators/compound-interest) to understand the power of compounding on your long-term wealth.
+- **Securities Transaction Tax (STT):** 0.1% on both buying and selling delivery shares, 0.025% on intraday sales, 0.05% on futures sales and 0.15% on options sales.
+- **Stamp duty:** 0.015% on delivery purchases and 0.003% on intraday purchases.
+- **NSE transaction charge:** 0.00307% on shares.
+- **GST:** 18% on brokerage and transaction charges.
 
-This article is for educational purposes and does not constitute financial advice. Brokerage charges and features mentioned are based on publicly available information as of September 2026 and may change. Always verify current charges on the respective platform websites before making a decision.`,
+On a ₹1,00,000 delivery purchase, STT is ₹100 and stamp duty is ₹15. That is more than any of the three brokers charge for the order.
+
+## Which app suits which investor
+
+- **Groww** has a simple app for shares, mutual funds and IPOs in one place. There is no yearly fee to remember.
+- **Zerodha** splits its service into Kite for trading and Coin for direct mutual funds. It suits people who buy and hold shares.
+- **Angel One** offers research and trading tools along with a dealer network in many cities.
+
+All three let you invest in direct mutual funds and apply for IPOs through UPI.
+
+## Which broker has the most users
+
+Groww had about 1.38 crore active clients on the NSE at the end of November 2026, or 29.5% of the market. Angel One had about 70 lakh and Zerodha about 68 lakh. Size shows popularity, not quality. Check recent complaint numbers too, which every broker must publish on its website.
+
+## Is your money safe with a discount broker?
+
+Your shares are held in your own demat account at CDSL or NSDL, not by the broker. If a broker closes, you can move the shares to another one. All three brokers are registered with SEBI. Protect yourself with a strong password and two-step login, and never share an OTP or give anyone trading access to your account.
+
+## How to choose between the three
+
+1. Estimate how many orders you place in a year and their size.
+2. Check whether you qualify for a basic demat account.
+3. Add brokerage, the selling fee and the yearly fee.
+4. Try the app and the customer support before you move large holdings.
+
+If this is your first account, read [how to open a demat account](/blog/how-to-open-demat-account). To see tax on your profit, use the [capital gains calculator](/calculators/capital-gains). Our list of [investment apps in India](/blog/best-investment-apps-india-2026) covers more options.
+
+*Brokers change their fees. Confirm the current rates on the broker's site. This is a cost comparison, not advice to use any broker.*`,
     faq: [
       {
-        q: "Which is better for beginners: Groww or Zerodha?",
-        a: "Groww is generally better for beginners because its app is simpler, has a gentler learning curve and combines stocks, mutual funds and IPOs in one place. Zerodha is more powerful but has a steeper learning curve and splits mutual funds into a separate Coin app.",
+        q: "Can I have accounts with more than one broker?",
+        a: "Yes. You can open demat accounts with several brokers using the same PAN. You then lose the basic account benefit, because that is only for people with a single demat account.",
       },
       {
-        q: "Is Zerodha safe to invest in 2026?",
-        a: "Yes. Zerodha is registered with SEBI, is a member of NSE and BSE, and your securities are held with CDSL, not with Zerodha. Even if Zerodha were to shut down, your shares and mutual fund units would remain safe with the depository. Zerodha is also profitable and debt-free.",
-      },
-      {
-        q: "Which app has the lowest brokerage charges?",
-        a: "All three charge zero brokerage on equity delivery. For intraday and F&O, all three charge Rs 20 per order, but Zerodha has the lowest percentage cap at 0.03% for intraday trades. Groww and Angel One have slightly higher percentage caps. For most retail investors, the difference is negligible.",
-      },
-      {
-        q: "Can I have accounts on both Groww and Zerodha?",
-        a: "Yes. You can open demat and trading accounts with multiple brokers simultaneously. Many investors use Zerodha for active trading and Groww for SIPs and mutual funds. There is no regulatory restriction on having multiple broker accounts.",
-      },
-      {
-        q: "Does Angel One charge for mutual fund investments?",
-        a: "No. Angel One offers direct mutual fund plans with zero commission and no transaction charges, just like Groww and Zerodha. The brokerage-free mutual fund model is standard across all major discount brokers in India.",
-      },
-      {
-        q: "Which platform is best for IPO applications?",
-        a: "Groww and Angel One offer slightly simpler IPO application flows within their main apps. Zerodha routes IPO applications through its Console platform. All three support UPI-based ASBA, and the actual allotment process is identical since it is managed by the registrar, not the broker.",
-      },
-      {
-        q: "Is Angel One better than Zerodha for research and tips?",
-        a: "Yes, if you want stock recommendations and trading calls. Angel One provides analyst research reports and its ARQ Prime recommendation engine. Zerodha intentionally does not offer buy/sell recommendations. It provides education through Varsity instead and expects investors to make their own decisions.",
-      },
-      {
-        q: "What happens to my investments if Groww shuts down?",
-        a: "Your investments are safe. Shares are held with CDSL or NSDL depositories, and mutual fund units are held with the AMC or the depository. If Groww were to shut down, you would transfer your holdings to another broker. The broker is an intermediary, not the custodian of your assets.",
-      },
-      {
-        q: "Which app is best for options trading in India?",
-        a: "Zerodha is widely considered the best platform for options trading in India due to its superior charting tools, Sensibull integration for options analytics, and fast order execution. Angel One is a decent alternative with SmartAPI support for algo trading. Groww's options trading features are more basic.",
+        q: "Can I transfer shares from one broker to another?",
+        a: "Yes. You can use CDSL Easiest or a delivery instruction slip to move shares between demat accounts in your own name. The transfer is not a sale, so it creates no capital gains tax.",
       },
     ],
   },
   {
     slug: "best-credit-card-amazon-flipkart-2026",
-    title: "Best Credit Card for Amazon & Flipkart (2026): 5% Unlimited Cashback Compared",
-    metaTitle: "Best Credit Card for Amazon & Flipkart (2026): 5% Back",
+    title: "Best credit card for Amazon and Flipkart: cashback, caps and fees compared",
+    metaTitle: "Best Credit Card for Amazon and Flipkart: 2026 Comparison",
     excerpt:
-      "Amazon Pay ICICI vs Flipkart Axis vs SBI Cashback Card (Nov 2026): Compare 5% unlimited cashback, lifetime-free fees & festive sale discounts side by side.",
+      "Amazon Pay ICICI gives 5% on Amazon with Prime and has no fee. Flipkart Axis gives 5% on Flipkart, capped each quarter. Compare caps, fees and exclusions.",
     category: "Finance",
-    readMinutes: 11,
+    readMinutes: 4,
     date: "Nov 18, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
-      "best credit card for amazon india",
-      "flipkart credit card",
-      "best shopping credit card 2026",
+      "best credit card for amazon and flipkart",
       "amazon pay icici credit card",
       "flipkart axis bank credit card",
+      "cashback sbi card",
+      "credit card for online shopping",
     ],
     art: { variant: "card", palette: "berry" },
-    bodyMarkdown: `Online shopping accounts for a growing share of consumer spending in India, and two platforms dominate: Amazon and Flipkart. If you shop frequently on either (or both) platform, the right credit card can save you thousands of rupees every year through cashback, accelerated reward points and exclusive sale discounts.
+    keyTakeaways: [
+      "Amazon Pay ICICI is free for life and gives 5% on Amazon to Prime members, 3% to others.",
+      "Flipkart Axis gives 5% on Flipkart, up to ₹4,000 per quarter, for a ₹500 yearly fee.",
+      "Cashback is lost at once if you pay interest or a late fee.",
+    ],
+    bodyMarkdown: `For Amazon, the Amazon Pay ICICI card gives 5% back to Prime members and 3% to others, with no yearly fee. For Flipkart, the Flipkart Axis Bank card gives 5%, up to ₹4,000 in each statement quarter, for ₹500 a year. If you shop on many sites, the CASHBACK SBI Card gives 5% online, up to ₹2,000 a month.
 
-But the credit card market is crowded. Banks issue co-branded cards with e-commerce platforms, general cashback cards, and reward point cards that all claim to be the best for online shopping. This guide cuts through the marketing to compare the cards that genuinely deliver the highest value for Amazon and Flipkart shoppers in 2026.
+## Amazon and Flipkart credit cards compared
 
-## How credit card rewards work for online shopping
+| Card | Main benefit | Limit | Yearly fee |
+|---|---|---|---|
+| Amazon Pay ICICI | 5% on Amazon with Prime, 3% without | No cap stated | Nil for life |
+| Flipkart Axis Bank | 5% on Flipkart and Cleartrip, 7.5% on Myntra | ₹4,000 per quarter for each | ₹500, waived above ₹3.5 lakh spend |
+| Flipkart SBI | 5% on Flipkart, 7.5% on Myntra | ₹4,000 per quarter per group | ₹500, waived at ₹3.5 lakh spend |
+| CASHBACK SBI | 5% on most online shopping | ₹2,000 per month | ₹999, waived at ₹2 lakh spend |
 
-Before comparing specific cards, understand the three reward mechanisms:
+GST of 18% is added to the fees. Rates were checked in December 2026. The Flipkart SBI caps and the CASHBACK SBI fee come from published reviews, so confirm them with the bank.
 
-**Cashback**: A percentage of your spend is credited back to your account, either as a statement credit or as platform-specific balance (like Amazon Pay balance). This is the simplest reward type.
+## Amazon Pay ICICI credit card
 
-**Reward points**: You earn points per Rs 100 spent, which can be redeemed for products, vouchers or statement credits. The value depends on the redemption rate, which varies by card and redemption option.
+The Amazon Pay ICICI card has no joining or yearly fee. Its rates are:
 
-**Accelerated benefits during sales**: Co-branded cards often offer additional discounts, instant cashback or no-cost EMI during flagship sales like Amazon Great Indian Festival and Flipkart Big Billion Days.
+- 5% on Amazon.in if you have Prime
+- 3% on Amazon.in without Prime
+- 2% at 100+ Amazon Pay partner merchants
+- 1% on most other spending
 
-## Best credit cards for Amazon shopping
+The reward goes into your Amazon Pay balance, not your card bill. That makes it best for people who shop on Amazon often enough to use the balance.
 
-### 1. Amazon Pay ICICI Credit Card
+## Flipkart Axis Bank credit card
 
-This is the undisputed champion for Amazon shoppers. It is a co-branded card issued by ICICI Bank specifically for the Amazon ecosystem.
+The Flipkart Axis card gives 7.5% on Myntra, 5% on Flipkart and 5% on Cleartrip. Each is capped at ₹4,000 per statement quarter. Selected partner merchants earn 4% and other spending earns 1%. Fuel earns nothing.
 
-**Key benefits:**
-- 5% cashback on Amazon purchases for Prime members
-- 3% cashback on Amazon purchases for non-Prime members
-- 2% cashback on payments made through Amazon Pay at partner merchants
-- 1% cashback on all other spends
-- No annual fee: lifetime free
-- Instant cashback credited as Amazon Pay balance
+The cashback is credited to your statement. The fee is ₹500 plus GST, or ₹590. At 5%, you need to spend ₹11,800 a year on Flipkart to earn that back.
 
-**Why it tops the list:** A lifetime-free card offering 5% cashback on Amazon with no cap (for Prime members) is exceptional. If you spend Rs 50,000 per year on Amazon, you save Rs 2,500 annually in cashback alone. During Amazon Great Indian Festival, additional bank offers stack on top of the base cashback.
+The 5% stops once you reach ₹4,000 in a quarter, which is ₹80,000 of Flipkart spending.
 
-**Drawback:** Cashback is credited as Amazon Pay balance, not as a statement credit. This works well if you continue shopping on Amazon or use Amazon Pay for bills, but it locks you into the ecosystem.
+## Flipkart SBI card
 
-### 2. HDFC Millennia Credit Card
+The Flipkart SBI card works in much the same way: 7.5% on Myntra, 5% on Flipkart, Shopsy and Cleartrip, and 4% at a few named partners. Choose between the Axis and SBI versions by comparing the 4% partner list, since that is the main difference.
 
-**Key benefits:**
-- 5% cashback on Amazon, Flipkart, Myntra and other online merchants (capped at Rs 1,000 per month)
-- 1% cashback on all other spends
-- Annual fee of Rs 1,000 (waived on Rs 1 lakh annual spend)
+## CASHBACK SBI card for shopping on any site
 
-This card is a solid alternative if you want cashback across multiple online platforms rather than just Amazon. The Rs 1,000 monthly cap is the main limitation. Once you hit that, the effective cashback rate drops.
+The CASHBACK SBI card pays 5% on most online spending, whichever site you use. From 1 April 2026, the 5% is capped at ₹2,000 per statement cycle, and the 1% on offline spending is capped at another ₹2,000.
 
-### 3. SBI SimplyCLICK Credit Card
+Many categories earn nothing, including fuel, rent, wallet loads, insurance, utility bills, education, jewellery, railway tickets, government payments and EMI purchases. The fee is ₹999 plus GST.
 
-**Key benefits:**
-- 10x reward points on Amazon and other online partners (effectively 2.5% return)
-- 5x reward points on all other online spends
-- Annual fee of Rs 499 (waived on Rs 1 lakh annual spend)
-- Welcome benefit of Rs 500 Amazon voucher
+## Which card gives more on ₹1,00,000 of shopping
 
-A good budget option with decent Amazon rewards. The 10x reward points translate to roughly 2.5% return, which is lower than the Amazon Pay ICICI card but this card also rewards other online spending well.
+This example assumes spending is spread over the year and stays within the caps.
 
-## Best credit cards for Flipkart shopping
-
-### 1. Flipkart Axis Bank Credit Card
-
-The direct competitor to the Amazon Pay ICICI card, designed for the Flipkart ecosystem.
-
-**Key benefits:**
-- 5% cashback on Flipkart, Myntra and 2GUD
-- 4% cashback on preferred partner merchants (Swiggy, Uber, PVR, etc.)
-- 1.5% cashback on all other spends
-- No annual fee for the first year, Rs 500 from the second year (waived on Rs 2 lakh annual spend)
-- Welcome benefit of Rs 500 Flipkart voucher
-
-**Why it is the best for Flipkart:** 5% unlimited cashback on Flipkart purchases mirrors what the Amazon Pay ICICI card does for Amazon. The 4% on partner merchants and 1.5% on everything else make this a strong all-round card too.
-
-**Drawback:** Cashback is credited as Flipkart SuperCoins or account credit, keeping you within the Flipkart ecosystem. The annual fee from year two is a minor negative compared to the Amazon Pay card's lifetime-free proposition.
-
-### 2. Axis Bank ACE Credit Card (powered by Google Pay)
-
-**Key benefits:**
-- 5% cashback on bill payments via Google Pay
-- 4% cashback on Swiggy, Zomato and Flipkart
-- 2% cashback on all other online spends
-- Annual fee of Rs 499 (waived on Rs 2 lakh annual spend)
-
-A versatile card that gives 4% on Flipkart while also rewarding other categories generously. If you split your shopping between Flipkart and other platforms, this card's broader reward structure might deliver more total value than the Flipkart Axis Bank card.
-
-## Best credit cards for both Amazon and Flipkart
-
-If you shop on both platforms regularly, a single card that rewards both is more practical than carrying two co-branded cards.
-
-### 1. HDFC Millennia Credit Card
-
-As mentioned above, this card gives 5% cashback on both Amazon and Flipkart (capped at Rs 1,000 per month). For shoppers who split their spend equally between both platforms, this is the most convenient single-card solution.
-
-### 2. OneCard (FPL Technologies)
-
-**Key benefits:**
-- 5x reward points on top online merchants including Amazon and Flipkart
-- Metal card with no annual fee
-- Instant issuance via app
-- Flexible reward redemption
-
-OneCard has gained popularity for its sleek app experience and transparent fee structure. The reward rate on Amazon and Flipkart is competitive, though not as high as the dedicated co-branded cards.
-
-## Comparison table: Top shopping credit cards 2026
-
-| Card | Amazon cashback | Flipkart cashback | Annual fee | Best for |
+| Where you spend | Card | Cashback | Fee with GST | You keep |
 |---|---|---|---|---|
-| Amazon Pay ICICI | 5% (Prime) / 3% | 1% | Free forever | Amazon loyalists |
-| Flipkart Axis Bank | 1.5% | 5% | Rs 500 (waivable) | Flipkart loyalists |
-| HDFC Millennia | 5% (capped) | 5% (capped) | Rs 1,000 (waivable) | Both platforms |
-| SBI SimplyCLICK | ~2.5% (points) | ~1.25% (points) | Rs 499 (waivable) | Budget option |
-| Axis ACE (Google Pay) | 2% | 4% | Rs 499 (waivable) | Versatile spender |
+| ₹1,00,000 on Amazon, with Prime | Amazon Pay ICICI | ₹5,000 | ₹0 | ₹5,000 |
+| ₹1,00,000 on Amazon, no Prime | Amazon Pay ICICI | ₹3,000 | ₹0 | ₹3,000 |
+| ₹1,00,000 on Flipkart | Flipkart Axis | ₹5,000 | ₹590 | ₹4,410 |
+| ₹50,000 on each site | CASHBACK SBI | ₹5,000 | ₹1,179 | ₹3,821 |
 
-## How to maximise credit card rewards during sales
+If you take Prime only for the higher rate, subtract its price from the first row.
 
-Amazon Great Indian Festival and Flipkart Big Billion Days are the two biggest annual sales in India. Here is how to extract maximum value:
+## Sale offers can beat cashback
 
-**Stack bank offers with card cashback.** During major sales, Amazon and Flipkart offer 10% instant discount on specific bank cards (typically SBI or HDFC for Amazon, Axis or ICICI for Flipkart). This stacks with your regular card cashback. If your regular card is not the featured bank, consider applying for a secondary card from the featured bank before the sale.
+During big sales, Amazon and Flipkart often give an instant 10% discount on the cards of one or two banks, up to a limit. That can be worth more than a 5% card on a large purchase. Check which bank has the offer before you pay, and check whether an EMI or a gift card purchase is excluded.
 
-**Use no-cost EMI wisely.** Co-branded cards often unlock no-cost EMI options on a wider range of products. This does not save you money directly (the discount is built into the price), but it improves cash flow for high-value purchases like electronics and appliances.
+## When cashback is not worth it
 
-**Pre-load Amazon Pay or Flipkart wallet.** Both platforms sometimes offer bonus cashback when you load money into their wallets before a sale. Check for these offers a week before the sale dates.
+Credit card interest in India is often above 3% a month. One unpaid bill can cost more than a full year of cashback. Pay the total amount due, not the minimum, by the due date.
 
-**Time your big purchases.** Electronics, appliances and furniture see the deepest discounts during flagship sales. If a purchase can wait, timing it with these sales can save 15 to 30 percent on top of your card benefits.
+Do not spend more only to reach a fee waiver. Keep your card use well under the limit too, because a high [credit utilisation](/glossary/credit-utilization) can lower your score.
 
-## Annual fee vs cashback: Is the card worth it?
+## Will you be approved?
 
-A card is worth its annual fee only if the rewards exceed the fee. Here is a simple calculation:
+Banks look at your income, existing EMIs and credit report. Apply for one card at a time, because each application is recorded. You can [check your CIBIL score free](/blog/cibil-score-check-improve-guide) first. For travel, fuel and first-time cards, see our [credit cards in India guide](/blog/best-credit-cards-india-2026).
 
-For the Flipkart Axis Bank card with Rs 500 annual fee and 5% Flipkart cashback, you need to spend just Rs 10,000 on Flipkart annually to break even (Rs 10,000 x 5% = Rs 500). Most regular Flipkart shoppers spend far more than this.
-
-For the HDFC Millennia with Rs 1,000 annual fee and 5% online cashback (capped at Rs 1,000/month), you break even with Rs 20,000 in annual online spend. Again, most online shoppers clear this easily.
-
-The Amazon Pay ICICI card has no annual fee, so every rupee of cashback is pure profit.
-
-## Credit score considerations
-
-Applying for multiple credit cards in a short period can temporarily lower your credit score due to hard inquiries. If you are planning a home loan or car loan in the next six to twelve months, limit new credit card applications.
-
-Maintain a credit utilisation ratio below 30 percent across all your cards. If your total credit limit across cards is Rs 5 lakh, keep your outstanding balance below Rs 1.5 lakh at any given time. This is one of the most important factors in maintaining a healthy credit score.
-
-## Responsible usage reminder
-
-Credit cards are powerful tools when used correctly: paying the full balance by the due date every month. The moment you start paying only the minimum balance, the 36 to 42 percent annual interest rate on revolving credit will wipe out any cashback you earned and then some.
-
-Never spend more on a credit card than you can pay off in full when the bill arrives. The rewards are designed to benefit disciplined users and trap impulsive spenders. Use our [EMI calculator](/calculators/emi) to understand the true cost of revolving credit and plan your repayments.
-
-This article is for educational purposes and does not constitute financial advice. Credit card features, fees and cashback rates mentioned are based on publicly available information as of September 2026 and may change. Always verify current terms on the issuing bank's website before applying.`,
+*Banks change rates, caps and exclusions often. Read the current terms on the bank's site before you apply.*`,
     faq: [
       {
-        q: "Which is the best credit card for Amazon India in 2026?",
-        a: "The Amazon Pay ICICI Credit Card is the best card for Amazon shopping in India. It offers 5% cashback for Prime members and 3% for non-Prime members on all Amazon purchases with no annual fee. The cashback is credited as Amazon Pay balance which can be used for future purchases or bill payments.",
+        q: "Can I hold both an Amazon card and a Flipkart card?",
+        a: "Yes. They come from different banks. Hold both only if you can track two due dates and your spending covers the Flipkart card's fee.",
       },
       {
-        q: "Is the Flipkart Axis Bank credit card worth it?",
-        a: "Yes, if you shop regularly on Flipkart. The card offers 5% unlimited cashback on Flipkart, Myntra and 2GUD, plus 4% on partner merchants. You need to spend only Rs 10,000 on Flipkart annually to recover the Rs 500 annual fee. Most regular Flipkart shoppers save several thousand rupees per year.",
-      },
-      {
-        q: "Can I use the Amazon Pay ICICI card on Flipkart?",
-        a: "Yes, you can use it on Flipkart or any other merchant, but you will earn only 1% cashback instead of the 5% you get on Amazon. For Flipkart shopping, the Flipkart Axis Bank card at 5% cashback is a better choice. Many shoppers carry both co-branded cards.",
-      },
-      {
-        q: "Which credit card gives cashback on both Amazon and Flipkart?",
-        a: "The HDFC Millennia Credit Card gives 5% cashback on both Amazon and Flipkart, capped at Rs 1,000 per month. The Axis Bank ACE card gives 2% on Amazon and 4% on Flipkart. If you want the highest uncapped reward on each platform, carrying both co-branded cards is the best approach.",
-      },
-      {
-        q: "Is there a lifetime free credit card for online shopping?",
-        a: "Yes. The Amazon Pay ICICI Credit Card is lifetime free with no annual or joining fee. It offers 5% cashback on Amazon for Prime members. Several other cards waive annual fees if you meet minimum spend thresholds, typically Rs 1 to 2 lakh per year.",
-      },
-      {
-        q: "How much can I save with a shopping credit card per year?",
-        a: "On an annual online spend of Rs 2 lakh, a 5% cashback card saves Rs 10,000 per year. During major sales, stacking bank offers can push total savings to Rs 15,000 to 20,000. The actual savings depend on your spending pattern and whether you qualify for sale-specific bank offers.",
-      },
-      {
-        q: "Does applying for a shopping credit card affect my CIBIL score?",
-        a: "Each credit card application triggers a hard inquiry that can temporarily reduce your CIBIL score by 5 to 10 points. The impact is minor and recovers within a few months. Avoid applying for multiple cards within a short period, especially if you are planning a loan application soon.",
-      },
-      {
-        q: "What is the best credit card for Big Billion Days and Great Indian Festival?",
-        a: "During these sales, Amazon and Flipkart partner with specific banks for additional 10% instant discounts. Check which bank is the partner before the sale and use that bank's card for the extra discount on top of your regular cashback. In recent years, SBI and HDFC have partnered with Amazon, while Axis and ICICI have featured in Flipkart sales.",
+        q: "Is credit card cashback taxable?",
+        a: "Cashback on your own personal shopping is generally treated as a discount, not income. Business spending can be treated differently, so ask a tax adviser if the amounts are large.",
       },
     ],
   },
   {
     slug: "fd-rates-senior-citizens-2026",
-    title: "FD Interest Rates for Senior Citizens 2026: Best Bank Comparison",
+    title: "Senior citizen FD rates in December 2026: SBI, private and small finance banks",
+    metaTitle: "Senior Citizen FD Rates December 2026: Top Banks Compared",
     excerpt:
-      "Compare the best fixed deposit interest rates for senior citizens in India for 2026, covering SBI, HDFC, ICICI, Post Office and small finance banks with tax-saving tips and deposit strategies.",
+      "SBI pays senior citizens up to 7.15% on regular FDs, and some small finance banks go above 8.5%. Compare December 2026 rates, SCSS at 8.2%, TDS and tax.",
     category: "Savings",
-    readMinutes: 11,
+    readMinutes: 4,
     date: "Sep 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
-      "fd rates senior citizens 2026",
-      "best fd rates for senior citizens",
-      "senior citizen fixed deposit rates",
-      "highest fd interest rate india 2026",
-      "post office fd rates senior citizens",
+      "senior citizen fd rates",
+      "fd rates for senior citizens 2026",
+      "sbi senior citizen fd rates",
+      "highest fd rate for senior citizens",
+      "fd vs scss",
     ],
     art: { variant: "piggy", palette: "brass" },
-    bodyMarkdown: `Fixed deposits remain the most trusted investment for senior citizens in India. After decades of working and saving, retirees need their capital to be safe while generating a predictable income stream. Unlike equities or mutual funds, FDs offer guaranteed returns, capital protection and a clear maturity timeline, exactly what a retirement corpus needs.
+    keyTakeaways: [
+      "SBI pays seniors 7.15% on a 2 to under 3 year FD and 7.05% on 5 to 10 years.",
+      "The Senior Citizens' Savings Scheme pays 8.2% for October to December 2026.",
+      "Banks cut TDS only when a senior's yearly interest at that bank is above ₹1 lakh.",
+    ],
+    bodyMarkdown: `Senior citizens can get up to 7.15% on SBI's regular fixed deposits in December 2026, about 7.5% to 8% at several private banks, and above 8.5% at some small finance banks. The government's Senior Citizens' Savings Scheme pays 8.2%. Rates changed after the RBI raised the repo rate to 6.00% on 4 December, so check the bank's site before you book.
 
-In 2026, the fixed deposit landscape has evolved. Interest rates have moved through cycles, small finance banks have emerged as high-yield alternatives, and tax rules have changed. This guide compares FD rates across major banks, post office schemes and small finance banks, with specific focus on the additional 0.25 to 0.75 percent rate benefit that senior citizens enjoy.
+## SBI senior citizen FD rates
 
-## Why senior citizens get higher FD rates
+SBI revised its FD rates from 15 December 2026. These apply to deposits below ₹3 crore for people aged 60 or above.
 
-Banks offer an additional 0.25 to 0.50 percent interest rate to senior citizens (aged 60 and above) on fixed deposits. Some banks extend a further 0.25 percent for super senior citizens (aged 80 and above). This premium exists because:
-
-- Retirees are a stable deposit base; they rarely break FDs prematurely
-- Banks compete for the retirement savings pool, which is substantial
-- It is a regulatory and social expectation to support financial security in old age
-
-The additional rate may seem small, but on a deposit of Rs 20 lakh, an extra 0.50 percent translates to Rs 10,000 more per year in interest income.
-
-## Senior citizen FD rates comparison - major banks (2026)
-
-The following rates are for deposits of Rs 2 crore or below for a popular tenure of 1 to 3 years. Rates vary by tenure and may change. Always verify with the bank before depositing.
-
-| Bank | Regular rate | Senior citizen rate | Super senior citizen rate |
-|---|---|---|---|
-| SBI | 6.80% | 7.30% | 7.50% |
-| HDFC Bank | 7.00% | 7.50% | 7.75% |
-| ICICI Bank | 6.90% | 7.40% | 7.65% |
-| Axis Bank | 7.00% | 7.50% | 7.75% |
-| Bank of Baroda | 6.85% | 7.35% | 7.50% |
-| Punjab National Bank | 6.80% | 7.30% | 7.50% |
-| Canara Bank | 6.85% | 7.35% | 7.50% |
-| Kotak Mahindra Bank | 7.10% | 7.60% | 7.60% |
-
-**Key observation:** Private sector banks like HDFC, ICICI, Axis and Kotak generally offer 10 to 30 basis points more than public sector banks. The difference is small but meaningful on large deposits.
-
-## Small finance bank FD rates for senior citizens
-
-Small finance banks (SFBs) consistently offer the highest FD rates in India, often 1 to 1.5 percent more than large banks. They are regulated by RBI and deposits up to Rs 5 lakh are covered by DICGC insurance, just like any other bank.
-
-| Small finance bank | Regular rate | Senior citizen rate |
-|---|---|---|
-| Unity Small Finance Bank | 8.50% | 9.00% |
-| Utkarsh Small Finance Bank | 8.25% | 8.75% |
-| Jana Small Finance Bank | 8.00% | 8.50% |
-| Suryoday Small Finance Bank | 8.25% | 8.75% |
-| AU Small Finance Bank | 7.75% | 8.25% |
-| Equitas Small Finance Bank | 8.00% | 8.50% |
-
-**Should senior citizens use small finance banks?** Yes, but with a strategy. Limit your deposit in any single small finance bank to Rs 5 lakh (the DICGC insurance limit). You can spread larger amounts across multiple SFBs to stay within the insurance cover while earning higher rates.
-
-For example, a Rs 25 lakh corpus can be split as:
-- Rs 5 lakh each in five different small finance banks at 8.50 to 9.00%
-- This earns approximately Rs 2.12 to 2.25 lakh per year versus Rs 1.82 lakh in SBI at 7.30%
-- Extra annual income: Rs 30,000 to 43,000
-
-## Post Office fixed deposit rates for senior citizens
-
-The Post Office offers fixed deposits under the National Savings Time Deposit scheme, backed by the Government of India. While post office FD rates are typically lower than small finance banks, the sovereign guarantee makes them extremely safe.
-
-| Tenure | Post Office FD rate (2026) |
+| Term | Senior citizen rate |
 |---|---|
-| 1 year | 6.90% |
-| 2 years | 7.00% |
-| 3 years | 7.10% |
-| 5 years | 7.50% |
+| 7 to 45 days | 3.55% |
+| 46 to 90 days | 5.50% |
+| 91 to 179 days | 5.70% |
+| 180 to 210 days | 6.15% |
+| 211 days to under 1 year | 6.40% |
+| 1 year to under 2 years | 7.00% |
+| 2 years to under 3 years | 7.15% |
+| 3 years to under 5 years | 6.80% |
+| 5 to 10 years | 7.05% |
 
-**Note:** The 5-year Post Office FD qualifies for Section 80C tax deduction (up to Rs 1.5 lakh). However, post office schemes do not offer an additional senior citizen premium. The rate is the same for all depositors.
+## Highest senior citizen FD rates by bank
 
-For senior citizens seeking absolute safety over maximum returns, the **Senior Citizens' Savings Scheme (SCSS)** at the post office is usually a better option. SCSS offers approximately 8.20% interest (as of Q3 2026) with a maximum investment of Rs 30 lakh and quarterly interest payouts, ideal for generating regular retirement income.
+These are the top senior rates at each bank for its best term, from lists published between 16 and 19 December 2026. The best rate often applies to one special term only.
 
-## Tax implications for senior citizen FD income
+| Bank | Highest senior rate |
+|---|---|
+| Ujjivan Small Finance Bank | 8.70% |
+| Equitas Small Finance Bank | 8.60% |
+| Jana Small Finance Bank | 8.60% |
+| Suryoday Small Finance Bank | 8.50% |
+| Utkarsh Small Finance Bank | 8.50% |
+| DCB Bank | 8.30% |
+| YES Bank | 8.00% |
+| Bandhan Bank | 7.95% |
+| RBL Bank | 7.90% |
+| IndusInd Bank | 7.85% |
+| IDFC FIRST Bank | 7.75% |
+| Axis Bank | 7.65% |
+| Indian Bank | 7.50% |
+| Canara Bank | 7.45% |
 
-Understanding the tax treatment is crucial because it directly affects your net returns.
+HDFC Bank, ICICI Bank and PNB were reported at a maximum of 7.50%.
 
-**TDS threshold:** Banks deduct TDS (Tax Deducted at Source) at 10% when FD interest exceeds Rs 50,000 per year for senior citizens (Rs 40,000 for non-seniors). If your total income is below the taxable limit, submit Form 15H to the bank to avoid TDS.
+## Are small finance bank FDs safe?
 
-**Section 80TTB deduction:** Senior citizens can claim a deduction of up to Rs 50,000 on interest income from bank deposits, post office deposits and cooperative banks under Section 80TTB. This effectively makes the first Rs 50,000 of interest income tax-free.
+Small finance banks are licensed by the RBI, and their deposits have the same insurance as any other bank. DICGC covers up to ₹5 lakh per person in each bank, counting principal and interest together. If you want the higher rate, a common approach is to keep the deposit plus interest under ₹5 lakh in any one bank.
 
-**Calculation example:**
-- FD corpus: Rs 15 lakh at 7.50% = Rs 1,12,500 annual interest
-- Section 80TTB deduction: Rs 50,000
-- Taxable interest: Rs 62,500
-- If in the 20% tax bracket: Tax payable = Rs 12,500
-- Effective net interest = Rs 1,00,000 (approximately 6.67% post-tax return)
+## What ₹10 lakh earns
 
-Use our [FD calculator](/calculators/fd) to compute exact maturity amounts and interest payouts for different tenures and rates.
-
-## FD laddering strategy for senior citizens
-
-Rather than locking your entire corpus into one FD at one rate and one tenure, use a laddering strategy to balance liquidity, rate risk and reinvestment flexibility.
-
-**How it works:**
-
-Divide your FD corpus into five equal parts and invest each in a different tenure: 1 year, 2 years, 3 years, 4 years and 5 years. As each FD matures, reinvest it into a new 5-year FD. After five years, you will have one FD maturing every year, giving you:
-
-- Regular access to capital without breaking any FD
-- Protection against interest rate changes: some FDs were booked at higher rates, some at lower
-- Flexibility to redirect maturing amounts to better opportunities if rates change
-
-**Example with Rs 25 lakh corpus:**
-
-| Tranche | Amount | Tenure | Rate (approx.) |
+| Option | Rate | Paid every quarter | Value after 5 years if left to grow |
 |---|---|---|---|
-| 1 | Rs 5 lakh | 1 year | 7.30% |
-| 2 | Rs 5 lakh | 2 years | 7.40% |
-| 3 | Rs 5 lakh | 3 years | 7.50% |
-| 4 | Rs 5 lakh | 4 years | 7.50% |
-| 5 | Rs 5 lakh | 5 years | 7.60% |
+| SBI 5-year FD | 7.05% | ₹17,625 | ₹14,18,258 |
+| Bank FD at 7.5% | 7.50% | ₹18,750 | ₹14,49,948 |
+| SCSS | 8.2% | ₹20,500 | Not available, interest is paid out |
 
-## Cumulative vs non-cumulative FD
+These figures are before tax and assume quarterly compounding. Use the [FD calculator](/calculators/fd) for your own amount and term.
 
-**Cumulative FD:** Interest is compounded and paid at maturity along with the principal. Best for senior citizens who have other sources of regular income (pension, rental income) and want maximum wealth accumulation.
+## FD or Senior Citizens' Savings Scheme
 
-**Non-cumulative FD:** Interest is paid out monthly, quarterly or annually. Best for senior citizens who depend on FD interest for living expenses. The total return is slightly lower because the paid-out interest does not compound, but the regular income is invaluable for monthly budgeting.
+The Senior Citizens' Savings Scheme (SCSS) is a government scheme for people aged 60 or above. It pays 8.2% on accounts opened from October to December 2026. That rate stays fixed for the five-year term. You can put in up to ₹30 lakh, and interest is paid every quarter.
 
-Most retirees benefit from a mix: cumulative FDs for the portion they do not need immediately, and non-cumulative FDs for the portion that funds monthly expenses.
+SCSS pays more than most large banks and has government backing. An FD is more flexible: you can pick any term from 7 days, and there is no upper limit. The government reviews the SCSS rate every quarter. Our [SCSS guide](/blog/senior-citizen-savings-scheme-2026) covers the rules, and the [SCSS calculator](/calculators/scss) shows the payout.
 
-## Common mistakes senior citizens make with FDs
+## TDS on senior citizen FD interest
 
-**Putting everything in one bank.** DICGC insurance covers only Rs 5 lakh per depositor per bank. If you have Rs 30 lakh in FDs, split it across at least six banks for full insurance coverage.
+Banks deduct 10% TDS on FD interest only if a senior citizen earns more than ₹1 lakh from that bank in a financial year. The limit is ₹50,000 for people under 60. Without a PAN, the rate is 20%.
 
-**Ignoring inflation.** If FD rates are 7.50% and inflation is 5%, your real return is only 2.50%. For the portion of your corpus meant for goals 5 to 10 years away, consider safer hybrid mutual funds or the Senior Citizens Savings Scheme for slightly better real returns.
+If your total income is low enough that no tax is due, submit Form 121 to the bank at the start of the year. Form 121 replaced Forms 15G and 15H from 1 April 2026. Do not file it if you owe tax.
 
-**Not submitting Form 15H.** If your total income is below the taxable limit, submit Form 15H to each bank at the start of the financial year. Otherwise, the bank will deduct TDS at 10%, and you will need to file a return to claim a refund, an unnecessary hassle.
+TDS is not the final tax. FD interest is added to your income and taxed at your slab rate.
 
-**Breaking FDs for emergencies.** Premature withdrawal attracts a penalty of 0.50 to 1.00 percent and you lose the higher rate. Maintain a separate liquid fund or savings account with three to six months of expenses for emergencies, so your FDs remain untouched.
+## Tax saving on FD interest
 
-**Chasing the highest rate blindly.** A small finance bank offering 9% is attractive, but only deposit up to Rs 5 lakh per bank. Beyond that, the higher rate is not worth the uninsured risk, however small.
+- **Old tax regime:** seniors can deduct up to ₹50,000 of bank and post office interest under section 80TTB.
+- **New tax regime:** section 80TTB is not available, but total income up to ₹12 lakh has no tax after the rebate.
+- **5-year tax-saving FD:** counts towards the ₹1.5 lakh 80C limit in the old regime only, and you cannot withdraw it early.
 
-## How to open an FD as a senior citizen
+Check both regimes in the [income tax calculator](/calculators/income-tax).
 
-1. Visit any bank branch with your PAN card, Aadhaar card and a recent photograph
-2. If you already have a savings account with the bank, you can open an FD online through net banking or the mobile app
-3. Specify the amount, tenure and whether you want cumulative or non-cumulative payouts
-4. For non-cumulative FDs, provide the savings account details where you want interest credited
-5. Nominate a family member. This ensures smooth claim processing in case of any eventuality
+## How to choose an FD after 60
 
-For post office FDs and SCSS, visit your nearest post office with the same documents. Some post offices now support online account opening through the India Post Payments Bank app.
+1. Decide whether you need monthly or quarterly income, or growth.
+2. Split the money across two or three end dates, so some is free every year.
+3. Keep each bank within the ₹5 lakh insurance limit if safety comes first.
+4. Ask for the penalty on early withdrawal, often 0.5% to 1%.
+5. Add a nominee to every deposit.
 
-Use our [FD calculator](/calculators/fd) to compare maturity amounts across different banks and tenures before finalising your deposit. Also check our [income tax calculator](/calculators/income-tax) to estimate your total tax liability including FD interest income.
-
-This article is for educational purposes and does not constitute financial advice. FD interest rates mentioned are approximate and based on publicly available information as of September 2026. Rates change periodically. Always verify current rates with the respective bank or post office before making a deposit.`,
+*Rates are for deposits below ₹3 crore and can change without notice. Confirm with the bank before you invest.*`,
     faq: [
       {
-        q: "Which bank gives the highest FD rate for senior citizens in 2026?",
-        a: "Among major banks, HDFC Bank, Axis Bank and Kotak Mahindra Bank offer among the highest senior citizen FD rates at approximately 7.50 to 7.60%. Small finance banks like Unity SFB and Utkarsh SFB offer even higher rates of 8.75 to 9.00%, but deposits should be limited to Rs 5 lakh per bank for DICGC insurance coverage.",
+        q: "At what age do banks give the senior citizen FD rate?",
+        a: "At 60. Some banks add a little more for super senior citizens aged 80 or above.",
       },
       {
-        q: "How much extra interest do senior citizens get on FDs?",
-        a: "Most banks offer 0.25 to 0.50% additional interest for senior citizens aged 60 and above. Some banks offer a further 0.25% for super senior citizens aged 80 and above. On a Rs 10 lakh FD, a 0.50% premium translates to Rs 5,000 extra per year.",
+        q: "Can I open a joint senior citizen FD?",
+        a: "Yes. Most banks give the senior rate if the first holder is 60 or older. The interest is normally taxed in the first holder's name.",
       },
       {
-        q: "Is post office FD better than bank FD for senior citizens?",
-        a: "Post office FDs are backed by the Government of India, making them extremely safe, but they do not offer an additional senior citizen rate premium. Bank FDs with the senior citizen premium often give higher returns. For safety-conscious investors, the Senior Citizens Savings Scheme at the post office offers approximately 8.20% with quarterly payouts.",
-      },
-      {
-        q: "How much FD interest is tax-free for senior citizens?",
-        a: "Senior citizens can claim a deduction of up to Rs 50,000 per year on interest income from bank and post office deposits under Section 80TTB. Additionally, TDS is not deducted if total interest from a bank is below Rs 50,000 per year. Submit Form 15H if your total income is below the taxable limit to avoid TDS.",
-      },
-      {
-        q: "Are small finance bank FDs safe for senior citizens?",
-        a: "Small finance banks are regulated by RBI and deposits up to Rs 5 lakh per depositor per bank are insured by DICGC, just like any other scheduled bank. They are safe within the insurance limit. For amounts above Rs 5 lakh, spread deposits across multiple banks to ensure full coverage.",
-      },
-      {
-        q: "Should senior citizens choose cumulative or non-cumulative FD?",
-        a: "If you need regular income for living expenses, choose non-cumulative FDs with monthly or quarterly interest payouts. If you have other income sources like pension and do not need the interest immediately, choose cumulative FDs for higher compounded returns. A mix of both is usually ideal.",
-      },
-      {
-        q: "What is FD laddering and how does it help senior citizens?",
-        a: "FD laddering means splitting your corpus into multiple FDs with different maturities: for example, 1 year, 2 years, 3 years, 4 years and 5 years. This gives you one FD maturing every year for liquidity, reduces reinvestment risk if rates change, and avoids the penalty of premature withdrawal.",
-      },
-      {
-        q: "What is the DICGC insurance limit for FDs in 2026?",
-        a: "The Deposit Insurance and Credit Guarantee Corporation insures deposits up to Rs 5 lakh per depositor per bank. This covers principal plus interest across all your accounts in that bank: savings, FDs, recurring deposits and current accounts combined. To protect larger amounts, spread them across multiple banks.",
+        q: "Should I wait for higher FD rates?",
+        a: "Nobody can say for certain. The RBI's next policy meeting is on 3 to 5 February 2027. Splitting money across several terms means you do not depend on one date.",
       },
     ],
   },
@@ -1237,199 +1001,71 @@ This article is for educational purposes and does not constitute academic advice
   },
   {
     slug: "indian-ai-companies-startups-2026",
-    title: "Indian AI Companies & Startups 2026: Sarvam, Krutrim, Bhashini",
+    title: "Indian AI companies: who they are and what they build",
+    metaTitle: "Indian AI Companies: List by What They Build",
     excerpt:
-      "A comprehensive overview of India's leading AI companies and startups in 2026, covering Sarvam AI, Krutrim, Bhashini, Ola Electric AI, and other homegrown innovators building AI for the Indian market.",
+      "A plain list of Indian AI companies by what they build: language models, voice and chat, health and farming. See what each does and how to check claims.",
     category: "AI Tools",
-    readMinutes: 12,
+    readMinutes: 3,
     date: "Sep 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
-      "indian ai companies 2026",
-      "indian ai startups",
+      "indian ai companies",
+      "ai startups in india",
+      "indian ai models",
       "sarvam ai",
       "krutrim ai",
-      "bhashini ai india",
-      "made in india ai",
     ],
     art: { variant: "nodes", palette: "deep" },
-    bodyMarkdown: `India's artificial intelligence ecosystem has matured rapidly. While global conversations about AI are dominated by American companies like OpenAI, Google, Anthropic and Meta, a parallel story is unfolding in India, one where homegrown companies are building AI that understands Indian languages, solves Indian problems and operates within Indian cost constraints.
+    keyTakeaways: [
+      "Sarvam AI, Krutrim and CoRover's BharatGPT work on AI for Indian languages.",
+      "Other Indian companies apply AI to customer support, medical scans and farming.",
+      "Check a company's own site for current products, because startups change quickly.",
+    ],
+    bodyMarkdown: `Indian AI companies fall into three main groups. Some build language models for Indian languages, such as Sarvam AI and Krutrim. Some sell voice and chat tools to businesses, such as Haptik, Yellow.ai and Uniphore. Others apply AI to one field, such as Qure.ai in medical scans and Cropin in farming.
 
-In 2026, Indian AI is no longer a copy of Silicon Valley. Companies like Sarvam AI, Krutrim, and the government-backed Bhashini initiative are creating foundational AI infrastructure specifically designed for the 1.4 billion people who live here, speak 22 official languages and interact with technology in fundamentally different ways than Western users.
+## Indian AI companies by what they build
 
-This guide profiles the most important Indian AI companies and startups in 2026, explains what they are building, how they are funded and why their work matters for India's digital future.
+| Company | What it builds |
+|---|---|
+| [Sarvam AI](/ai-tools/sarvam-ai) | Language and speech models for Indian languages |
+| [Krutrim](/ai-tools/krutrim) | AI models and cloud services, started by Ola's founder |
+| CoRover ([BharatGPT](/ai-tools/bharatgpt)) | Chat and voice assistants in Indian languages |
+| Haptik | Customer support chat for businesses |
+| Yellow.ai | Chat and voice automation for businesses |
+| Uniphore | Voice and conversation tools for companies |
+| Qure.ai | Software that helps doctors read X-rays and CT scans |
+| Niramai | Breast health screening using heat images |
+| Cropin | Farm and crop data tools for agriculture companies |
 
-## The Indian AI landscape in 2026
+This list is not a ranking and leaves out many companies. We have not listed funding, revenue or user numbers, because they change often and many published figures cannot be confirmed.
 
-Before diving into individual companies, understand the forces shaping India's AI ecosystem:
+## Why Indian-language AI matters
 
-**Language diversity.** India has 22 officially recognised languages and hundreds of dialects. Global AI models, trained primarily on English data, perform poorly on Hindi, Tamil, Telugu, Bengali and other Indian languages. This gap creates both a need and an opportunity for Indian AI companies.
+Many people in India speak, search and pay in a language other than English. Models trained mostly on English text can make more mistakes in Tamil, Marathi or mixed Hindi and English. Indian companies focus on speech, translation and text in these languages.
 
-**Cost sensitivity.** The average Indian consumer and small business cannot afford enterprise AI pricing. Indian AI companies are building models that run on cheaper infrastructure and are priced for the Indian market, often 10x to 50x cheaper than global alternatives.
+The government also supports the field through the IndiaAI Mission, approved in March 2024 with an outlay of about ₹10,372 crore. It covers computing power, datasets, skills and support for startups.
 
-**Government push.** The Indian government has launched several AI initiatives, including the IndiaAI Mission with a Rs 10,000 crore allocation, Bhashini for language AI, and policies encouraging AI adoption in governance, healthcare and agriculture.
+## Can you use these tools yourself?
 
-**Talent pool.** India produces the second-largest number of AI research papers globally and has a deep pool of engineering talent trained at IITs, IIITs and private institutions. Many Indian AI founders previously worked at Google, Meta, Microsoft and other global tech companies.
+Sarvam AI and Krutrim offer products or developer access that individuals can try. Haptik, Yellow.ai, Uniphore, Qure.ai and Cropin mainly sell to businesses, hospitals and companies. For everyday writing and questions, see our list of [AI tools by task](/blog/best-ai-tools-2026-complete-list).
 
-## Sarvam AI
+## Can you invest in Indian AI startups?
 
-**Founded:** 2023
-**Headquarters:** Bengaluru
-**Founders:** Vivek Raghavan, Pratyush Kumar (both ex-Microsoft and IIT Madras AI4Bharat project)
-**Funding:** Over $50 million raised from Peak XV Partners, Lightspeed and others
+Most of these companies are private, so their shares are not on the stock exchange. Be careful with anyone who offers "pre-IPO" AI shares on social media. A company calling itself an AI company says nothing about its profit. Read the prospectus and check SEBI registration before you pay anyone.
 
-Sarvam AI is building India's foundational AI infrastructure: large language models and voice AI specifically designed for Indian languages. Their models are trained on Indian language datasets, understand cultural context and can handle code-switching (mixing Hindi and English in the same sentence, for example, which is how most urban Indians actually communicate).
+## How to check an AI company's claims
 
-**Key products:**
-- **Sarvam LLMs:** Foundation models for Indian languages that outperform global models on Hindi, Tamil, Telugu and Bengali benchmarks
-- **Voice AI:** Speech-to-text and text-to-speech in multiple Indian languages, optimised for Indian accents and pronunciation patterns
-- **API platform:** Developers can build Indian language applications using Sarvam's models via simple API calls
+1. Look for a working product, not only a demo video.
+2. Find customer names on the customers' own sites.
+3. Read the privacy policy before you upload data.
+4. For health tools, check for regulatory approval.
 
-**Why it matters:** When a farmer in rural Maharashtra wants to use AI to understand crop disease patterns, or a small shopkeeper in Lucknow wants to generate invoices using voice commands in Hindi, global AI models fall short. Sarvam's models are trained to handle these exact use cases natively.
-
-**Revenue model:** B2B API access for enterprises and developers building Indian language applications. Government contracts for language technology deployment.
-
-## Krutrim (by Ola)
-
-**Founded:** 2023
-**Headquarters:** Bengaluru
-**Founder:** Bhavish Aggarwal (Ola founder)
-**Funding:** Over $50 million, valued at over $1 billion (India's first AI unicorn)
-
-Krutrim, meaning "artificial" in Sanskrit, is Bhavish Aggarwal's ambitious bet on building a full-stack AI company, from custom silicon chips to consumer-facing AI products.
-
-**Key products and initiatives:**
-- **Krutrim LLM:** A large language model that supports all 22 scheduled Indian languages, trained on a curated dataset of Indian language content
-- **Krutrim Cloud:** AI-optimised cloud computing infrastructure designed to reduce the cost of running AI workloads in India
-- **Krutrim Pro:** A consumer AI assistant app competing with ChatGPT, with native Indian language support
-
-**What makes it unique:** Krutrim's vision is vertical integration: building the chips, the cloud infrastructure, the models and the consumer applications all under one roof. This is exceptionally ambitious and mirrors what companies like Google and Tesla attempt globally.
-
-**Challenges:** The scope of the vision is both Krutrim's greatest strength and its biggest risk. Building custom AI chips is a multi-billion-dollar, multi-year endeavour, and Krutrim faces execution challenges in competing on multiple fronts simultaneously.
-
-**Impact:** Regardless of execution risks, Krutrim has demonstrated that Indian companies can attract unicorn-level valuations in foundational AI, not just in AI-powered applications.
-
-## Bhashini (Government of India)
-
-**Launched:** 2022
-**Organisation:** Ministry of Electronics and IT (MeitY), operated by Digital India Corporation
-**Budget:** Part of the Rs 10,000+ crore IndiaAI Mission
-
-Bhashini is the Indian government's national language translation mission. It is not a company but a government-backed platform that aims to break down language barriers in accessing digital services, governance and information.
-
-**Key capabilities:**
-- **Real-time translation:** Translate text and speech between Indian languages in real time
-- **Speech-to-text:** Convert spoken Indian languages to text for digital documentation
-- **Text-to-speech:** Generate natural-sounding speech in Indian languages for accessibility
-- **API access:** Developers can integrate Bhashini's translation and speech capabilities into their applications
-
-**Real-world applications:**
-- Government portals and services available in all 22 scheduled languages
-- Court proceedings translated in real time for litigants who speak different languages
-- Healthcare information accessible in local languages at primary health centres
-- Educational content translated for students across linguistic regions
-
-**Why it matters:** For a country where hundreds of millions of people do not speak or read English, Bhashini is a critical piece of digital infrastructure. It enables the next 500 million internet users to access AI-powered services in their native language.
-
-**Limitations:** Being a government project, Bhashini's adoption pace depends on bureaucratic processes. The translation quality, while improving, is not yet at par with specialised commercial offerings for all language pairs.
-
-## Other notable Indian AI companies
-
-### Niramai (AI in healthcare)
-
-Niramai uses AI-powered thermal imaging for early breast cancer detection, a fraction of the cost of traditional mammography and accessible in rural areas without expensive equipment. The technology has been deployed at over 40 hospitals across India.
-
-### Mad Street Den (Vue.ai)
-
-Headquartered in Chennai, Mad Street Den builds AI-powered visual commerce solutions. Their Vue.ai platform helps e-commerce companies with automated product tagging, personalised recommendations and virtual try-on features. Major Indian and global retailers use their technology.
-
-### Niki.ai
-
-Niki is an AI-powered conversational commerce platform that enables transactions in Indian languages. Users can book bus tickets, recharge phones, pay bills and shop, all through a chatbot that understands Hindi, Tamil, Bengali and other languages. It is designed for the next billion internet users who prefer voice and vernacular over typing in English.
-
-### Yellow.ai
-
-Yellow.ai is one of India's most successful enterprise AI companies, building conversational AI platforms for customer support. Their bot platform serves over 1,100 enterprises globally, handling customer queries in 135+ languages. Yellow.ai is valued at over $1 billion.
-
-### Fractal Analytics
-
-Founded in Mumbai, Fractal provides AI and analytics solutions to Fortune 500 companies. With over 4,500 employees and clients including Google, Microsoft and several global banks, Fractal demonstrates that Indian AI companies can compete at the highest levels of enterprise AI consulting.
-
-### Artpark (AI and robotics)
-
-Based at IISc Bengaluru, Artpark is a not-for-profit foundation focused on AI and robotics for societal impact. Their projects include AI for agriculture, healthcare diagnostics and assistive robotics. Artpark bridges the gap between academic AI research and real-world deployment in India.
-
-## Indian AI companies comparison table
-
-| Company | Focus area | Key product | Stage | Notable metric |
-|---|---|---|---|---|
-| Sarvam AI | Indian language AI | Multilingual LLMs | Growth | Top Indian language benchmarks |
-| Krutrim | Full-stack AI | LLM + Cloud + Chips | Early | First AI unicorn in India |
-| Bhashini | Government language AI | Translation platform | Deployed | 22 languages supported |
-| Yellow.ai | Conversational AI | Enterprise chatbots | Mature | 1,100+ enterprise clients |
-| Niramai | Healthcare AI | Cancer detection | Growth | 40+ hospitals deployed |
-| Fractal Analytics | Enterprise AI | AI consulting | Mature | 4,500+ employees |
-| Mad Street Den | Visual commerce AI | Vue.ai platform | Growth | Global retail clients |
-
-## Challenges facing Indian AI companies
-
-**Compute costs.** Training large AI models requires expensive GPU clusters. Indian companies face higher cloud computing costs than Silicon Valley counterparts because most cloud infrastructure is in the US. Krutrim's cloud initiative and government subsidies aim to address this.
-
-**Data availability.** High-quality training data in Indian languages is scarce compared to English. While government initiatives and academic projects (like AI4Bharat at IIT Madras) are building open datasets, the gap remains significant.
-
-**Talent retention.** Top AI researchers are in global demand. Indian AI companies compete with Google, Meta and OpenAI for the same IIT and IISc graduates, often at a significant salary disadvantage. Remote work policies have intensified this competition.
-
-**Regulatory uncertainty.** India's AI regulatory framework is still evolving. The Digital India Act and AI-specific guidelines are expected but not yet finalised, creating uncertainty for companies building AI products.
-
-## How to invest in Indian AI
-
-For retail investors interested in India's AI growth story, direct investment options are limited since most AI startups are private. However, indirect exposure is possible through:
-
-- **Listed companies with AI divisions:** Infosys, TCS, Wipro and Tech Mahindra all have significant AI practices
-- **Angel One listed on BSE/NSE:** Not an AI company but benefits from AI-driven trading growth
-- **IT-focused mutual funds:** Funds like ICICI Prudential Technology Fund and Tata Digital India Fund hold companies with AI exposure
-- **International AI ETFs:** Some Indian mutual funds and ETFs provide exposure to global AI companies
-
-For accredited investors, platforms like AngelList India and LetsVenture offer access to pre-IPO AI startups, but these carry high risk and require significant minimum investment.
-
-## The road ahead for Indian AI
-
-India's AI story in 2026 is at an inflection point. The foundations have been laid (language models, voice AI, healthcare diagnostics, conversational commerce), and the next five years will determine whether Indian AI companies can scale to serve the domestic market while also competing globally.
-
-The most promising trajectory is not India building a rival to ChatGPT or competing with OpenAI on general-purpose AI. Instead, it is Indian companies building AI that solves distinctly Indian problems (multilingual communication, affordable healthcare diagnostics, agricultural advisory, government service delivery and financial inclusion) at a price point and in languages that global AI companies cannot match.
-
-This article is for educational purposes and does not constitute investment advice. Company details, funding amounts and product features mentioned are based on publicly available information as of September 2026 and may change. Always verify current information on the respective company websites.`,
+*This page is for information. It does not recommend any company as an investment.*`,
     faq: [
       {
-        q: "What is Sarvam AI and what does it do?",
-        a: "Sarvam AI is an Indian AI company founded by ex-Microsoft researchers from IIT Madras. It builds large language models and voice AI specifically for Indian languages. Their models are trained on Indian language data and understand cultural context and code-switching, making them more effective for Indian users than global models like ChatGPT.",
-      },
-      {
-        q: "Is Krutrim really India's first AI unicorn?",
-        a: "Yes. Krutrim, founded by Ola's Bhavish Aggarwal, crossed the $1 billion valuation mark, making it India's first AI startup valued at unicorn level. It is building a full-stack AI company covering language models, cloud infrastructure and custom chips for the Indian market.",
-      },
-      {
-        q: "What is Bhashini and is it free to use?",
-        a: "Bhashini is a Government of India initiative for real-time translation and speech processing across 22 Indian languages. It offers free APIs for developers and a consumer-facing translation service. It is part of the Digital India mission and aims to make digital services accessible in all Indian languages.",
-      },
-      {
-        q: "Can I invest in Indian AI startups?",
-        a: "Most Indian AI startups are private and not available for retail investment. Indirect exposure is possible through IT mutual funds that hold companies like Infosys and TCS with AI divisions. Accredited investors can access pre-IPO AI startups through platforms like AngelList India, but these carry high risk.",
-      },
-      {
-        q: "How is Indian AI different from American AI?",
-        a: "Indian AI focuses on multilingual support for 22 official languages, affordability for cost-sensitive markets, and solving India-specific problems in healthcare, agriculture and government services. American AI companies typically build for English-first, enterprise-priced global markets. Indian AI operates at a fundamentally different price point and language complexity.",
-      },
-      {
-        q: "Which Indian AI company is best for developers?",
-        a: "Sarvam AI offers the most developer-friendly API platform for building Indian language applications. Their APIs cover text generation, translation, speech-to-text and text-to-speech in multiple Indian languages. Bhashini also provides free APIs for translation and speech processing.",
-      },
-      {
-        q: "Are there Indian alternatives to ChatGPT?",
-        a: "Krutrim Pro is the most direct Indian alternative to ChatGPT, offering conversational AI with native support for all 22 Indian languages. Sarvam AI's models also power chatbot applications. These are not yet as capable as ChatGPT for general English queries but significantly outperform it for Indian language interactions.",
-      },
-      {
-        q: "What government support exists for AI in India?",
-        a: "The Indian government has launched the IndiaAI Mission with over Rs 10,000 crore in funding, the Bhashini language AI platform, and AI-focused programmes through NASSCOM and MeitY. Government policies encourage AI adoption in healthcare, agriculture, education and governance, with compute subsidies and open datasets for AI research.",
+        q: "Which was India's first AI unicorn?",
+        a: "Krutrim was reported as India's first AI unicorn in January 2024, after a funding round valued it at about 1 billion US dollars.",
       },
     ],
   },

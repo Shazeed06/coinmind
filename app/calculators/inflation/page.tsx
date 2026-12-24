@@ -1,21 +1,33 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import Link from "next/link";
 import InflationCalculator from "@/components/calc/InflationCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import { Formula, Eq, Pow } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "inflation")!;
-export const metadata = calcMeta("inflation", CALC.title + " - Future Value of Money", CALC.blurb);
+export const metadata = calcMeta(
+  "inflation",
+  "Inflation Calculator India: Future Cost and Real Value",
+  "See what today's money will be worth later. At 6% inflation, ₹1 lakh of costs becomes ₹1.79 lakh in 10 years. Work out future cost and real value."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="inflation"
       title="Inflation Calculator"
-      subtitle="See what today's money will really be worth years from now."
+      subtitle="See what something will cost later, and what your money will buy."
       calculator={<InflationCalculator />}
-      intro="Inflation quietly raises the cost of everything you buy, which means the same amount of money buys a little less each year. This inflation calculator shows two things at once: how much a purchase that costs a certain amount today will cost in the future, and how much the buying power of your money will shrink if it just sits in cash. Understanding both is the first step to protecting and growing your wealth."
+      quickAnswer={{
+        title: "How does inflation change the value of money?",
+        text: "At 6% inflation, something that costs ₹1,00,000 today will cost about ₹1,79,085 in 10 years. Seen the other way, ₹1,00,000 kept as cash will buy what about ₹55,839 buys today. India's consumer price inflation was 6.17% in November 2026.",
+        formula: "Future cost = today's cost × (1 + inflation)^years",
+      }}
+      sources={[
+        { label: "MoSPI - Consumer Price Index", href: "https://www.mospi.gov.in" },
+        { label: "RBI - Monetary policy", href: "https://www.rbi.org.in" },
+        { label: "World Bank - Inflation, consumer prices, India", href: "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IN" },
+      ]}
+      intro="Enter an amount, a yearly inflation rate and the years. The calculator shows the future cost of the same goods and the buying power of the same cash. Nobody knows future inflation, so try 4%, 6% and 8%."
       how={{
         heading: "How inflation is calculated",
         body: (
@@ -31,54 +43,56 @@ export default function Page() {
               multiplying, gives the future purchasing power of today&rsquo;s
               money, i.e. what your cash will actually be worth once prices have risen.
             </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">What ₹1 lakh of costs becomes</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">Years</th>
+                    <th className="px-3 py-2.5 font-semibold">At 4%</th>
+                    <th className="px-3 py-2.5 font-semibold">At 6%</th>
+                    <th className="px-3 py-2.5 font-semibold">At 8%</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">5 years</td><td className="px-3 py-2.5">₹1,21,665</td><td className="px-3 py-2.5">₹1,33,823</td><td className="px-3 py-2.5">₹1,46,933</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">10 years</td><td className="px-3 py-2.5">₹1,48,024</td><td className="px-3 py-2.5">₹1,79,085</td><td className="px-3 py-2.5">₹2,15,892</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">15 years</td><td className="px-3 py-2.5">₹1,80,094</td><td className="px-3 py-2.5">₹2,39,656</td><td className="px-3 py-2.5">₹3,17,217</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">20 years</td><td className="px-3 py-2.5">₹2,19,112</td><td className="px-3 py-2.5">₹3,20,714</td><td className="px-3 py-2.5">₹4,66,096</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">30 years</td><td className="px-3 py-2.5">₹3,24,340</td><td className="px-3 py-2.5">₹5,74,349</td><td className="px-3 py-2.5">₹10,06,266</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">Inflation in India</h3>
             <p>
-              The gap between these two numbers is why simply holding cash loses value
-              over time. To stay ahead, your money needs to earn a return higher than
-              inflation, which is where a{" "}
-              <Link href="/calculators/sip" className="text-forest font-semibold hover:underline">
-                SIP calculator
-              </Link>{" "}
-              or an{" "}
-              <Link href="/calculators/fd" className="text-forest font-semibold hover:underline">
-                FD calculator
-              </Link>{" "}
-              can help you plan.
+              Consumer prices rose about 4.7% a year on average from 2016 to 2025, and about 6.5% a year from 2006 to 2025, based on World Bank data. The latest monthly figure was 6.17% for November 2026. The government has set the RBI a target of 4%, with a range of 2% to 6%, until 31 March 2031.
+            </p>
+            <p>
+              To plan for a future cost, use the <Link href="/calculators/goal" className="font-semibold text-forest hover:underline">financial goal calculator</Link>, which adds inflation and shows the monthly saving. To check whether a deposit keeps up, use the <Link href="/calculators/fd" className="font-semibold text-forest hover:underline">FD calculator</Link>. For a one-time investment, use the <Link href="/calculators/lumpsum" className="font-semibold text-forest hover:underline">lumpsum calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "What is inflation?",
-          a: "Inflation is the gradual rise in the general price level of goods and services over time. As prices climb, each unit of currency buys a little less, so your money loses purchasing power even if the number in your account stays the same.",
-        },
-        {
           q: "How does inflation erode my savings?",
-          a: "If your savings grow slower than inflation, their real value falls. For example, at 6% inflation, money left in cash loses roughly half its buying power in about 12 years, even though the balance on paper hasn't dropped a single rupee.",
+          a: "If savings earn less than inflation, they buy less each year. At 6% inflation, cash loses about half its buying power in 12 years. Money that earns 7% before tax barely keeps up once tax is paid.",
         },
         {
-          q: "What is the average inflation rate in India and the US?",
-          a: "India's long-run consumer inflation has averaged around 5-6% per year, while the US has typically averaged closer to 2-3%. Rates vary year to year, so it's wise to test a few different figures in the calculator to see a realistic range.",
+          q: "What inflation rate should I use for India?",
+          a: "India averaged about 4.7% a year from 2016 to 2025, and about 6.5% over the 20 years to 2025, on World Bank consumer price data. Using 5% to 6% for long-term plans is common. Your own rate can be higher if you spend more on school fees or medical care.",
         },
         {
-          q: "How can I beat inflation?",
-          a: "The key is to earn a return greater than the inflation rate. Keeping too much in idle cash guarantees a loss of real value. Investing in assets like equity mutual funds via a SIP, or locking money in a fixed deposit at a rate above inflation, helps your wealth keep pace with or outgrow rising prices.",
-        },
-        {
-          q: "Why do both future cost and purchasing power matter?",
-          a: "They answer two different questions. Future cost tells you how much more you'll need to buy the same thing later, which is vital for goal planning. Purchasing power tells you what your existing money will actually be worth, which shows the real cost of not investing.",
-        },
-        {
-          q: "What is the RBI's inflation target?",
-          a: "Under India's flexible inflation targeting framework, the Reserve Bank of India is mandated to keep consumer price inflation at 4%, with a tolerance band of two percentage points either side, so between 2% and 6%. The Monetary Policy Committee raises or cuts the repo rate to steer inflation back towards that midpoint, which is why inflation data moves loan and deposit rates. The target is reviewed periodically, so check rbi.org.in for the framework currently in force.",
+          q: "What return do I need to beat inflation?",
+          a: "Your return after tax has to be higher than inflation. At 6% inflation, someone in the 30% slab needs a deposit paying about 8.7% just to stay level. Equity can beat inflation over long periods but can also lose money. Shorter goals need safety first.",
         },
         {
           q: "What is the difference between CPI and WPI inflation?",
-          a: "The Consumer Price Index tracks what households actually pay at the retail level, including food, fuel, rent, education and healthcare, and it is the measure the RBI targets and the one that matters for your household budget. The Wholesale Price Index tracks prices of goods traded between businesses and excludes services entirely. WPI usually moves first and more sharply, so it can be a leading signal, but CPI is the better guide to your own cost of living.",
+          a: "CPI measures the prices households pay, including food, rent, fuel and services. RBI targets CPI. WPI measures the prices of goods sold in bulk between businesses and leaves out services. For your own budget, CPI is the one to use.",
         },
         {
-          q: "What will Rs 1 crore be worth in 20 years?",
-          a: "At 6% average inflation, Rs 1 crore held as cash today would have the buying power of roughly Rs 31 lakh in 20 years, so nearly 70% of its real value quietly disappears. At 5% inflation it retains about Rs 38 lakh of today's purchasing power. This is why a retirement target set decades in advance has to be inflation-adjusted, and why the money needs to be invested at a return above inflation rather than left idle.",
+          q: "What will ₹1 crore be worth in 20 years?",
+          a: "At 6% inflation, ₹1 crore received in 20 years will buy what about ₹31.2 lakh buys today. At 5%, it is about ₹37.7 lakh. At 7%, it is about ₹25.8 lakh.",
         },
       ]}
     />

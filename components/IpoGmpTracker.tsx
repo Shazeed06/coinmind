@@ -8,6 +8,10 @@ import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
 import type { LiveIpo } from "@/lib/ipo-live";
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const NO_FIGURE: Partial<Record<LiveIpo["status"], string>> = {
+  Upcoming: "Not open yet",
+  Open: "Bidding in progress",
+};
 const isLive = (i: LiveIpo) => i.status === "Open" || i.status === "Closed" || i.status === "Allotment Out";
 
 type FilterTab = "ALL" | "OPEN" | "UPCOMING" | "LISTED" | "QUOTED";
@@ -92,11 +96,11 @@ export default function IpoGmpTracker({ ipos }: { ipos: LiveIpo[] }) {
         <table className="w-full min-w-[780px] text-sm text-left">
           <thead>
             <tr className="bg-paper-2 border-b border-line text-[11px] text-ink-soft uppercase tracking-wider font-semibold">
-              <th className="px-4 py-3.5">Company &amp; Issue</th>
-              <th className="px-4 py-3.5">Price Band</th>
+              <th className="px-4 py-3.5">Company and issue</th>
+              <th className="px-4 py-3.5">Price band</th>
               <th className="px-4 py-3.5">Subscription / listing price</th>
               <th className="px-4 py-3.5">Issue / share price</th>
-              <th className="px-4 py-3.5">Status &amp; dates</th>
+              <th className="px-4 py-3.5">Status and dates</th>
               <th className="px-4 py-3.5 text-right">Guide</th>
             </tr>
           </thead>
@@ -104,7 +108,7 @@ export default function IpoGmpTracker({ ipos }: { ipos: LiveIpo[] }) {
             {filteredIpos.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-4 py-8 text-center text-sm text-ink-soft">
-                  No matching IPOs for that filter. Clear search or verify live bids on{" "}
+                  No IPO matches that filter. Clear the search, or see current issues on{" "}
                   <a
                     href="https://www.bseindia.com/publicissue.html"
                     target="_blank"
@@ -153,11 +157,11 @@ export default function IpoGmpTracker({ ipos }: { ipos: LiveIpo[] }) {
                     <td className="px-4 py-4">
                       {isListed ? (
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-paper-2 border border-line text-ink font-semibold text-xs whitespace-nowrap">
-                          {ipo.listingPrice ? `Listed at ${ipo.listingPrice}` : "Listed"}
+                          {ipo.listingPrice ? `Listed at ${ipo.listingPrice}` : "Listing price not added yet"}
                         </span>
                       ) : (
                         <span className="text-xs text-ink-soft">
-                          {ipo.subscription ?? (ipo.status === "Open" ? "Bidding in progress" : "Not open yet")}
+                          {ipo.subscription ?? NO_FIGURE[ipo.status] ?? "Bidding closed"}
                         </span>
                       )}
                     </td>
@@ -175,7 +179,7 @@ export default function IpoGmpTracker({ ipos }: { ipos: LiveIpo[] }) {
                       ) : hasPrice ? (
                         <>
                           <span className="font-bold text-ink">{inr(ipo.upperPrice)}</span>
-                          <span className="block text-[11px] text-ink-faint">{isListed ? "Issue price" : "Upper band"}</span>
+                          <span className="block text-[11px] text-ink-faint">{ipo.listedAt ? "Issue price" : "Upper band"}</span>
                         </>
                       ) : (
                         <span className="text-xs text-ink-faint">Not announced</span>
@@ -217,16 +221,16 @@ export default function IpoGmpTracker({ ipos }: { ipos: LiveIpo[] }) {
         </table>
       </div>
 
-      {/* 1-Click Official Allotment Portals Hub */}
+      {/* Official allotment pages */}
       <div className="bg-ink rounded-[24px] p-6 sm:p-7 text-white border border-line-strong/20">
         <div className="flex items-center gap-2 mb-2">
           <ShieldCheck className="h-5 w-5 text-gold" />
           <h3 className="font-display text-base sm:text-lg font-semibold text-white">
-            Direct Official IPO Allotment &amp; Bid Status Portals
+            Official pages for IPO allotment and bid status
           </h3>
         </div>
         <p className="text-xs sm:text-sm text-white/70 mb-5 leading-relaxed max-w-[68ch]">
-          Always verify allotment using your PAN strictly on the official registrar named in the RHP or BSE/NSE exchange websites. Never share PAN details on unverified third-party ad links.
+          Check allotment on the website of the registrar named in the red herring prospectus, or on BSE or NSE. Do not enter your PAN on pages reached through adverts or forwarded messages.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
@@ -245,7 +249,7 @@ export default function IpoGmpTracker({ ipos }: { ipos: LiveIpo[] }) {
             rel="noopener noreferrer"
             className="flex items-center justify-between p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all text-xs font-semibold text-white group"
           >
-            <span>KFintech Portal</span>
+            <span>KFintech</span>
             <ExternalLink className="h-3.5 w-3.5 text-gold shrink-0" />
           </a>
           <a
@@ -254,7 +258,7 @@ export default function IpoGmpTracker({ ipos }: { ipos: LiveIpo[] }) {
             rel="noopener noreferrer"
             className="flex items-center justify-between p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all text-xs font-semibold text-white group"
           >
-            <span>BSE India Allotment</span>
+            <span>BSE application status</span>
             <ExternalLink className="h-3.5 w-3.5 text-gold shrink-0" />
           </a>
           <a
@@ -263,7 +267,7 @@ export default function IpoGmpTracker({ ipos }: { ipos: LiveIpo[] }) {
             rel="noopener noreferrer"
             className="flex items-center justify-between p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all text-xs font-semibold text-white group"
           >
-            <span>NSE Bid Status</span>
+            <span>NSE bid status</span>
             <ExternalLink className="h-3.5 w-3.5 text-gold shrink-0" />
           </a>
         </div>

@@ -1,11 +1,16 @@
-import { calcMeta } from "@/lib/seo";
 import Link from "next/link";
+import { calcMeta } from "@/lib/seo";
 import FdCalculator from "@/components/calc/FdCalculator";
 import CalcPage from "@/components/calc/CalcPage";
-import { FD_AMOUNTS, fdSlug, fdLabel } from "@/lib/pseo-fd";
 import { Formula, Eq, Pow } from "@/components/calc/Formula";
+import { DataTable } from "@/components/ui/DataTable";
+import { FD_AMOUNTS, fdSlug, fdLabel } from "@/lib/pseo-fd";
 
-export const metadata = calcMeta("fd", "FD Maturity Calculator 2026 - Fixed Deposit Interest", "Free FD maturity calculator for 2026. Get your fixed deposit maturity value and compound interest with quarterly compounding, instantly.");
+export const metadata = calcMeta(
+  "fd",
+  "FD Calculator 2026: Fixed Deposit Interest and Maturity",
+  "Find your fixed deposit maturity amount and interest for any rate and term. See ₹1 lakh at 6% to 7.5%, TDS limits and early withdrawal rules."
+);
 
 // Internal links to the "FD on Rs X" programmatic pages. Without these the 15
 // amount pages have no inbound links anywhere on the site, so they receive no
@@ -42,72 +47,108 @@ function FdByAmount() {
 export default function Page() {
   return (
     <CalcPage
-      extra={<FdByAmount />}
       slug="fd"
-      title="FD Maturity Calculator"
-      subtitle="Find out exactly what your fixed deposit will be worth at maturity."
+      title="FD calculator"
+      subtitle="See what a fixed deposit will be worth when it matures."
+      quickAnswer={{
+        title: "Quick answer",
+        text: "A fixed deposit of ₹1,00,000 at 7% for 5 years becomes ₹1,41,478, because most Indian banks add interest every quarter. At 6% it becomes ₹1,34,686 and at 7.5% ₹1,44,995. The interest is taxed at your slab rate, and TDS applies above ₹50,000 a year.",
+      }}
       calculator={<FdCalculator />}
-      sources={[{ label: "Reserve Bank of India", href: "https://www.rbi.org.in" }]}
-      intro="A Fixed Deposit (FD) is one of the safest ways to grow savings: you lock a lump sum with a bank for a fixed term at a fixed interest rate. Because most banks compound interest quarterly, your effective return is a little higher than the headline rate suggests. Use this FD maturity value calculator as a bank FD compound interest calculator: enter the rate your bank offers, the term and the compounding frequency, and it shows your maturity amount, the total interest earned and the annualized yield. It doubles as a compound interest calculator on FD for a single lump sum and as a cumulative deposit interest calculator where interest is reinvested each period rather than paid out."
+      extra={<FdByAmount />}
+      intro="The FD calculator works out a cumulative deposit, where the interest stays in the account and earns more interest. Enter the rate your bank offers for your exact term. Banks often pay a different rate for a term that is only a few days longer."
       how={{
-        heading: "How FD maturity is calculated",
+        heading: "FD maturity amount on ₹1 lakh",
         body: (
           <>
-            <p>The calculator uses the compound-interest formula:</p>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Interest rate</th>
+                    <th>1 year</th>
+                    <th>3 years</th>
+                    <th>5 years</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>6%</td>
+                    <td>₹1,06,136</td>
+                    <td>₹1,19,562</td>
+                    <td>₹1,34,686</td>
+                  </tr>
+                  <tr>
+                    <td>6.5%</td>
+                    <td>₹1,06,660</td>
+                    <td>₹1,21,341</td>
+                    <td>₹1,38,042</td>
+                  </tr>
+                  <tr>
+                    <td>7%</td>
+                    <td>₹1,07,186</td>
+                    <td>₹1,23,144</td>
+                    <td>₹1,41,478</td>
+                  </tr>
+                  <tr>
+                    <td>7.5%</td>
+                    <td>₹1,07,714</td>
+                    <td>₹1,24,972</td>
+                    <td>₹1,44,995</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
             <Formula>
-              <Eq name="A">P × (1 + r/n)<Pow>n × t</Pow></Eq>
+              <Eq name="Maturity">P × (1 + r/n)<Pow>n × t</Pow></Eq>
             </Formula>
             <p>
-              Where <strong>P</strong> is your principal, <strong>r</strong> is
-              the annual interest rate, <strong>n</strong> is the number of times
-              interest compounds per year (4 for quarterly), and{" "}
-              <strong>t</strong> is the term in years. More frequent compounding
-              produces a slightly higher maturity value for the same rate.
+              P is the deposit, r is the yearly rate, n is how many times a year interest is added (4 for quarterly) and t is the number of years. At 7% with quarterly interest, your money really grows by 7.19% a year. The calculator shows this as the effective yearly yield.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Cumulative and payout FDs</h3>
+            <p>
+              A cumulative FD pays everything at the end. A payout FD sends you the interest every month, quarter or year, so the interest does not grow. At 7%, a ₹1 lakh payout FD gives ₹7,000 a year and returns ₹1 lakh at the end.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Tax and TDS on FD interest</h3>
+            <p>
+              FD interest is added to your income every year and taxed at your slab rate. The bank deducts 10% TDS once your interest from that bank crosses ₹50,000 in a year, or ₹1,00,000 if you are 60 or above. If your tax for the year is nil, submit Form 121, which replaced Forms 15G and 15H. Check the amount with the <Link href="/calculators/tds" className="text-forest font-medium hover:underline">TDS calculator</Link>.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Breaking an FD early</h3>
+            <p>
+              Most banks let you close an FD early. They pay the rate for the time the money stayed with them, usually minus a penalty. The penalty differs by bank, so check it before you deposit. A tax-saving FD cannot be closed before 5 years.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">How safe an FD is</h3>
+            <p>
+              Deposit insurance from DICGC covers up to ₹5 lakh per person in each bank, including interest. If you have more than that, you can spread it over different banks.
+            </p>
+            <p>
+              Related pages: <Link href="/calculators/rd" className="text-forest font-medium hover:underline">RD calculator</Link>, <Link href="/comparisons/ppf-vs-fd" className="text-forest font-medium hover:underline">PPF vs FD</Link>, <Link href="/comparisons/sip-vs-fd" className="text-forest font-medium hover:underline">SIP vs FD</Link>, <Link href="/calculators/nsc" className="text-forest font-medium hover:underline">NSC calculator</Link> and <Link href="/blog/how-fd-interest-is-calculated" className="text-forest font-medium hover:underline">how FD interest is calculated</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "Is FD interest taxable?",
-          a: "Yes. In India, FD interest is added to your income and taxed at your slab rate, and banks deduct TDS if interest crosses the annual threshold. The calculator shows gross interest before tax.",
-        },
-        {
-          q: "Which compounding frequency is best?",
-          a: "More frequent compounding earns slightly more. Most Indian banks compound quarterly. The difference between quarterly and monthly is small but real over long terms and large amounts.",
-        },
-        {
-          q: "Can I withdraw before maturity?",
-          a: "Usually yes, but premature withdrawal typically attracts a penalty and a lower interest rate. If you may need the money sooner, consider a shorter term or a flexi/sweep FD.",
-        },
-        {
-          q: "Is an FD better than an SIP?",
-          a: "They serve different goals. FDs offer safety and predictable returns; equity SIPs offer higher potential growth with market risk. Many people use FDs for short-term, capital-protected goals and SIPs for long-term wealth building.",
-        },
-        {
-          q: "How is FD maturity value calculated?",
-          a: "This fd compounding interest calculator uses A = P × (1 + r/n)^(n × t). It takes the rate your bank offers, compounds it (quarterly for most bank FDs, though you can switch to monthly or yearly) and returns the maturity amount and total interest. As a compound fd calculator it accounts for interest earning further interest, so a longer term or more frequent compounding lifts the final value for the same headline rate.",
-        },
-        {
-          q: "What is the difference between a cumulative (reinvestment) FD and a payout FD?",
-          a: "In a cumulative or reinvestment FD the interest is added back to the principal each period and paid as one lump sum at maturity, so it compounds. In a payout FD the interest is paid out monthly, quarterly or yearly and is not reinvested, so it does not compound. Use this reinvestment fd calculator, effectively a cumulative deposit interest calculator, for the first type; for a payout FD your interest stays flat across each payout.",
-        },
-        {
           q: "Do senior citizens get a higher FD rate?",
-          a: "Most Indian banks add a small extra rate for depositors above 60, and many run special senior citizen schemes on selected tenures. The uplift differs by bank and by term, so check the senior citizen rate card rather than assuming a fixed addition, then enter that rate in the calculator to see what it is worth on your deposit.",
+          a: "Most banks add a little extra for people aged 60 or above, often around 0.5%. The exact extra rate depends on the bank and the term, so check its rate card.",
+        },
+        {
+          q: "What is a tax-saving FD?",
+          a: "It is an FD with a 5-year lock-in that counts under Section 80C, up to ₹1.5 lakh a year, in the old tax regime. The interest is still taxed. There is no benefit in the new regime.",
         },
         {
           q: "What happens when my FD matures?",
-          a: "Banks either credit the maturity amount to your linked account or auto-renew the deposit for the same term at the rate applicable on the renewal date, depending on the instruction you gave when booking. Auto-renewal is convenient but silently re-prices your money at whatever rate is current then, which can be higher or lower, so check the maturity instruction on your deposit receipt and set a reminder for the date.",
+          a: "The bank either pays the money into your account or renews the FD at the rate of that day, depending on the instruction you gave. Check this instruction before the maturity date.",
         },
         {
-          q: "What does 'annualized yield' mean on an FD?",
-          a: "Annualized yield is your effective annual return once compounding is included, which is why it sits slightly above the quoted nominal rate. An annualized yield calculator for fd converts the compounded growth into a single yearly percentage, letting you compare FDs with different compounding frequencies on an equal footing rather than by the headline rate alone.",
+          q: "Can I take a loan against an FD?",
+          a: "Yes. Many banks lend against a part of the FD at a rate slightly above the FD rate. This can cost less than breaking the deposit when you need money for a short time.",
         },
-        {
-          q: "What is a tax-saving FD and how is it different from a regular FD?",
-          a: "A tax-saving fixed deposit carries a mandatory five-year lock-in and qualifies for deduction under Section 80C, within the overall Rs 1,50,000 limit shared with PPF, ELSS and other 80C investments, and only under the old tax regime. Unlike a regular FD you cannot withdraw early or borrow against it, and the interest it earns is still fully taxable at your slab rate. Confirm the current 80C position on incometax.gov.in before you rely on the deduction.",
-        },
+      ]}
+      sources={[
+        { label: "Reserve Bank of India", href: "https://www.rbi.org.in" },
+        { label: "DICGC: deposit insurance", href: "https://www.dicgc.org.in" },
+        { label: "Income-tax Act, 2025 and Rules, 2026", href: "https://www.incometaxindia.gov.in" },
       ]}
     />
   );

@@ -2,7 +2,7 @@
 
 import { Copy } from "lucide-react";
 import { useState, useMemo, useCallback } from "react";
-import { Currency, currencyMeta, formatCurrency, formatCompact } from "@/lib/format";
+import { Currency, formatCurrency, formatCompact } from "@/lib/format";
 import { CurrencyToggle, Field, Stat, Donut } from "./shared";
 import Link from "next/link";
 
@@ -38,9 +38,9 @@ function solveRequiredSip(target: number, annualRate: number, years: number, ste
   }
 
   // Step-up SIP: binary search for initial monthly P
-  let low = 100;
+  let low = 0;
   let high = target;
-  let bestP = low;
+  let bestP = high;
 
   for (let iter = 0; iter < 40; iter++) {
     const mid = (low + high) / 2;
@@ -82,10 +82,8 @@ function computeMilestones(
   initialP: number,
   annualRate: number,
   years: number,
-  stepUpPct: number,
-  target: number
+  stepUpPct: number
 ) {
-  const n = years * 12;
   const i = annualRate / 100 / 12;
   let corpus = 0;
   let currentP = initialP;
@@ -124,21 +122,21 @@ export default function CrorepatiCalculator() {
   }, [targetCorpus, returnRate, years, stepUp]);
 
   const roadmap = useMemo(() => {
-    return computeMilestones(requiredMonthly, returnRate, years, stepUp, targetCorpus);
-  }, [requiredMonthly, returnRate, years, stepUp, targetCorpus]);
+    return computeMilestones(requiredMonthly, returnRate, years, stepUp);
+  }, [requiredMonthly, returnRate, years, stepUp]);
 
   const wealthMultiplier = totalInvested > 0 ? (targetCorpus / totalInvested).toFixed(1) : "1.0";
 
   const handleCopy = useCallback(() => {
-    const text = `₹1 Crore Goal Plan (CoinMind Crorepati Calculator):
+    const text = `SIP plan (CoinMind Crorepati Calculator):
 Target Corpus: ${formatCurrency(targetCorpus, currency)}
 Time Horizon: ${years} Years | Expected Return: ${returnRate}% p.a.
 Annual Step-Up: ${stepUp}%
 Required Starting Monthly SIP: ${formatCurrency(requiredMonthly, currency)}
 Your Total Investment: ${formatCurrency(totalInvested, currency)}
-Wealth Generated (Gains): ${formatCurrency(gains, currency)}
-Compounding Multiplier: ${wealthMultiplier}x
-Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator`;
+Estimated gains: ${formatCurrency(gains, currency)}
+Target ÷ invested: ${wealthMultiplier}x
+Work out your own at https://coinmind.in/calculators/crorepati-calculator`;
     navigator.clipboard.writeText(text);
   }, [targetCorpus, years, returnRate, stepUp, requiredMonthly, totalInvested, gains, wealthMultiplier, currency]);
 
@@ -147,21 +145,21 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
       {/* Input Configuration */}
       <div className="rounded-2xl border border-line bg-card p-6 sm:p-7">
         <div className="flex items-center justify-between gap-4 flex-wrap">
-          <h2 className="font-display text-xl text-ink">Crorepati Blueprint</h2>
+          <h2 className="font-display text-xl text-ink">Your target</h2>
           <CurrencyToggle value={currency} onChange={setCurrency} />
         </div>
 
         {/* Target Corpus */}
         <div className="mt-5 space-y-3">
           <Field
-            label="Target Wealth Corpus"
+            label="Target amount"
             value={targetCorpus}
             onChange={setTargetCorpus}
             min={1000000}
             max={100000000}
             step={500000}
             prefix="₹"
-            hint="The target lump sum amount you want to accumulate."
+            hint="The amount you want at the end."
           />
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             <span className="text-xs text-ink-faint mr-1">Quick:</span>
@@ -185,14 +183,14 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
         {/* Tenure Horizon */}
         <div className="mt-6 space-y-3">
           <Field
-            label="Time Horizon (Years to reach goal)"
+            label="Years to reach it"
             value={years}
             onChange={setYears}
             min={3}
             max={30}
             step={1}
             suffix="yrs"
-            hint="Number of years you can stay invested consistently."
+            hint="How long you can keep the SIP running."
           />
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             <span className="text-xs text-ink-faint mr-1">Preset:</span>
@@ -216,42 +214,42 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
         {/* Expected Returns */}
         <div className="mt-6">
           <Field
-            label="Expected Annual Return (%)"
+            label="Expected return (p.a.)"
             value={returnRate}
             onChange={setReturnRate}
-            min={8}
-            max={22}
+            min={6}
+            max={18}
             step={0.5}
             suffix="%"
-            hint="Nifty 50 historical 15-year CAGR is ~12-13%; Flexi/Mid-cap funds average ~14-15%."
+            hint="An assumption, not a promise. Check the result at a lower rate too."
           />
         </div>
 
         {/* Annual Step-Up Boost */}
         <div className="mt-6">
           <Field
-            label="Annual Step-Up Increase (%)"
+            label="Annual step-up"
             value={stepUp}
             onChange={setStepUp}
             min={0}
             max={25}
             step={1}
             suffix="%"
-            hint="Increasing SIP by 10% each year with salary hikes lowers your starting monthly burden significantly."
+            hint="Raise the SIP by this much every year. Set 0 for a flat SIP."
           />
         </div>
 
         {/* Toggle Year Roadmap */}
         <div className="mt-6 pt-4 border-t border-line flex items-center justify-between">
           <span className="text-xs text-ink-faint">
-            View exact year-by-year compounding progression
+            See the corpus year by year
           </span>
           <button
             type="button"
             onClick={() => setShowRoadmap(!showRoadmap)}
             className="text-xs font-medium text-forest hover:underline"
           >
-            {showRoadmap ? "Hide Year Roadmap" : "Show Year Roadmap →"}
+            {showRoadmap ? "Hide year table" : "Show year table →"}
           </button>
         </div>
 
@@ -293,10 +291,10 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
         <div>
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-wider text-brass">
-              Required Monthly SIP
+              Monthly SIP needed
             </p>
             <span className="rounded-md bg-forest/10 px-2 py-0.5 text-xs font-semibold text-forest">
-              {years} Years Goal
+              {years} years
             </span>
           </div>
 
@@ -304,7 +302,7 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
             {formatCurrency(requiredMonthly, currency)}
           </p>
           <p className="text-xs text-ink-faint mt-0.5">
-            {stepUp > 0 ? `Starting monthly SIP (stepped up by ${stepUp}% yearly)` : "Fixed monthly SIP throughout tenure"}
+            {stepUp > 0 ? `Starting monthly SIP (stepped up by ${stepUp}% yearly)` : "The same amount every month"}
           </p>
 
           {/* Visual Donut Breakdown */}
@@ -312,8 +310,8 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
             <Donut
               primary={totalInvested}
               secondary={gains}
-              primaryLabel="Your Principal"
-              secondaryLabel="Wealth Generated"
+              primaryLabel="Invested"
+              secondaryLabel="Est. returns"
               size={170}
             />
           </div>
@@ -321,36 +319,36 @@ Create your goal roadmap at https://coinmind.in/calculators/crorepati-calculator
           {/* Stats Breakdown */}
           <div className="mt-5 space-y-1">
             <Stat
-              label="Target Goal"
+              label="Target"
               value={formatCompact(targetCorpus, currency)}
               accent="forest"
             />
             <Stat
-              label="Total Money Invested"
+              label="Total invested"
               value={formatCompact(totalInvested, currency)}
               accent="ink"
             />
             <Stat
-              label="Estimated Gains (Returns)"
+              label="Est. returns"
               value={formatCompact(gains, currency)}
               accent="brass"
             />
             <Stat
-              label="Wealth Multiplier"
-              value={`${wealthMultiplier}x your investment`}
+              label="Target ÷ invested"
+              value={`${wealthMultiplier}x`}
               accent="forest"
             />
           </div>
 
-          {/* Golden Rule Insight */}
+          {/* Invested vs growth */}
           <div className="mt-5 rounded-xl border border-line bg-card p-3.5 text-xs leading-relaxed text-ink-soft">
             <strong className="text-ink font-semibold block mb-1">
-              The Compounding Secret:
+              Where the money comes from
             </strong>
-            Notice how out of {formatCompact(targetCorpus, currency)}, your pocket only invests{" "}
+            Of {formatCompact(targetCorpus, currency)}, you put in{" "}
             <span className="font-semibold text-ink">{formatCompact(totalInvested, currency)}</span>.
-            The remaining <span className="font-semibold text-forest">{formatCompact(gains, currency)}</span> is
-            generated purely by compounding returns!
+            The other <span className="font-semibold text-forest">{formatCompact(gains, currency)}</span> is
+            growth, and only appears if the return holds at {returnRate}% a year.
           </div>
         </div>
 

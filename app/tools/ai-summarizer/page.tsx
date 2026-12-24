@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: "Is the text I paste stored anywhere?",
-    a: "Your text is sent over an encrypted connection to the AI model that writes the summary. CoinMind does not save it, log it or attach it to an account, and nobody else sees it. Because it does leave your device, avoid pasting confidential contracts, medical records or anything covered by an agreement.",
+    a: "Your text goes through our server to an outside AI provider, which writes the reply. CoinMind does not save it, but the provider's own data rules apply to it. Do not paste passwords, bank details, PAN, Aadhaar or anything confidential.",
   },
   {
     q: "Can it summarize text in languages other than English?",
@@ -238,7 +238,7 @@ export default function Page() {
               All tools
             </h3>
             <p className="mt-1.5 text-sm text-ink-soft">
-              Browse every free, private, browser-based tool on CoinMind.
+              See all of CoinMind&rsquo;s free tools.
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-forest">
               Browse &rarr;

@@ -5,8 +5,8 @@ import { Currency, currencyMeta, formatCurrency } from "@/lib/format";
 import { Field, CurrencyToggle, Stat } from "./shared";
 
 export default function HourlyToSalaryCalculator() {
-  const [currency, setCurrency] = useState<Currency>("USD");
-  const [wage, setWage] = useState(25);
+  const [currency, setCurrency] = useState<Currency>("INR");
+  const [wage, setWage] = useState(500);
   const [hours, setHours] = useState(40);
   const [weeks, setWeeks] = useState(52);
 

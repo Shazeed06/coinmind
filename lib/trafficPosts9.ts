@@ -3,13 +3,14 @@ import type { Post } from "./data";
 export const trafficPosts9: Post[] = [
   {
     slug: "ai-small-business-india-2026",
-    title:
-      "AI for Small Business India 2026: Automate Marketing, Sales & Support",
+    title: "How to Use AI in a Small Business in India: 7 Tasks to Start With",
+    metaTitle: "How to Use AI in a Small Business in India (2026)",
     excerpt:
-      "Discover how Indian small businesses and MSMEs can use AI tools in 2026 to automate marketing, boost sales, and deliver 24/7 customer support -- all without a tech team.",
+      "Use AI in a small business for replies, product text, billing help and follow-ups. See seven tasks to start with, real costs in India, and what to check.",
     category: "AI Tools",
-    readMinutes: 12,
+    readMinutes: 6,
     date: "Sep 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "ai for small business india",
       "ai tools for msme",
@@ -18,217 +19,91 @@ export const trafficPosts9: Post[] = [
       "small business ai 2026",
     ],
     art: { variant: "spark", palette: "brass" },
-    bodyMarkdown: `India is home to over 63 million MSMEs (Micro, Small and Medium Enterprises), and the vast majority of them operate with lean teams, tight budgets, and limited access to technology. In 2026, artificial intelligence has matured from a buzzword into an affordable, practical toolkit that small business owners can deploy without writing a single line of code.
+    bodyMarkdown: `The easiest way to use AI in a small business is to pick one repeated task, such as customer replies or product descriptions, and test a free AI assistant on it for two weeks. Paid plans in India start at about **₹399 a month**. Keep a person checking every reply, price and tax figure, and never paste customer Aadhaar, PAN or bank details into a chatbot.
 
-From a chai stall owner in Indore using WhatsApp chatbots to handle orders, to a Jaipur-based handicraft exporter using AI to write product descriptions in five languages -- the AI revolution is not just for Bangalore startups anymore. This guide walks you through every major area where AI can save time, cut costs, and grow revenue for small businesses in India.
+## Seven tasks where AI helps a small business
 
-## Why AI Matters for Indian Small Businesses
-
-The core promise of AI for small businesses is simple: do more with less. Here is what the numbers say:
-
-| Metric | Without AI | With AI |
+| Task | What AI can do | What you still check |
 |---|---|---|
-| Customer response time | 4--24 hours | Under 30 seconds |
-| Social media posts per week | 2--3 (manual) | 10--15 (AI-assisted) |
-| Lead follow-up rate | 30--40% | 85--95% (automated) |
-| Monthly marketing spend on agencies | Rs 20,000--50,000 | Rs 2,000--5,000 (tools) |
-| Bookkeeping hours per week | 5--8 hours | 1--2 hours |
+| Customer replies | Draft answers in English, Hindi or a regional language | Price, stock and delivery promises |
+| Product descriptions | Turn a list of features into clear text | Material, size and claims |
+| Social posts and offers | Suggest captions and simple images | Brand name, dates and offer terms |
+| Follow-up messages | Write polite payment and repeat-order reminders | Amount and customer name |
+| Spreadsheets | Write formulas and explain sales patterns | A few rows by hand |
+| Hiring and training | Draft job posts, checklists and how-to notes | Pay, hours and legal terms |
+| Reviews and feedback | Group common complaints | The original reviews |
 
-These are not hypothetical numbers. Real Indian businesses are seeing these improvements with tools that cost less than a restaurant meal per month. The money you save can be invested -- our [SIP calculator](/calculators/sip) shows how even small monthly amounts compound over time.
+Tasks that need a legal, tax or medical decision are poor starting points. AI tools can state wrong facts with confidence; our guide to [AI hallucinations](/blog/ai-hallucinations-explained) explains why.
 
-## AI for Marketing Automation
+## How to start using AI in 14 days
 
-Marketing is the single biggest area where small businesses can benefit from AI in 2026.
+1. **Write down one task** that takes at least three hours a week.
+2. **Collect five good examples** of how you do it now, such as past replies. Remove personal details.
+3. **Write a standing instruction.** Tell the assistant what you sell, your tone, your prices and what it must never promise.
+4. **Use it with checking for one week.** Edit every answer before sending.
+5. **Count the time saved** and the mistakes found.
+6. **Fix the instruction** and run a second week.
+7. **Decide.** Keep it if it saves time with few errors. Drop it if checking takes longer than writing.
 
-### Social Media Content Creation
+Here is an instruction you can adapt:
 
-Tools like Canva Magic Studio, ChatGPT, and Lately.ai can generate social media posts, captions, and hashtag strategies in minutes. A typical workflow:
+> You help a kitchenware shop in Indore. Reply in simple Hinglish, in under 60 words. Use only the price list below. If the price or stock is not in the list, say that we will confirm by phone. Never offer a discount.
 
-1. Feed the AI your business description, target audience, and tone of voice.
-2. Generate a month's worth of post ideas in one sitting.
-3. Use Canva's AI to create visuals for each post.
-4. Schedule them using Buffer or Hootsuite (both have free tiers).
+More patterns are in the [AI prompt guide](/blog/ai-prompt-engineering-guide).
 
-**Cost**: Rs 0--2,000 per month (using free tiers and ChatGPT free plan).
+## What does AI cost a small business in India?
 
-### Email Marketing
+Most small businesses can test AI for free, and then pay for one plan if they reach the limits. These are monthly list prices for one user, checked in late 2026.
 
-AI-powered email tools like Mailchimp, Brevo (formerly Sendinblue), and Zoho Campaigns can:
-
-- Write subject lines that improve open rates by 20--35%.
-- Personalise email content based on customer behaviour.
-- Automatically segment your audience into buyers, window-shoppers, and inactive contacts.
-- Send emails at the optimal time for each subscriber.
-
-A clothing boutique in Mumbai reported a 45% increase in repeat purchases after switching to AI-driven email campaigns that recommended products based on past browsing history.
-
-### SEO and Blog Content
-
-For businesses with a website, AI writing assistants can help produce SEO-optimised blog posts and product descriptions. Tools like Jasper, Copy.ai, and ChatGPT can draft content that you then review and personalise. Combined with free SEO tools like Ubersuggest or Google Search Console, even a one-person business can compete in search rankings.
-
-### WhatsApp Marketing
-
-WhatsApp is the dominant communication channel for Indian businesses. AI-powered WhatsApp Business API providers like Interakt, Wati, and AiSensy allow you to:
-
-- Set up automated welcome messages and order confirmations.
-- Send broadcast campaigns with personalised variables.
-- Build chatbot flows that answer common questions 24/7.
-- Integrate with your Shopify, WooCommerce, or custom store.
-
-**Typical cost**: Rs 2,500--5,000 per month for up to 10,000 conversations.
-
-## AI for Sales Automation
-
-### Lead Capture and Qualification
-
-AI chatbots on your website or WhatsApp can capture visitor information, ask qualifying questions, and route hot leads to your sales team. Tools like Tidio, Drift, and Freshchat offer plans starting at Rs 0 per month for basic chatbot functionality.
-
-A real-world example: a Delhi-based coaching institute installed a chatbot on their website that asked visitors three questions -- course interest, budget, and preferred batch timing. Within one month, their qualified lead conversion rate jumped from 8% to 22%.
-
-### CRM with AI Features
-
-Customer Relationship Management tools have become AI-native. Options for Indian small businesses include:
-
-| CRM Tool | Starting Price | AI Features |
+| Tool | Free plan | Paid plan in India |
 |---|---|---|
-| Zoho CRM | Rs 800/user/month | Lead scoring, email insights, deal prediction |
-| Freshsales | Rs 999/user/month | AI assistant Freddy, auto-enrichment |
-| HubSpot Free | Rs 0 | Basic AI content assistant |
-| Bigin by Zoho | Rs 600/user/month | Pipeline automation, AI templates |
-| LeadSquared | Rs 1,250/user/month | AI lead scoring, WhatsApp integration |
+| ChatGPT | Yes, with limits | Go ₹399, Plus ₹1,999 |
+| Google Gemini | Yes, with limits | AI Plus ₹399, AI Pro ₹1,950 |
+| Claude | Yes, with limits | Pro US$20 plus tax |
+| Canva | Yes | Pro plan; price shown at sign-up |
+| WhatsApp Business app | Yes, with quick replies and labels | Charges apply to the separate business platform |
 
-### Automated Follow-ups
+Prices and limits change often, so check the plan page before paying. Pay monthly until the tool has proved useful.
 
-One of the biggest revenue leaks for small businesses is forgetting to follow up. AI-driven CRMs can:
+## Is AI able to handle GST and accounts?
 
-- Automatically send follow-up emails or WhatsApp messages after a set interval.
-- Prioritise leads based on engagement score.
-- Alert you when a dormant lead re-visits your website.
+AI assistants can explain a GST term or draft an email to your accountant, but they should not prepare your returns. Use accounting software for invoices and GST reports. Zoho Books has a free plan for businesses with yearly revenue under ₹25 lakh, and Vyapar has a free mobile plan. A chartered accountant should confirm rates, input credit and filing. You can check a single invoice with the [GST calculator](/calculators/gst).
 
-## AI for Customer Support
+## Is it safe to put business data into an AI tool?
 
-### Chatbots That Actually Work
+Treat anything you paste into a free AI tool as shared with that company. Turn off the setting that lets the tool train on your chats, if it has one. Do not enter:
 
-The chatbots of 2026 are dramatically better than the clunky rule-based bots of a few years ago. Modern AI chatbots powered by large language models can:
+- Aadhaar, PAN, card or bank numbers
+- Passwords and OTPs
+- Customer phone lists
+- Health details, or staff salary records with names
 
-- Understand customer queries in Hindi, Tamil, Bengali, and other Indian languages.
-- Handle complex multi-turn conversations (order tracking, returns, product recommendations).
-- Escalate to a human agent when confidence is low.
-- Learn from past conversations to improve over time.
+India's Digital Personal Data Protection Act, 2023 puts duties on businesses that handle customers' digital personal data, so collect and share as little as you need.
 
-### Affordable Chatbot Options for Indian SMEs
+## When is AI not worth it?
 
-| Platform | Starting Price | Key Feature |
-|---|---|---|
-| Tidio | Free (50 conversations) | Easy no-code builder |
-| Interakt | Rs 2,499/month | WhatsApp-native, COD confirmation |
-| Yellow.ai | Custom pricing | Multilingual, enterprise-grade |
-| Verloop.io | Custom pricing | Indian language support |
-| BotPenguin | Rs 0 (basic) | Multi-channel (web, WhatsApp, Facebook) |
+AI is not worth paying for when the task happens only a few times a month, when each case is different, or when a mistake would cost more than the time saved. A shop with ten orders a day may gain more from a clear price list and WhatsApp quick replies than from a chatbot.
 
-### Voice AI for Phone Support
-
-If your business receives a high volume of phone calls, voice AI solutions like Exotel, MyOperator, and Knowlarity can handle initial call routing, answer FAQs via IVR, and even transcribe calls for quality review. Prices start around Rs 2,000 per month for basic plans.
-
-## AI for Operations and Accounting
-
-### Bookkeeping and Invoicing
-
-AI-powered accounting tools automate the most tedious part of running a business:
-
-- **Zoho Books** (from Rs 750/month): Auto-categorises bank transactions, generates GST-compliant invoices, reconciles payments.
-- **Khatabook** (Free): Digital ledger with AI-assisted reminders and basic analytics.
-- **Vyapar** (from Rs 2,999/year): GST billing, inventory management, and automated payment reminders.
-- **ClearTax** (from Rs 6,999/year): AI-powered GST filing and compliance. Use our [income tax calculator](/calculators/income-tax) to estimate your business tax obligations.
-
-### Inventory Management
-
-For businesses dealing with physical stock, AI can predict demand patterns and prevent overstock or stockout situations. Tools like Unicommerce and Browntape integrate with your sales channels and use historical data to suggest reorder points.
-
-## AI for Hiring and HR
-
-Even with a small team, hiring and HR tasks eat up time. AI tools can help:
-
-- **Resume screening**: Naukri RMS and Freshteam can screen hundreds of applications and rank candidates by fit.
-- **Interview scheduling**: Calendly and Zoho Recruit automate back-and-forth scheduling.
-- **Onboarding**: AI chatbots can walk new hires through company policies, documents, and training materials.
-
-## How to Get Started -- A Step-by-Step Approach
-
-If you are a small business owner wondering where to begin, follow this priority order:
-
-1. **Week 1**: Set up a WhatsApp Business account and install a basic chatbot (BotPenguin or Tidio free tier).
-2. **Week 2**: Create a month's worth of social media content using ChatGPT + Canva.
-3. **Week 3**: Implement an AI-powered CRM (start with HubSpot Free or Bigin).
-4. **Week 4**: Automate your invoicing and bookkeeping with Zoho Books or Vyapar.
-5. **Month 2**: Analyse results, identify the biggest time-saver, and double down on that area.
-
-### Budget Planning
-
-| Business Size | Monthly AI Budget | Recommended Tools |
-|---|---|---|
-| Solo / Freelancer | Rs 0--1,000 | ChatGPT Free, Canva Free, Khatabook |
-| Micro (2--5 people) | Rs 2,000--5,000 | ChatGPT Plus, Zoho CRM, Interakt |
-| Small (5--20 people) | Rs 5,000--15,000 | Full Zoho suite, Freshsales, Yellow.ai |
-| Medium (20--50 people) | Rs 15,000--50,000 | Enterprise CRM, custom chatbots, analytics |
-
-## Common Mistakes to Avoid
-
-1. **Trying too many tools at once**: Start with one area (marketing or support) and master it before adding more. Also ensure your business has an [emergency fund](/blog/emergency-fund-guide) before committing to paid tool subscriptions.
-2. **Not customising AI outputs**: AI-generated content needs your personal touch and local flavour to resonate with customers.
-3. **Ignoring data privacy**: Ensure any tool you use complies with Indian data protection norms. Read their privacy policy before uploading customer data.
-4. **Expecting magic without input**: AI tools need initial setup -- training data, business context, and ongoing feedback -- to perform well.
-5. **Over-automating human touchpoints**: Some interactions (complaints, high-value negotiations) still need a human. Use AI for the first touch, not the final touch.
-
-## Government Schemes Supporting AI Adoption
-
-The Indian government has several initiatives to help MSMEs adopt technology:
-
-- **Digital MSME Scheme**: Subsidies for cloud-based IT tools (including AI) under the Ministry of MSME.
-- **CHAMPIONS Portal**: Single-window support for MSMEs to access technology and resolve grievances.
-- **Startup India**: Tax benefits and funding support for technology-driven small businesses. Read our guide on [how to save income tax](/blog/how-to-save-income-tax) to make the most of these benefits.
-- **NASSCOM AI for India**: Free AI skilling programs for small business owners and employees.
-
-## The Future: What to Expect in 2027 and Beyond
-
-- **Vernacular AI**: Expect AI tools that natively understand and generate content in 10+ Indian languages with near-perfect fluency.
-- **AI agents**: Autonomous AI that can handle end-to-end tasks (book a meeting, generate an invoice, follow up with a lead) without human intervention.
-- **Affordable AI hardware**: Edge AI devices priced under Rs 10,000 for retail analytics, footfall counting, and security.
-
-This article is for educational purposes and does not constitute professional business or technology advice. Always evaluate tools based on your specific business needs and budget.`,
+To compare products by category, see [AI tools for business](/blog/best-ai-tools-for-business) or the full [AI tools directory](/ai-tools).`,
     faq: [
       {
-        q: "Is AI affordable for small businesses in India?",
-        a: "Yes. Many AI tools offer free tiers or plans starting at Rs 500--2,000 per month. A solo business owner can automate marketing and customer support for under Rs 2,000 per month using free plans of ChatGPT, Canva, and WhatsApp chatbots.",
+        q: "Do I need technical skills to use AI in my shop?",
+        a: "No. If you can send a WhatsApp message, you can use an AI assistant. The skill that matters is giving clear facts and checking the answer.",
       },
       {
-        q: "Which AI tool is best for WhatsApp marketing in India?",
-        a: "Popular options include Interakt, Wati, and AiSensy. Interakt is especially popular among Indian SMEs due to its COD order confirmation feature and Shopify integration, with plans starting at Rs 2,499 per month.",
+        q: "Can AI reply to customers on WhatsApp automatically?",
+        a: "Yes, through business messaging services, but a wrong automatic reply is seen by the customer at once. Start with drafts that a person sends, and automate only simple answers such as timings and address.",
       },
       {
-        q: "Can AI replace my marketing team?",
-        a: "AI cannot fully replace human creativity and strategic thinking, but it can handle 60--70% of repetitive marketing tasks like content creation, scheduling, and email personalisation. A small business owner can manage marketing single-handedly with AI assistance.",
+        q: "Can AI write in Hindi or regional languages?",
+        a: "Yes, the main assistants write in Hindi and many Indian languages. Ask a fluent speaker to check spelling and tone before you print or publish.",
       },
-      {
-        q: "Do I need technical skills to use AI for my business?",
-        a: "No. Most modern AI tools are designed for non-technical users with drag-and-drop interfaces, templates, and guided setup. You do not need coding or data science skills to use chatbots, AI writing tools, or CRM automation.",
-      },
-      {
-        q: "How can AI help with GST compliance?",
-        a: "AI-powered accounting tools like Zoho Books, ClearTax, and Vyapar can auto-categorise transactions, generate GST-compliant invoices, calculate tax liability, and even file returns with minimal manual effort.",
-      },
-      {
-        q: "Is my customer data safe with AI tools?",
-        a: "Reputable AI tools follow standard encryption and data protection practices. However, always read the privacy policy, ensure the tool complies with Indian data protection regulations, and avoid uploading sensitive financial data to free or unverified tools.",
-      },
-      {
-        q: "Which free AI tools should a small business start with?",
-        a: "Start with ChatGPT Free for content and brainstorming, Canva Free for design, HubSpot Free CRM for sales management, Khatabook for bookkeeping, and BotPenguin for a basic website chatbot.",
-      },
-      {
-        q: "Can AI handle customer support in Hindi and regional languages?",
-        a: "Yes. Modern AI chatbots from providers like Yellow.ai and Verloop.io support Hindi, Tamil, Telugu, Bengali, Marathi, and other Indian languages. WhatsApp-based bots can detect the customer's language and respond accordingly.",
-      },
+    ],
+    keyTakeaways: [
+      "Start with one repeated task and test a free AI assistant on it for two weeks.",
+      "Paid AI plans in India start at about ₹399 a month.",
+      "A person should check every price, stock and tax detail before it is sent.",
+      "Do not paste Aadhaar, PAN, bank or customer data into a free AI tool.",
     ],
   },
   {
@@ -478,13 +353,14 @@ This article is for educational purposes and does not constitute career or finan
   },
   {
     slug: "ai-jobs-india-2026-salary-skills",
-    title:
-      "AI Jobs in India 2026: Skills, Salary & How to Get Hired",
+    title: "AI Jobs in India 2026: Salary by Role, Skills and How to Start",
+    metaTitle: "AI Jobs in India 2026: Salary by Role and Skills Needed",
     excerpt:
-      "A comprehensive guide to AI and machine learning jobs in India -- top roles, salary ranges, required skills, hiring companies, and actionable tips to break into the AI industry.",
+      "AI jobs in India pay freshers about ₹5 to 9 lakh a year and experienced engineers ₹20 lakh or more. See salaries with sources, skills, and a way to start.",
     category: "Career",
-    readMinutes: 13,
+    readMinutes: 6,
     date: "Sep 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "ai jobs india 2026",
       "ai engineer salary india",
@@ -493,217 +369,90 @@ This article is for educational purposes and does not constitute career or finan
       "ai skills demand 2026",
     ],
     art: { variant: "nodes", palette: "forest" },
-    bodyMarkdown: `India's artificial intelligence industry is on a steep growth trajectory. According to NASSCOM, the AI market in India is projected to reach USD 17 billion by 2027, growing at over 25% annually. This growth is creating a massive talent gap -- India needs an estimated 10 lakh AI professionals by 2027, but current supply covers only a fraction of that demand.
+    bodyMarkdown: `AI jobs in India pay freshers about **₹5 to 9 lakh a year**, people with 3 to 6 years of experience ₹10 to 20 lakh, and those with 7 or more years ₹20 to 45 lakh or more, according to figures published by Business Today in January 2026. The main skills are Python, data handling, machine learning basics and the ability to build and test something that works.
 
-For job seekers, this represents one of the biggest career opportunities of the decade. AI roles offer some of the highest salaries in the Indian tech industry, strong demand across sectors, and remote work flexibility that few other domains can match. With salaries ranging from Rs 6 lakh to Rs 60 lakh, use our [income tax calculator](/calculators/income-tax) to estimate your net take-home pay. This guide breaks down every aspect of building an AI career in India in 2026.
+## AI salary in India by role and experience
 
-## Top AI Job Roles and Salaries in India
+Salary figures differ by source because each one surveys different people. Treat them as ranges, not promises.
 
-### Salary Overview by Role
+| Experience | AI and ML roles overall | AI engineer | ML engineer |
+|---|---|---|---|
+| 0 to 2 years | ₹5 – 9 lakh | ₹6 – 9 lakh | ₹5 – 8 lakh |
+| 3 to 6 years | ₹10 – 20 lakh | ₹12 – 20 lakh | ₹10 – 18 lakh |
+| 7 years or more | ₹20 – 45 lakh+ | Within the overall range | Within the overall range |
 
-| Role | Experience | Salary Range (Annual) |
+Source: Business Today, 11 January 2026.
+
+Two other figures help you check an offer:
+
+- **Machine learning engineer:** the Indeed average was ₹11.57 lakh a year in June 2026, based on only 62 reported salaries.
+- **Data scientist:** AmbitionBox data quoted by Masai shows about ₹15.2 to 16.8 lakh for 1 to 8 years of experience.
+
+These are yearly pay figures before tax. A ₹9 lakh salary has no income tax in the new regime for FY 2026-27; the [take-home salary calculator](/calculators/take-home-salary) shows the monthly amount after PF.
+
+## Are AI jobs growing in India?
+
+Demand is growing, but entry-level hiring is mixed. Foundit reported in July 2026 that AI-led roles rose from about 1% to 4% of fresher job posts, while fresher hiring overall fell 10%. Bain estimated in March 2025 that India could have around 23 lakh AI job openings by 2027 against a talent pool of about 12 lakh. A forecast is not a guarantee, and many of those openings will ask for experience.
+
+## Which AI jobs can you apply for?
+
+| Role | What the person does | Good background |
 |---|---|---|
-| AI/ML Engineer | 0--2 years | Rs 6--12 lakh |
-| AI/ML Engineer | 2--5 years | Rs 12--25 lakh |
-| AI/ML Engineer | 5--8 years | Rs 25--50 lakh |
-| Data Scientist | 0--2 years | Rs 7--14 lakh |
-| Data Scientist | 2--5 years | Rs 14--28 lakh |
-| Data Scientist | 5--8 years | Rs 28--55 lakh |
-| NLP Engineer | 2--5 years | Rs 15--30 lakh |
-| Computer Vision Engineer | 2--5 years | Rs 14--28 lakh |
-| MLOps Engineer | 2--5 years | Rs 16--32 lakh |
-| AI Product Manager | 3--6 years | Rs 20--40 lakh |
-| AI Research Scientist | 3--7 years | Rs 25--60 lakh |
-| Prompt Engineer | 1--3 years | Rs 8--18 lakh |
-| AI Ethics / Governance Analyst | 2--5 years | Rs 10--22 lakh |
+| Data analyst | Cleans data, builds reports, answers business questions | Any degree, strong Excel and SQL |
+| Data scientist | Builds and tests models that predict or classify | Statistics, maths, Python |
+| Machine learning engineer | Puts models into working software | Software development |
+| AI engineer | Builds apps on top of existing AI models | Software development, APIs |
+| MLOps engineer | Runs, monitors and updates models | Cloud and DevOps |
+| AI product manager | Decides what to build and how to measure it | Product or domain experience |
+| Data annotator or AI trainer | Labels data and rates answers | Language or subject knowledge |
 
-### Salary by City
+"Prompt engineer" appears less as a separate job title. Prompt writing is now usually one skill inside the roles above.
 
-| City | Average AI Engineer Salary (Mid-Level) |
-|---|---|
-| Bangalore | Rs 22--35 lakh |
-| Hyderabad | Rs 18--28 lakh |
-| Mumbai | Rs 18--30 lakh |
-| Delhi NCR | Rs 16--26 lakh |
-| Pune | Rs 15--24 lakh |
-| Chennai | Rs 14--22 lakh |
+## What skills do you need for an AI job?
 
-Bangalore remains the undisputed AI hub of India, hosting offices of Google, Microsoft, Amazon, Flipkart, and hundreds of AI startups. However, remote work has made it possible to earn Bangalore-level salaries while living in tier-2 cities. This cost advantage can accelerate your path to financial independence -- read about the [FIRE retire early](/blog/fire-retire-early-india) approach.
+- **Python and SQL**, enough to load, clean and query data without help
+- **Statistics:** averages, probability, sampling and how to read an error rate
+- **Machine learning basics:** training, testing, overfitting and evaluation
+- **Working with AI models:** APIs, search over your own documents, and testing answers
+- **Git and one cloud platform**, for anyone applying as an engineer
+- **Clear writing**, because you have to explain results to people outside the team
 
-## In-Demand AI Skills in 2026
+## How to get an AI job as a fresher
 
-### Core Technical Skills
+1. **Pick one role** from the table. Do not prepare for all of them.
+2. **Read 20 job posts** for that role and list the five skills that repeat.
+3. **Learn those skills** from one course and the official documentation. Free material is enough to begin.
+4. **Build two small projects** with real public data, such as government open data. Write down what failed.
+5. **Publish the code** with a short note on how to run it.
+6. **Apply for nearby jobs too**, such as data analyst, QA or support engineer in an AI team. Internal moves are common.
+7. **Practise explaining** each project in five minutes, including its limits.
 
-1. **Python**: The lingua franca of AI. Libraries you must know include NumPy, Pandas, Scikit-learn, TensorFlow, PyTorch, and Hugging Face Transformers.
+A certificate alone rarely decides an interview. Be careful with courses that promise a job or charge a large fee through a loan; ask for written placement data and the refund rule first.
 
-2. **Machine Learning**: Understanding of supervised and unsupervised learning, decision trees, random forests, gradient boosting, SVMs, and neural networks.
+## Can you move into AI from a non-technical job?
 
-3. **Deep Learning**: Convolutional Neural Networks (CNNs) for computer vision, Recurrent Neural Networks (RNNs) and Transformers for NLP, and Generative Adversarial Networks (GANs) for generative AI.
+Yes, most easily into roles that value your current knowledge. An accountant can move towards finance data analysis, a teacher towards AI training or course design, and a marketer towards analytics. Start with SQL, spreadsheets and one AI tool used on your present work. A direct jump to machine learning engineer without programming experience usually takes much longer.
 
-4. **Natural Language Processing (NLP)**: With the boom in large language models, NLP skills are in extreme demand. Knowledge of tokenisation, embeddings, fine-tuning LLMs, and retrieval-augmented generation (RAG) is highly valued.
-
-5. **MLOps**: Deploying models in production using Docker, Kubernetes, MLflow, and cloud platforms (AWS SageMaker, Google Vertex AI, Azure ML). Companies are increasingly hiring for MLOps roles specifically.
-
-6. **Generative AI**: Understanding of large language models, diffusion models, prompt engineering, and building applications on top of foundation models using APIs and frameworks like LangChain.
-
-7. **SQL and Data Engineering**: Even AI engineers need to work with data. SQL proficiency and basic data pipeline knowledge (Apache Spark, Airflow) are expected.
-
-### Emerging Skills in High Demand
-
-- **AI Agents and Agentic Systems**: Building autonomous AI systems that can plan, reason, and execute multi-step tasks.
-- **Multimodal AI**: Working with models that process text, images, audio, and video simultaneously.
-- **Edge AI**: Deploying AI models on mobile devices and IoT hardware.
-- **AI Safety and Alignment**: Ensuring AI systems behave as intended -- a growing concern for large companies.
-
-### Soft Skills
-
-- **Communication**: Explaining model behaviour and limitations to non-technical stakeholders.
-- **Research mindset**: Reading papers, experimenting with new approaches, staying current.
-- **Collaboration**: Working with data engineers, product managers, and domain experts.
-
-## Top Companies Hiring AI Talent in India
-
-### Large Tech Companies
-
-- Google India (Bangalore, Hyderabad)
-- Microsoft India (Bangalore, Hyderabad, Noida)
-- Amazon / AWS (Bangalore, Hyderabad)
-- Meta (Bangalore)
-- Apple (Bangalore, Hyderabad)
-- NVIDIA (Bangalore, Pune)
-- Adobe (Noida, Bangalore)
-
-### Indian Tech Companies
-
-- Flipkart (Bangalore)
-- Swiggy (Bangalore)
-- Razorpay (Bangalore)
-- PhonePe (Bangalore)
-- Ola / Ola Electric (Bangalore)
-- CRED (Bangalore)
-- Meesho (Bangalore)
-
-### AI-First Startups
-
-- Sarvam AI (Indian language LLMs)
-- Krutrim (Ola's AI venture)
-- Fractal Analytics
-- OfBusiness
-- Yellow.ai
-- Haptik (Reliance Jio)
-- Mad Street Den (Vue.ai)
-
-### Consulting and Services
-
-- TCS (AI and Cloud division)
-- Infosys (AI and Automation)
-- Wipro (AI practice)
-- Deloitte India (AI and Data)
-- Mu Sigma
-
-## How to Get Hired -- Step by Step
-
-### Step 1: Build Foundational Skills (Month 1--3)
-
-- Complete Andrew Ng's Machine Learning Specialization on Coursera.
-- Learn Python for data science (Pandas, NumPy, Matplotlib).
-- Practice SQL on LeetCode and HackerRank.
-- Study linear algebra and probability basics on Khan Academy.
-
-### Step 2: Specialise (Month 3--5)
-
-Choose one area to go deep:
-
-- **NLP/LLMs**: Hugging Face course, build a chatbot or document QA system.
-- **Computer Vision**: OpenCV, build an object detection or image classification project.
-- **MLOps**: Learn Docker, deploy a model as an API using FastAPI.
-- **Generative AI**: Build applications using OpenAI API, LangChain, or open-source LLMs.
-
-### Step 3: Build Projects (Month 5--6)
-
-Create 3--4 portfolio projects that demonstrate real-world problem-solving:
-
-1. An end-to-end ML project with data collection, modelling, and deployment.
-2. A fine-tuned LLM for a specific use case (e.g., legal document summariser).
-3. A Kaggle competition entry with a write-up.
-4. An open-source contribution or research paper implementation.
-
-### Step 4: Job Search (Month 6+)
-
-- Optimise your LinkedIn profile with AI-related keywords.
-- Apply on LinkedIn, Naukri, Instahyre, and company career pages.
-- Attend AI meetups and conferences (MLDS, ODSC India, PyData).
-- Prepare for coding rounds (LeetCode), ML theory rounds, and system design.
-
-## Interview Preparation
-
-### Typical AI Job Interview Rounds
-
-1. **Coding Round**: Python/SQL problems on HackerRank or similar platforms.
-2. **ML Theory Round**: Questions on algorithms, loss functions, overfitting, bias-variance tradeoff, and model evaluation.
-3. **Case Study / Take-Home**: Build a model on a provided dataset within 3--7 days.
-4. **System Design**: Design an ML system (recommendation engine, fraud detection pipeline, search ranking).
-5. **Behavioural Round**: Teamwork, communication, and problem-solving scenarios.
-
-### Common Interview Questions
-
-- Explain the bias-variance tradeoff.
-- How would you handle class imbalance in a dataset?
-- What is the difference between L1 and L2 regularisation?
-- Design a recommendation system for an e-commerce platform.
-- How would you deploy a model that needs to serve 10,000 requests per second?
-
-## Freelancing and Remote AI Work
-
-If full-time employment is not your immediate goal, AI freelancing is a viable option:
-
-- **Platforms**: Toptal, Upwork, Turing, and Freelancer.
-- **Common gigs**: Building chatbots, fine-tuning LLMs, data analysis, building dashboards, creating AI prototypes.
-- **Rates**: Indian AI freelancers typically charge Rs 2,000--10,000 per hour depending on specialisation and experience. Freelancers should plan taxes carefully -- our guide on [how to save income tax](/blog/how-to-save-income-tax) covers key deductions.
-
-## Government Initiatives for AI in India
-
-- **IndiaAI Mission**: Rs 10,372 crore allocated for AI compute infrastructure, innovation centres, and skilling programs.
-- **AICTE AI Curriculum**: AI and ML courses integrated into engineering and management curricula.
-- **NASSCOM FutureSkills**: Free AI learning modules for students and professionals.
-- **AI for All**: CBSE and NITI Aayog initiative to introduce AI basics at the school level.
-
-As your AI career grows, invest a portion of your income systematically. Our [SIP calculator](/calculators/sip) can help you plan long-term wealth building.
-
-This article is for educational purposes and does not constitute career or financial advice. Salary figures are estimates based on publicly available data and may vary based on company, location, and individual profile.`,
+For the other side of the question, read [which jobs AI may change](/blog/ai-vs-human-jobs-2026). To compare a job offer, read [CTC vs in-hand salary](/blog/ctc-vs-in-hand-salary).`,
     faq: [
       {
-        q: "What is the salary of an AI engineer in India?",
-        a: "AI engineer salaries in India range from Rs 6--12 lakh for freshers, Rs 12--25 lakh for mid-level (2--5 years), and Rs 25--50 lakh or more for senior professionals with 5+ years of experience. Top tech companies pay significantly higher.",
+        q: "Is an engineering degree required for AI jobs in India?",
+        a: "Not for every role. Analyst, annotation and product jobs often accept other degrees. Research posts and many large-company engineering jobs still ask for a technical degree.",
       },
       {
-        q: "Can I get an AI job without a BTech or MTech degree?",
-        a: "Yes. Many companies prioritise skills and project portfolio over formal degrees. Self-taught professionals with strong Python, ML, and deep learning skills who demonstrate competence through projects, Kaggle competitions, and certifications can get hired.",
+        q: "Which cities have the most AI jobs?",
+        a: "Hiring is concentrated in large technology centres such as Bengaluru, Hyderabad, Pune, Delhi NCR, Mumbai and Chennai. Some roles are remote or hybrid, so check the location rule in each post.",
       },
       {
-        q: "Which programming language is best for AI jobs?",
-        a: "Python is the dominant language for AI and machine learning in India and globally. It is used by over 90% of AI practitioners due to its rich ecosystem of libraries like TensorFlow, PyTorch, Scikit-learn, and Hugging Face.",
+        q: "How long does it take to become job-ready?",
+        a: "It depends on where you start. A working programmer may need a few months of steady practice, while a complete beginner should plan for a year or more.",
       },
-      {
-        q: "How long does it take to become an AI engineer?",
-        a: "With consistent study of 4--5 hours daily, a person with basic programming knowledge can become job-ready for entry-level AI roles in 6--9 months. Those starting from scratch may need 9--12 months.",
-      },
-      {
-        q: "Is AI a good career in India in 2026?",
-        a: "Yes. AI is one of the fastest-growing career fields in India with a talent gap of several lakh professionals. It offers high salaries, strong demand, remote work options, and the opportunity to work on cutting-edge technology.",
-      },
-      {
-        q: "What is the difference between AI engineer and data scientist?",
-        a: "AI engineers focus on building and deploying AI models and systems in production. Data scientists focus on analysing data, building predictive models, and generating business insights. There is significant overlap, but AI engineers tend to be more engineering-focused while data scientists are more analysis-focused.",
-      },
-      {
-        q: "Which companies hire the most AI professionals in India?",
-        a: "Top AI hirers include Google, Microsoft, Amazon, Flipkart, Swiggy, TCS, Infosys, and AI-focused startups like Sarvam AI, Fractal Analytics, and Yellow.ai. Bangalore has the highest concentration of AI jobs.",
-      },
-      {
-        q: "Do I need a GPU or expensive hardware to learn AI?",
-        a: "No. Free cloud platforms like Google Colab provide GPU access for training models. Kaggle also offers free GPU notebooks. You can learn and practice AI entirely on a basic laptop using these cloud resources.",
-      },
+    ],
+    keyTakeaways: [
+      "Freshers in AI roles earn about ₹5 to 9 lakh a year, according to Business Today (January 2026).",
+      "With 3 to 6 years of experience, the range is about ₹10 to 20 lakh.",
+      "AI-led roles rose to 4% of fresher job posts, while fresher hiring fell 10% (Foundit, July 2026).",
+      "Python, SQL, statistics and small finished projects matter more than certificates.",
     ],
   },
   {
@@ -1195,12 +944,13 @@ This article is for educational purposes and does not constitute career or finan
   {
     slug: "youtube-earnings-per-million-views-india",
     title: "YouTube Earnings in India (Dec 2026): 1M Views & Subscriber Salary",
-    metaTitle: "1M Views on YouTube Money in India (2026): Niche Payout Chart",
+    metaTitle: "1 Million Views on YouTube: Money in India (2026)",
     excerpt:
-      "See exact 2026 YouTube pay for 1M views & 1M subscribers in India across Finance, Tech, Gaming, Vlogs & Shorts — estimated RPM ranges with sources + payout calculator.",
+      "1 million YouTube views in India earn about ₹25,000 to ₹2.5 lakh from ads, and Shorts ₹1,500 to ₹3,500. See estimates by niche, views and subscribers.",
     category: "Career",
-    readMinutes: 11,
-    date: "Dec 24, 2026",
+    readMinutes: 8,
+    date: "Sep 3, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "youtube earnings india",
       "1 million views on youtube money",
@@ -1211,242 +961,117 @@ This article is for educational purposes and does not constitute career or finan
       "youtube cpm india 2026",
     ],
     art: { variant: "graph-up", palette: "brass" },
-    bodyMarkdown: `In India in 2026, **1 million long-form YouTube views earn roughly ₹25,000 to ₹2.5 lakh from AdSense** (about ₹25K–₹80K for entertainment/vlogs, ₹70K–₹1.8L for tech/education, and ₹90K–₹2.5L for finance), while **1 million YouTube Shorts views pay ₹1,500–₹3,500**.
+    bodyMarkdown: `In India in 2026, **1 million long-form YouTube views earn roughly ₹25,000 to ₹2.5 lakh from AdSense** (about ₹25K–₹80K for entertainment and vlogs, ₹70K–₹1.8L for tech and education, and ₹90K–₹2.5L for finance), while **1 million YouTube Shorts views pay ₹1,500–₹3,500**. These are estimates, because YouTube does not publish pay by niche or country.
 
-> 🧮 **Estimate Your Channel Revenue:** Try our free [YouTube Earnings Calculator India](/calculators/youtube-earnings) to calculate daily, monthly, and yearly AdSense + sponsorship payouts by niche and views (1M, 2M, 10M+).
-
-| Channel / Niche Category | 1 Million Views Payout (India 2026) | Typical RPM per 1K Views |
+| Channel type | 1 million views (India, 2026) | Typical RPM per 1,000 views |
 |---|---|---|
-| **Finance, Investing & Credit** | ₹90,000 – ₹2,50,000 | ₹90 – ₹250 |
-| **Technology & Education** | ₹70,000 – ₹1,80,000 | ₹70 – ₹180 |
-| **Vlogs, Comedy & Entertainment** | ₹25,000 – ₹80,000 | ₹25 – ₹80 |
+| **Finance, investing and credit** | ₹90,000 – ₹2,50,000 | ₹90 – ₹250 |
+| **Technology and education** | ₹70,000 – ₹1,80,000 | ₹70 – ₹180 |
+| **Vlogs, comedy and entertainment** | ₹25,000 – ₹80,000 | ₹25 – ₹80 |
 | **YouTube Shorts** | ₹1,500 – ₹3,500 | ₹1.5 – ₹3.5 |
 
-YouTube is the most popular platform for content creators in India, with over 500 million monthly active users. This guide breaks down how much YouTube pays per 1M, 2M & 10M views in 2026, monthly income by subscriber tier, and how creators stack sponsorships on top of AdSense.
+For your own niche and view count, use the [YouTube earnings calculator for India](/calculators/youtube-earnings).
 
-## How YouTube Pays Creators
+## YouTube money for 1 million, 2 million and 10 million views
 
-YouTube pays creators through the YouTube Partner Program (YPP). To qualify, you need:
+YouTube ad income rises roughly in line with views, so 10 million views earn about ten times as much as 1 million in the same niche.
 
-- At least 1,000 subscribers.
-- 4,000 hours of watch time in the past 12 months OR 10 million Shorts views in the past 90 days.
-- A linked Google AdSense account.
-- Compliance with YouTube's monetisation policies.
-
-Once accepted, you earn money when viewers watch or interact with ads displayed on your videos. YouTube takes a 45% cut; you keep 55% of the ad revenue.
-
-## Understanding CPM and RPM
-
-Two metrics determine your YouTube income:
-
-- **CPM (Cost Per Mille)**: The amount advertisers pay per 1,000 ad impressions. This is what advertisers spend.
-- **RPM (Revenue Per Mille)**: The amount you actually earn per 1,000 views (after YouTube's 45% cut). This is what you take home.
-
-**RPM is usually lower than CPM** because:
-1. Not all views generate ad impressions (some viewers use ad blockers, some videos have limited ads).
-2. YouTube takes its 45% share.
-
-In the niche table below, RPM works out to roughly 40--65% of CPM.
-
-## YouTube CPM and RPM Rates in India 2026
-
-### CPM by Niche
-
-| Niche | CPM (₹) | Long-Form RPM (₹) | Earnings per 1M Views (₹) |
-|---|---|---|---|
-| Finance / Investment / Stock Market | ₹250–₹600+ | ₹90–₹250 | ₹90,000–₹2,50,000 |
-| Technology / Gadgets / SaaS | ₹180–₹400 | ₹70–₹180 | ₹70,000–₹1,80,000 |
-| Education / Exam Prep / Courses | ₹120–₹300 | ₹70–₹150 | ₹70,000–₹1,50,000 |
-| Business / Entrepreneurship | ₹140–₹350 | ₹90–₹200 | ₹90,000–₹2,00,000 |
-| Health / Fitness | ₹90–₹220 | ₹50–₹120 | ₹50,000–₹1,20,000 |
-| Cooking / Food | ₹60–₹160 | ₹35–₹70 | ₹35,000–₹70,000 |
-| Gaming | ₹50–₹130 | ₹30–₹60 | ₹30,000–₹60,000 |
-| Vlogging / Comedy / Lifestyle | ₹45–₹120 | ₹25–₹80 | ₹25,000–₹80,000 |
-| News / Entertainment Clips | ₹30–₹90 | ₹20–₹50 | ₹20,000–₹50,000 |
-| YouTube Shorts (All Niches) | — | ₹1.50–₹3.50 | ₹1,500–₹3,500 |
-
-See our dedicated guides on [1 Million Subscribers & 100M Views Income in India](/blog/youtube-1-million-subscribers-and-100m-views-income-india) and [How to Start & Monetise a YouTube Channel in India](/blog/youtube-channel-earn-money-india) for subscriber monthly salaries and watch-hour strategy.
-
-**Where these figures come from**: They are estimates, not YouTube data; YouTube does not publish RPM by niche or country. We cross-checked them on 24 December 2026 against published India estimates from [InfluencerMetric](https://influencermetric.in/tools/youtube-earnings-calculator) (finance about ₹90–₹250, tech ₹70–₹180, gaming ₹30–₹60 per 1,000 views) and [upGrad](https://www.upgrad.com/blog/youtube-income-per-1000-views-in-india/) (about ₹25–₹150 across all niches). An earlier version of this page showed higher finance and tech figures; we corrected them on that date. Your own RPM in YouTube Studio always beats any published range.
-
-**Key insight**: Finance and technology channels earn roughly 2--4x more per view than entertainment or music channels because advertisers in those niches pay significantly higher CPMs.
-
-### Why Indian CPMs Are Lower Than Western Countries
-
-| Country | Average CPM (Rs equivalent) |
-|---|---|
-| USA | Rs 500--1,500 |
-| UK | Rs 400--1,200 |
-| Canada | Rs 400--1,000 |
-| Australia | Rs 350--900 |
-| India | Rs 30--600+ (depends on niche) |
-
-Advertisers pay based on the purchasing power of the audience. Indian viewers have lower average purchasing power compared to Western audiences, so advertisers pay less per impression. However, India's massive viewership volume compensates for lower CPMs.
-
-## How Much Do Indian YouTubers Actually Earn?
-
-### YouTube Monthly Salary by Subscriber Count (India 2026)
-
-How much does a channel with 500K, 1M, or 2M subscribers actually earn in India? While AdSense depends on views rather than subscribers, the ranges below multiply typical monthly views by ₹25–₹150 RPM, so a finance channel can land above them. Most successful creators also earn significantly more from non-AdSense sources (discussed below):
-
-| Subscriber Tier | Typical Monthly Views | AdSense Only / Month | Total Income (With Sponsorships) |
-|---|---|---|---|
-| **100K Subscribers** | 1 – 3 Lakh | ₹2,500 – ₹45,000 | ₹25,000 – ₹1,20,000/month |
-| **500K Subscribers** | 5 – 15 Lakh | ₹12,500 – ₹2,25,000 | ₹1,20,000 – ₹5,00,000/month |
-| **1 Million Subscribers** | 10 – 30 Lakh | ₹25,000 – ₹4,50,000 | ₹3,00,000 – ₹12,00,000/month |
-| **2 Million Subscribers** | 20 – 60 Lakh | ₹50,000 – ₹9,00,000 | ₹6,00,000 – ₹25,00,000/month |
-| **5 Million Subscribers** | 50 Lakh – 1.5 Cr | ₹1,25,000 – ₹22,50,000 | ₹15,00,000 – ₹50,00,000+/month |
-
-### Payouts for 1 Million, 2 Million & 10 Million Views
-
-| View Count | Entertainment / Vlogs | Tech & Education | Finance & Stocks | YouTube Shorts |
+| Views | Entertainment, vlogs | Tech and education | Finance and stocks | YouTube Shorts |
 |---|---|---|---|---|
-| **1 Million Views** | ₹25,000 – ₹80,000 | ₹70,000 – ₹1,80,000 | ₹90,000 – ₹2,50,000 | ₹1,500 – ₹3,500 |
-| **2 Million Views** | ₹50,000 – ₹1,60,000 | ₹1,40,000 – ₹3,60,000 | ₹1,80,000 – ₹5,00,000 | ₹3,000 – ₹7,000 |
-| **10 Million Views** | ₹2,50,000 – ₹8,00,000 | ₹7,00,000 – ₹18,00,000 | ₹9,00,000 – ₹25,00,000 | ₹15,000 – ₹35,000 |
+| **1 million** | ₹25,000 – ₹80,000 | ₹70,000 – ₹1,80,000 | ₹90,000 – ₹2,50,000 | ₹1,500 – ₹3,500 |
+| **2 million** | ₹50,000 – ₹1,60,000 | ₹1,40,000 – ₹3,60,000 | ₹1,80,000 – ₹5,00,000 | ₹3,000 – ₹7,000 |
+| **10 million** | ₹2,50,000 – ₹8,00,000 | ₹7,00,000 – ₹18,00,000 | ₹9,00,000 – ₹25,00,000 | ₹15,000 – ₹35,000 |
 
-### Real-World Examples by Niche
+## YouTube CPM and RPM in India by niche
 
-| Creator Niche | Subscriber Range | Estimated Monthly Income (All Sources) |
+**CPM** is what advertisers pay for 1,000 ad views. **RPM** is what the creator earns for 1,000 video views, after YouTube's share. RPM is lower than CPM because YouTube keeps a part of the ad money and because not every view shows an ad.
+
+| Niche | CPM (₹) | Long-form RPM (₹) | Earnings per 1 million views (₹) |
+|---|---|---|---|
+| Finance, investment, stock market | ₹250–₹600+ | ₹90–₹250 | ₹90,000–₹2,50,000 |
+| Technology, gadgets, software | ₹180–₹400 | ₹70–₹180 | ₹70,000–₹1,80,000 |
+| Education, exam prep, courses | ₹120–₹300 | ₹70–₹150 | ₹70,000–₹1,50,000 |
+| Business, entrepreneurship | ₹140–₹350 | ₹90–₹200 | ₹90,000–₹2,00,000 |
+| Health, fitness | ₹90–₹220 | ₹50–₹120 | ₹50,000–₹1,20,000 |
+| Cooking, food | ₹60–₹160 | ₹35–₹70 | ₹35,000–₹70,000 |
+| Gaming | ₹50–₹130 | ₹30–₹60 | ₹30,000–₹60,000 |
+| Vlogging, comedy, lifestyle | ₹45–₹120 | ₹25–₹80 | ₹25,000–₹80,000 |
+| News, entertainment clips | ₹30–₹90 | ₹20–₹50 | ₹20,000–₹50,000 |
+| YouTube Shorts (all niches) | Not comparable | ₹1.50–₹3.50 | ₹1,500–₹3,500 |
+
+**Where these figures come from:** They are estimates, not YouTube data. We cross-checked them on 24 December 2026 against published India estimates from [InfluencerMetric](https://influencermetric.in/tools/youtube-earnings-calculator) (finance about ₹90–₹250, tech ₹70–₹180, gaming ₹30–₹60 per 1,000 views) and [upGrad](https://www.upgrad.com/blog/youtube-income-per-1000-views-in-india/) (about ₹25–₹150 across all niches). An earlier version of this page showed higher finance and tech figures; we corrected them on that date. The RPM in your own YouTube Studio is always a better guide than any published range.
+
+## YouTube salary per month by subscriber count
+
+YouTube does not pay a salary, and subscribers alone earn nothing. Income depends on monthly views. The AdSense column below multiplies typical monthly views by an RPM of ₹25–₹150, so a finance channel can land above it. The last column is a rough estimate that adds sponsorships; many channels earn less.
+
+| Subscribers | Typical monthly views | AdSense a month | Estimated total with sponsorships |
+|---|---|---|---|
+| **100K** | 1 – 3 lakh | ₹2,500 – ₹45,000 | ₹25,000 – ₹1,20,000 |
+| **500K** | 5 – 15 lakh | ₹12,500 – ₹2,25,000 | ₹1,20,000 – ₹5,00,000 |
+| **1 million** | 10 – 30 lakh | ₹25,000 – ₹4,50,000 | ₹3,00,000 – ₹12,00,000 |
+| **2 million** | 20 – 60 lakh | ₹50,000 – ₹9,00,000 | ₹6,00,000 – ₹25,00,000 |
+| **5 million** | 50 lakh – 1.5 crore | ₹1,25,000 – ₹22,50,000 | ₹15,00,000 – ₹50,00,000+ |
+
+The bigger numbers are worked out in [1 million subscribers and 100 million views income](/blog/youtube-1-million-subscribers-and-100m-views-income-india).
+
+## When does YouTube start paying a channel?
+
+A channel must join the YouTube Partner Program (YPP) before it earns. YouTube raises the ad-revenue threshold for new applicants on **1 February 2027**.
+
+| Level | Until 31 January 2027 | From 1 February 2027 |
 |---|---|---|
-| Tech reviewer | 1M – 5M subs | ₹5 – 15 lakh/month |
-| Finance educator | 500K – 2M subs | ₹8 – 25 lakh/month |
-| Gaming streamer | 2M – 10M subs | ₹3 – 12 lakh/month |
-| Comedy creator | 5M – 20M subs | ₹10 – 40 lakh/month |
-| Educational channel | 1M – 5M subs | ₹5 – 20 lakh/month |
+| Ad revenue | 1,000 subscribers, plus 4,000 watch hours in 12 months or 10 million Shorts views in 90 days | 1,000 subscribers, plus 8,000 qualified watch hours in 365 days or 20 million qualified Shorts views in 90 days |
+| Fan funding (memberships, Super Chat) | 500 subscribers, 3 uploads in 90 days, plus 3,000 watch hours or 3 million Shorts views | No change |
 
-## Income Sources Beyond AdSense
+Channels already in the programme keep their status, but YouTube asks them to accept the updated terms in YouTube Studio by 31 January 2027. From the same date, a channel shares in Shorts ad income only while it has 10 million qualified Shorts views in the last 90 days. Sources: the [YouTube announcement](https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/) and [YouTube Help](https://support.google.com/youtube/answer/12843009). For the first steps, read [how to start and earn from a YouTube channel](/blog/youtube-channel-earn-money-india).
 
-AdSense is just the starting point. Successful Indian YouTubers diversify their income through multiple channels:
+## How much of the money does YouTube keep?
 
-### 1. Brand Sponsorships
+YouTube pays creators **55%** of the net ad revenue on long-form videos, **45%** of the money allocated to them from the Shorts pool, and **70%** of memberships and Super Chat after some deductions. This is why the same number of views earns far less on Shorts.
 
-This is typically the largest income source for established creators.
+## Why do two channels with the same views earn different amounts?
 
-| Creator Size | Sponsorship Rate per Video |
-|---|---|
-| 10K--50K subscribers | Rs 5,000--20,000 |
-| 50K--500K subscribers | Rs 20,000--1,50,000 |
-| 500K--2M subscribers | Rs 1,50,000--5,00,000 |
-| 2M--10M subscribers | Rs 5,00,000--20,00,000 |
-| 10M+ subscribers | Rs 20,00,000--1,00,00,000+ |
+- **Topic:** finance and software advertisers bid more than music or comedy advertisers.
+- **Viewer location:** advertisers usually pay more to reach viewers in countries such as the US and UK than in India.
+- **Video length:** videos of 8 minutes or more can carry mid-roll ads.
+- **Season:** ad budgets often rise around festivals and fall in the months after.
+- **Ad suitability:** some topics get limited or no ads.
 
-### 2. Affiliate Marketing
+## Other income: sponsorships, affiliates and memberships
 
-Promoting products with affiliate links (Amazon Associates, Flipkart Affiliate, Cuelinks) and earning commission on every sale.
+For many larger channels, sponsorships bring in more than ads. A brand pays a fixed fee for a mention or a full video, and the fee depends on average views, topic and audience, not only subscribers. Affiliate links pay a commission on sales. Memberships and Super Chat depend on a loyal audience. Paid content must be marked as an advertisement in India. There is no reliable public rate card for sponsorships, so ask for quotes based on your last 10 videos' average views.
 
-- **Tech channels**: 2--8% commission on gadgets. A phone review video can generate Rs 10,000--50,000 in affiliate income.
-- **Finance channels**: Rs 200--2,000 per lead for demat account or insurance referrals.
+## Tax on YouTube income in India
 
-### 3. Selling Courses and Digital Products
+YouTube income is taxable in India, usually as business income after deducting expenses such as equipment, editing and internet. In the new regime for FY 2026-27, total taxable income up to ₹12 lakh has no tax because of the section 87A rebate. Above that, the slab rates apply; use the [income tax calculator](/calculators/income-tax).
 
-Many education and skill-based creators sell their own courses:
-
-- Online courses: Rs 500--10,000 per course.
-- E-books and guides: Rs 100--500 each.
-- Templates and tools: Rs 200--2,000 each.
-
-A finance YouTuber with 500K subscribers selling a Rs 2,000 course to just 1% of their audience generates Rs 1 crore in revenue. Smart creators reinvest a portion of earnings systematically -- use our [SIP calculator](/calculators/sip) to project long-term returns.
-
-### 4. Super Chat and Channel Memberships
-
-- **Super Chat**: Viewers pay to highlight their messages during live streams. Popular creators earn Rs 10,000--1,00,000 per live stream.
-- **Channel Memberships**: Recurring monthly payments (Rs 59--6,000) for exclusive content. A channel with 1,000 members paying Rs 99/month earns Rs 99,000/month.
-
-### 5. Merchandise
-
-T-shirts, mugs, phone cases, and other branded merchandise. Platforms like Bonfire, Teespring, and Indian options like Bewakoof for Creators make this easy.
-
-## How to Maximise YouTube Earnings
-
-### Content Strategy
-
-1. **Choose a high-CPM niche**: Finance, technology, education, and business pay significantly more than entertainment.
-2. **Make longer videos (8--15 minutes)**: Longer videos allow mid-roll ads, which dramatically increase revenue per view.
-3. **Target mixed audiences**: Create some content in English to attract viewers from high-CPM countries.
-4. **Upload consistently**: YouTube's algorithm favours channels with regular uploads.
-
-### Technical Optimisations
-
-1. **Enable all ad formats**: Pre-roll, mid-roll (for 8+ minute videos), post-roll, and display ads.
-2. **SEO your titles and descriptions**: Use keywords that people are searching for.
-3. **Create compelling thumbnails**: Higher click-through rate leads to more views and more revenue.
-4. **Encourage engagement**: Likes, comments, and shares improve video ranking.
-
-### Revenue Diversification
-
-1. Start affiliate marketing from Day 1 (even with low subscribers).
-2. Seek brand deals once you cross 10,000 subscribers.
-3. Create a digital product once you have an established audience.
-4. Enable Super Chat and memberships as soon as eligible.
-
-## Tax on YouTube Income in India
-
-YouTube income is taxable in India as business/professional income (creators can opt for **Section 44ADA** presumptive tax and pay tax on only **50% of gross receipts** up to ₹75 lakh). Use our [income tax calculator](/calculators/income-tax) to estimate your liability. Here are the FY 2026-27 New Tax Regime slabs:
-
-| Taxable Income Slab | Tax Rate (FY 2026-27) |
-|---|---|
-| Up to ₹4,00,000 | Nil |
-| ₹4,00,001 – ₹8,00,000 | 5% |
-| ₹8,00,001 – ₹12,00,000 | 10% (Zero tax under Section 87A rebate!) |
-| ₹12,00,001 – ₹16,00,000 | 15% |
-| ₹16,00,001 – ₹20,00,000 | 20% |
-| ₹20,00,001 – ₹24,00,000 | 25% |
-| Above ₹24,00,000 | 30% |
-
-*Rates under the [new tax regime](/glossary/new-tax-regime) for FY 2026–27. Under Section 44ADA + 87A rebate, an Indian YouTuber earning up to ₹24 lakh/year can legally reduce taxable income to ₹12 lakh and pay ₹0 income tax!*
-
-**Important**: Google (YouTube's parent) deducts TDS at source. Since Google pays from the USA, and India has a DTAA with the US, ensure your AdSense tax information is correctly filled to avoid double taxation. Additionally, if your YouTube income exceeds Rs 20 lakh per year, you may need to register for GST. Read our guide on [how to save income tax](/blog/how-to-save-income-tax) to minimise your tax burden legally.
-
-## Realistic Expectations for New Creators
-
-Starting a YouTube channel is a long-term game. Realistic timelines:
-
-- **Month 1--6**: 0--1,000 subscribers. Minimal to zero income. Focus on learning and improving.
-- **Month 6--12**: 1,000--10,000 subscribers. Rs 1,000--5,000/month from AdSense.
-- **Year 2**: 10,000--50,000 subscribers. Rs 5,000--30,000/month (AdSense + small sponsors).
-- **Year 3+**: 50,000+ subscribers. Rs 30,000--2,00,000+/month (diversified income).
-
-Most successful YouTubers treated their channel as a side project for 1--2 years before it became a viable full-time income.
-
-This article is for educational purposes and does not constitute financial advice. Actual YouTube earnings vary significantly based on content type, audience, and market conditions.`,
+- **Presumptive tax:** older articles, including an earlier version of this page, said creators can use section 44ADA and pay nothing on ₹24 lakh. That is not safe to rely on. Whether a YouTuber counts as a listed professional is disputed, and the general business scheme (6% or 8% of turnover) is examined more often. Ask a chartered accountant before choosing.
+- **US tax:** Google may withhold US tax only on earnings from viewers in the US. With a valid India tax treaty claim in AdSense the rate is 15%; without the claim it is 30%. If you give no tax information, up to 24% of worldwide earnings can be withheld.
+- **GST:** registration is generally needed once yearly receipts cross ₹20 lakh. AdSense income from Google outside India may count as an export of services, so check the paperwork with a tax adviser.`,
     faq: [
       {
-        q: "How much does YouTube pay for 1 million views in India?",
-        a: "For 1 million long-form views in India, AdSense pays an estimated ₹25,000–₹80,000 for vlogs/entertainment, ₹70,000–₹1.8L for tech/education, and ₹90,000–₹2.5L for personal finance channels. For 1 million YouTube Shorts views, payout averages ₹1,500–₹3,500.",
-      },
-      {
         q: "How much does YouTube pay for 1 billion views in India?",
-        a: "At typical Indian RPMs, 1 billion (100 crore) long-form views earn roughly ₹2.5 crore–₹8 crore in general entertainment, ₹7 crore–₹18 crore in tech/education and ₹9 crore–₹25 crore in finance, while 1 billion Shorts views yield about ₹15 lakh–₹35 lakh in AdSense.",
+        a: "At typical Indian RPMs, 1 billion (100 crore) long-form views earn roughly ₹2.5 crore–₹8 crore in general entertainment, ₹7 crore–₹18 crore in tech and education, and ₹9 crore–₹25 crore in finance. The same number of Shorts views earns about ₹15 lakh–₹35 lakh.",
       },
       {
-        q: "What is the CPM rate in India for YouTube?",
-        a: "YouTube CPM in India ranges from about Rs 30 to Rs 600+ depending on the niche. Finance and technology channels have the highest CPMs (Rs 180--600+), while gaming and entertainment have lower CPMs (Rs 30--130).",
+        q: "How many views do I need to earn ₹1 lakh a month?",
+        a: "About 4 lakh to 40 lakh long-form views a month from ads alone. The lower figure is for a high-RPM finance channel and the higher one for vlogs or entertainment.",
       },
       {
-        q: "Can I earn Rs 1 lakh per month from YouTube in India?",
-        a: "Yes. To earn Rs 1 lakh per month from AdSense alone, you typically need about 4--40 lakh monthly long-form views depending on your niche. Alternatively, a channel with 50,000+ subscribers can reach Rs 1 lakh through a combination of AdSense, sponsorships, and affiliate income.",
+        q: "Does YouTube pay for likes or subscribers?",
+        a: "No. YouTube shares ad and subscription revenue linked to views. Likes and subscribers help only if they lead to more watch time.",
       },
       {
-        q: "Why are Indian YouTube CPMs so low?",
-        a: "Indian CPMs are lower because advertisers pay based on audience purchasing power. Compared to the US or UK, Indian audiences have lower average spending capacity, so advertisers allocate less per impression. However, India's massive viewership volume compensates for lower per-view earnings.",
+        q: "When does YouTube send the payment?",
+        a: "AdSense finalises a month's earnings early in the next month and usually pays between the 21st and 26th, once your balance reaches the payment threshold of US$100.",
       },
-      {
-        q: "How many subscribers do I need to earn money on YouTube?",
-        a: "You need at least 1,000 subscribers and 4,000 hours of watch time (or 10 million Shorts views in 90 days) to join the YouTube Partner Program and start earning ad revenue.",
-      },
-      {
-        q: "Is YouTube income taxable in India?",
-        a: "Yes. YouTube income is fully taxable in India under the head 'Income from Business or Profession' or 'Income from Other Sources.' You must file ITR and pay tax as per your applicable slab rate. GST registration may be required if annual income exceeds Rs 20 lakh.",
-      },
-      {
-        q: "Which YouTube niche pays the most in India?",
-        a: "Finance, investing, and personal finance channels pay the most in India with CPMs of Rs 250--600+. Technology and gadget reviews are second with Rs 180--400 CPM. Education and business channels also have above-average CPMs.",
-      },
-      {
-        q: "How do YouTubers earn money apart from ads?",
-        a: "Major non-ad income sources include brand sponsorships (often the biggest earner), affiliate marketing, selling courses and digital products, Super Chat and channel memberships, merchandise, and consulting or speaking engagements.",
-      },
+    ],
+    keyTakeaways: [
+      "1 million long-form views in India earn an estimated ₹25,000 to ₹2.5 lakh from ads, depending on niche.",
+      "1 million Shorts views earn an estimated ₹1,500 to ₹3,500.",
+      "Creators keep 55% of long-form ad revenue and 45% of their Shorts pool share.",
+      "From 1 February 2027, new applicants for ad revenue need 8,000 watch hours or 20 million Shorts views.",
     ],
   },
   {

@@ -1,244 +1,113 @@
-import VsBand from "@/components/VsBand";
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
-import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
-import Link from "next/link";
-import FaqAccordion from "@/components/FaqAccordion";
+import ComparePage, { compareMetadata, CompareSection, InlineLink, type CompareMeta } from "@/components/compare/ComparePage";
 
-export const metadata: Metadata = {
-  title: { absolute: "Old vs New Tax Regime FY 2026-27: Which Saves More Tax?" },
-  description: "Old vs new income tax regime comparison for FY 2026-27. Breakeven deductions, slab rates, who should switch - with real examples for ₹8L to ₹50L income.",
-  keywords: ["old vs new tax regime fy 2026-27", "which tax regime is better", "new tax regime 12 lakh limit", "tax regime breakeven"],
-  alternates: { canonical: `${site.url}/comparisons/old-vs-new-tax-regime` },
-  openGraph: {
-    locale: "en_IN",
-    title: "Old vs New Tax Regime FY 2026-27 - Which is Better for You?",
-    description: "Old vs new income tax regime comparison for FY 2026-27. Breakeven deductions, slab rates, who should switch - with real examples for ₹8L to ₹50L income.",
-    url: `${site.url}/comparisons/old-vs-new-tax-regime`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Old vs New Tax Regime FY 2026-27 - Which is Better for You?",
-    description: "Old vs new income tax regime comparison for FY 2026-27. Breakeven deductions, slab rates, who should switch - with real examples for ₹8L to ₹50L income.",
-    images: ["/opengraph-image"],
-  },
+const META: CompareMeta = {
+  path: "/comparisons/old-vs-new-tax-regime",
+  title: "Old vs New Tax Regime FY 2026-27: Which Is Better?",
+  desc: "Old vs new tax regime for FY 2026-27: tax at ₹8 lakh to ₹50 lakh salary in both, slabs side by side, and the deductions needed for the old regime to win.",
+  keywords: ["old vs new tax regime", "old vs new tax regime which is better", "new tax regime vs old tax regime fy 2026-27", "old regime vs new regime for salaried"],
 };
 
-const NEW_SLABS_2526 = [
-  { range: "Up to ₹4 lakh", rate: "Nil" },
-  { range: "₹4 lakh - ₹8 lakh", rate: "5%" },
-  { range: "₹8 lakh - ₹12 lakh", rate: "10%" },
-  { range: "₹12 lakh - ₹16 lakh", rate: "15%" },
-  { range: "₹16 lakh - ₹20 lakh", rate: "20%" },
-  { range: "₹20 lakh - ₹24 lakh", rate: "25%" },
-  { range: "Above ₹24 lakh", rate: "30%" },
-];
+export const metadata = compareMetadata(META);
 
-const OLD_SLABS = [
-  { range: "Up to ₹2.5 lakh", rate: "Nil" },
-  { range: "₹2.5 lakh - ₹5 lakh", rate: "5%" },
-  { range: "₹5 lakh - ₹10 lakh", rate: "20%" },
-  { range: "Above ₹10 lakh", rate: "30%" },
-];
-
-const EXAMPLES = [
-  { income: "₹8 lakh", newTax: "₹0", oldTax: "₹0*", winner: "New", note: "87A rebate applies in both; new regime zero by rebate" },
-  { income: "₹12 lakh", newTax: "₹0", oldTax: "₹52,500 (after ₹1.5L 80C + ₹50K std dedn)", winner: "New", note: "New regime: nil by ₹60,000 rebate under 87A" },
-  { income: "₹15 lakh", newTax: "₹1,05,000", oldTax: "₹1,05,000 (with ~₹4.25L deductions)", winner: "Tie", note: "Breakeven at ~₹4.25L in deductions" },
-  { income: "₹20 lakh", newTax: "₹2,10,000", oldTax: "₹2,10,000 (with ~₹5.75L deductions)", winner: "Tie", note: "Breakeven at ~₹5.75L in deductions" },
-  { income: "₹30 lakh", newTax: "₹4,60,000", oldTax: "₹4,60,000 (with ~₹8L deductions)", winner: "Tie", note: "Very high deductions needed to match new regime" },
-];
-
-const TAX_COMP_FAQS = [
+const FAQS = [
   {
-    q: "Which tax regime is better for ₹12 lakh to ₹15 lakh salary in FY 2026-27?",
-    a: "Under FY 2026-27 rules, taxable income up to ₹12 lakh pays ₹0 tax in the New Tax Regime via Section 87A rebate. At ₹15 lakh, the New Regime generally wins unless your Old Regime deductions exceed ~₹4.25 lakh.",
+    q: "Can I switch between the old and new regime every year?",
+    a: "Yes, if you have no business or professional income. You choose when you file your return, whatever you told your employer. If you have business income, you can return to the new regime only once after leaving it.",
   },
   {
-    q: "Can salaried employees switch between Old and New Tax Regime every year?",
-    a: "Yes. Salaried individuals with no business income can switch regimes every financial year while filing their ITR, regardless of what they declared to their employer for TDS.",
+    q: "What happens if I file my return late?",
+    a: "The old regime is available only if you file by the due date. A late return is taxed under the new regime.",
   },
   {
-    q: "What deductions are allowed in the New Tax Regime?",
-    a: "Salaried employees get the ₹75,000 standard deduction and employer NPS contribution under Section 80CCD(2) (up to 14% of basic salary). Sections 80C, 80D, and HRA are not available.",
+    q: "Is the old regime better for senior citizens?",
+    a: "Not usually. In the old regime the tax-free slab is ₹3 lakh from age 60 and ₹5 lakh from age 80, but the new regime still charges nothing up to ₹12 lakh of taxable income at any age.",
   },
 ];
 
 export default function OldVsNewTaxRegimePage() {
-  const schema = graph([
-    article(
-      "Old vs New Tax Regime FY 2026-27: Which Saves More Tax?",
-      "Slab-by-slab comparison of Old vs New income tax regime for FY 2026-27 with breakeven examples.",
-      "2026-11-25"
-    ),
-    breadcrumb([
-      { name: "Home", path: "/" },
-      { name: "Comparisons", path: "/comparisons" },
-      { name: "Old vs New Tax Regime", path: "/comparisons/old-vs-new-tax-regime" },
-    ]),
-    faqPage(TAX_COMP_FAQS),
-  ]);
-
   return (
-    <main className="cmp container-main py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mb-2">
-        <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← All comparisons</Link>
-      </div>
-
-      <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">Old vs New Tax Regime FY 2026-27</h1>
-      <p className="mt-3 text-ink-soft max-w-2xl">Which income tax regime saves you more money? A slab-by-slab breakdown with real examples and a breakeven calculator.</p>
-      <p className="mt-1 text-xs text-ink-faint">Last updated: September 2026 · Source: Finance Act 2025, Income Tax Department</p>
-
-      <VsBand sides={["Old Regime", "New Regime"]} />
-
-      {/* Quick verdict */}
-      <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">
-        <p className="text-sm font-semibold text-forest-deep">Quick verdict for FY 2026-27</p>
-        <p className="mt-1 text-sm text-forest-deep">
-          The <strong>new regime wins for most salaried Indians</strong> - especially those with income up to ₹12 lakh (zero tax via 87A rebate) or those without large deductions. The old regime only wins if your total deductions exceed the breakeven amount for your income level.
-        </p>
-      </div>
-
-      {/* What changed */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink">What changed in the New Tax Regime (FY 2026-27)</h2>
-        <p className="mt-2 text-sm text-ink-soft">
-          Budget 2025 made the new regime even more attractive: the 87A rebate was raised to ₹60,000 (making income up to ₹12 lakh effectively tax-free), new slabs were restructured with lower rates, and the standard deduction was retained at ₹75,000. These changes apply from FY 2025-26 onwards.
-        </p>
-      </section>
-
-      {/* Slab tables side by side */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink mb-4">Tax slabs: FY 2026-27</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-forest/30 overflow-hidden">
-            <div className="bg-forest px-4 py-2.5">
-              <p className="font-semibold text-white text-sm">New Regime (Default)</p>
-              <p className="text-xs text-white/90">Standard deduction: ₹75,000 · 87A rebate: up to ₹60,000</p>
-            </div>
-            <table className="w-full text-sm">
-              <tbody>
-                {NEW_SLABS_2526.map((s, i) => (
-                  <tr key={s.range} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                    <td className="px-4 py-2.5 text-ink-soft">{s.range}</td>
-                    <td className="px-4 py-2.5 font-semibold text-ink text-right">{s.rate}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="rounded-xl border border-brass/30 overflow-hidden">
-            <div className="bg-brass px-4 py-2.5">
-              <p className="font-semibold text-white text-sm">Old Regime (Opt-in)</p>
-              <p className="text-xs text-white/90">Standard deduction: ₹50,000 · 87A rebate: up to ₹12,500</p>
-            </div>
-            <table className="w-full text-sm">
-              <tbody>
-                {OLD_SLABS.map((s, i) => (
-                  <tr key={s.range} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                    <td className="px-4 py-2.5 text-ink-soft">{s.range}</td>
-                    <td className="px-4 py-2.5 font-semibold text-ink text-right">{s.rate}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="px-4 py-3 bg-paper-2 text-xs text-ink-faint">
-              Old regime allows: 80C (₹1.5L), 80D, HRA, home loan interest, LTA, NPS (80CCD), and more
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Examples */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink mb-4">Real examples by income level</h2>
-        <div className="overflow-x-auto rounded-xl border border-line">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-paper-2">
-                <th className="text-left px-4 py-3 font-semibold text-ink-soft">Gross Income</th>
-                <th className="text-left px-4 py-3 font-semibold text-forest">New Regime Tax</th>
-                <th className="text-left px-4 py-3 font-semibold text-brass">Old Regime Tax</th>
-                <th className="text-left px-4 py-3 font-semibold text-ink">Winner</th>
-              </tr>
-            </thead>
-            <tbody>
-              {EXAMPLES.map((ex, i) => (
-                <tr key={ex.income} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-3 font-semibold text-ink">{ex.income}</td>
-                  <td className="px-4 py-3 text-forest font-medium">{ex.newTax}</td>
-                  <td className="px-4 py-3 text-brass font-medium">{ex.oldTax}</td>
-                  <td className="px-4 py-3">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${ex.winner === "New" ? "bg-forest text-white" : ex.winner === "Tie" ? "bg-line text-ink" : "bg-brass text-white"}`}>
-                      {ex.winner}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-2 text-xs text-ink-faint">* Old regime examples assume standard deductions only unless stated. Surcharge and cess not included. All figures approximate.</p>
-      </section>
-
-      {/* Deductions that make old regime win */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink">Deductions that make old regime win</h2>
-        <p className="mt-2 text-ink-soft text-sm">
-          The old regime wins only if you claim enough deductions to bring your taxable income down significantly. Here are the main ones:
-        </p>
-        <div className="mt-4 grid sm:grid-cols-2 gap-3">
-          {[
-            { label: "Section 80C", limit: "Up to ₹1,50,000", items: "PPF, ELSS, life insurance, EPF, home loan principal, NPS" },
-            { label: "Standard Deduction", limit: "₹50,000 (salaried)", items: "Automatic for salaried and pensioners - no proof needed" },
-            { label: "Section 80D (Health)", limit: "₹25,000-₹1,00,000", items: "Health insurance premium for self, spouse, children, parents" },
-            { label: "HRA Exemption", limit: "Actual rent minus 10% of salary", items: "For employees who pay rent and get HRA from employer" },
-            { label: "Home Loan Interest (24b)", limit: "Up to ₹2,00,000", items: "Interest on self-occupied home loan" },
-            { label: "NPS Employer (80CCD2)", limit: "Up to 14% of basic salary", items: "Available in new regime too - big advantage if employer contributes" },
-          ].map((d) => (
-            <div key={d.label} className="rounded-xl border border-line bg-card p-4 text-sm">
-              <div className="flex justify-between items-start gap-2">
-                <p className="font-semibold text-ink">{d.label}</p>
-                <span className="text-xs bg-brass/15 text-brass rounded px-1.5 py-0.5 shrink-0">{d.limit}</span>
-              </div>
-              <p className="text-ink-faint mt-1 text-xs">{d.items}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="mt-10 rounded-2xl border border-line bg-paper-2 p-6">
-        <h2 className="font-display text-xl text-ink">Calculate your actual tax</h2>
-        <p className="mt-1 text-sm text-ink-soft">Enter your exact income and deductions to see both regimes side by side instantly.</p>
-        <Link href="/calculators/income-tax" className="mt-4 inline-block rounded-xl bg-forest px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest/90 transition-colors">
-          Open Income Tax Calculator →
-        </Link>
-      </section>
-
-      <section className="mt-10 space-y-3">
-        <h2 className="font-display text-xl text-ink">Old vs New Tax Regime FAQs</h2>
-        <FaqAccordion items={TAX_COMP_FAQS} />
-      </section>
-
-      <div className="mt-8 pt-6 border-t border-line">
-        <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint mb-3">Related comparisons</p>
-        <div className="flex flex-wrap gap-2">
-          {[
-            { label: "SIP vs FD", href: "/comparisons/sip-vs-fd" },
-            { label: "PPF vs NPS", href: "/comparisons/ppf-vs-nps" },
-            { label: "ELSS vs PPF", href: "/comparisons/elss-vs-ppf" },
-          ].map((l) => (
-            <Link key={l.href} href={l.href} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors">
-              {l.label}
-            </Link>
-          ))}
-        </div>
-      </div>
-      <p className="mt-6 text-xs text-ink-faint">Tax figures are approximate and based on Finance Act 2025. Consult a Chartered Accountant for your specific situation. See our <Link href="/disclaimer" className="underline">disclaimer</Link>.</p>
-    </main>
+    <ComparePage
+      meta={META}
+      crumb="Old vs New Tax Regime"
+      h1="Old vs new tax regime: which is better in FY 2026-27?"
+      lead="The new regime is better for most salaried people. It charges no tax up to a salary of ₹12.75 lakh and has lower slab rates above that. The old regime is better only if you have large deductions. At a ₹15 lakh salary you need more than ₹5.44 lakh of them, and above about ₹24 lakh you need more than ₹8 lakh."
+      sides={["Old regime", "New regime"]}
+      sources="Income Tax Department, Finance Act 2026"
+      verdict={
+        <>
+          The <strong>new regime</strong> suits people without a home loan or a large rent claim, and anyone earning up to ₹12.75 lakh. The <strong>old regime</strong> suits people who pay high rent, or who have a home loan and also use the 80C, NPS and health insurance limits.
+        </>
+      }
+      example={{
+        heading: "Tax at each salary: new regime vs old regime",
+        intro: "All figures are for a salaried person below 60 and include the standard deduction, rebate and 4% cess. The last old-regime column uses 80C (₹1.5 lakh), NPS (₹50,000), health insurance (₹25,000) and home loan interest (₹2 lakh).",
+        head: ["Salary", "New regime tax", "Old regime, ₹1.5 lakh of deductions", "Old regime, ₹4.25 lakh of deductions", "Deductions needed to match the new regime"],
+        rows: [
+          ["₹8 lakh", "Nil", "₹33,800", "Nil", "₹2.50 lakh"],
+          ["₹10 lakh", "Nil", "₹75,400", "₹18,200", "₹4.50 lakh"],
+          ["₹12 lakh", "Nil", "₹1,17,000", "₹59,800", "₹6.50 lakh"],
+          ["₹12.75 lakh", "Nil", "₹1,40,400", "₹75,400", "₹7.25 lakh"],
+          ["₹15 lakh", "₹97,500", "₹2,10,600", "₹1,24,800", "₹5.44 lakh"],
+          ["₹20 lakh", "₹1,92,400", "₹3,66,600", "₹2,80,800", "₹7.09 lakh"],
+          ["₹25 lakh", "₹3,19,800", "₹5,22,600", "₹4,36,800", "₹8.00 lakh"],
+          ["₹30 lakh", "₹4,75,800", "₹6,78,600", "₹5,92,800", "₹8.00 lakh"],
+          ["₹50 lakh", "₹10,99,800", "₹13,02,600", "₹12,16,800", "₹8.00 lakh"],
+        ],
+        note: (
+          <>
+            The last column does not count the ₹50,000 standard deduction. See more salaries on the <InlineLink href="/tax-regime-break-even">break-even deduction page</InlineLink>, or enter your own figures in the <InlineLink href="/calculators/income-tax">income tax calculator</InlineLink>.
+          </>
+        ),
+      }}
+      table={{
+        heading: "Tax slabs side by side for FY 2026-27",
+        intro: "Budget 2026 did not change the slabs in either regime. The old regime slabs below are for people under 60.",
+        head: ["Taxable income", "Old regime", "New regime"],
+        rows: [
+          ["Up to ₹2.5 lakh", "Nil", "Nil"],
+          ["₹2.5 lakh to ₹4 lakh", "5%", "Nil"],
+          ["₹4 lakh to ₹5 lakh", "5%", "5%"],
+          ["₹5 lakh to ₹8 lakh", "20%", "5%"],
+          ["₹8 lakh to ₹10 lakh", "20%", "10%"],
+          ["₹10 lakh to ₹12 lakh", "30%", "10%"],
+          ["₹12 lakh to ₹16 lakh", "30%", "15%"],
+          ["₹16 lakh to ₹20 lakh", "30%", "20%"],
+          ["₹20 lakh to ₹24 lakh", "30%", "25%"],
+          ["Above ₹24 lakh", "30%", "30%"],
+          ["Standard deduction (salary, pension)", "₹50,000", "₹75,000"],
+          ["Tax rebate", "Up to ₹12,500, for taxable income up to ₹5 lakh", "Up to ₹60,000, for taxable income up to ₹12 lakh"],
+          ["Highest surcharge", "37%", "25%"],
+        ],
+        note: "The rebate does not cover special-rate income, such as gains on shares.",
+      }}
+      chooseHeading="When the old regime wins and when the new regime wins"
+      choose={[
+        { title: "The old regime wins when", items: ["your deductions are above the matching figure in the table", "you pay high rent and get HRA", "you have home loan interest and also use the full 80C and NPS limits"] },
+        { title: "The new regime wins when", items: ["your salary is ₹12.75 lakh or less", "80C is your only large deduction", "you live in your own home without a loan", "you want fewer proofs to submit"] },
+      ]}
+      faqHeading="Old vs new tax regime: common questions"
+      faqs={FAQS}
+      links={[
+        { label: "Income tax calculator", href: "/calculators/income-tax" },
+        { label: "HRA calculator", href: "/calculators/hra" },
+        { label: "Income tax slab history", href: "/research/income-tax-slabs-history" },
+        { label: "ELSS vs PPF", href: "/comparisons/elss-vs-ppf" },
+        { label: "Take-home salary calculator", href: "/calculators/take-home-salary" },
+      ]}
+      note="Tax rules for FY 2026-27, called tax year 2026-27 in the Income-tax Act, 2025."
+    >
+      <CompareSection heading="Example: when the old regime saves money at ₹15 lakh">
+        <p>Take a salary of ₹15 lakh with ₹6.5 lakh of deductions: 80C ₹1.5 lakh, NPS ₹50,000, health insurance ₹25,000, home loan interest ₹2 lakh and HRA ₹2.25 lakh. Taxable income in the old regime is ₹8 lakh and the tax is ₹75,400.</p>
+        <p>The new regime tax on the same salary is ₹97,500. The old regime saves ₹22,100. Without the HRA claim, deductions fall to ₹4.25 lakh and the new regime wins by ₹27,300.</p>
+        <p>You can usually claim both HRA and home loan interest only if you rent one home and own another, for example because you work in a different city.</p>
+      </CompareSection>
+      <CompareSection heading="Deductions you keep and lose in the new regime">
+        <p>The new regime keeps the ₹75,000 standard deduction and the employer&apos;s NPS contribution, up to 14% of basic pay. It removes 80C, 80D, your own NPS deduction, the HRA exemption, leave travel allowance and interest on a loan for the home you live in.</p>
+        <p>The old regime allows all of these. The main limits are ₹1.5 lakh under 80C, ₹50,000 for your own NPS, ₹25,000 to ₹1 lakh for health insurance and ₹2 lakh for home loan interest.</p>
+      </CompareSection>
+      <CompareSection heading="How to choose your regime">
+        <p>The new regime is the default. Tell your employer at the start of the year if you want tax deducted under the old one. You can still change your choice when you file, as long as you file by the due date.</p>
+      </CompareSection>
+    </ComparePage>
   );
 }

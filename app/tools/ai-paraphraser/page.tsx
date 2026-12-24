@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: "Is my text stored or shared?",
-    a: "Your text is sent securely to the AI only to generate the rewrite and is not published or shown to other users. Avoid pasting passwords or sensitive personal data into any online tool as a general precaution.",
+    a: "Your text goes through our server to an outside AI provider, which writes the reply. CoinMind does not save it, but the provider's own data rules apply to it. Do not paste passwords, bank details, PAN, Aadhaar or anything confidential.",
   },
   {
     q: "How much text can I paraphrase at once?",

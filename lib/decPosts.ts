@@ -3,13 +3,14 @@ import type { Post } from "./data";
 export const decPosts: Post[] = [
   {
     slug: "belated-vs-revised-itr-31-december-2026-deadline",
-    title: "Belated vs Revised ITR Before December 31, 2026: Late Fee, Interest & Rules",
-    metaTitle: "Belated vs Revised ITR (31 Dec 2026 Deadline): Late Fee Section 234F & Rules",
+    title: "Belated vs Revised Return: Dates, Fees and Which One You Need",
+    metaTitle: "Belated vs Revised ITR: 31 December 2026 Deadline",
     excerpt:
-      "31 December 2026 is the final deadline to file a Belated ITR (Section 139(4)) or Revised ITR (Section 139(5)) for AY 2026-27. Compare Section 234F late fees, 234A interest, regime restrictions, and step-by-step e-Filing.",
+      "A belated return closes on 31 December 2026. A revised return stays open until 31 March 2027, with a fee after December. Compare dates, fees and limits.",
     category: "Tax",
-    readMinutes: 9,
+    readMinutes: 3,
     date: "Dec 9, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "belated itr last date 2026",
       "revised itr last date 31 december 2026",
@@ -20,85 +21,69 @@ export const decPosts: Post[] = [
     ],
     art: { variant: "chart", palette: "forest" },
     keyTakeaways: [
-      "31 December 2026 is the last date to file both Belated ITR u/s 139(4) and Revised ITR u/s 139(5) for FY 2025-26 (AY 2026-27).",
-      "Belated returns face up to ₹5,000 late fee under Section 234F (capped at ₹1,000 if total income does not exceed ₹5 lakh) plus 1% monthly interest u/s 234A on unpaid tax.",
-      "Revised returns attract ₹0 additional late fee if your original ITR was filed on time before the due date.",
-      "Under current law, filing a Belated ITR generally locks you out of opting back into the Old Tax Regime — only the New Tax Regime applies by default.",
+      "A belated return for FY 2025-26 can be filed only until 31 December 2026.",
+      "A revised return is free until 31 December 2026, then costs ₹1,000 or ₹5,000 until 31 March 2027.",
+      "The old tax regime cannot be chosen in a belated return.",
     ],
-    bodyMarkdown: `For Indian taxpayers who missed the standard July due date for Financial Year 2025-26 (Assessment Year 2026-27) — or spotted an error in a return already submitted — **31 December 2026** is the statutory cut-off you cannot afford to ignore. Under Sections 139(4) and 139(5) of the Income-tax Act, 1961, December 31 closes the normal window for filing both a **Belated Return** and a **Revised Return**.
+    bodyMarkdown: `A belated return is your first return filed after the due date. A revised return corrects one you already filed. For FY 2025-26 (AY 2026-27), a belated return can be filed only until 31 December 2026. A revised return is free until 31 December 2026 and allowed with a fee until 31 March 2027, after a change made in Budget 2026.
 
-Miss December 31, 2026, and your only remaining route (where eligible) becomes filing an **Updated Return (ITR-U)** under Section 139(8A), which adds a steep 25% to 50% additional tax surcharge and cannot be used to claim fresh refunds or reduce tax liability.
+## Belated return vs revised return
 
-Use our [Income Tax Calculator](/calculators/income-tax) to check your exact payable tax before submitting on [incometax.gov.in](https://www.incometax.gov.in/).
+| Point | Belated return, section 139(4) | Revised return, section 139(5) |
+| --- | --- | --- |
+| Who needs it | You have not filed at all | You filed and found a mistake |
+| Last date | 31 December 2026 | 31 March 2027 |
+| Fee | ₹1,000 or ₹5,000 under section 234F | None until 31 December 2026; ₹1,000 or ₹5,000 from 1 January 2027 under section 234-I |
+| Interest | 1% a month on unpaid tax | Only on extra tax that becomes due |
+| Old tax regime | Not available | Available if the original return was on time |
+| Losses carried forward | Only house property loss | Allowed if the original return was on time |
 
-## Belated ITR vs Revised ITR at a Glance
+In both cases the lower fee of ₹1,000 applies when total income is up to ₹5 lakh.
 
-| Parameter | Belated ITR — Section 139(4) | Revised ITR — Section 139(5) |
-|---|---|---|
-| **Who needs it** | Taxpayers filing their first ITR for AY 2026-27 after the original due date | Taxpayers who already filed on time (or belatedly) and need to fix errors/omissions |
-| **Last date for AY 2026-27** | **31 December 2026** | **31 December 2026** (or before completion of assessment, whichever is earlier) |
-| **Late fee (Section 234F)** | ₹5,000 (₹1,000 if total income is up to ₹5 lakh) | ₹0 extra if original return was filed on time |
-| **Interest on unpaid tax** | 1% per month or part of month u/s 234A + 234B/234C | Payable only if tax liability increases due to omitted income |
-| **Tax regime choice** | New Tax Regime applies by default (cannot opt into Old Regime belatedly) | Can switch or retain eligible regime if original return was filed by due date |
-| **Carry-forward of losses** | Disallowed for business & capital losses (house property loss still allowed) | Original loss carry-forward benefits stay intact if original ITR was on time |
-| **Can you revise it later?** | Yes — can be revised up to 31 Dec 2026 if filed before that date | Yes — multiple revisions allowed up to 31 Dec 2026 |
+## If you have not filed yet
 
-## Late Fee & Interest Breakdown Under Sections 234F, 234A, 234B and 234C
+File before 31 December 2026. After that date only an updated return (ITR-U) is possible, and it cannot give you a refund. Follow the [steps to file a belated return](/blog/how-to-file-belated-return). Pay any tax due before you submit, because interest is counted by the month. The [late fee guide](/blog/itr-late-filing-penalty-2026) has a worked example.
 
-Many salaried individuals assume zero tax due means zero penalty. While Section 234A interest is zero if your entire tax was already deducted via TDS, **Section 234F late fee still applies whenever gross total income exceeds the basic exemption limit**, even if final net tax payable is zero after rebate or TDS.
+## If you filed and found a mistake
 
-- **Section 234F (Flat Late Fee):**
-  - Gross total income above ₹5,00,000: **₹5,000** late fee.
-  - Gross total income up to ₹5,00,000 (but above exemption threshold): **₹1,000** late fee.
-  - Gross total income below the basic exemption limit (where filing isn't triggered by special conditions like ₹2 lakh foreign travel or ₹1 crore current account deposit): **₹0** fee.
-- **Section 234A (Monthly Interest for Delay):** 1% simple interest per month (or part of a month) calculated on unpaid self-assessment tax from the day after the due date until actual filing date.
-- **Section 234B & 234C (Advance Tax Interest):** Applicable if net tax liability after TDS exceeded ₹10,000 and advance tax instalments were missed.
+File a revised return with the correct details and the acknowledgement number of the original. The revised return replaces the earlier one completely, so fill in everything, not just the change. Typical reasons are missing bank interest, a missed deduction, the wrong bank account or the wrong form.
 
-## Key Pitfalls Before You Hit Submit in December
+You can revise more than once. A belated return can also be revised. Doing it before 31 December 2026 avoids the new fee.
 
-### 1. Reconciling AIS, TIS and Form 26AS First
-Over 70% of automated Section 143(1) mismatch notices happen because taxpayers declare salary from Form 16 while forgetting savings-bank interest, FD interest across multiple banks, dividend payouts, or small equity capital gains visible in the **Annual Information Statement (AIS)**. Always download both AIS and Form 26AS on the e-Filing portal before uploading your Belated or Revised XML/JSON.
+## Check these before you submit
 
-### 2. Tax Regime Lock-In Warning for Belated Filers
-Under Section 115BAC(6), exercising the option to choose the Old Tax Regime (via Form 10-IEA for business/profession or within ITR-1/ITR-2 for salaried taxpayers) must happen **on or before the original Section 139(1) due date**. Once you miss that date and file a Belated ITR in December, the portal defaults you to the New Tax Regime without Old Regime 80C/80D/HRA exemptions. Compare both sides on our [Old vs New Tax Regime Comparison](/comparisons/old-vs-new-tax-regime).
+1. Compare your income with AIS and Form 26AS. Missing bank and FD interest is easy to overlook. See [how to handle an AIS mismatch](/blog/ais-vs-form-26as-mismatch).
+2. Confirm your tax regime. A belated return is taxed under the new regime. You can see the effect on the [income tax calculator](/calculators/income-tax).
+3. Pay the balance through e-Pay Tax and check that the challan shows in the return.
+4. [E-verify](/blog/how-to-e-verify-itr) on the same day. If you verify after 30 days, the return counts as filed on the later date.
 
-### 3. Capital Loss Carry-Forward Loss
-If you booked short-term or long-term capital losses in equity mutual funds or stocks during FY 2025-26 and only file a Belated ITR before 31 Dec 2026, you lose the right to carry those losses forward for 8 assessment years to offset future capital gains. House property loss remains an exception you can still carry forward.
+## After the dates pass: ITR-U
 
-### 4. Don't Forget 30-Day e-Verification
-Uploading a Belated or Revised return on 31 December is incomplete until you **e-verify within 30 days** via Aadhaar OTP, NetBanking, or Demat EVC. An unverified return is treated as invalid (never filed) by CPC Bengaluru — meaning if you wait until mid-January and miss verification, your Dec 31 compliance lapses automatically. Check our [ITR Processing Time & Refund Status Guide](/blog/itr-processing-time-status-2026) once e-verified.
+An updated return can be filed within 48 months from the end of the assessment year. It adds to your tax and interest:
 
-## What Happens If You Miss 31 December 2026?
+| Filed within | Extra tax |
+| --- | --- |
+| 12 months of the end of the assessment year | 25% |
+| 24 months | 50% |
+| 36 months | 60% |
+| 48 months | 70% |
 
-If you still fail to file by 31 Dec 2026, the normal return window closes permanently. Only **ITR-U (Updated Return)** u/s 139(8A) remains open for up to 48 months from the end of the assessment year — strictly if you have **additional taxable income to disclose and pay additional tax on** (plus 25%–50% penalty surcharge). You cannot use ITR-U to file a zero-tax return, increase a refund, or report a loss.`,
+It cannot be used to claim a refund, increase one or report a new loss.`,
     faq: [
-      {
-        q: "Can I file a Belated ITR if my employer already deducted full TDS in Form 16?",
-        a: "Yes, and you must if your gross income crossed the exemption limit or you need to report extra FD/capital-gains income or claim a refund. Even if net tax payable is zero, Section 234F late fee (₹1,000 or ₹5,000 depending on income) still applies if gross income exceeded the basic exemption limit.",
-      },
-      {
-        q: "How many times can I revise my ITR before 31 December 2026?",
-        a: "There is no statutory limit on the number of Revised ITRs under Section 139(5), as long as every revision is submitted and e-verified before 31 December 2026 (or before the Income Tax Department completes assessment, whichever comes first).",
-      },
-      {
-        q: "If I filed my Belated ITR on December 28, when must I complete e-Verification?",
-        a: "You get 30 days from the date of submitting the return to complete Aadhaar OTP or NetBanking e-verification. Complete it immediately on submission so the return is treated as validly filed before deadline.",
-      },
-      {
-        q: "Can I switch from New Regime to Old Regime while filing a Revised ITR?",
-        a: "For non-business ITR-1/ITR-2 taxpayers, you can switch regimes in a Revised ITR only if your original return was filed on or before the statutory due date. Belated filers cannot switch to the Old Regime.",
-      },
+      { q: "Can I switch to the old regime in a revised return?", a: "Yes, if your original return was filed by the due date and you have no business income. You cannot do it if the original was belated." },
+      { q: "Does a revised return delay my refund?", a: "It can. The department processes the latest valid return, so a refund not yet paid is worked out again from the revised one." },
     ],
   },
   {
     slug: "year-end-tax-saving-plan-fy-2026-27",
-    title: "Year-End Tax Planning Checklist for FY 2026-27 (Salaried & Freelancers)",
-    metaTitle: "FY 2026-27 Year-End Tax Planning Checklist: Regime, NPS, 80D & Advance Tax",
+    title: "Year-End Tax Saving Checklist for FY 2026-27",
+    metaTitle: "Tax Saving Before 31 March 2027: FY 2026-27 Checklist",
     excerpt:
-      "Prepare before January–March 2027 HR investment proof deadlines: verify whether New or Old Tax Regime saves more, optimise Corporate NPS u/s 80CCD(2), harvest capital losses, and avoid advance tax interest.",
+      "Tax-saving steps for FY 2026-27 must be done by 31 March 2027. See which work in each regime, the key dates and what to give your employer by then.",
     category: "Tax",
-    readMinutes: 10,
+    readMinutes: 3,
     date: "Dec 9, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "tax saving plan fy 2026-27",
       "year end tax planning india",
@@ -109,88 +94,75 @@ If you still fail to file by 31 Dec 2026, the normal return window closes perman
     ],
     art: { variant: "coins", palette: "brass" },
     keyTakeaways: [
-      "Run the numbers first: with New Tax Regime ₹12 lakh zero-tax rebate and higher slab thresholds, most taxpayers below ₹7.5L–₹8L of Old Regime deductions already pay less under New Regime.",
-      "Under the New Regime, Employer NPS contribution u/s 80CCD(2) (up to 14% of Basic + DA for corporate/private sector as per Budget rules) remains a direct pre-tax salary deduction.",
-      "Two deadlines hit between December and March: 15 December (75% Advance Tax instalment) and January–February HR investment proof submission.",
-      "Don't buy lock-in endowment insurance policies in February just to save tax; calculate opportunity cost with our ELSS vs PPF guide.",
+      "Payments must be made by 31 March 2027 to count for FY 2026-27.",
+      "80C, health insurance and HRA steps help only in the old regime.",
+      "Up to ₹1.25 lakh of long-term equity gains is tax-free in either regime.",
     ],
-    bodyMarkdown: `Between **December and March**, two financial bottlenecks hit almost every Indian earner: your **Advance Tax December instalment (due December 15)** and your employer's **final investment proof verification window** (typically January–February, before March TDS reconciliation locks your final Form 16).
+    bodyMarkdown: `You have until 31 March 2027 to make payments that reduce tax for FY 2026-27. First decide your regime. In the new regime there is little left to buy: the main items are the employer's NPS contribution and using the ₹1.25 lakh yearly exemption on equity gains. The 80C, health insurance and HRA steps below help only in the old regime.
 
-Instead of rushing into high-commission lock-in plans in March, use December to audit your actual tax numbers systematically with our [Tax Regime Break-Even Calculator](/tax-regime-break-even) and [Income Tax Calculator](/calculators/income-tax).
+## Key tax dates from December 2026 to March 2027
 
-## Step 1: Confirm Your Actual Tax Regime Break-Even
+| Date | What is due |
+| --- | --- |
+| 31 December 2026 | Late or revised return for FY 2025-26; revising later has a fee |
+| January to February 2027 | Investment proofs to your employer (the date is set by the employer) |
+| 15 March 2027 | Last advance tax instalment |
+| 31 March 2027 | Last day for tax-saving payments for FY 2026-27 |
 
-After Budget revisions widening the New Tax Regime slabs and expanding the Section 87A rebate up to **₹12,00,000 taxable income** (effectively **₹12,75,000 gross salary** after the ₹75,000 standard deduction), buying fresh Section 80C tax-savers often yields **zero net tax savings** if the New Regime already beats the Old Regime for your profile.
+## Step 1: pick the tax regime
 
-| Gross Salary Income | Total Old Regime Deductions Needed to Beat New Regime | Practical Verdict for Most Earners |
-|---|---|---|
-| **₹12.75 Lakh** | Over **₹4.00 Lakh+** (nearly impossible without high HRA + Home Loan + 80C + 80D) | New Regime pays ₹0 tax cleanly via 87A rebate |
-| **₹15.00 Lakh** | Roughly **₹5.50 Lakh+** | New Regime wins unless paying large metro HRA + home loan interest |
-| **₹24.00 Lakh+** | Above **₹7.75 Lakh – ₹8.50 Lakh** | Audit exact numbers via Break-Even calculator before locking cash |
+The old regime helps only if your deductions are large. On top of the ₹50,000 standard deduction you need about:
 
-Check your own numbers on our [Zero-Tax Salary Calculator](/calculators/zero-tax-salary) before committing ₹1.5 lakh to ELSS or PPF.
+| Salary | Deductions needed for the old regime to win |
+| --- | --- |
+| ₹12.75 lakh | More than ₹7.25 lakh |
+| ₹15 lakh | More than ₹5.44 lakh |
+| ₹20 lakh | More than ₹7.08 lakh |
+| ₹25 lakh | More than ₹8 lakh |
 
-## Step 2: Use Legal Deductions Allowed Even in New Tax Regime
+If you are not close, stop here and stay in the new regime. The [tax regime break-even tool](/tax-regime-break-even) checks your own figures.
 
-Even if you opt for the **New Tax Regime**, two major exemptions still trim your taxable salary when structured cleanly through payroll before March:
+## Step 2: old regime payments to finish
 
-1. **Employer Corporate NPS — Section 80CCD(2):** Your employer's direct contribution to your Tier-1 NPS account (up to **14% of Basic + DA** in the New Regime) is completely tax-exempt over and above the ₹75,000 standard deduction. Ask HR whether salary restructuring is still open before January payroll freeze, and model retirement growth in our [NPS Calculator](/calculators/nps).
-2. **EPF Employer Share (up to ₹7.5 Lakh combined cap):** Employer contribution to EPF up to 12% of Basic stays tax-exempt (combined EPF + NPS + Superannuation employer cap is ₹7.5 lakh/year).
-3. **Standard Deduction:** Flat ₹75,000 deduction automatically applied for salaried & pension income (no bills or proofs required).
+- **80C, up to ₹1.5 lakh:** count EPF, home loan principal, children's tuition fees and life insurance premium first. Fill only the gap with PPF, ELSS or a 5-year FD.
+- **NPS, ₹50,000 extra** above the 80C limit.
+- **Health insurance:** up to ₹25,000 for your family and ₹25,000 for parents, or ₹50,000 if they are 60 or older.
+- **Home loan interest:** up to ₹2 lakh on a home you live in.
+- **HRA:** collect rent receipts, and your landlord's PAN if rent is above ₹1 lakh a year. Eight cities now count for the [50% HRA limit](/blog/hra-exemption-calculator-india).
 
-## Step 3: For Old Regime Filers — Avoid the Last-Minute ULIP/Endowment Trap
+The 2025 Act has new section numbers. 80C is now section 123, 80CCD is 124 and 80D is 126.
 
-If you have large Home Loan interest (Section 24b up to ₹2 lakh), full metro HRA exemption, Section 80C (₹1.5 lakh), Section 80CCD(1B) (₹50,000 NPS), and senior-citizen parent Section 80D health insurance (₹50,000), and the Old Regime still saves you tax:
+## Step 3: steps that help in either regime
 
-- **Prefer liquidity & compounding first:** Count EPF deducted from your salary + Term Life Insurance premium + children's school tuition fees *before* putting extra money in Section 80C. You may already have ₹1,00,000+ filled automatically.
-- **Fill any remaining 80C gap cleanly:** Use [ELSS Mutual Funds](/glossary/elss) (3-year lock-in, equity wealth creation) or [PPF](/calculators/ppf) (for safe fixed-income debt allocation). Avoid multi-year endowment/money-back insurance policies sold solely as "tax savers".
-- **Upgrade Health Insurance u/s 80D:** Up to ₹25,000 for self/spouse/children plus ₹25,000–₹50,000 for parents is both an essential financial risk shield and an Old Regime tax deduction. Verify options in our [Term vs ULIP vs Endowment guide](/comparisons/term-vs-ulip-vs-endowment).
+- **Use the ₹1.25 lakh equity exemption.** Long-term gains on listed shares and equity funds are tax-free up to ₹1.25 lakh a year. You can sell units held for over 12 months and buy again. Selling a few days before 31 March avoids settlement delays.
+- **Set off losses.** A short-term loss can reduce short-term or long-term gains. A long-term loss reduces only long-term gains.
+- **Ask about employer NPS.** Up to 14% of basic pay and DA is deductible in the new regime.
+- **Pay advance tax** if the tax left after TDS is ₹10,000 or more.
 
-## Step 4: December 15 Advance Tax & Freelancer Checklist
+## Step 4: keep small accounts active
 
-Salaried employees rarely owe advance tax if Form 16 covers salary TDS — **unless** they have capital gains from equity/mutual fund redemptions, consulting side-income, or large bank FD interest. Under Section 208, if your estimated net tax unpaid after TDS exceeds **₹10,000**, you must pay advance tax in four instalments:
+Deposit at least ₹500 in PPF, ₹250 in Sukanya Samriddhi and ₹1,000 in NPS Tier 1 by 31 March, in either regime. Missing it can mean a penalty or a frozen account.
 
-- **15 June:** 15% of annual tax due
-- **15 September:** 45% cumulative
-- **15 December:** **75% cumulative**
-- **15 March:** 100% cumulative
+## Step 5: give proof to your employer
 
-Freelancers using [Presumptive Taxation u/s 44ADA](/glossary/advance-tax) (declaring 50% of gross professional receipts up to ₹75 lakh as taxable profit) get a major relief: they can pay **100% of their advance tax in a single instalment on or before 15 March** without facing Section 234C quarterly interest.
+Employers use Form 124, which replaced Form 12BB, for deduction claims. If you miss the employer's date, more TDS is cut, but you can still claim the deduction in your return.
 
-## Step 5: Smart Portfolio Tax-Loss Harvesting Before March 31
-
-Long-term capital gains (LTCG) above **₹1.25 lakh per financial year** on listed equity and equity mutual funds are taxed at 12.5%, while short-term gains (STCG <12 months) face 20% under current capital gains rules ([Capital Gains Guide](/blog/capital-gains-tax-mutual-funds-shares)). Before March:
-
-- **Realise ₹1.25 lakh of LTCG exemption:** Consider selling and re-buying performing equity funds/stocks up to ₹1.25 lakh profit to step up your acquisition cost tax-free (just remember stamp duty/exit loads and STT).
-- **Book Genuine Underperformers:** Realising genuine STCL/LTCL losses before March 31 offsets taxable gains made earlier in the same financial year — never let wash-style mistakes alter your core asset allocation.`,
+Compare where to put money in [tax-saving investments](/blog/best-tax-saving-investments-india), and check the result on the [income tax calculator](/calculators/income-tax).`,
     faq: [
-      {
-        q: "Can I still switch from New Regime to Old Regime when filing my ITR in July 2027?",
-        a: "Yes, if you are a salaried individual without business/professional income and file your ITR on or before the original Section 139(1) due date. Even if your employer deducted TDS under the New Regime, you can recalculate and claim the difference at ITR filing (provided you keep genuine investment & HRA proofs).",
-      },
-      {
-        q: "Does Employer NPS u/s 80CCD(2) work in the New Tax Regime?",
-        a: "Yes. Employer contributions directly routed to your Tier-1 NPS account up to 14% of Basic + DA qualify for deduction under the New Tax Regime, making Corporate NPS one of the highest-impact pre-tax tools for salaried earners.",
-      },
-      {
-        q: "Is advance tax mandatory if all my income is salary?",
-        a: "Not on salary alone, because employers deduct TDS monthly. However, if you redeemed profitable equity funds, earned freelance fees, or accrued significant bank FD interest taking extra unpaid tax above ₹10,000, advance tax applies.",
-      },
-      {
-        q: "What documents are needed for HRA proof submission to HR in January?",
-        a: "Rent receipts covering paid months, rental agreement copy, and landlord PAN if annual rent exceeds ₹1,00,000 (₹8,333/month). Keep bank transfer proof in case of future verification.",
-      },
+      { q: "Can I invest on 1 April and claim it for FY 2026-27?", a: "No. The payment must reach the scheme by 31 March 2027. Online payments on the last day can be late, so finish a few days early." },
+      { q: "Do I need new investments every year for 80C?", a: "No. EPF, tuition fees, insurance premium and home loan principal may already use the full ₹1.5 lakh. Add them up before you buy anything." },
     ],
   },
   {
     slug: "rbi-repo-rate-december-2026-emi-fd-impact",
-    title: "How RBI Repo Rate Decisions Affect Your Home Loan EMI & FD Rates in India",
-    metaTitle: "RBI Repo Rate Impact (2026): Home Loan EMI, EBLR & FD Interest Guide",
+    title: "RBI Repo Rate Rises to 6.00%: What It Means for EMIs and FDs",
+    metaTitle: "RBI Repo Rate 6.00% (Dec 2026): EMI and FD Impact",
     excerpt:
-      "Understand how RBI Monetary Policy Committee (MPC) repo rate decisions flow directly into floating-rate home loan EMIs via EBLR, vs why FD rates move differently. Includes EMI and tenure math.",
+      "RBI raised the repo rate from 5.50% to 6.00% on 4 December 2026. A ₹50 lakh, 20-year loan at 8% would cost ₹1,569 more a month. See EMI and FD effects.",
     category: "Loans",
-    readMinutes: 8,
+    readMinutes: 3,
     date: "Dec 9, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "rbi repo rate impact home loan emi",
       "eblr home loan reset",
@@ -200,81 +172,70 @@ Long-term capital gains (LTCG) above **₹1.25 lakh per financial year** on list
     ],
     art: { variant: "candles", palette: "deep" },
     keyTakeaways: [
-      "All retail floating-rate bank home loans sanctioned since October 2019 link to an External Benchmark (usually the RBI Repo Rate), requiring reset adjustments at least once every 3 months.",
-      "Banks typically preserve your monthly EMI amount when rates change and alter your remaining loan tenure first — tiny rate moves create huge multi-year tenure swings.",
-      "FD interest rates track bank liquidity and credit-deposit growth alongside the repo rate, meaning deposit rate cuts often precede or trail loan benchmark resets.",
-      "Use prepayment calculations rather than waiting passively for rate cuts to save lakhs in home loan interest.",
+      "RBI raised the repo rate from 5.50% to 6.00% on 4 December 2026.",
+      "A ₹50 lakh, 20-year loan costs ₹1,569 more a month if the rate goes from 8.00% to 8.50%.",
+      "An existing FD keeps its rate until it matures.",
     ],
-    bodyMarkdown: `Every two months, the Reserve Bank of India's Monetary Policy Committee (MPC) reviews the **policy repo rate** — the benchmark rate at which commercial banks borrow overnight liquidity from the RBI. For an Indian household paying a floating-rate home loan EMI or renewing Fixed Deposits, MPC decisions matter far beyond financial headlines.
+    bodyMarkdown: `RBI raised the repo rate by 0.50 percentage points, from 5.50% to 6.00%, on 4 December 2026. If your home loan is linked to the repo rate, its interest rate will rise by the same amount at the next reset. On a ₹50 lakh loan over 20 years, a move from 8.00% to 8.50% raises the EMI from ₹41,822 to ₹43,391, or ₹1,569 a month.
 
-Explore the full multi-decade dataset on our [RBI Repo Rate History Research Page](/research/rbi-repo-rate-history) and run your exact loan math with our [EMI Calculator](/calculators/emi).
+## RBI policy rates after the December 2026 meeting
 
-## Why Repo Rate Moves Hit Home Loans Faster Than Before
+| Rate | Level |
+| --- | --- |
+| Repo rate | 6.00% |
+| Standing Deposit Facility (SDF) | 5.75% |
+| Marginal Standing Facility (MSF) and Bank Rate | 6.25% |
 
-Before October 2019, banks priced loans on internal cost-of-funds formulas (BPLR, Base Rate, MCLR) that passed RBI rate cuts down very slowly. Following RBI's **External Benchmark Lending Rate (EBLR)** mandate, every new floating-rate retail housing, auto, or MSME loan from scheduled commercial banks links transparently to an external benchmark — overwhelmingly the **RBI Policy Repo Rate + bank spread**.
+The rate-setting committee voted 5 to 1 for the rise. RBI expects average inflation of 5.3% for FY 2026-27. The next meeting is on 3 to 5 February 2027. Past changes are in our [RBI repo rate history](/research/rbi-repo-rate-history).
 
-- **Quarterly Mandatory Reset:** Under RBI guidelines, EBLR-linked rates must reset **at least once every three months**. Some large banks pass repo rate changes in the next billing cycle itself.
-- **Older MCLR / Base Rate Borrowers Beware:** If your home loan started prior to 2019 and you never formally requested an EBLR switchover, your rate still lags behind external benchmark downward adjustments. Checking your sanction letter can easily reveal a 0.50%–1.00% gap.
+## How much a home loan EMI rises
 
-## What a 0.25% or 0.50% Repo Change Means in Rupees
+For a 20-year loan, with the rate going up by the full 0.50 points:
 
-When the repo rate moves, most banks keep your monthly EMI unchanged by default and adjust **remaining tenure** instead — unless the extended tenure breaches retirement age limits.
+| Loan | EMI at 8.00% | EMI at 8.50% | Extra a month |
+| --- | --- | --- | --- |
+| ₹25 lakh | ₹20,911 | ₹21,696 | ₹785 |
+| ₹50 lakh | ₹41,822 | ₹43,391 | ₹1,569 |
+| ₹75 lakh | ₹62,733 | ₹65,087 | ₹2,354 |
 
-Consider a **₹50,00,000 Home Loan for 20 years (240 months)**:
+Check your own loan on the [EMI calculator](/calculators/emi).
 
-| Effective Home Loan Rate | Monthly EMI (20-Yr Fixed Tenure) | Total Interest Paid Over 20 Years | Difference vs 8.50% |
-|---|---|---|---|
-| **9.00%** | ₹44,986 | ₹57,96,711 | +₹3,82,833 more interest |
-| **8.50% (Baseline)** | ₹43,391 | ₹54,13,878 | Baseline |
-| **8.25% (-25 bps)** | ₹42,603 | ₹52,24,788 | **₹1,89,090 saved** |
-| **8.00% (-50 bps)** | ₹41,822 | ₹50,37,281 | **₹3,76,597 saved** |
+## Higher EMI or longer loan
 
-If your EMI stays locked at ₹44,986 while the interest rate drops from 9.00% to 8.25%, your loan ends roughly **20–24 months early** without paying a single extra rupee! Verify this exact scenario on our [Home Loan Prepayment Calculator](/calculators/home-loan-prepayment).
+Banks often keep the EMI the same and add months instead. On the ₹50 lakh example, keeping the EMI at ₹41,822 stretches a new 20-year loan from 240 to about 266 months. You would pay for more than two extra years. RBI rules require lenders to let you choose a higher EMI, a longer term or a mix of both when the rate resets.
 
-## Why Fixed Deposit (FD) Rates React Differently
+If you can afford it, the higher EMI costs less in total. A part-payment also helps. Our page on [loan prepayment vs investing](/comparisons/loan-prepayment-vs-investing) compares the two uses of spare money.
 
-Unlike EBLR loans, Fixed Deposit rates are **not formula-linked to the repo rate**. Banks price FD tenures based on three competing forces:
+## Which loans change and when
 
-1. **System Liquidity Deficit or Surplus:** When corporate advance tax outflows (like mid-December) tighten banking liquidity, banks keep 1–2 year special FD rates elevated to attract deposits even during neutral/easing cycles.
-2. **Credit-to-Deposit (CD) Ratio Pressure:** Fast loan growth pushes banks to compete aggressively for retail sticky deposits in the 18-month to 3-year bucket.
-3. **Existing FD Lock-In Rule:** Your active FD rate stays contractually locked until maturity — rate cuts only impact fresh deposits and auto-renewals.
+| Loan type | What happens |
+| --- | --- |
+| Floating rate, linked to the repo rate | Changes by the full amount at the next reset, at least once in three months |
+| Floating rate, linked to MCLR | Changes later and by less, at the bank's reset date |
+| Fixed-rate personal or car loan | No change to the present loan |
+| New loans | Priced at the new rate |
 
-That creates an actionable playbook: **when expectations point toward easing rates over the coming 6–12 months, avoid keeping surplus long-term emergency money in short 90-day FDs**. Lock core multi-year FD tranches (or [laddered FDs](/calculators/fd)) while peak rates persist.
+## What it means for fixed deposits
 
-## 4 Practical Actions Borrowers & Savers Can Take Right Now
+An existing FD keeps its rate. New FDs may pay more, but each bank decides when and by how much. SBI revised its rate page on 15 December 2026 and HDFC Bank on 16 December 2026. SBI now pays 6.50% for one year and HDFC Bank 6.60%. The full list is in [how to compare FD and savings rates](/blog/savings-account-vs-fixed-deposit).
 
-1. **Ask Your Bank for Tenure Reduction Instead of Lower EMI:** When rates ease, keeping your EMI constant knocks years off your principal repayment schedule.
-2. **Audit Your EBLR Spread:** Banks charge *Repo Rate + Spread* (e.g., credit risk + business spread). Strong 780+ CIBIL profiles today often qualify for narrower spreads than borrowers got 3–4 years ago; requesting a conversion or balance-transfer quote can lower your rate immediately.
-3. **Prepay 1 Extra EMI Every Year:** Prepaying just 5% of outstanding principal once a year slashes a 20-year loan nearly in half regardless of RBI cycles. Compare investing vs prepaying via our [Loan Prepayment vs Investing Guide](/comparisons/loan-prepayment-vs-investing).
-4. **Match Debt Assets to Time Horizon:** Keep 6 months of expenses in liquid funds or sweep-in/laddered FDs, and allocate long-term 7+ year goals into diversified equity SIPs using our [SIP Calculator](/calculators/sip).`,
+If you have a deposit maturing soon, compare rates again on that day. Splitting a large deposit across different terms means you are not tied to one rate.`,
     faq: [
-      {
-        q: "How long does it take for my home loan EMI to change after an RBI repo rate cut?",
-        a: "For EBLR (repo-linked) loans from scheduled banks, RBI mandates resets at least once every quarter. Depending on your bank's reset cycle date, the revision appears within 1 to 3 months. NBFC and housing finance company PLR-linked loans vary by lender.",
-      },
-      {
-        q: "When rates drop, does my existing Fixed Deposit interest rate drop too?",
-        a: "No. Fixed Deposits lock in the contracted interest rate on the day you open them until the maturity date. Rate revisions apply only to new deposits, recurring deposits started afterward, or renewals after maturity.",
-      },
-      {
-        q: "Can I reduce my home loan interest rate without transferring to another bank?",
-        a: "Yes. Check your lender's current card rate for your CIBIL band. Most banks allow existing EBLR or MCLR borrowers to pay a nominal conversion fee to align their spread or switch legacy MCLR loans onto EBLR.",
-      },
-      {
-        q: "Should I hold cash in FD or prepay my home loan?",
-        a: "If your post-tax FD return (e.g., 7.2% minus 30% slab = ~5.0% post-tax) is far below your 8.5%+ home loan rate, prepaying high-interest loan principal usually delivers a superior risk-free return once your emergency fund is intact.",
-      },
+      { q: "Will my EMI go up from January 2027?", a: "It depends on your loan's reset date. Repo-linked loans must be reset at least once every three months, so the change should come by early March 2027. Your loan statement shows the date." },
+      { q: "Can I move my loan to a cheaper bank?", a: "Yes. Banks and other lenders cannot charge a prepayment fee on floating-rate home loans taken by individuals. The new bank may charge processing and legal fees, so compare the total." },
+      { q: "Should I switch to a fixed-rate loan?", a: "A fixed rate protects you from further rises but usually starts higher, and there may be a conversion fee. Ask for both figures in writing and compare the total cost over the years left." },
     ],
   },
   {
     slug: "section-87a-rebate-12-lakh-tax-free-salary-guide",
-    title: "Section 87A Tax Rebate Explained: Zero Income Tax Up to ₹12 Lakh Under New Regime",
-    metaTitle: "Section 87A Rebate Guide (FY 2025-26 & 2026-27): ₹12L Limit & Marginal Relief",
+    title: "Section 87A Rebate: Zero Tax up to ₹12.75 Lakh Salary",
+    metaTitle: "Section 87A Rebate 2026-27: Tax-Free up to ₹12.75 Lakh",
     excerpt:
-      "How the Section 87A tax rebate works under the New Tax Regime for FY 2025-26 and FY 2026-27: understand the ₹12 lakh taxable income threshold, ₹12.75 lakh salaried effective zero-tax limit, marginal relief math, and capital gains exclusions.",
+      "The new regime rebate makes tax nil up to ₹12 lakh taxable income, or ₹12.75 lakh salary. See how marginal relief limits the tax just above that level.",
     category: "Tax",
-    readMinutes: 9,
+    readMinutes: 3,
     date: "Dec 9, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "section 87a rebate 12 lakh",
       "zero income tax 12.75 lakh salary",
@@ -284,93 +245,76 @@ That creates an actionable playbook: **when expectations point toward easing rat
     ],
     art: { variant: "shield", palette: "forest" },
     keyTakeaways: [
-      "Under the revised New Tax Regime (FY 2025-26 / AY 2026-27 onwards), resident individuals with normal taxable income up to ₹12,00,000 pay ₹0 income tax via Section 87A rebate (up to ₹60,000).",
-      "Salaried employees and pensioners also get the ₹75,000 Standard Deduction — making gross salary up to ₹12,75,000 effectively tax-free before Employer NPS u/s 80CCD(2).",
-      "Marginal relief cushions incomes just slightly above ₹12,00,000 (roughly ₹12.00L–₹12.75L taxable) so tax never exceeds the incremental income above ₹12L.",
-      "Critical trap: special-rate income like Short-Term Capital Gains (20% u/s 111A) and Long-Term Capital Gains (12.5% u/s 112A above ₹1.25L exemption) do NOT qualify for Section 87A rebate.",
+      "Taxable income up to ₹12 lakh, or a salary of ₹12.75 lakh, pays no tax in the new regime.",
+      "Marginal relief limits the tax just above ₹12 lakh.",
+      "The rebate does not cover equity gains taxed at 12.5% or 20%.",
     ],
-    bodyMarkdown: `Zero income tax up to **₹12 lakh** (and **₹12.75 lakh for salaried employees**) has reshaped tax planning across India. Yet many taxpayers still get hit with surprise tax demands on filing because they misunderstand two critical nuances: **Section 87A marginal relief** and **special-rate capital gains exclusions**.
+    bodyMarkdown: `In the new tax regime, a resident individual pays no income tax if taxable income is ₹12 lakh or less in FY 2026-27. For a salaried person the limit is ₹12.75 lakh, because the ₹75,000 standard deduction comes off first. This is done through a rebate of up to ₹60,000. It was section 87A in the 1961 Act and is section 156 in the Income-tax Act, 2025.
 
-Run your salary, bonus, and capital gains mix through our [Zero-Tax Salary Calculator](/calculators/zero-tax-salary) and [In-Hand Salary Estimator](/in-hand-salary/12-lpa) for exact numbers.
+## How the ₹60,000 rebate works
 
-## How the ₹12 Lakh Zero-Tax Formula Actually Works
+The new regime still has slabs below ₹12 lakh. The rebate cancels the tax they produce.
 
-Important point: **Section 87A does NOT make slabs ₹0% up to ₹12 lakh**. The normal New Tax Regime progressive slabs still calculate tax from ₹4,00,001 onwards — and if your net taxable income stays **at or below ₹12,00,000**, Section 87A wipes out the entire slab tax (up to ₹60,000 rebate).
+| Part of taxable income | Rate | Tax |
+| --- | --- | --- |
+| First ₹4 lakh | Nil | ₹0 |
+| ₹4 lakh to ₹8 lakh | 5% | ₹20,000 |
+| ₹8 lakh to ₹12 lakh | 10% | ₹40,000 |
+| Total before rebate | | ₹60,000 |
+| Rebate | | ₹60,000 |
+| Tax to pay | | Nil |
 
-| Net Taxable Income Slab (New Regime) | Statutory Slab Rate | Slab Tax on ₹12,00,000 |
-|---|---|---|
-| Up to ₹4,00,000 | Nil | ₹0 |
-| ₹4,00,001 – ₹8,00,000 | 5% | ₹20,000 |
-| ₹8,00,001 – ₹12,00,000 | 10% | ₹40,000 |
-| **Total Slab Tax Before Rebate** | — | **₹60,000** |
-| **Less: Section 87A Rebate** | Eligible if taxable normal income ≤ ₹12,00,000 | **−₹60,000** |
-| **Final Tax + 4% Cess** | — | **₹0** |
+## Marginal relief just above ₹12.75 lakh salary
 
-For a salaried employee earning **₹12,75,000**, deducting the **₹75,000 Standard Deduction** brings net taxable income down to **₹12,00,000** — triggering the full ₹60,000 rebate and **₹0 income tax**.
+Without relief, earning ₹1 above the limit would bring a tax bill of about ₹60,000. Marginal relief stops this. The tax before cess cannot be more than the amount by which taxable income goes above ₹12 lakh.
 
-## Marginal Relief: What If Taxable Income Is ₹12,20,000?
+| Salary | Taxable income | Slab tax | Tax after relief | Final tax with 4% cess |
+| --- | --- | --- | --- | --- |
+| ₹12,75,000 | ₹12,00,000 | ₹60,000 | Nil | Nil |
+| ₹12,85,000 | ₹12,10,000 | ₹61,500 | ₹10,000 | ₹10,400 |
+| ₹13,00,000 | ₹12,25,000 | ₹63,750 | ₹25,000 | ₹26,000 |
+| ₹13,25,000 | ₹12,50,000 | ₹67,500 | ₹50,000 | ₹52,000 |
+| ₹13,50,000 | ₹12,75,000 | ₹71,250 | ₹71,250 | ₹74,100 |
 
-Without marginal relief, earning even ₹20,000 above the ₹12,00,000 cliff would suddenly trigger the full ₹63,000 slab tax + cess — leaving you poorer after a raise! **Section 87A marginal relief** prevents that cliff:
+Relief ends when taxable income reaches about ₹12,70,588, which is a salary of about ₹13,45,588. Above that, normal slab tax is lower than the relief amount.
 
-- **The Core Rule:** For taxable normal incomes slightly exceeding ₹12,00,000, the total basic income tax payable (before 4% cess) cannot exceed the extra income earned above ₹12,00,000.
-- **Worked Example — ₹12,20,000 Net Taxable Income (₹12.95L Gross Salary):**
-  - Regular slab tax calculation: ₹0 + ₹20,000 (5% on ₹4L–₹8L) + ₹40,000 (10% on ₹8L–₹12L) + ₹3,000 (15% on ₹20,000) = **₹63,000**.
-  - Income above ₹12,00,000 cliff: **₹20,000**.
-  - Since ₹63,000 > ₹20,000, marginal relief caps basic tax at **₹20,000** (saving ₹43,000!). Adding 4% Health & Education Cess gives **₹20,800** total tax.
-- Above roughly **₹12,70,588** of taxable income (~**₹13.45 lakh gross salary**), regular slab tax matches the excess above ₹12 lakh and marginal relief phases out naturally.
+## Income the rebate does not cover
 
-## The Biggest Trap: Capital Gains & Special-Rate Income
+The new regime rebate does not apply to tax at special rates. The common ones are:
 
-Here is the single biggest surprise taxpayers discover in AIS during ITR filing:
+- short-term gains on listed shares and equity funds, taxed at 20%
+- long-term gains on them above ₹1.25 lakh a year, taxed at 12.5%
+- crypto gains and lottery winnings, taxed at 30%
 
-**Section 87A rebate applies ONLY to normal slab-rate income** (salary, FD/savings interest, business/freelance profit, rental income). Following Finance Act clarifications and e-filing portal rules:
+So a person with ₹9 lakh of salary and ₹50,000 of short-term share gains pays tax on the gains even though the salary is tax-free.
 
-- **STCG u/s 111A (Listed stocks / Equity mutual funds sold within 12 months, taxed at 20%):** Does **NOT** qualify for Section 87A rebate — you still pay 20% tax + 4% cess on those equity gains even if your salary is ₹8 lakh!
-- **LTCG u/s 112A (Listed equity above ₹1.25 lakh annual exemption, taxed at 12.5%):** Explicitly barred from Section 87A rebate under statutory terms of Section 112A(6).
-- **Lottery / Gaming / Crypto (VDA u/s 115BBH at 30%):** Special-rate flat 30% tax cannot be waived by 87A rebate.
+## Rebate in the old regime
 
-### Example of How This Traps Investors:
-Suppose your salary is ₹10,75,000 (net taxable salary ₹10,00,000 after ₹75k standard deduction) and you also book **₹1,00,000 Short-Term Capital Gains** on equity shares:
-- Slab tax on ₹10L salary = ₹40,000 -> **₹0 after 87A rebate**.
-- STCG tax on ₹1,00,000 u/s 111A (20%) = **₹20,000 + 4% cess = ₹20,800 payable**, even though total income (₹11L) is below ₹12 lakh!
+The old regime rebate is smaller: up to ₹12,500, and only if taxable income is ₹5 lakh or less. There is no marginal relief for this rebate in the old regime.
 
-## Pushing Beyond ₹12.75 Lakh With Legal Salary Structuring
+## Who gets the rebate
 
-If your CTC sits between ₹13 lakh and ₹14.5 lakh, check if **Employer NPS contribution u/s 80CCD(2)** brings your *net taxable income* back inside ₹12,00,000:
-- Suppose Gross Salary = ₹13,50,000 with Basic Salary = ₹6,75,000.
-- Standard Deduction = ₹75,000.
-- Employer 14% NPS (on ₹6.75L Basic) = ₹94,500 deductible u/s 80CCD(2).
-- Net Taxable Income = ₹13,50,000 − ₹75,000 − ₹94,500 = **₹11,80,500** -> qualifies cleanly for **₹0 tax via Section 87A**!
+- Resident individuals, including senior citizens.
+- Not NRIs, HUFs, firms or companies.
 
-Check your exact break-even on our [Income Tax Calculator](/calculators/income-tax) and review India's historical slab changes on [Income Tax Slabs History](/research/income-tax-slabs-history).`,
+You do not apply for it. The tax return works it out. You still have to file a return if your income is above the basic exemption limit, even when the tax is nil.
+
+Check your own salary on the [zero-tax salary checker](/calculators/zero-tax-salary) or the [income tax calculator](/calculators/income-tax). To see tax at higher salaries, read [old vs new tax regime](/blog/old-vs-new-tax-regime-comparison).`,
     faq: [
-      {
-        q: "Does Section 87A ₹12 lakh rebate apply to the Old Tax Regime too?",
-        a: "No. Under the Old Tax Regime, the Section 87A rebate limit remains ₹5,00,000 of net taxable income (maximum ₹12,500 rebate). The ₹12,00,000 rebate applies strictly under the New Tax Regime (Section 115BAC).",
-      },
-      {
-        q: "Are Non-Resident Indians (NRIs) eligible for Section 87A tax rebate?",
-        a: "No. Section 87A applies strictly to Resident Individuals under the Income-tax Act. NRIs do not get the ₹12 lakh 87A rebate and pay slab tax from ₹4 lakh onwards under the New Regime.",
-      },
-      {
-        q: "Why do I still need to file an ITR if my Section 87A tax liability is ₹0?",
-        a: "Filing an ITR is mandatory whenever your gross total income before deductions/rebates exceeds the basic exemption limit (₹4,00,000 under the New Regime) — and filing is also the only way to claim refunds on TDS deducted by banks or employers.",
-      },
-      {
-        q: "Does FD interest count toward the ₹12 lakh limit for Section 87A?",
-        a: "Yes — savings and Fixed Deposit interest is taxed at normal slab rates, so it counts inside your ₹12,00,000 taxable limit AND qualifies for the 87A rebate as long as total normal taxable income stays at or below ₹12,00,000.",
-      },
+      { q: "Can employer NPS raise the tax-free salary above ₹12.75 lakh?", a: "Yes. An employer's NPS contribution of up to 14% of basic pay and DA is deductible in the new regime. That lowers taxable income, so a higher total package can still come within ₹12 lakh." },
+      { q: "Will my employer cut TDS if my salary is ₹12.75 lakh?", a: "Not if that is your only income and you are in the new regime. If you tell your employer about other income, TDS may apply." },
     ],
   },
   {
     slug: "youtube-1-million-subscribers-and-100m-views-income-india",
-    title: "YouTube 1 Million Subscribers & 100M Views Income in India (2026)",
-    metaTitle: "1M Subscribers & 100M Views YouTube Income India (2026 ₹/Mo)",
+    title: "YouTube Income in India: 1 Million Subscribers, 100M Views",
+    metaTitle: "YouTube Income: 1M Subscribers and 100M Views in India",
     excerpt:
-      "How much does a 1M or 2M subscriber YouTuber earn per month in India? Plus exact AdSense payout for 100 million views, 1M gaming channel views & Section 44ADA creator tax.",
+      "YouTube pays for views, not subscribers. At an RPM of ₹20 to ₹50, 100 million long-video views earn ₹20 lakh to ₹50 lakh. See Shorts, tax and examples.",
     category: "Career",
-    readMinutes: 9,
+    readMinutes: 3,
     date: "Dec 24, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "1 million subscribers youtube income india",
       "100 million views on youtube money in india",
@@ -381,75 +325,56 @@ Check your exact break-even on our [Income Tax Calculator](/calculators/income-t
     ],
     art: { variant: "graph-up", palette: "forest" },
     keyTakeaways: [
-      "A 1 Million subscriber YouTube channel in India earns an estimated ₹25,000 to ₹4.5 lakh per month from AdSense alone (averaging 1M–3M monthly long-form views), rising to ₹3 lakh–₹12 lakh+ monthly with brand sponsorships.",
-      "100 Million (10 Crore) long-form views in India generate an estimated ₹25 lakh–₹80 lakh on entertainment/vlog channels, ₹70 lakh–₹1.8 crore on tech channels, and ₹90 lakh–₹2.5 crore on personal finance channels.",
-      "For Gaming channels, 1 Million long-form Indian views pay roughly ₹30,000–₹60,000 (₹30–₹60 RPM), while 1 Million YouTube Shorts views pay ₹1,500–₹3,500 across niches.",
-      "Under Section 44ADA presumptive taxation, Indian creators up to ₹75 lakh annual receipts declare 50% profit — meaning ₹24 lakh annual YouTube revenue can legally pay ₹0 tax via the New Regime ₹12 lakh rebate.",
+      "YouTube pays for ad views, not for subscribers.",
+      "At an RPM of ₹20 to ₹50, 100 million long-video views would earn ₹20 lakh to ₹50 lakh before tax.",
+      "YouTube income is normally business income, taxed at slab rates after expenses.",
     ],
-    bodyMarkdown: `**Quick answer:** In India in December 2026, a **1 Million subscriber YouTube channel earns roughly ₹25,000 to ₹4,50,000 per month from Google AdSense** (roughly ₹3 lakh–₹12 lakh+ including sponsorships), while **100 Million (10 Crore) long-form views earn roughly ₹25 lakh to ₹2.5 crore** depending on niche. These are estimates based on ₹25–₹250 RPM; [see our sources](/blog/youtube-earnings-per-million-views-india#youtube-cpm-and-rpm-rates-in-india-2026).
+    bodyMarkdown: `YouTube does not pay for subscribers. A channel with 1 million subscribers can earn very little or a lot, depending on views. Ad income is views ÷ 1,000 × RPM, where RPM is what you keep per 1,000 views. At an RPM of ₹20 to ₹50, 100 million long-video views would earn about ₹20 lakh to ₹50 lakh before tax.
 
-Run your exact monthly views and niche mix through our [YouTube Earnings Calculator India](/calculators/youtube-earnings) or read the [1 Million Views on YouTube Money India Breakdown](/blog/youtube-earnings-per-million-views-india).
+## What 100 million YouTube views could earn
 
-## YouTube Monthly Income by Subscriber Tier in India (2026)
+| RPM you receive | 10 lakh views | 1 crore views | 10 crore (100 million) views |
+| --- | --- | --- | --- |
+| ₹2 | ₹2,000 | ₹20,000 | ₹2,00,000 |
+| ₹5 | ₹5,000 | ₹50,000 | ₹5,00,000 |
+| ₹20 | ₹20,000 | ₹2,00,000 | ₹20,00,000 |
+| ₹50 | ₹50,000 | ₹5,00,000 | ₹50,00,000 |
+| ₹100 | ₹1,00,000 | ₹10,00,000 | ₹1,00,00,000 |
 
-YouTube does not pay fixed salary per subscriber—payouts depend on **monthly monetised views** and **niche RPM (Revenue Per 1,000 Views)**. Still, active Indian channels cluster into predictable monthly bands:
+The RPM values are examples. YouTube does not publish an average for India. Shorts normally sit near the low end and long videos higher up. Your own RPM is in YouTube Studio under Revenue. The [YouTube earnings calculator](/calculators/youtube-earnings) lets you test it.
 
-| Subscriber Milestone | Typical Monthly Views | Est. Monthly AdSense (INR) | Total Monthly Income *(With Brand Deals)* |
-|---|---|---|---|
-| **100K Subscribers** *(Silver Play)* | 1 Lakh – 3 Lakh | ₹2,500 – ₹45,000 | ₹25,000 – ₹1,20,000 |
-| **500K Subscribers** | 5 Lakh – 15 Lakh | ₹12,500 – ₹2,25,000 | ₹1,20,000 – ₹5,00,000 |
-| **1 Million Subscribers** *(Gold Play)* | 10 Lakh – 30 Lakh | **₹25,000 – ₹4,50,000** | **₹3,00,000 – ₹12,00,000** |
-| **2 Million Subscribers** | 20 Lakh – 60 Lakh | ₹50,000 – ₹9,00,000 | ₹6,00,000 – ₹25,00,000 |
-| **5 Million Subscribers** | 50 Lakh – 1.5 Cr | ₹1,25,000 – ₹22,50,000 | ₹15,00,000 – ₹50,00,000+ |
-| **1 Crore (10M) Subscribers** *(Diamond)* | 1 Cr – 5 Cr | ₹2,50,000 – ₹75,00,000 | ₹30,00,000 – ₹1.5 Crore+ |
+## What 1 million subscribers could mean per month
 
-*Note: Channels relying mainly on YouTube Shorts need 5x–10x higher monthly view volume to match the AdSense revenue of a long-form channel at the same subscriber tier.*
+Subscribers help only when they watch. Three made-up channels show the range, all at an RPM of ₹40 for long videos:
 
-## Payout for 1M, 10M, 100M & 1 Billion YouTube Views in India
+| Channel | Long-video views a month | Ad income a month |
+| --- | --- | --- |
+| Rarely posts | 2 lakh | ₹8,000 |
+| Posts every week | 20 lakh | ₹80,000 |
+| Posts often, wide reach | 1 crore | ₹4,00,000 |
 
-Whether you are tracking a viral long-form documentary or scaling Shorts reach, here is what each view milestone pays across Indian advertiser niches:
+## Why YouTube RPM differs so much
 
-| Total Views | Gaming Channel | Vlogs / Entertainment | Tech & Education | Finance & Business | YouTube Shorts |
-|---|---|---|---|---|---|
-| **1 Million (10 Lakh)** | ₹30,000 – ₹60,000 | ₹25,000 – ₹80,000 | ₹70,000 – ₹1.8L | ₹90,000 – ₹2.5L | ₹1,500 – ₹3,500 |
-| **10 Million (1 Crore)** | ₹3L – ₹6L | ₹2.5L – ₹8L | ₹7L – ₹18L | ₹9L – ₹25L | ₹15,000 – ₹35,000 |
-| **100 Million (10 Crore)** | ₹30L – ₹60L | ₹25L – ₹80L | **₹70L – ₹1.8 Cr** | **₹90L – ₹2.5 Cr** | ₹1.5L – ₹3.5L |
-| **1 Billion (100 Crore)** | ₹3 Cr – ₹6 Cr | ₹2.5 Cr – ₹8 Cr | ₹7 Cr – ₹18 Cr | ₹9 Cr – ₹25 Cr | ₹15L – ₹35L |
+- **Topic:** advertisers pay more to reach people reading about finance, software or business than general entertainment.
+- **Viewer country:** ads shown in countries such as the US usually cost more than ads shown in India.
+- **Format:** creators get 55% of ad revenue on long videos. For Shorts it is 45% of a shared pool.
+- **Season:** advertisers often spend more around festivals.
 
-### Why 1 Million Gaming Views Earn Different Payouts
-Gaming channels in India attract young audiences (ages 13–24) with lower immediate purchasing intent for financial or B2B software ads. As a result:
-- **Standard mobile gaming (BGMI, Free Fire) long-form:** ₹20–₹50 RPM (**₹20,000–₹50,000 per 1M views**).
-- **PC / Console reviews & tech-gaming hardware:** ₹60–₹110 RPM (**₹60,000–₹1,10,000 per 1M views**), especially when NRIs/US/UK viewers exceed 10% of watch time.
-- Top Indian gaming creators make **65%+ of total income outside AdSense** through smartphone brand integrations, live Super Chats, and creator memberships.
+## Joining the YouTube Partner Program
 
-## Why Two Channels With 1M Subscribers Earn 10x Differently
+Ad income starts only after you join the YouTube Partner Program. The bar is 1,000 subscribers plus 4,000 watch hours in a year or 10 million Shorts views in 90 days. For new channels from 1 February 2027 it rises to [8,000 qualified watch hours or 20 million qualified Shorts views](https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/). Our [guide to starting a channel](/blog/youtube-channel-earn-money-india) covers the steps.
 
-1. **Shorts-Built vs Search-Built Subscribers:** A channel gaining 1M subscribers via Shorts often gets 2M Shorts views/month (~₹5,000 AdSense), whereas a personal-finance or SaaS tutorial channel with 1M subscribers averaging 2M long-form search views can clear about ₹1.8L–₹5L/month in AdSense alone.
-2. **8-Minute Mid-Roll Rule:** Enabling balanced mid-roll ad slots in videos longer than 8 minutes routinely adds **30%–50%** incremental RPM compared to sub-7-minute uploads.
-3. **Geography Mix:** Every 10% shift in viewer watch-hours toward **US, UK, Canada, UAE, or Australia** lifts blended channel RPM sharply because Western BFSI/software CPMs average ₹500–₹1,500 per 1K impressions.
+## Tax on YouTube income in India
 
-## Tax & GST Rules Once You Hit High Creator Income
+YouTube income is normally business income. You add up what you earned, take away expenses for making the videos, and pay tax on the rest at slab rates. For example, ₹20 lakh of receipts less ₹5 lakh of expenses leaves ₹15 lakh. In the new regime for FY 2026-27 the tax on ₹15 lakh is ₹1,09,200 including cess, if there is no other income.
 
-Once a creator crosses steady monthly payouts:
-- **Income Tax (Section 44ADA):** Creators qualify as specified/digital professionals up to ₹75 lakh gross receipts (where 95%+ receipts are digital, as Google Ireland/US wire transfers and brand NEFTs are). Declaring **50% deemed profit** cuts tax drastically — check exact tax with our [Income Tax Calculator](/calculators/income-tax) and [Section 87A ₹12L Zero-Tax Guide](/blog/section-87a-rebate-12-lakh-tax-free-salary-guide).
-- **GST Registration (₹20 Lakh Threshold):** Once total creator receipts (AdSense + Indian sponsorships) cross **₹20 lakh** in a financial year (₹10 lakh in special-category states), GST registration is mandatory; Google AdSense exports qualify for zero-rated LUT export treatment while domestic brand sponsorships require 18% GST invoicing.`,
+Some articles say creators can use presumptive tax for professionals and declare only half their income. Whether YouTube work counts as a specified profession is not settled, so ask a chartered accountant before relying on it. GST registration is needed above ₹20 lakh of turnover, or ₹10 lakh in special category states.
+
+Work out your own tax on the [income tax calculator](/calculators/income-tax).`,
     faq: [
-      {
-        q: "How much does a 1 million subscriber YouTuber earn per month in India?",
-        a: "An active 1 million subscriber YouTuber in India typically earns an estimated ₹25,000 to ₹4,50,000 per month from AdSense (depending on monthly views and niche) plus ₹2 lakh to ₹8 lakh+ per month from brand sponsorships.",
-      },
-      {
-        q: "How much money does YouTube pay for 100 million views in India?",
-        a: "100 million (10 crore) long-form views in India pay approximately ₹25 lakh–₹80 lakh for entertainment/vlogs, ₹70 lakh–₹1.8 crore for tech/education, and ₹90 lakh–₹2.5 crore in personal finance, while 100 million Shorts views earn around ₹1.5 lakh–₹3.5 lakh.",
-      },
-      {
-        q: "How much does a gaming channel earn for 1 million views in India?",
-        a: "An Indian gaming channel earns roughly ₹30,000 to ₹60,000 per 1 million long-form views from AdSense (₹30–₹60 RPM), with mobile gameplay streams at the lower end and PC hardware/review channels higher.",
-      },
-      {
-        q: "How much do 2 million and 1 crore subscribers earn on YouTube in India?",
-        a: "In India, channels with 2 million subscribers average an estimated ₹50,000–₹9 lakh/month in AdSense (₹6L–₹25L total with sponsors), while 1 crore (10M) subscriber channels typically make about ₹2.5 lakh–₹75 lakh/month in AdSense alone.",
-      },
+      { q: "Does YouTube pay for reaching 1 million subscribers?", a: "No. YouTube sends a Gold Creator Award, which is a plaque. It does not pay cash for subscriber numbers." },
+      { q: "Do brand deals pay more than ads?", a: "They can, but it depends on the channel and brand, and there is no standard rate. Brand income is taxed in the same way as ad income." },
+      { q: "Is tax deducted in the US on my YouTube income?", a: "Google may deduct US tax on earnings from viewers in the US. Submitting the tax form in AdSense lets you claim the India-US treaty rate." },
     ],
   },
 ];

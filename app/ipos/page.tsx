@@ -4,27 +4,28 @@ import IpoGmpTracker from "@/components/IpoGmpTracker";
 import IpoCardGrid from "@/components/IpoCardGrid";
 import { describeCalendar, getLiveIpos, groupIpos } from "@/lib/ipo-live";
 import { site } from "@/lib/site";
+import { authorRef, publisherRef } from "@/lib/ld";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "IPO Calendar 2026–27: Open, Upcoming & Listed IPOs in India | CoinMind" },
+  title: { absolute: "IPO Calendar 2026–27: Open & Upcoming IPOs | CoinMind" },
   description:
-    "See which IPOs are open today, what opens next, and how recent listings are trading. Price bands, lot sizes, subscription, allotment and listing dates in one table.",
+    "IPO calendar for India: which IPOs are open today, what opens next and how recent listings trade, with price bands, lot sizes and allotment dates.",
   keywords: ["IPO", "IPO calendar", "IPO open today", "upcoming IPO", "IPO list", "new IPO", "IPO listing today", "IPO subscription status"],
   alternates: { canonical: `${site.url}/ipos` },
   openGraph: {
     locale: "en_IN",
-    title: "IPO Calendar 2026–27: Open, Upcoming & Listed IPOs in India",
+    title: "IPO Calendar 2026–27: Open & Upcoming IPOs",
     description:
-      "See which IPOs are open today, what opens next, and how recent listings are trading. Price bands, lot sizes, subscription, allotment and listing dates in one table.",
+      "IPO calendar for India: which IPOs are open today, what opens next and how recent listings trade, with price bands, lot sizes and allotment dates.",
     url: `${site.url}/ipos`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "IPO Calendar 2026–27: Open, Upcoming & Listed IPOs in India",
+    title: "IPO Calendar 2026–27: Open & Upcoming IPOs",
     description:
-      "See which IPOs are open today, what opens next, and how recent listings are trading. Price bands, lot sizes, subscription, allotment and listing dates in one table.",
+      "IPO calendar for India: which IPOs are open today, what opens next and how recent listings trade, with price bands, lot sizes and allotment dates.",
     images: ["/opengraph-image"],
   },
 };
@@ -38,11 +39,11 @@ export default async function IposPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "IPO Calendar 2026–27: Open, Upcoming and Listed IPOs in India",
+    name: "IPO calendar 2026–27: open, upcoming and listed IPOs in India",
     description: "Open and upcoming Indian IPOs with price bands, lot sizes, subscription, allotment and listing dates.",
     url: `${site.url}/ipos`,
-    author: { "@type": "Person", name: site.author.fullName, url: `${site.url}/authors/${site.author.slug}` },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    author: authorRef(),
+    publisher: publisherRef(),
     dateModified: "2026-12-24",
   };
 
@@ -54,7 +55,7 @@ export default async function IposPage() {
       <section className="py-10 sm:py-12 border-b border-line bg-white">
         <div className="container-main">
           <h1 className="font-display text-3xl sm:text-[2.75rem] font-semibold text-ink tracking-tight leading-[1.08]">
-            IPO Calendar: Open, Upcoming and Listed IPOs in India
+            IPO calendar: open, upcoming and listed IPOs in India
           </h1>
           <p className="mt-3 text-base sm:text-lg text-ink-soft max-w-[68ch] leading-relaxed">{calendar}</p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium text-ink-soft">
@@ -111,15 +112,15 @@ export default async function IposPage() {
           {/* Step-by-Step Guide */}
           <div className="rounded-[24px] border border-line bg-white p-6 sm:p-7">
             <h2 className="font-display text-lg sm:text-xl font-semibold text-ink mb-4">
-              How to Apply for an IPO in India
+              How to apply for an IPO in India
             </h2>
             <ol className="space-y-3.5 text-sm text-ink-soft">
               {[
-                { step: "1", title: "Open a Demat + Trading Account", body: "You need an active SEBI-registered Demat account and PAN before applying for any mainboard or SME IPO." },
-                { step: "2", title: "Link your bank account (ASBA / UPI)", body: "IPO bids block money via ASBA or UPI mandates rather than debiting immediately. Funds leave your account only if allotted." },
-                { step: "3", title: "Bid during the official RHP window", body: "Log in to your broker app → IPO section → Select the issue → Choose lot size → Approve your UPI mandate or ASBA request before cut-off time." },
-                { step: "4", title: "Check basis of allotment", body: "Verify allotment strictly on BSE, NSE, or the RHP registrar portal (MUFG Intime / KFintech / Bigshare) using your PAN." },
-                { step: "5", title: "Demat credit & listing day", body: "Under SEBI's T+3 rule, shares are credited one day before listing and unallotted mandates are released automatically." },
+                { step: "1", title: "Open a demat account", body: "You need a PAN and a demat account with a SEBI-registered broker or bank." },
+                { step: "2", title: "Keep the money in your bank account", body: "The amount is blocked when you apply through UPI or your bank (ASBA). It leaves your account only if you are allotted shares." },
+                { step: "3", title: "Apply while the issue is open", body: "Choose the IPO in your broker’s app, enter the number of lots and approve the UPI request before 5 PM on the closing day." },
+                { step: "4", title: "Check allotment", body: "Use your PAN on the website of the registrar named in the prospectus, or on BSE or NSE. Allotment usually comes one working day after the issue closes." },
+                { step: "5", title: "Wait for listing", body: "Shares list three working days after the issue closes. Allotted shares reach your demat account the day before, and blocked money for the rest is released." },
               ].map((item) => (
                 <li key={item.step} className="flex gap-3">
                   <span className="h-6 w-6 rounded-full bg-gold-soft text-gold-ink font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
@@ -137,7 +138,7 @@ export default async function IposPage() {
           {/* FAQs */}
           <section className="rounded-[24px] border border-line bg-white p-6 sm:p-7 space-y-4">
             <h2 className="font-display text-xl sm:text-2xl font-semibold text-ink">
-              Frequently Asked Questions
+              Common questions
             </h2>
             <FaqAccordion
               items={[
@@ -147,19 +148,19 @@ export default async function IposPage() {
                 },
                 {
                   q: "How do I check confirmed IPO open and close dates?",
-                  a: "Confirmed dates and price bands are published in a company's Red Herring Prospectus (RHP) and BSE/NSE public issue circulars 3 to 5 working days before opening.",
+                  a: "Read the company's red herring prospectus on the SEBI, BSE or NSE website. It carries the opening and closing dates. The price band is advertised at least two working days before the issue opens.",
                 },
                 {
-                  q: "What is IPO GMP (Grey Market Premium)?",
-                  a: "GMP is an informal, unregulated off-market premium quoted ahead of listing. It reflects speculative sentiment rather than guaranteed listing-day performance.",
+                  q: "Why does this calendar not show GMP?",
+                  a: "Grey market premium comes from unregulated dealers and cannot be verified. SEBI told exchanges, brokers and other regulated entities on 16 December 2026 not to publish it. We show price band, subscription and listing price instead.",
                 },
                 {
                   q: "What is the minimum investment for a mainboard IPO?",
-                  a: "SEBI sizes mainboard retail lots around ₹14,000–₹15,000 at the upper price band based on the lot quantity declared in the RHP.",
+                  a: "Usually a little under ₹15,000, which is one lot at the upper price. The company sets the lot size. SME IPOs need more than ₹2 lakh, because individuals must apply for at least two lots.",
                 },
                 {
                   q: "How is retail IPO allotment decided?",
-                  a: "When retail demand exceeds the reserved quota, allotment proceeds by a computerised random lottery ensuring equal odds per valid PAN application for one minimum lot.",
+                  a: "If there are more retail applicants than lots available, a computer draw decides who gets one lot. Applying for more lots does not improve your chance in that draw.",
                 },
               ]}
             />

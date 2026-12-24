@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ReactNode } from "react";
 import { posts, indexablePosts, type Post, NOINDEX_POST_SLUGS } from "@/lib/data";
 import { site } from "@/lib/site";
+import { authorRef, publisherRef } from "@/lib/ld";
 import { ChevronRight } from "lucide-react";
 import { resolveCoverImageUrl } from "@/components/CoverArt";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
@@ -49,7 +50,7 @@ function cleanDesc(d: string, maxLen = 155): string {
       break;
     }
   }
-  if (acc.length >= 60) return acc;
+  if (acc.length >= 110) return acc;
   const sub = cleaned.slice(0, maxLen);
   const lastSpace = sub.lastIndexOf(" ");
   return (lastSpace > 40 ? sub.slice(0, lastSpace) : sub).trim() + ".";
@@ -97,250 +98,6 @@ export async function generateMetadata({
 
 // Article bodies. Written as real, human editorial content.
 const bodies: Record<string, ReactNode> = {
-  "best-ai-tools-for-personal-finance": (
-    <>
-      <p>
-        Most &ldquo;AI finance tool&rdquo; lists are written to sell you
-        something. This one isn&apos;t. Here&apos;s what actually earns a place in
-        your workflow (based on features, pricing and real-world use cases) and
-        what to skip.
-      </p>
-      <h2>Start with the boring wins</h2>
-      <p>
-        The biggest gains from AI in personal finance aren&apos;t flashy. They
-        come from removing friction: automatically categorising transactions,
-        summarising a month of spending in one paragraph, and answering
-        &ldquo;can I afford this?&rdquo; without opening a spreadsheet. A general
-        assistant like Claude or ChatGPT, fed an exported bank statement, does
-        this surprisingly well.
-      </p>
-      <h2>Budgeting that adapts to you</h2>
-      <p>
-        The best AI budgeting apps don&apos;t just draw pie charts. They notice
-        patterns and nudge you. Look for tools that explain <em>why</em> a
-        category changed, not ones that only show that it did. If an app
-        can&apos;t tell you something you didn&apos;t already know, it&apos;s not
-        earning its subscription.
-      </p>
-      <h2>Where to be careful</h2>
-      <p>
-        Never paste full account numbers, passwords or one-time codes into any
-        AI tool. Treat AI output on taxes and investments as a starting point,
-        not advice. Verify anything that affects a real financial decision.
-      </p>
-      <p>
-        Used well, AI turns hours of admin into minutes. Used carelessly, it
-        gives confident wrong answers. The difference is entirely in how you use
-        it.
-      </p>
-    </>
-  ),
-  "sip-vs-lumpsum": (
-    <>
-      <p>
-        It&apos;s one of the most argued-about questions in investing: if you
-        have money to invest, should you drip it in monthly (SIP) or put it all
-        in at once (lumpsum)? Looking at how markets tend to behave across cycles,
-        here&apos;s what the trade-off really comes down to.
-      </p>
-      <h2>What the maths actually says</h2>
-      <p>
-        In a rising market, a lumpsum usually wins, because your full amount is
-        working for longer. But markets don&apos;t only rise, and that&apos;s
-        where the SIP&apos;s real advantage shows up: it removes the pressure of
-        timing and smooths your entry price through rupee-cost averaging.
-      </p>
-      <h2>The factor that decides it</h2>
-      <p>
-        The honest answer depends on one thing:{" "}
-        <strong>whether you already have the money</strong>. If a large sum is
-        sitting idle, staggering it over 6-12 months balances growth and risk.
-        If you&apos;re investing from monthly income, which is most people, a
-        SIP isn&apos;t just optimal, it&apos;s the only option, and a very good
-        one.
-      </p>
-      <p>
-        Try both scenarios in our{" "}
-        <Link href="/calculators/sip" className="link-editorial text-forest">
-          SIP calculator
-        </Link>{" "}
-        to see the difference for your own numbers.
-      </p>
-    </>
-  ),
-  "how-to-improve-credit-score": (
-    <>
-      <p>
-        Your credit score (CIBIL in India, FICO globally) decides whether a bank approves your
-        home loan, personal loan, or premium credit card — and more importantly, the exact
-        interest rate you pay. On a ₹50 lakh home loan over 20 years, moving from a{" "}
-        <strong>680 score to 760+</strong> can save you <strong>₹3.5 lakh to ₹6 lakh</strong> in
-        interest alone.
-      </p>
-      <p>
-        <strong>Can you improve your credit score in 3 months?</strong> Yes. Most people can
-        realistically add <strong>+40 to +90 points within 60 to 90 days</strong> by targeting the
-        two fastest-moving levers: credit card utilisation and billing-cycle payment timing. Use the
-        interactive simulator below to estimate your 90-day boost before reading the step-by-step plan.
-      </p>
-
-      <CreditScoreSimulator />
-
-      <h2>How your CIBIL / credit score is actually calculated</h2>
-      <p>
-        Before trying random credit score tips, look at the exact weights bureaus (TransUnion CIBIL,
-        Experian, Equifax, CRIF High Mark) assign to each behaviour. Focus 80% of your effort on
-        the top two rows:
-      </p>
-      <div className="overflow-x-auto my-5">
-        <table className="w-full text-left text-sm border border-line rounded-xl overflow-hidden">
-          <thead className="bg-paper-2 text-ink font-semibold">
-            <tr>
-              <th className="p-3">Factor</th>
-              <th className="p-3">Weight</th>
-              <th className="p-3">How fast it moves your score</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line text-ink-soft">
-            <tr>
-              <td className="p-3 font-semibold text-ink">Payment history (EMIs &amp; cards)</td>
-              <td className="p-3 font-semibold text-forest">35%</td>
-              <td className="p-3">30–90 days of clean on-time payments rebuild momentum</td>
-            </tr>
-            <tr>
-              <td className="p-3 font-semibold text-ink">Credit utilisation ratio</td>
-              <td className="p-3 font-semibold text-forest">30%</td>
-              <td className="p-3"><strong>Fastest lever (30–45 days)</strong> — resets every statement cycle</td>
-            </tr>
-            <tr>
-              <td className="p-3 font-semibold text-ink">Credit history length (age)</td>
-              <td className="p-3">15%</td>
-              <td className="p-3">Gradual — protect it by keeping your oldest card open</td>
-            </tr>
-            <tr>
-              <td className="p-3 font-semibold text-ink">Credit mix (secured + unsecured)</td>
-              <td className="p-3">10%</td>
-              <td className="p-3">Medium term — home/gold/auto loan + card beats only cards</td>
-            </tr>
-            <tr>
-              <td className="p-3 font-semibold text-ink">New credit / hard inquiries</td>
-              <td className="p-3">10%</td>
-              <td className="p-3">3–6 months — avoid multiple loan applications together</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>7 proven steps to boost your credit score in 90 days</h2>
-
-      <h3>1. Drop credit card utilisation below 30% (ideally under 10%)</h3>
-      <p>
-        This is the single fastest credit score improvement trick. Even if you pay your full bill
-        every month, banks report your <strong>statement closing balance</strong> to bureaus. If
-        your limit is ₹1,00,000 and your statement generates at ₹70,000, your utilisation is 70% —
-        which drags your score down by 30–50 points. Pay down 70–80% of your balance{" "}
-        <strong>2 days before the statement generation date</strong> so the reported balance stays
-        under 10–20%.
-      </p>
-
-      <h3>2. Automate 100% of EMIs and card minimums (never miss a single day)</h3>
-      <p>
-        A single payment that is 30+ days past due can slash 60 to 100 points and stay on your
-        report for 3 years. Turn on Auto-Debit (eNACH / standing instruction) for at least the
-        minimum amount due on every card and full EMI on every loan so a busy travel week never
-        triggers a late mark.
-      </p>
-
-      <h3>3. Pull your free report and dispute errors immediately</h3>
-      <p>
-        Under RBI rules, you are entitled to one free full credit report every calendar year from
-        each bureau (CIBIL, Experian, Equifax, CRIF). Check for three common errors: a closed loan
-        still marked &ldquo;Active&rdquo;, a duplicate account, or an incorrect &ldquo;Settled&rdquo;
-        status. Raising an online dispute takes 5 minutes and bureaus must resolve it within{" "}
-        <strong>30 days</strong> — removing one wrong late payment can jump your score by 40+
-        points overnight.
-      </p>
-
-      <h3>4. Ask for a credit limit increase (without spending more)</h3>
-      <p>
-        If your card bank offers a pre-approved limit increase (no hard inquiry), accept it.
-        Moving your limit from ₹1,00,000 to ₹2,00,000 while keeping monthly spending at ₹30,000
-        instantly cuts your utilisation ratio in half — from 30% down to 15%.
-      </p>
-
-      <h3>5. Never close your oldest credit card</h3>
-      <p>
-        Closing an old lifetime-free card hurts you twice: it shrinks your total available credit
-        limit (pushing utilisation up) and reduces your average credit age. Keep your oldest
-        no-fee card alive with one tiny recurring bill (like a ₹199 mobile recharge) on autopay.
-      </p>
-
-      <h3>6. Stop applying for multiple loans or cards (hard inquiry freeze)</h3>
-      <p>
-        Every time you apply for a credit card or personal loan, the lender triggers a{" "}
-        <strong>hard inquiry</strong>, knocking 5–10 points off your score. Applying to 4 banks in
-        one month signals &ldquo;credit hunger&rdquo; and causes automatic rejections. Space new
-        applications at least 90–180 days apart.
-      </p>
-
-      <h3>7. Starting from zero or below 620? Use an FD-backed secured credit card</h3>
-      <p>
-        If you have no credit history (&ldquo;NH&rdquo; / -1) or a damaged score below 620, regular
-        cards will reject you. Open a small Fixed Deposit (₹10,000–₹25,000) with a bank offering a
-        secured card, spend under 15% of the limit each month, and pay in full. Within 3–6 billing
-        cycles, your score reliably climbs past 720–750.
-      </p>
-
-      <h2>Realistic 30 / 60 / 90-day credit improvement timeline</h2>
-      <ul>
-        <li>
-          <strong>Day 1 – 30:</strong> Pay balances before statement date, freeze new loan
-          applications, and file bureau disputes for any reporting mistakes.
-        </li>
-        <li>
-          <strong>Day 31 – 60:</strong> First lower-utilisation statement hits CIBIL/Experian. Most
-          users see their first <strong>+20 to +45 point jump</strong> here.
-        </li>
-        <li>
-          <strong>Day 61 – 90:</strong> Three consecutive clean payment cycles + resolved disputes
-          compound. Many borrowers cross the <strong>750+ prime threshold</strong> needed for the
-          lowest{" "}
-          <Link href="/calculators/home-loan-eligibility" className="link-editorial text-forest">
-            home loan eligibility
-          </Link>{" "}
-          and{" "}
-          <Link href="/calculators/emi" className="link-editorial text-forest">
-            lowest monthly EMI rates
-          </Link>
-          .
-        </li>
-      </ul>
-
-      <h2>Frequently Asked Questions</h2>
-      <h3>Can I improve my credit score from 650 to 750 in 3 months?</h3>
-      <p>
-        If your score is 650 primarily because of high credit card balances (60%+ utilisation) or a
-        reporting error, yes — dropping utilisation under 15% and fixing errors can lift you close
-        to 740–750 within 90 days. If the drop was caused by recent loan defaults or settlements,
-        expect 6 to 12 months of spotless payments to rebuild past 750.
-      </p>
-      <h3>Does checking my own CIBIL score reduce it?</h3>
-      <p>
-        No. Checking your own score is a <strong>soft inquiry</strong> and has zero impact on your
-        credit score. Only lender applications trigger hard inquiries.
-      </p>
-      <h3>Should I settle a bad loan or close it in full?</h3>
-      <p>
-        Always pay in full (&ldquo;Closed&rdquo;) if possible. A &ldquo;Settled&rdquo; status tells
-        future lenders you paid less than owed and severely damages your approval odds for up to 7
-        years. Explore our full{" "}
-        <Link href="/credit-score" className="link-editorial text-forest">
-          India Credit Score Hub
-        </Link>{" "}
-        for bureau dispute links and card rules.
-      </p>
-    </>
-  ),
   "work-faster-with-ai": (
     <>
       <p>
@@ -372,55 +129,6 @@ const bodies: Record<string, ReactNode> = {
         None of this requires a paid plan or technical skill. It just requires
         treating AI like a capable junior teammate: brief it well, check its
         work, and keep the good stuff.
-      </p>
-    </>
-  ),
-
-  "how-to-make-money-with-ai": (
-    <>
-      <p>
-        &ldquo;Make money with AI&rdquo; is one of the most searched phrases on
-        the internet, and most of the results are selling you a course. Here
-        are seven ways people genuinely earn with AI, with an honest note on the
-        effort each one takes.
-      </p>
-      <h2>1. Freelance services, done faster</h2>
-      <p>
-        Writing, design, video editing, translation: AI lets one person deliver
-        what used to take a team. The money isn&apos;t in &ldquo;AI&rdquo;
-        itself; it&apos;s in offering a real service (on Upwork, Fiverr or
-        directly) and using AI to do it faster and take on more clients.
-      </p>
-      <h2>2. Content and SEO websites</h2>
-      <p>
-        Building a niche website, like a calculator or review site, and earning
-        from ads and affiliates is a proven model. AI speeds up research and
-        drafting, but the winners still add genuine value and edit carefully;
-        thin, purely AI-spun sites get filtered out by Google.
-      </p>
-      <h2>3. Selling digital products</h2>
-      <p>
-        Templates, prompt packs, notion setups, ebooks, design assets: AI helps
-        you create these quickly and sell them repeatedly on marketplaces. It&apos;s
-        income that keeps earning after the work is done.
-      </p>
-      <h2>4. Social media and short video</h2>
-      <p>
-        AI voice, script and editing tools make it possible to run faceless
-        YouTube or Instagram channels. Monetisation comes from ad revenue,
-        sponsorships and affiliates once you build an audience.
-      </p>
-      <h2>5. Consulting and automation</h2>
-      <p>
-        Plenty of small businesses want AI but don&apos;t know where to start. If
-        you can set up chatbots, automate workflows or train a team, that&apos;s a
-        valuable, well-paid service.
-      </p>
-      <h2>The honest truth</h2>
-      <p>
-        None of these are passive or instant. AI removes the grunt work, but you
-        still need a skill, consistency and patience. Treat it as leverage on
-        real effort, not a substitute for it, and it genuinely pays.
       </p>
     </>
   ),
@@ -513,94 +221,6 @@ const bodies: Record<string, ReactNode> = {
     </>
   ),
 
-  "how-to-save-income-tax": (
-    <>
-      <p>
-        Saving tax legally isn&apos;t about loopholes; it&apos;s about using the
-        deductions the government deliberately offers. Here are ten that most
-        Indian taxpayers can use, whichever regime you choose.
-      </p>
-      <h2>1. Max out Section 80C</h2>
-      <p>
-        Up to ₹1.5 lakh a year through PPF, ELSS funds, life insurance, EPF,
-        or tuition fees. It&apos;s the biggest single lever for most people. Use
-        our{" "}
-        <Link href="/calculators/ppf" className="link-editorial text-forest">
-          PPF calculator
-        </Link>{" "}
-        to see how it grows.
-      </p>
-      <h2>2. Claim 80D for health insurance</h2>
-      <p>
-        Premiums for yourself and family (and extra for senior-citizen parents)
-        are deductible, a rare case where protecting yourself also cuts your tax.
-      </p>
-      <h2>3. Use NPS for an extra ₹50,000</h2>
-      <p>
-        Section 80CCD(1B) gives an additional deduction over and above 80C for
-        National Pension System contributions.
-      </p>
-      <h2>4. Home-loan interest under Section 24</h2>
-      <p>
-        Interest on a home loan for a self-occupied property is deductible up to
-        ₹2 lakh a year, often the largest deduction for homeowners.
-      </p>
-      <h2>5. Compare the two regimes first</h2>
-      <p>
-        The new regime has lower rates but few deductions; the old regime rewards
-        those with big deductions. Run your numbers in our{" "}
-        <Link href="/calculators/income-tax" className="link-editorial text-forest">
-          income tax calculator
-        </Link>{" "}
-        before you decide. It tells you which one actually saves you more.
-      </p>
-      <h2>The rest</h2>
-      <p>
-        Also worth knowing: HRA exemption if you pay rent, 80E for education-loan
-        interest, 80G for eligible donations, 80TTA/80TTB for savings interest,
-        and the standard deduction that applies automatically to salary. Plan in
-        April, not March. Rushed tax-saving usually means worse choices.
-      </p>
-    </>
-  ),
-
-  "emergency-fund-guide": (
-    <>
-      <p>
-        Before you invest a single rupee, you need one thing in place: an
-        emergency fund. It&apos;s the boring foundation that lets everything else
-        work.
-      </p>
-      <h2>What it&apos;s for</h2>
-      <p>
-        An emergency fund covers real emergencies (a job loss, a medical bill, an
-        urgent repair) without forcing you to sell investments at a bad time or
-        borrow at high interest. It buys you calm and options.
-      </p>
-      <h2>How big should it be?</h2>
-      <p>
-        The common rule is three to six months of essential expenses. If your
-        income is stable and you have a dual-income household, three may be
-        enough. If you&apos;re self-employed or a sole earner, aim for six months
-        or more.
-      </p>
-      <h2>Where to keep it</h2>
-      <p>
-        Somewhere safe and reachable within a day or two: a separate savings
-        account, a liquid fund, or a sweep-in fixed deposit. The goal isn&apos;t
-        high returns; it&apos;s safety and access. Don&apos;t put your emergency
-        fund in the stock market.
-      </p>
-      <h2>How to build it</h2>
-      <p>
-        Start with a small target, say one month of expenses, and automate a
-        fixed transfer each payday. Direct windfalls like bonuses or refunds
-        straight into it. Once it&apos;s full, redirect that same monthly amount
-        into investments. You&apos;ll barely feel the switch, and you&apos;ll
-        invest from a position of safety rather than fear.
-      </p>
-    </>
-  ),
 };
 
 // ---------------------------------------------------------------------------
@@ -692,7 +312,7 @@ function keywordWords(keywords: string[]) {
   return words;
 }
 
-function relatedPosts(post: Post, limit = 3) {
+function relatedPosts(post: Post, limit = 6) {
   const exactKeywords = new Set(post.keywords.map((k) => k.toLowerCase()));
   const words = keywordWords(post.keywords);
 
@@ -729,6 +349,8 @@ function relatedPosts(post: Post, limit = 3) {
 function getRelatedResources(category: string, slug: string) {
   const s = slug.toLowerCase();
   const c = category.toLowerCase();
+  // Short words must match a whole slug word: "rd" is inside "card", "emi" inside "premium".
+  const words = new Set(s.split("-"));
 
   if (s.includes("crypto") || s.includes("bitcoin") || c.includes("crypto")) {
     return {
@@ -754,7 +376,7 @@ function getRelatedResources(category: string, slug: string) {
       hub: { label: "Income Tax Hub", href: "/income-tax" },
     };
   }
-  if (s.includes("loan") || s.includes("emi") || s.includes("mortgage") || s.includes("prepayment") || c.includes("loan")) {
+  if (s.includes("loan") || words.has("emi") || s.includes("mortgage") || s.includes("prepayment") || c.includes("loan")) {
     return {
       calc: { label: "Loan EMI Calculator", href: "/calculators/emi", desc: "Calculate monthly EMI, interest and tenure" },
       hub: { label: "Loans Hub", href: "/loans" },
@@ -766,13 +388,13 @@ function getRelatedResources(category: string, slug: string) {
       hub: { label: "Savings Hub", href: "/savings" },
     };
   }
-  if (s.includes("fd") || s.includes("fixed-deposit") || s.includes("rd") || s.includes("saving") || c.includes("saving")) {
+  if (words.has("fd") || s.includes("fixed-deposit") || words.has("rd") || s.includes("saving") || c.includes("saving")) {
     return {
       calc: { label: "FD Calculator", href: "/calculators/fd", desc: "Calculate fixed deposit maturity returns" },
       hub: { label: "Savings Hub", href: "/savings" },
     };
   }
-  if (s.includes("nps") || c.includes("nps")) {
+  if (words.has("nps") || c.includes("nps")) {
     return {
       calc: { label: "NPS Calculator", href: "/calculators/nps", desc: "Calculate pension corpus and monthly annuity" },
       hub: { label: "Retirement Hub", href: "/retirement" },
@@ -784,16 +406,22 @@ function getRelatedResources(category: string, slug: string) {
       hub: { label: "Retirement Hub", href: "/retirement" },
     };
   }
-  if (s.includes("retirement") || s.includes("pension") || s.includes("fire") || c.includes("retirement")) {
+  if (s.includes("retirement") || s.includes("pension") || words.has("fire") || c.includes("retirement")) {
     return {
       calc: { label: "Retirement Calculator", href: "/calculators/retirement", desc: "Plan retirement corpus & FIRE target" },
       hub: { label: "Retirement Hub", href: "/retirement" },
     };
   }
-  if (s.includes("sip") || s.includes("mutual-fund") || c.includes("sip") || c.includes("mutual fund")) {
+  if (words.has("sip") || s.includes("mutual-fund") || c.includes("sip") || c.includes("mutual fund")) {
     return {
       calc: { label: "SIP Calculator", href: "/calculators/sip", desc: "See monthly mutual fund wealth growth" },
       hub: { label: "SIP Hub", href: "/sip" },
+    };
+  }
+  if (words.has("ai") || c === "ai" || c === "ai tools") {
+    return {
+      calc: { label: "AI Tools Directory", href: "/ai-tools", desc: "Compare AI tools by use, price and limits" },
+      hub: { label: "Finance Prompts", href: "/finance-prompts" },
     };
   }
   if (s.includes("silver")) {
@@ -871,7 +499,10 @@ export default async function Page({
   if (!post) notFound();
 
   const body = post.bodyMarkdown ? (
-    <ArticleMarkdown markdown={post.bodyMarkdown} faqVariant="bleep" />
+    <>
+      <ArticleMarkdown markdown={post.bodyMarkdown} faqVariant="bleep" />
+      {post.slug === "how-to-improve-credit-score" && <CreditScoreSimulator />}
+    </>
   ) : (
     bodies[post.slug]
   );
@@ -889,22 +520,11 @@ export default async function Page({
       headline: post.title,
       description: post.excerpt,
       image: [`${site.url}/opengraph-image`],
-      author: {
-        "@type": "Person",
-        name: site.author.fullName,
-        url: `${site.url}/authors/${site.author.slug}`,
-        jobTitle: site.author.role,
-        description: site.author.bio,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: site.name,
-        url: site.url,
-        logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` },
-      },
+      author: authorRef(),
+      publisher: publisherRef(),
       publishingPrinciples: `${site.url}/editorial-standards`,
       datePublished: new Date(post.date).toISOString(),
-      dateModified: new Date(post.date).toISOString(),
+      dateModified: new Date(post.updated ?? post.date).toISOString(),
       mainEntityOfPage: `${site.url}/blog/${post.slug}`,
     },
     {
@@ -962,7 +582,7 @@ export default async function Page({
                   </Link>
                   <span className="font-normal text-ink-soft"> · {site.author.credential}</span>
                 </p>
-                <small>{post.date} · {post.readMinutes} min read · Reviewed for accuracy</small>
+                <small>{post.updated ? `Updated ${post.updated}` : post.date} · {post.readMinutes} min read</small>
               </div>
             </div>
             <ArticleShareBar url={articleUrl} title={post.title} />
@@ -996,7 +616,7 @@ export default async function Page({
             </div>
             <div className={s.toolBtns}>
               <Link href={related.calc.href} className="btn btn-accent py-2 px-4 text-xs sm:text-sm">
-                Open Calculator →
+                {related.calc.href.startsWith("/ai-tools") ? "Open Directory →" : "Open Calculator →"}
               </Link>
               <Link href={related.hub.href} className="btn btn-outline py-2 px-3.5 text-xs sm:text-sm">
                 {related.hub.label}

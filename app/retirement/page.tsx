@@ -3,220 +3,200 @@ import HubPage from "@/components/HubPage";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Retirement Planning India - NPS, PPF, EPF & SWP Guide 2026" },
-  description: "Plan a comfortable retirement in India. Calculate your retirement corpus, compare NPS vs PPF vs EPF, plan SWP income, and build a pension that lasts 30+ years.",
+  title: { absolute: "Retirement Planning in India: Corpus, EPF, NPS and SWP" },
+  description: "How much you need to retire in India, what EPF, PPF, NPS and SIPs each add, the 2026 NPS and EPF rules, and how to turn savings into income.",
   alternates: { canonical: `${site.url}/retirement` },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: `${site.url}/retirement`,
     siteName: "CoinMind",
-    title: "Retirement Planning India - NPS, PPF, EPF & SWP Guide 2026",
-    description: "Plan a comfortable retirement in India. Calculate your retirement corpus, compare NPS vs PPF vs EPF, plan SWP income, and build a pension that lasts 30+ years.",
+    title: "Retirement Planning in India: Corpus, EPF, NPS and SWP",
+    description: "How much you need to retire in India, what EPF, PPF, NPS and SIPs each add, the 2026 NPS and EPF rules, and how to turn savings into income.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "CoinMind" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Retirement Planning India - NPS, PPF, EPF & SWP Guide 2026",
-    description: "Plan a comfortable retirement in India. Calculate your retirement corpus, compare NPS vs PPF vs EPF, plan SWP income, and build a pension that lasts 30+ years.",
+    title: "Retirement Planning in India: Corpus, EPF, NPS and SWP",
+    description: "How much you need to retire in India, what EPF, PPF, NPS and SIPs each add, the 2026 NPS and EPF rules, and how to turn savings into income.",
     images: ["/opengraph-image"],
   },
 };
 
 const RETIREMENT_BODY = `
-## India has no safety net, so the corpus has to do everything
+## How much money do you need to retire
 
-Outside of government service, India has no meaningful state pension. There is no equivalent of social security that pays a living income for life. EPF gives most salaried people a pension under EPS, but it is capped at a level that will not cover a household's groceries. Which means for the vast majority of Indians, **retirement income is entirely a function of the corpus you accumulate before you stop working**.
+Start with what you spend, not what you earn.
 
-That corpus has to survive something Indians underestimate: length. A 60-year-old Indian today has a reasonable chance of living into their mid-80s, and a couple has a good chance that at least one partner reaches 90. Planning for 25-30 years of retirement is realistic, not conservative.
+1. Add up a year of essential expenses today. Take out costs that will end, such as a home loan EMI. Add health insurance and medical costs.
+2. Raise that figure by 6% a year until you retire. The [inflation calculator](/calculators/inflation) does this.
+3. Multiply by 25 to 30.
 
-## Working out the number you actually need
-
-The honest starting point is your **current annual expenses, not your income**. Retirement removes some costs (commuting, work clothes, children's education, home loan EMI if it is paid off, and your own retirement contributions) and adds others, mainly healthcare.
-
-A workable three-step method:
-
-1. Take your current annual essential expenses. Subtract costs that end at retirement, add roughly ₹1-2 lakh a year in additional healthcare and insurance.
-2. Inflate that figure to your retirement age at 6% a year. Use the [inflation calculator](/calculators/inflation) rather than guessing.
-3. Multiply the inflated annual expense by 25 to 30. That multiple corresponds to a 3.3-4% initial withdrawal rate.
-
-Here is what that looks like in practice for someone retiring at 60, assuming 6% inflation:
-
-| Current annual expenses | Years to retirement | Expense at retirement | Corpus needed (x25) |
-| --- | --- | --- | --- |
-| ₹6,00,000 | 30 | ₹34,46,000 | ₹8.6 crore |
-| ₹6,00,000 | 20 | ₹19,24,000 | ₹4.8 crore |
-| ₹6,00,000 | 10 | ₹10,75,000 | ₹2.7 crore |
-| ₹12,00,000 | 25 | ₹51,50,000 | ₹12.9 crore |
-| ₹12,00,000 | 15 | ₹28,76,000 | ₹7.2 crore |
-
-Those numbers look alarming, and they should, but remember the corpus is also built with compounding and rising contributions, not with today's salary alone. Run your own figures in the [retirement calculator](/calculators/retirement); it is far more useful than any rule of thumb.
-
-The **4% rule** (withdraw 4% of the corpus in year one, then raise that rupee amount by inflation each year) was derived from US market history. For India, with higher inflation and shorter reliable data, a **3-3.5% initial withdrawal rate is safer**, which implies a corpus of 28-33 times your first-year expenses.
-
-## The Indian retirement toolkit
-
-| Vehicle | Who it suits | Lock-in | Typical long-run return | Tax on maturity |
+| Yearly expenses today | Years to retirement | Yearly expenses then | Corpus at 25 times | Corpus at 30 times |
 | --- | --- | --- | --- | --- |
-| EPF | Salaried employees | Until retirement or job exit | 8-8.25% declared annually | Tax-free after 5 years of continuous service |
-| PPF | Everyone, especially the self-employed | 15 years, extendable in 5-year blocks | 7-7.5%, revised quarterly | Fully tax-free (EEE) |
-| NPS | Everyone; strongest for high earners | Until 60, partial withdrawal allowed | 9-12% equity-heavy, 8-9% balanced | 60% lump sum tax-free; 40% must buy an annuity |
-| Equity mutual funds via SIP | Anyone with 10+ years to go | None | 11-13% long-run expectation | 12.5% LTCG above the annual exemption |
-| Senior Citizen Savings Scheme | Only after 60 | 5 years | Set quarterly, historically 8%+ | Interest taxable at slab |
-| Annuity | Converting corpus to guaranteed income | Permanent | 6-7% | Annuity income taxed at slab |
+| ₹6 lakh | 10 | ₹10.75 lakh | ₹2.69 crore | ₹3.22 crore |
+| ₹6 lakh | 20 | ₹19.24 lakh | ₹4.81 crore | ₹5.77 crore |
+| ₹6 lakh | 30 | ₹34.46 lakh | ₹8.62 crore | ₹10.34 crore |
+| ₹12 lakh | 15 | ₹28.76 lakh | ₹7.19 crore | ₹8.63 crore |
+| ₹12 lakh | 25 | ₹51.50 lakh | ₹12.88 crore | ₹15.45 crore |
 
-**EPF** is the base for salaried people. At 12% of basic from you and a matching employer contribution, it compounds quietly for decades. The most valuable habit here is simple: when you change jobs, **transfer the EPF rather than withdrawing it**. Every withdrawal resets the compounding that makes EPF work. Check where yours is heading with the [EPF calculator](/calculators/epf).
+Twenty-five times means withdrawing 4% in the first year. Thirty times means 3.3%. The 4% rule comes from US market data, so many planners use a lower figure for India, where inflation has been higher.
 
-**PPF** is the most reliable tax-free instrument available to Indians, and the only one that is EEE: contribution deductible, interest exempt, maturity exempt. The ₹1.5 lakh annual cap limits how much wealth it can build on its own, but as the safe, debt portion of a retirement portfolio it is close to unbeatable. See the [PPF calculator](/calculators/ppf) for what a 15-year run produces.
+## EPF, PPF, NPS and other retirement options
 
-**NPS** is the most misunderstood. It offers an extra ₹50,000 deduction under section 80CCD(1B) over and above the 80C limit, plus employer contributions up to 14% of basic that are deductible under 80CCD(2), and that employer route survives in the new tax regime, which makes it genuinely valuable for high earners. The cost is flexibility: at 60, at least 40% of the corpus must buy an annuity, and annuity rates in India are modest and fully taxable. Model both halves with the [NPS calculator](/calculators/nps).
+| Option | Return | When you can take the money | Tax at the end |
+| --- | --- | --- | --- |
+| EPF | 8.25% for FY 2025-26 | On retirement; part earlier under set rules | Tax-free after 5 years of service |
+| PPF | 7.1% until 31 December 2026 | After 15 years; part from the seventh year | Tax-free |
+| NPS (non-government) | Market-linked | At 60, or after 15 years of subscription | 60% lump sum tax-free; pension taxed at slab |
+| Equity funds | Market-linked | Any time | 12.5% on yearly gains above ₹1.25 lakh |
+| SCSS, from 60 | 8.2% until 31 December 2026 | 5 years | Interest taxed at slab |
+| Annuity | Fixed when you buy | Cannot usually be cashed in | Pension taxed at slab |
 
-**Equity mutual funds** are what actually beat inflation over 20-30 years. No fixed-income product in India has a track record of delivering meaningfully positive real returns after tax. A monthly SIP into a diversified index or flexicap fund, increased annually, is the workhorse of most modern Indian retirement plans. See the [SIP calculator](/calculators/sip) and the [step-up SIP calculator](/calculators/step-up-sip).
+## EPF rules after the 2026 change
+
+You and your employer each put in 12% of your PF wages. The wage ceiling for compulsory EPF rose from ₹15,000 to ₹25,000 a month on 17 September 2026. At the new ceiling your share is ₹3,000 a month. Your employer also pays ₹3,000, of which ₹2,083 goes to the pension scheme (EPS) and ₹917 to your EPF. Before the change your share at the ceiling was ₹1,800.
+
+Many employers pay PF on the full basic salary, which builds much more. The EPS pension is worked out on wages up to the ceiling, so for most people it will cover only part of the household budget.
+
+When you change jobs, move the balance to the new employer through your UAN. The money keeps growing, and your years of service continue to count. A withdrawal before five years of service can be taxed. The [EPF rate history](/research/epf-rate-history) shows the interest paid each year.
+
+## NPS withdrawal rules now
+
+For non-government subscribers, the compulsory annuity share is now 20%, not 40%.
+
+- **Corpus above ₹12 lakh:** up to 80% can be taken as a lump sum. At least 20% must buy an annuity.
+- **Corpus of ₹8 lakh to ₹12 lakh:** up to ₹6 lakh as a lump sum. The rest is paid out over at least six years or buys an annuity.
+- **Corpus up to ₹8 lakh:** all of it can be withdrawn.
+- **Before you qualify to exit:** at least 80% must buy an annuity, unless the corpus is ₹5 lakh or less.
+- **Government staff in NPS:** still up to 60% lump sum and at least 40% annuity.
+
+Only 60% of the corpus is clearly tax-free as a lump sum. The tax on the extra 20% was not settled in the sources we checked, so ask a tax adviser before taking it.
+
+An employer's NPS contribution, up to 14% of basic pay in the new regime, is deductible. Your own extra ₹50,000 deduction is available only in the old regime. See the [NPS calculator](/calculators/nps).
 
 ## How much to invest each month
 
-Starting early is worth more than investing more. A monthly SIP of ₹10,000 at an assumed 11% return produces roughly:
+A SIP of ₹10,000 a month at an assumed 11% a year grows to:
 
-- **After 15 years:** about ₹50 lakh
-- **After 20 years:** about ₹96 lakh
-- **After 25 years:** about ₹1.8 crore
-- **After 30 years:** about ₹3.3 crore
+| Years | You invest | Value at 11% | Value at 8% |
+| --- | --- | --- | --- |
+| 15 | ₹18 lakh | ₹45.9 lakh | ₹34.8 lakh |
+| 20 | ₹24 lakh | ₹87.4 lakh | ₹59.3 lakh |
+| 25 | ₹30 lakh | ₹1.59 crore | ₹95.7 lakh |
+| 30 | ₹36 lakh | ₹2.83 crore | ₹1.50 crore |
 
-The jump from 25 to 30 years adds more than the entire first fifteen years produced. That is compounding doing the work, and it is why a 25-year-old investing ₹8,000 a month usually ends up ahead of a 35-year-old investing ₹20,000.
+At 11%, the last five years add ₹1.24 crore, more than the first 20 years built. If you start late, the strongest levers are a SIP that rises every year and working two or three years longer.
 
-If you are starting late, the levers are: **increase the contribution aggressively each year**, delay retirement by two or three years, keep a higher equity allocation for longer, and reduce the target expense figure. All four help; the first two help most.
+## How to split money as you get older
 
-## Asset allocation as retirement approaches
+One common pattern, not a rule for everyone:
 
-A workable glide path for an Indian investor:
+- **Up to 40:** 70% to 80% in equity. EPF and PPF make up most of the rest.
+- **40 to 50:** 60% to 70% in equity.
+- **50 to 60:** 50% to 60% in equity, while building a cash reserve.
+- **After 60:** 30% to 50% in equity, because the money may need to last 30 years.
 
-- **Age 25-40:** 75-85% equity, 10-20% debt (EPF and PPF count), 5-10% gold. Volatility is irrelevant at this horizon.
-- **Age 40-50:** 65-75% equity. Start directing new money toward debt rather than selling equity.
-- **Age 50-58:** 50-60% equity. Begin building a cash and short-duration debt bucket.
-- **At retirement (60):** 40-50% equity, the rest in debt and cash. A retiree with 30 years ahead still needs equity. An all-debt portfolio guarantees a loss to inflation.
+Some people hold 5% to 10% in gold as well. The [gold hub](/gold) explains the choices and tax.
 
-The critical risk in the five years either side of retirement is **sequence of returns**: a 35% market fall in your first retirement year, while you are also withdrawing, does permanent damage that the same fall at 45 would not. The defence is a **bucket structure**: keep three years of expenses in cash and short-duration debt so you never have to sell equity into a crash.
+A market fall just before or after you retire does the most harm, because you are selling at the same time. Keeping two to three years of expenses in deposits or short-term debt funds means you do not have to sell equity in a bad year.
 
 ## Turning the corpus into monthly income
 
-Four sources, usually combined:
+- **SCSS:** up to ₹30 lakh per person, paying ₹61,500 a quarter at 8.2%.
+- **Post office monthly income scheme:** ₹9 lakh pays ₹5,550 a month at 7.4%.
+- **SWP from a mutual fund:** you choose the amount. Only the gain in each withdrawal is taxed. ₹1 crore at 4% gives about ₹33,300 a month in the first year. The balance can fall if markets do.
+- **Annuity:** pays for life however long you live. The amount is usually fixed, so it buys less each year.
 
-1. **SWP from mutual funds.** Set a fixed monthly withdrawal from a debt or hybrid fund. Tax-efficient because only the gain portion of each redemption is taxed. Plan it with the [SWP calculator](/calculators/swp).
-2. **SCSS and Post Office MIS.** Guaranteed quarterly or monthly payouts for those over 60, with investment limits per person. Safe, but interest is fully taxable. See the [SCSS calculator](/calculators/scss).
-3. **Annuity from NPS.** Mandatory for at least 40% of the NPS corpus. Provides a guaranteed income for life, which is genuinely valuable protection against living longer than planned, even though the rate is modest.
-4. **Interest from FDs and bonds.** Simple and predictable. Senior citizens get a higher rate and a larger interest exemption. The [FD calculator](/calculators/fd) helps compare ladders.
+A practical order is to cover essentials with SCSS, the monthly income scheme and an annuity, and use an SWP for the rest.
 
-A practical structure many Indian retirees use: annuity and SCSS cover essential expenses, an SWP from a hybrid fund covers discretionary expenses, and a growing equity allocation quietly protects purchasing power for the second half of retirement.
+## Mistakes to avoid
 
-## What inflation does over 25 years
-
-At 6% inflation, ₹1 lakh of monthly expenses today becomes about ₹4.3 lakh in 25 years. Healthcare inflation in India runs higher, commonly estimated at 10-14%, which is why a health insurance policy bought young and maintained continuously is a core part of retirement planning rather than an afterthought. A single uninsured hospitalisation can remove several years of corpus.
-
-## Common retirement planning mistakes
-
-- **Withdrawing EPF at every job change.** The most expensive habit in Indian retirement planning.
-- **Counting on the property you live in.** You cannot eat a house, and selling the home you live in creates a rent expense.
-- **Relying on children.** Longer lifespans and their own costs make this an unreliable plan, not a rude one.
-- **Buying endowment or money-back insurance as retirement savings.** Returns typically land at 4-6%, below inflation. Buy term insurance for protection and invest the difference.
-- **Going fully into FDs at 60.** With a 30-year horizon, an all-debt portfolio loses to inflation with near certainty.
-- **No health cover of your own.** Employer cover ends the day you retire, and buying a fresh policy at 60 is expensive and comes with waiting periods.
-- **Planning to 75.** Plan to 90, or to 95 for a couple.
-
-Start with the [retirement calculator](/calculators/retirement) to find your number, then use the [savings hub](/savings) to pick the vehicles and the [investing hub](/investing) to build the equity engine that gets you there.
+- **Withdrawing EPF at each job change.**
+- **Counting the home you live in.** It saves rent but pays no income unless you sell or let it.
+- **Relying only on employer health cover.** It usually ends when the job does. A new policy at 60 costs more and can have waiting periods.
+- **Keeping everything in FDs.** At 6% inflation, ₹1 lakh of monthly costs becomes ₹4.29 lakh in 25 years.
+- **Planning only to 75.** Test your plan to 90.
 `;
 
 const RETIREMENT_FAQS = [
   {
-    q: "How much money do I need to retire in India?",
-    a: "Take your current annual essential expenses, inflate them to your retirement age at about 6% a year, and multiply by 25 to 30. For someone spending ₹6 lakh a year today and retiring in 20 years, that works out to roughly ₹4.8 crore. The multiple of 25-30 corresponds to a safe initial withdrawal rate of 3.3-4% and assumes a retirement lasting 25-30 years.",
+    q: "At what age should I start planning for retirement?",
+    a: "As soon as you have a steady income. At 11% a year, ₹8,000 a month from age 25 grows to about ₹3.98 crore by 60. ₹20,000 a month from age 35 reaches about ₹3.18 crore. The return is an assumption, but time helps at any rate.",
   },
   {
-    q: "Is NPS better than PPF for retirement?",
-    a: "They do different jobs. NPS offers an extra ₹50,000 deduction under 80CCD(1B) plus employer contributions deductible under 80CCD(2), and holds equity so it can return 9-12% over the long run, but at least 40% of the corpus must buy an annuity at 60. PPF returns 7-7.5%, is fully tax-free at every stage, and pays out as a lump sum with no annuity requirement. Most people benefit from holding both.",
+    q: "Can I retire on ₹1 crore in India?",
+    a: "At a 4% first-year withdrawal, ₹1 crore gives about ₹33,300 a month before tax. This may be enough with a paid-off home and low costs. It is less likely to last if you retire early or live in a large city.",
   },
   {
-    q: "Does the 4% withdrawal rule work in India?",
-    a: "Not without adjustment. The 4% rule was derived from US market history with lower inflation. Given India's higher inflation and shorter reliable market data, a 3-3.5% initial withdrawal rate is safer, which means a corpus of about 28-33 times your first-year retirement expenses rather than 25 times.",
+    q: "Is pension income taxed in India?",
+    a: "Yes. EPS pension, NPS annuity and annuity policy income are taxed at your slab rate. If total income is within the new regime's ₹12 lakh rebate limit, no tax is due on it.",
   },
   {
-    q: "What is the best age to start retirement planning in India?",
-    a: "The moment you start earning. A monthly SIP of ₹10,000 at 11% grows to roughly ₹96 lakh over 20 years but about ₹3.3 crore over 30 years. The last decade adds more than the first fifteen years produced. Starting at 25 with ₹8,000 a month typically beats starting at 35 with ₹20,000 a month.",
+    q: "What happens to my NPS or EPF if I die?",
+    a: "The balance goes to your nominee. For EPF, a spouse and children may also receive a family pension under EPS. Check that nominations are up to date, especially after marriage.",
   },
   {
-    q: "Should I withdraw my EPF when changing jobs?",
-    a: "No. Transfer it instead using your UAN. EPF compounds at 8% or more tax-free, and every withdrawal resets that compounding. Withdrawing before five years of continuous service also makes the amount taxable. For most salaried Indians, repeated EPF withdrawals are the single most expensive retirement mistake.",
-  },
-  {
-    q: "How much equity should I hold after retiring at 60?",
-    a: "Around 40-50% at retirement, tapering slowly afterwards. A 60-year-old may have 25-30 years ahead, and an all-debt portfolio loses purchasing power to inflation with near certainty over that period. The key protection is keeping about three years of expenses in cash and short-duration debt so you never have to sell equity during a market fall.",
-  },
-  {
-    q: "What is SWP and is it better than an annuity?",
-    a: "A Systematic Withdrawal Plan takes a fixed monthly amount out of your mutual fund holdings. It is more flexible and usually more tax-efficient than an annuity because only the gain portion of each redemption is taxed, and the remaining corpus keeps growing. An annuity, by contrast, guarantees income for life regardless of how long you live. Many retirees use an annuity for essential expenses and an SWP for everything else.",
-  },
-  {
-    q: "How does inflation affect retirement planning in India?",
-    a: "At 6% general inflation, ₹1 lakh of monthly expenses today becomes about ₹4.3 lakh in 25 years. Healthcare inflation runs higher still, commonly estimated at 10-14%. This is why a retirement plan built only on fixed deposits fails, and why maintaining continuous health insurance from a young age is a core part of the plan rather than an optional extra.",
-  },
-  {
-    q: "Can I retire early in India, and what does FIRE require?",
-    a: "It is possible but demanding. Early retirement means a longer withdrawal period, so the safe withdrawal rate drops further, often to 3% or below, implying a corpus of 33 times annual expenses or more. It also means funding your own health insurance for decades and losing employer cover. A savings rate of 50-60% of income for 12-15 years is the usual requirement.",
-  },
-  {
-    q: "Is my own house part of my retirement corpus?",
-    a: "Generally no. The home you live in produces no income and selling it creates a rent expense, so it cannot fund your retirement. A second property that is genuinely rented out can contribute, but rental yields in most Indian cities are only 2-3% of property value, which is low relative to the capital tied up and the maintenance and vacancy risk involved.",
+    q: "Is Atal Pension Yojana enough for retirement?",
+    a: "On its own, no. It pays a fixed ₹1,000 to ₹5,000 a month from age 60. It is meant as a basic pension for workers without another scheme, and income-tax payers cannot newly join.",
   },
 ];
 
 export default function Page() {
   return (
     <HubPage
-      title="Retirement Planning"
-      description="Retire with confidence. Calculate the corpus you need, choose the right retirement vehicles, and plan a sustainable withdrawal strategy for your post-work life."
+      title="Retirement planning in India"
+      description="To retire in India, plan for about 25 to 30 times your first year's expenses. If you spend ₹6 lakh a year now and retire in 20 years, 6% inflation makes that ₹19.2 lakh a year, so you need ₹4.8 crore to ₹5.8 crore. EPF, PPF, NPS and equity funds each build part of it."
       badge="Retirement Hub"
       kind="retirement"
       sections={[
         {
-          title: "Retirement Calculators",
-          columns: 2,
-          links: [
-            { title: "Retirement Calculator", href: "/calculators/retirement", desc: "Corpus needed and monthly SIP to get there" },
-            { title: "NPS Calculator", href: "/calculators/nps", desc: "Pension corpus, tax-free lump sum, and monthly annuity" },
-            { title: "PPF Calculator", href: "/calculators/ppf", desc: "15-year tax-free retirement savings vehicle" },
-            { title: "EPF Calculator", href: "/calculators/epf", desc: "Employee Provident Fund corpus at retirement" },
-            { title: "SWP Calculator", href: "/calculators/swp", desc: "Plan monthly withdrawals from retirement corpus" },
-            { title: "Step-Up SIP Calculator", href: "/calculators/step-up-sip", desc: "Top-up SIP strategy for retirement goals" },
-          ],
-        },
-        {
-          title: "Retirement Strategies",
-          columns: 2,
-          links: [
-            { title: "FIRE in India", href: "/blog/fire-retire-early-india", desc: "The real corpus you need for financial independence in India" },
-            { title: "NPS Explained", href: "/blog/nps-explained", desc: "Complete guide to NPS tiers, tax benefits, and returns" },
-            { title: "PPF vs FD vs NPS", href: "/blog/ppf-vs-fd-vs-nps", desc: "Where should you save for retirement?" },
-            { title: "Senior Citizen Savings Scheme", href: "/blog/senior-citizen-savings-scheme-2026", desc: "Guaranteed quarterly income for retirees, and its limits" },
-          ],
-        },
-        {
-          title: "Key Glossary Terms",
+          title: "Retirement calculators",
           columns: 3,
           links: [
+            { title: "Retirement Calculator", href: "/calculators/retirement", desc: "Your corpus and the monthly SIP to reach it" },
+            { title: "EPF Calculator", href: "/calculators/epf", desc: "Provident fund balance at retirement" },
+            { title: "NPS Calculator", href: "/calculators/nps", desc: "Pension corpus, lump sum and monthly annuity" },
+            { title: "PPF Calculator", href: "/calculators/ppf", desc: "Tax-free balance after 15 years or more" },
+            { title: "SWP Calculator", href: "/calculators/swp", desc: "How long a corpus lasts with monthly withdrawals" },
+            { title: "SCSS Calculator", href: "/calculators/scss", desc: "Quarterly income for people over 60" },
+            { title: "Step-Up SIP Calculator", href: "/calculators/step-up-sip", desc: "A SIP that rises every year" },
+            { title: "Lumpsum Calculator", href: "/calculators/lumpsum", desc: "What a gratuity or PF payout could grow to" },
+            { title: "FIRE Calculator", href: "/calculators/fire", desc: "The corpus to stop work early" },
+          ],
+        },
+        {
+          title: "Compare and learn",
+          columns: 2,
+          links: [
+            { title: "NPS vs EPF", href: "/comparisons/nps-vs-epf", desc: "Return, tax and access side by side" },
+            { title: "PPF vs NPS", href: "/comparisons/ppf-vs-nps", desc: "Tax-free lump sum against a pension" },
+            { title: "NPS Tier 1 vs Tier 2", href: "/comparisons/nps-tier-1-vs-tier-2", desc: "Which account gives tax benefits" },
+            { title: "UPS vs NPS", href: "/blog/ups-vs-nps", desc: "The choice for central government staff" },
+            { title: "Retire early in India", href: "/blog/fire-retire-early-india", desc: "How the numbers change for a longer retirement" },
+            { title: "Senior Citizens Savings Scheme", href: "/blog/senior-citizen-savings-scheme-2026", desc: "Rate, limit and early exit rules" },
+          ],
+        },
+        {
+          title: "Retirement terms explained",
+          columns: 3,
+          links: [
+            { title: "Annuity", href: "/glossary/annuity", desc: "A policy that pays you for life" },
+            { title: "SWP", href: "/glossary/swp", desc: "Regular withdrawals from a fund" },
+            { title: "4% rule", href: "/glossary/4-percent-rule", desc: "A test for how much you can withdraw" },
+            { title: "EPF", href: "/glossary/epf", desc: "The provident fund for salaried staff" },
             { title: "NPS", href: "/glossary/nps", desc: "National Pension System" },
-            { title: "PPF", href: "/glossary/ppf", desc: "Public Provident Fund" },
-            { title: "EPF", href: "/glossary/epf", desc: "Employee Provident Fund" },
-            { title: "Annuity", href: "/glossary/annuity", desc: "Regular pension payments explained" },
-            { title: "SWP", href: "/glossary/swp", desc: "Systematic Withdrawal Plan" },
-            { title: "4% Rule", href: "/glossary/4-percent-rule", desc: "Safe withdrawal rate for retirement" },
+            { title: "Atal Pension Yojana", href: "/glossary/atal-pension", desc: "A fixed small pension after 60" },
           ],
         },
       ]}
-      intro="India has no state pension worth planning around, so for most people the corpus you build before you stop working has to fund 25 to 30 years of life afterwards. This hub covers how to calculate that number honestly, which of EPF, PPF, NPS and equity funds to use for each part of it, and how to turn the corpus into a monthly income that survives inflation."
+      intro="Start with the retirement calculator for your own number, then check how much EPF and NPS already cover."
       bodyMarkdown={RETIREMENT_BODY}
       faqs={RETIREMENT_FAQS}
       relatedHubs={[
         { title: "Investing", href: "/investing" },
         { title: "Savings", href: "/savings" },
+        { title: "Gold", href: "/gold" },
         { title: "Tax", href: "/income-tax" },
         { title: "Budgeting", href: "/budgeting" },
       ]}

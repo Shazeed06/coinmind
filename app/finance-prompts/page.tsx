@@ -6,9 +6,9 @@ import { breadcrumb, collectionPage, graph } from "@/lib/ld";
 import { ArrowRight, Sparkles } from "lucide-react";
 import s from "./prompts.module.css";
 
-const title = "Finance Prompts for Claude, ChatGPT & Gemini — 20 Premium Prompts";
+const title = "20 Finance Prompts for ChatGPT, Claude and Gemini (India)";
 const description =
-  "20 advanced, copy-paste finance prompts for Claude, ChatGPT and Gemini — financial plans, portfolio x-ray, tax optimisation, debt payoff, FIRE and more. Expert-grade, not basic. Free, for India and worldwide.";
+  "20 finance prompts to copy into ChatGPT, Claude or Gemini: budget, tax regime, loan prepayment, SIP goals and insurance, plus calculators to check them.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/finance-prompts" },
   openGraph: {
     type: "website", url: `${site.url}/finance-prompts`, siteName: site.name, locale: "en_IN",
-    title: { absolute: "AI Finance Prompts for Claude, ChatGPT & Gemini" }, description,
+    title: { absolute: title }, description,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const schema = graph([
-    collectionPage(title, description, FINANCE_PROMPTS.map((p) => ({ name: p.title, url: `${site.url}/finance-prompts/${p.slug}` }))),
+    collectionPage(title, description, FINANCE_PROMPTS.map((p) => ({ name: p.title, url: `/finance-prompts/${p.slug}` }))),
     breadcrumb([{ name: "Home", path: "/" }, { name: "Finance Prompts", path: "/finance-prompts" }]),
   ]);
 
@@ -41,10 +41,10 @@ export default function Page() {
         <section className={s.hero}>
           <p className={s.kicker}><Sparkles size={14} aria-hidden="true" /> For Claude · ChatGPT · Gemini</p>
           <h1>
-            Premium finance prompts that do the <span>real work</span>
+            Finance prompts you can <span>copy and check</span>
           </h1>
           <p className={s.lede}>
-            {FINANCE_PROMPTS.length} copy-paste prompts that turn any AI into a financial analyst — full plans, portfolio x-rays, tax optimisation, debt strategy and more. Not the basic &ldquo;make me a budget&rdquo; ones: each assigns an expert role, takes your numbers, and returns an adviser-grade result. Free, and built for India and worldwide.
+            Here are {FINANCE_PROMPTS.length} prompts for ChatGPT, Claude and Gemini that cover budgets, tax, loans, investing and insurance. Copy one, replace the text in [brackets] with your own amounts and send it. AI tools make mistakes with numbers and tax rules, so check the result with a calculator. Never paste PAN, Aadhaar, account numbers or passwords.
           </p>
         </section>
         </div>
@@ -88,8 +88,8 @@ export default function Page() {
 
         <section className={s.cta}>
           <div>
-            <h2>Prefer the maths done for you?</h2>
-            <p>Use CoinMind&rsquo;s free calculators to verify any number the AI gives you.</p>
+            <h2>Check the numbers</h2>
+            <p>CoinMind&rsquo;s calculators show the tax, EMI or SIP value, so you can compare it with what the AI gave you.</p>
           </div>
           <Link href="/calculators" className={s.pill}>
             Explore calculators <ArrowRight size={16} aria-hidden="true" />

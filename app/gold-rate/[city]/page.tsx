@@ -31,7 +31,7 @@ export async function generateMetadata({
   const { name, state } = cityData;
   return {
     title: { absolute: `Gold Rate Today in ${name}: 22K & 24K Price` },
-    description: `Today's 22K and 24K gold rates in ${name} per gram and 10g, with and without 3% GST. How the rate is calculated, plus a buying guide.`,
+    description: `Estimated 22K, 24K and 18K gold rate in ${name} per gram and per 10 g, with and without 3% GST, and how the city figure is worked out.`,
     // The city premium in gold-data.ts has no published source and is the only
     // thing that differs between these pages, so only the /gold-rate hub is indexed.
     robots: { index: false, follow: true },
@@ -42,7 +42,7 @@ export async function generateMetadata({
       siteName: site.name,
       locale: "en_IN",
       title: `Gold Rate Today in ${name}: 22K & 24K Price`,
-      description: `Today's 22K and 24K gold price in ${name}, ${state}. Prices per gram and per 10 grams with and without GST.`,
+      description: `Estimated 22K and 24K gold rate in ${name}, ${state}, per gram and per 10 g, with and without GST.`,
       images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `Gold rate ${name}` }],
     },
   };
@@ -61,7 +61,7 @@ export default async function Page({
   const cityData = getGoldCity(city);
   if (!cityData) notFound();
 
-  const { name, state, adj24K } = cityData;
+  const { name, adj24K } = cityData;
   const rateResult = await fetchGoldRate();
   const rates = computeCityRates(rateResult.price24K_10g, adj24K);
 
@@ -72,38 +72,33 @@ export default async function Page({
   const WEIGHTS = ["1g", "5g", "8g", "10g", "100g"] as const;
   const KARATS = ["24K", "22K", "18K"] as const;
 
+  // The city amount is an assumption held in lib/gold-data.ts. It has no published
+  // source, so the page has to say so wherever the city figure is explained.
+  const cityNote =
+    adj24K > 0
+      ? `The ${name} figure is the India estimate plus ₹${adj24K} per 10 g of 24K. That ₹${adj24K} is a fixed amount CoinMind assumes for ${name}. It does not come from a published local rate.`
+      : `The ${name} figure is the India estimate with nothing added. CoinMind uses ${name} as its base city.`;
+
   const faqs = [
     {
-      q: `What is the gold rate in ${name} today?`,
-      a: `The 22 carat gold rate in ${name} today is ${fmt(rates["22K"]["10g"].base)} per 10 grams (${fmt(rates["22K"]["1g"].base)} per gram) before GST. The 24 carat gold rate is ${fmt(rates["24K"]["10g"].base)} per 10 grams. These are indicative prices recalculated from the international spot price at most once an hour, including 15% import duty.`,
-    },
-    {
-      q: `What is the 22 carat gold price per gram in ${name}?`,
-      a: `The 22 carat (916) gold price per gram in ${name} today is approximately ${fmt(rates["22K"]["1g"].base)} without GST and ${fmt(rates["22K"]["1g"].gst)} including 3% GST. Jewellers add making charges and GST on top of the base rate, so the final bill will be higher than the base rate shown here.`,
-    },
-    {
-      q: `Why is the gold rate different in ${name} compared to other cities?`,
-      a: `Gold rates vary slightly between Indian cities due to local transportation costs, state levies, and demand patterns. ${name} in ${state} typically runs ${adj24K > 0 ? `about ₹${adj24K} per 10g higher than Mumbai` : "close to the Mumbai base rate"} due to regional factors. The international spot price of gold forms the base, and city-level differences are small (₹50–₹500 per 10g) relative to the total price.`,
+      q: `Is this the official gold rate in ${name}?`,
+      a: `No. It is an estimate. India has no single official retail gold rate. Jewellers in ${name} usually follow a rate from a trade body such as IBJA or a local association and add their own margin. ${cityNote}`,
     },
     {
       q: "How is the gold rate calculated?",
-      a: `The gold rate is derived from the international spot price of gold in USD per troy ounce (1 troy oz = 31.1035 grams), converted to INR using the current USD/INR exchange rate, plus 15% import duty (10% basic customs duty and 5% AIDC, in force since 13 May 2026). The 22K rate is 22/24 × the 24K rate. A 3% GST is added separately at the point of purchase. The IBJA (India Bullion and Jewellers Association) publishes official daily rates that jewellers follow.`,
+      a: "Take the international price in dollars per troy ounce, divide by 31.1035 to get a price per gram, multiply by the rupee-dollar rate, then add 15% import duty (10% basic customs duty and 5% AIDC, in force since 13 May 2026). The 22K rate is 22/24 of the result. GST is added when you buy.",
     },
     {
-      q: "What is the difference between 22K and 24K gold?",
-      a: `24 carat (24K or 999.9) is pure gold — 99.9% gold content. 22 carat (22K or 916) is 91.6% gold mixed with 8.4% other metals like silver or copper to add hardness. Most Indian jewellery is made in 22K because pure 24K is too soft. Coins and bars are often 24K. The price difference reflects the purity: 22K is about 91.6% of the 24K price.`,
+      q: "What is the difference between 22K, 24K and 18K gold?",
+      a: "The number is the share of gold out of 24 parts. 24K is 99.9% gold and is used for coins and bars. 22K is 91.6% gold and is the usual grade for jewellery. 18K is 75% gold and is common in stone-set pieces because it is harder.",
     },
     {
-      q: "Is GST charged on gold purchases in India?",
-      a: `Yes. A 3% GST (Goods and Services Tax) is charged on the purchase of gold jewellery and coins in India. Additionally, jewellers charge 5% GST on making charges. So the effective total tax when buying jewellery is higher than just 3%. The gold rate tables on this page show prices both with and without the 3% GST on the metal itself.`,
+      q: "Is GST charged on making charges too?",
+      a: "Yes. When you buy finished jewellery, GST is 3% of the full value, gold and making charge together. The 5% rate is for job work, when you supply your own gold and pay only for the work.",
     },
     {
-      q: "How often does the gold rate change?",
-      a: `The international gold price changes every second during market hours, just like stock prices. In practice, most Indian jewellers update their displayed rates once or twice a day (morning and sometimes evening). Rates on this page are recalculated from the international spot price at most once an hour and are indicative; always confirm the current rate with your jeweller before purchasing.`,
-    },
-    {
-      q: `Where can I buy gold in ${name}?`,
-      a: `Gold can be bought in ${name} from hallmarked jewellery shops, banks (for coins and bars), and online platforms for digital gold. Always insist on BIS hallmarking (look for the HUID six-digit code on physical gold) and a proper GST invoice. For investment purposes, gold ETFs or Sovereign Gold Bonds offer the same price exposure without making charges. Compare rates across a few jewellers before purchasing.`,
+      q: `What should I check before buying gold in ${name}?`,
+      a: "Check the BIS hallmark and its six-character HUID in the BIS Care app. Ask for the rate per gram, the net weight without stones, and the making charge as separate lines on a GST bill. Ask what the shop deducts if you sell the piece back.",
     },
   ];
 
@@ -117,8 +112,8 @@ export default async function Page({
     {
       "@type": "WebPage",
       "@id": `${site.url}/gold-rate/${city}`,
-      name: `Gold Rate Today in ${name}`,
-      description: `Today's gold rate in ${name}: 22K and 24K prices per gram and 10 grams.`,
+      name: `Gold rate today in ${name}`,
+      description: `Estimated gold rate in ${name}: 22K and 24K prices per gram and per 10 grams.`,
       dateModified: rateResult.fetchedAt,
       inLanguage: "en-IN",
     },
@@ -147,10 +142,12 @@ export default async function Page({
           {rateResult.source === "live" ? " · Indicative rate" : " · Last saved rate"}
         </div>
         <h1 className="font-display text-3xl sm:text-4xl text-ink leading-tight">
-          Gold Rate Today in {name}
+          Gold rate today in {name}
         </h1>
         <p className="mt-3 text-lg text-ink-soft leading-relaxed">
-          22 carat and 24 carat gold price in {name}, {state} — {todayFull}. Prices per gram, 5g, 8g, 10g and 100g with and without GST.
+          On {todayFull}, 22K gold in {name} works out to about {fmt(rates["22K"]["10g"].base)} for 10 grams and 24K to
+          about {fmt(rates["24K"]["10g"].base)}, before 3% GST and making charges. This is an estimate, not a rate
+          published in {name}. Ask your jeweller for the rate they will bill you.
         </p>
       </header>
 
@@ -180,7 +177,7 @@ export default async function Page({
       {KARATS.map((karat) => (
         <section key={karat} className="mt-10">
           <h2 className="font-display text-xl text-ink mb-4">
-            {karat} Gold Rate in {name} Today
+            {karat} gold rate in {name} by weight
           </h2>
           <div className="rounded-2xl border border-line bg-card overflow-hidden">
             <div className="overflow-x-auto">
@@ -213,18 +210,20 @@ export default async function Page({
 
       {/* Explainer */}
       <section className="mt-10 rounded-2xl border border-line bg-paper-2 p-6">
-        <h2 className="font-display text-lg text-ink">About gold rates in {name}</h2>
+        <h2 className="font-display text-lg text-ink">How the {name} gold rate is estimated</h2>
         <p className="mt-3 text-sm text-ink-soft leading-relaxed">
-          The gold rate shown above is derived from the international spot price of gold in USD, converted to INR with 15% import duty and adjusted for {name}&apos;s local market premium. The {adj24K > 0 ? `₹${adj24K} per 10g premium over Mumbai` : "Mumbai-equivalent base rate"} reflects {state}&apos;s transportation costs and regional demand. All prices are the metal-only rate; jewellers will add making charges (typically 8–25% for ornate jewellery, 2–5% for coins) and 3% GST on the metal plus 5% GST on making charges. For investment, a gold ETF or Sovereign Gold Bond costs far less than physical jewellery.
+          We start with the international gold price, convert it to rupees and add 15% import duty. {cityNote} The page
+          recalculates at most once an hour. Expect your jeweller&apos;s rate to differ by 1% to 2%.
         </p>
         <p className="mt-3 text-sm text-ink-soft leading-relaxed">
-          Rates on this page are recalculated from the international spot price at most once an hour. They can differ by 1–2% from the rate your local jewellers association publishes. Always confirm the current rate with your jeweller before purchasing, as they may apply their own spread.
+          The tables show the price of the metal only. A jeweller adds a making charge and then 3% GST on the gold and
+          the making charge together. Use the bill calculator above to see the full amount.
         </p>
       </section>
 
       {/* FAQ */}
       <section className="mt-12">
-        <h2 className="font-display text-2xl text-ink">Gold rate in {name} — FAQs</h2>
+        <h2 className="font-display text-2xl text-ink">Questions about the gold rate in {name}</h2>
         <FaqAccordion items={faqs} className="mt-5" />
       </section>
 
@@ -250,7 +249,7 @@ export default async function Page({
           href="/gold"
           className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors"
         >
-          Gold investment guide →
+          Ways to buy gold →
         </Link>
         <Link
           href="/calculators/sip"
@@ -259,15 +258,15 @@ export default async function Page({
           SIP calculator →
         </Link>
         <Link
-          href="/calculators/lumpsum"
+          href="/silver-rate"
           className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors"
         >
-          Lumpsum calculator →
+          Silver rate today →
         </Link>
       </section>
 
       <p className="mt-8 text-xs text-ink-faint">
-        Rates are indicative and sourced from international gold market data. Actual jeweller rates may vary. GST and making charges are additional. This is not financial advice.
+        Estimated from international gold market data. Your jeweller&apos;s rate may differ. This is general information, not financial advice.
         {rateResult.source === "fallback" ? " (Showing the last saved rate because the price feed is unavailable.)" : ""}
       </p>
     </div>

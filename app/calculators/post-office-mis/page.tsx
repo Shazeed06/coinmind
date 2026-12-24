@@ -1,81 +1,145 @@
+import Link from "next/link";
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import PostOfficeMisCalculator from "@/components/calc/PostOfficeMisCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import { Formula, Eq } from "@/components/calc/Formula";
+import { DataTable } from "@/components/ui/DataTable";
 
-const CALC = calculators.find((c) => c.slug === "post-office-mis")!;
-export const metadata = calcMeta("post-office-mis", CALC.title + " - Monthly Income Scheme", CALC.blurb);
+export const metadata = calcMeta(
+  "post-office-mis",
+  "Post Office MIS Calculator 2026-27: Monthly Income at 7.4%",
+  "See your monthly income from the Post Office Monthly Income Scheme at 7.4%. ₹9 lakh pays ₹5,550 a month and a joint ₹15 lakh pays ₹9,250."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="post-office-mis"
-      title="Post Office MIS Calculator"
-      subtitle="See the fixed monthly income you'll earn from the Post Office Monthly Income Scheme."
+      title="Post Office MIS calculator"
+      subtitle="Find the monthly income from a single or joint MIS account."
+      quickAnswer={{
+        title: "Quick answer",
+        text: "The Post Office Monthly Income Scheme (MIS) pays 7.4% a year for accounts opened in October to December 2026. A single account can hold ₹9 lakh and pays ₹5,550 a month. A joint account can hold ₹15 lakh and pays ₹9,250 a month. Your deposit is returned after 5 years.",
+      }}
       calculator={<PostOfficeMisCalculator />}
-      sources={[
-        { label: "India Post", href: "https://www.indiapost.gov.in" },
-      ]}
-      intro="The Post Office Monthly Income Scheme (MIS) is a government-backed savings scheme that pays a fixed income every month. It runs for a fixed 5 years and pays interest as a simple monthly payout, with your full principal returned at maturity. Because it is a small savings scheme, the interest rate is set by the government and revised each quarter. This Post Office MIS calculator turns your deposit and the current rate into your monthly income, annual income and total interest over five years, so you can plan around a steady monthly income scheme payout."
+      intro="The Post Office MIS calculator shows your monthly income, yearly income and total interest over 5 years. The interest is paid out every month and does not compound. The rate on the day you open the account stays the same for the full 5 years."
       how={{
-        heading: "How Post Office MIS income is calculated",
+        heading: "Monthly income from Post Office MIS",
         body: (
           <>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Deposit</th>
+                    <th>Monthly income</th>
+                    <th>Yearly income</th>
+                    <th>In 5 years</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>₹1,00,000</td>
+                    <td>₹617</td>
+                    <td>₹7,400</td>
+                    <td>₹37,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹3,00,000</td>
+                    <td>₹1,850</td>
+                    <td>₹22,200</td>
+                    <td>₹1,11,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹5,00,000</td>
+                    <td>₹3,083</td>
+                    <td>₹37,000</td>
+                    <td>₹1,85,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹9,00,000</td>
+                    <td>₹5,550</td>
+                    <td>₹66,600</td>
+                    <td>₹3,33,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹15,00,000</td>
+                    <td>₹9,250</td>
+                    <td>₹1,11,000</td>
+                    <td>₹5,55,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
             <p>
-              MIS pays a simple (non-compounded) interest payout every month, and
-              returns your principal untouched at the end of the 5-year term. The
-              mis calculator post office view works out each figure like this:
+              The ₹15 lakh row is possible only in a joint account.
             </p>
             <Formula>
-              <Eq name="Monthly income">P × r/100 ÷ 12</Eq>
+              <Eq name="Monthly income">Deposit × rate ÷ 12</Eq>
             </Formula>
+            <h3 className="pt-3 font-display text-xl text-ink">Tax on MIS income</h3>
             <p>
-              Where <strong>P</strong> is your deposit and <strong>r</strong> is
-              the annual interest rate (a current rate, set and revised by the
-              government each quarter; you can edit it to match
-              today&apos;s figure). Annual income is P &times; r/100, and total
-              interest over the term is that annual figure multiplied by five.
-              For example, &#8377;5,00,000 at 7.4% pays about &#8377;3,083 every
-              month and &#8377;1,85,000 of interest over five years, with the{" "}
-              &#8377;5,00,000 principal returned at maturity.
+              MIS interest is added to your income and taxed at your slab rate. The deposit does not count under Section 80C in any regime. The scheme suits people who need a monthly payment more than a tax benefit.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Closing an MIS account early</h3>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>When you close</th>
+                    <th>What you lose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Within 1 year</td>
+                    <td>Not allowed</td>
+                  </tr>
+                  <tr>
+                    <td>After 1 year, before 3 years</td>
+                    <td>2% of the deposit</td>
+                  </tr>
+                  <tr>
+                    <td>After 3 years, before 5 years</td>
+                    <td>1% of the deposit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
+            <p>
+              After 5 years the account does not renew by itself at the old rate. You take the deposit back, and can open a new account at the rate of that day.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">MIS, SCSS or an FD for regular income</h3>
+            <p>
+              SCSS pays more, 8.2%, but only every quarter and mainly to people aged 60 or above. MIS has no age condition for adults. A bank FD with monthly payout has no ₹9 lakh limit, but the rate is set by the bank. Compare them with the <Link href="/calculators/scss" className="text-forest font-medium hover:underline">SCSS calculator</Link> and the <Link href="/calculators/fd" className="text-forest font-medium hover:underline">FD calculator</Link>.
+            </p>
+            <p>
+              Related pages: <Link href="/calculators/rd" className="text-forest font-medium hover:underline">RD calculator</Link>, <Link href="/calculators/nsc" className="text-forest font-medium hover:underline">NSC calculator</Link> and <Link href="/calculators/swp" className="text-forest font-medium hover:underline">SWP calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "How does this Post Office MIS calculator work?",
-          a: "The post office monthly income scheme pays a fixed monthly payout for five years. This post office mis calculator multiplies your deposit by the annual rate, then divides by twelve to show the monthly income, alongside the annual income and total interest over the term, so you can see the regular income the scheme will provide.",
+          q: "Can I put MIS income into an RD?",
+          a: "Yes. You can have the monthly interest credited to a savings account and set up an RD from it. The post office RD pays 6.7% now. ₹5,550 a month in an RD for 5 years grows to about ₹3.96 lakh.",
         },
         {
-          q: "What is the maximum I can invest in Post Office MIS?",
-          a: "The maximum is ₹9 lakh in a single account and ₹15 lakh in a joint account, which is why this monthly income scheme calculator caps a single-account deposit at ₹9 lakh. The minimum deposit is ₹1,000, in multiples of ₹1,000.",
+          q: "What happens if I do not collect the monthly interest?",
+          a: "It stays in the account and earns no extra interest. Ask for automatic credit to your savings account.",
         },
         {
-          q: "What is the current Post Office MIS interest rate?",
-          a: "The MIS interest rate is a current rate that is set and revised by the government each quarter, so there is no permanently fixed number. This mis calculator post office tool lets you enter the latest government-notified rate, which you can verify on the India Post source below.",
+          q: "Can I open more than one MIS account?",
+          a: "Yes, but your total share in all accounts cannot be more than ₹9 lakh. In a joint account each holder is counted as having an equal share.",
         },
         {
-          q: "Is the monthly income from Post Office MIS taxable?",
-          a: "Yes. The monthly interest from the post office monthly income scheme is fully taxable in your hands, and Post Office MIS does not qualify for a Section 80C deduction. Treat the payout shown by this post office mis calculator as a pre-tax figure when planning your income.",
+          q: "Is the MIS deposit safe?",
+          a: "Yes. It is a central government scheme, so the deposit and the interest are backed by the government.",
         },
-        {
-          q: "Can I close a Post Office MIS account before 5 years?",
-          a: "Yes, but not immediately and not without a cost. Premature closure is not allowed in the first year. Close it after that and a percentage of your deposit is deducted as a penalty, with a higher deduction if you close in the earlier years and a smaller one closer to maturity. The monthly payouts you have already received are yours to keep. Confirm the current deduction percentages with India Post before you break the account.",
-        },
-        {
-          q: "How is the MIS monthly income paid out?",
-          a: "The interest is credited every month from the date the account is opened, not lumped together. You can have it paid into a post office savings account or an ECS transfer to your bank account, which is what most people set up. If you never draw a monthly payout it simply sits in the linked savings account earning the savings rate, so the money does not compound at the MIS rate. Your ₹9 lakh principal is returned in full at maturity.",
-        },
-        {
-          q: "Can I extend Post Office MIS after 5 years?",
-          a: "There is no automatic renewal that keeps paying the same rate. At the end of the 5-year term the principal is returned, and if you want to continue the income you open a fresh MIS account at whatever rate the government has notified for that quarter. That reinvestment risk is the main drawback of MIS as a long-term income plan, since the rate you get in five years may be higher or lower than today's.",
-        },
-        {
-          q: "Post Office MIS or SCSS: which gives better monthly income?",
-          a: "SCSS usually carries the higher rate but is restricted to people aged 60 and above (with limited exceptions from 55), pays quarterly rather than monthly, and allows up to ₹30 lakh. MIS is open to any adult, pays every month, and caps at ₹9 lakh single or ₹15 lakh joint. Interest is taxable in both. If you are a senior wanting maximum income, SCSS first; if you want a genuine monthly cheque or are under 60, MIS. Compare both at the current notified rates.",
-        },
+      ]}
+      sources={[
+        { label: "National Savings Institute: MIS interest rates", href: "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=183" },
+        { label: "Indian Overseas Bank: small savings scheme rules", href: "https://www.iob.bank.in/en/small-savings-schemes" },
       ]}
     />
   );

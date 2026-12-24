@@ -1,12 +1,13 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import WhatIfSimulator from "@/components/calc/WhatIfSimulator";
 import { Formula, Eq, Frac } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "what-if-simulator",
-  "What-If Financial Simulator - See How Small Changes Compound",
-  "Interactive financial scenario planner: see how saving ₹5,000 more per month, cutting expenses, or improving returns affects your FIRE timeline and retirement corpus."
+  "What-If Money Calculator: Save More, Spend Less, Earn More",
+  "Test what an extra ₹5,000 a month, lower spending or a better return does to your savings and the age you can stop working. Compare two plans."
 );
 
 export default function Page() {
@@ -14,51 +15,78 @@ export default function Page() {
     <CalcPage
       slug="what-if-simulator"
       title="What-If Financial Simulator"
-      subtitle="See how small financial changes - saving more, spending less, or better returns - compound into massive differences over time."
+      subtitle="Change your saving, spending or return and compare the result with your present plan."
       calculator={<WhatIfSimulator />}
       sources={[
         { label: "SEBI - Investor Education", href: "https://investor.sebi.gov.in" },
-        { label: "RBI - Household Finance Survey", href: "https://www.rbi.org.in" },
-        { label: "AMFI - SIP & Returns Data", href: "https://www.amfiindia.com" },
+        { label: "Reserve Bank of India", href: "https://www.rbi.org.in" },
+        { label: "AMFI", href: "https://www.amfiindia.com" },
       ]}
-      intro="The most powerful financial insight most people never grasp: small changes in savings, spending, or investment return compound dramatically over a 15-20 year horizon. Saving ₹5,000 more per month for 20 years at 12% doesn't just add ₹12 lakh - it adds over ₹50 lakh to your corpus. This What-If Simulator lets you see, in real time, how changing any one variable affects your retirement corpus, FIRE timeline, and monthly passive income. Pull the sliders and watch the numbers transform."
+      quickAnswer={{
+        title: "What does saving ₹5,000 more a month do?",
+        text: "At 12% a year, an extra ₹5,000 a month for 20 years adds about ₹49.96 lakh, of which ₹12 lakh is your own money. In the sample plan below, it brings financial independence forward by about 1.5 years. Returns are assumed to be steady, which real markets are not.",
+      }}
+      intro="Enter your income, expenses and savings for the first plan. Then add extra saving, a cut in spending or a higher return for the second plan. The target grows with inflation, and the monthly income is shown in today's money."
       how={{
         heading: "How the What-If Simulator works",
         body: (
           <>
-            <p>The simulator calculates two scenarios simultaneously:</p>
-            <p><strong>Base scenario:</strong> Uses your current income, expenses, portfolio and return assumption to project your corpus and FIRE timeline.</p>
-            <p><strong>What-if scenario:</strong> Applies your adjustments - extra monthly savings, expense cuts, or return improvement - on top of the base to show the compounded impact.</p>
+            <p>
+              The first plan uses your numbers as they are. The second adds your changes. For each one, the calculator finds what your savings grow to and when they reach the amount needed to live without a salary:
+            </p>
             <Formula>
-              <Eq name="FIRE Number"><Frac top="Annual expenses" bottom="Safe Withdrawal Rate (4%)" /></Eq>
+              <Eq name="Amount needed"><Frac top="yearly expenses" bottom="withdrawal rate (4%)" /></Eq>
             </Formula>
             <Formula>
-              <Eq name="Corpus">FV(monthly savings, return, years) + FV(current portfolio, return, years)</Eq>
+              <Eq name="Final value">growth of monthly savings + growth of present savings</Eq>
             </Formula>
-            <p>The 4% safe withdrawal rate (SWR) is based on the Trinity Study: a portfolio with 4% annual withdrawal has historically lasted 30+ years even through major market downturns.</p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">Three changes compared</h3>
+            <p>
+              Sample plan: income ₹1,00,000, expenses ₹60,000, ₹5 lakh saved, 12% return and 6% inflation.
+            </p>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">Change</th>
+                    <th className="px-3 py-2.5 font-semibold">Years to reach the target</th>
+                    <th className="px-3 py-2.5 font-semibold">Years saved</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">No change</td><td className="px-3 py-2.5">23.5</td><td className="px-3 py-2.5">-</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">Save ₹5,000 more a month</td><td className="px-3 py-2.5">22</td><td className="px-3 py-2.5">1.5</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">Earn 1% more a year</td><td className="px-3 py-2.5">21.3</td><td className="px-3 py-2.5">2.3</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">Spend ₹5,000 less a month</td><td className="px-3 py-2.5">20.8</td><td className="px-3 py-2.5">2.8</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Spending less helps twice: you invest more, and you need a smaller amount to live on. To plan early retirement in detail, use the <Link href="/calculators/fire" className="font-semibold text-forest hover:underline">FIRE calculator</Link>. To see a single SIP grow, use the <Link href="/calculators/sip" className="font-semibold text-forest hover:underline">SIP calculator</Link>.
+            </p>
           </>
         ),
       }}
       faqs={[
         {
           q: "What is the 4% safe withdrawal rate?",
-          a: "The 4% rule says: if you withdraw 4% of your portfolio in year 1 of retirement, then adjust for inflation each year, your portfolio has historically survived 30+ years through bear markets and recessions. It comes from the Trinity Study (1998, Bengen 1994). For India, some advisors use 3-3.5% due to higher inflation and different market dynamics.",
+          a: "It means taking out 4% of your savings in the first year of retirement, then raising the amount with inflation. William Bengen's 1994 study and the 1998 Trinity study tested it on US returns over 30 years. For a longer retirement in India, try 3% to 3.5%.",
         },
         {
-          q: "Why does cutting expenses have a double benefit?",
-          a: "Reducing monthly expenses does two things: (1) it frees up more money to invest each month, and (2) it lowers your FIRE number (since you need less corpus to sustain a lower annual withdrawal). A ₹5,000/month expense cut adds ₹5,000 to investments AND reduces the corpus you need by ₹15 lakh (at 4% SWR). This double effect is why frugality is so powerful for FIRE.",
+          q: "Why does spending less help twice?",
+          a: "Cutting ₹5,000 a month lets you invest ₹5,000 more. It also lowers the amount you need by ₹15 lakh in today's money, because ₹60,000 a year ÷ 4% is ₹15 lakh.",
         },
         {
-          q: "What does 'improve return by X%' mean in practice?",
-          a: "Moving from FDs (6-7%) to a diversified equity index fund (12%) is a 5-6% improvement. Moving from active large-cap funds (10-11%) to a Nifty 50 index fund (12%) is a 1-2% improvement. Over 20 years, 1% extra return can add 15-20% more to your final corpus.",
+          q: "What does a higher return setting mean?",
+          a: "It shows what a higher yearly return would do. A higher return usually means more risk, so treat this as a test and not a plan. On a 20-year SIP, 13% a year instead of 12% makes the final value about 14% higher.",
         },
         {
-          q: "How accurate is the FIRE timeline estimate?",
-          a: "It assumes a constant return rate, which is a simplification. Real markets are volatile - returns vary year to year. The timeline gives a directional estimate. The key insight is the relative comparison: the what-if scenario reliably shows which changes have the biggest impact, even if the exact year of FIRE depends on market performance.",
+          q: "How accurate is the timeline?",
+          a: "It is a rough guide. It assumes the same return and inflation every year. The comparison between the two plans is more useful than the exact year.",
         },
         {
-          q: "Should I use my gross or net (take-home) income?",
-          a: "Use your net take-home salary - the amount that actually hits your bank account after EPF, TDS and other deductions. Similarly, use your actual monthly spend (including all EMIs) as expenses. The goal is to model your real cash flow, not a theoretical gross-minus-taxes number.",
+          q: "Should I enter gross or take-home income?",
+          a: "Use take-home pay, after tax and EPF, and your real monthly spending, including EMIs. Do not count your EPF contribution as a monthly saving here, but you can add the balance to your present savings.",
         },
       ]}
     />

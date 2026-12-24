@@ -1,19 +1,26 @@
 // Programmatic-SEO helpers for the "₹X LPA in-hand salary" landing pages.
 //
-// The computation here is a PURE replica of
-// components/calc/TakeHomeSalaryCalculator.tsx (India, new regime, FY 2026-27)
-// so every generated page matches the interactive calculator exactly:
+// The computation here is shared with components/calc/TakeHomeSalaryCalculator.tsx
+// (India, new regime, FY 2026-27):
 // Basic = 50% of CTC, employer PF 12% of basic, gratuity 4.81% of basic,
 // employee PF 12% of basic, professional tax ₹2,400/yr, ₹75,000 standard
 // deduction, then computeNewRegimeTax() for the rebate, marginal relief,
 // surcharge and cess, so all tax rules live in lib/pseo-tax.ts.
-// Keep these in sync if the calculator changes.
+// The calculator imports computeInHandFromCtc(), so the two cannot drift.
 //
 // NOTE ON INTENT: these pages answer "what lands in my bank account each
 // month", which is deliberately a DIFFERENT question from /income-tax/[slug]
 // ("how much tax do I pay"). The two clusters cross-link rather than overlap.
 
-import { computeNewRegimeTax } from "./pseo-tax";
+import { computeNewRegimeTax, computeOldRegimeTax } from "./pseo-tax";
+
+/**
+ * EPF wage ceiling: raised from ₹15,000 to ₹25,000 a month from 17 September
+ * 2026 (S.O. 5109(E)). Employers may stop PF at this wage, which caps both the
+ * employee's and the employer's share at ₹3,000 a month.
+ */
+export const EPF_WAGE_CEILING = 25000;
+export const PF_CAP_MONTHLY = 0.12 * EPF_WAGE_CEILING;
 
 /**
  * The CTC values (in lakh per annum) that get their own landing page.
@@ -69,20 +76,38 @@ export type InHandBreakdown = {
 
 /**
  * CTC → in-hand, replicating TakeHomeSalaryCalculator.tsx exactly.
- * `basicPct` is exposed so the page can show how the answer moves when a
- * company structures basic differently, the single biggest reason two
- * "in-hand salary" sites quote different numbers for the same CTC.
+ * `basicPct` and `pfCapped` are exposed because they are the two reasons
+ * "in-hand salary" sites quote different numbers for the same CTC: how much of
+ * the package is basic, and whether PF stops at the statutory wage ceiling.
  */
-export function computeInHand(lpa: number, basicPct = 50): InHandBreakdown {
-  const ctc = lpa * LAKH;
+export function computeInHand(lpa: number, basicPct = 50, pfCapped = false): InHandBreakdown {
+  return computeInHandFromCtc(lpa * LAKH, basicPct, pfCapped);
+}
+
+export type InHandOptions = {
+  /** Professional tax a year. Zero in states that do not charge it. */
+  profTax?: number;
+  /** Old regime deductions other than the standard deduction and professional tax. Leave out for the new regime. */
+  oldRegimeDeductions?: number;
+};
+
+export function computeInHandFromCtc(
+  ctc: number,
+  basicPct = 50,
+  pfCapped = false,
+  { profTax = 2400, oldRegimeDeductions }: InHandOptions = {},
+): InHandBreakdown {
   const basic = (ctc * basicPct) / 100;
-  const employerPF = 0.12 * basic;
+  const pfWage = pfCapped ? Math.min(basic, EPF_WAGE_CEILING * 12) : basic;
+  const employerPF = 0.12 * pfWage;
   const gratuity = 0.0481 * basic;
   const gross = ctc - employerPF - gratuity;
-  const employeePF = 0.12 * basic;
-  const profTax = 2400;
-  const taxableIncome = Math.max(0, gross - 75000);
-  const tax = computeNewRegimeTax(gross).totalTax;
+  const employeePF = 0.12 * pfWage;
+  // Professional tax is deductible only in the old regime.
+  const old =
+    oldRegimeDeductions === undefined ? null : computeOldRegimeTax(gross, oldRegimeDeductions + profTax);
+  const taxableIncome = old ? old.taxableIncome : Math.max(0, gross - 75000);
+  const tax = old ? old.totalTax : computeNewRegimeTax(gross).totalTax;
   const totalDeductions = employeePF + profTax + tax;
   const netAnnual = gross - totalDeductions;
   return {
@@ -103,17 +128,32 @@ export function computeInHand(lpa: number, basicPct = 50): InHandBreakdown {
 }
 
 /**
- * Monthly in-hand across the common basic-salary structures (40 / 45 / 50 /
- * 55 / 60% of CTC). Publishing this openly is the whole point: rival pages
- * quote a single number without saying which structure it assumes, which is
- * why they disagree by thousands of rupees for the same CTC.
+ * The pay structures a reader is likely to have, best monthly cash first.
+ * Basic below 50% is left out on purpose: since 21 November 2025 the labour
+ * codes count at least half of total pay as wages, so a smaller basic no longer
+ * shrinks PF when PF is paid on full wages.
  */
-export function basicPctScenarios(
+export function payStructures(
   lpa: number
-): { basicPct: number; monthly: number; tax: number }[] {
-  return [40, 45, 50, 55, 60].map((basicPct) => {
-    const r = computeInHand(lpa, basicPct);
-    return { basicPct, monthly: r.monthly, tax: r.tax };
+): { key: string; label: string; monthly: number; pfMonthly: number; tax: number }[] {
+  return [
+    { key: "cap", label: "Basic 50%, PF capped at ₹3,000", pct: 50, cap: true },
+    { key: "50", label: "Basic 50%, PF on full basic", pct: 50, cap: false },
+    { key: "55", label: "Basic 55%, PF on full basic", pct: 55, cap: false },
+    { key: "60", label: "Basic 60%, PF on full basic", pct: 60, cap: false },
+  ].map(({ key, label, pct, cap }) => {
+    const r = computeInHand(lpa, pct, cap);
+    return { key, label, monthly: r.monthly, pfMonthly: r.employeePF / 12, tax: r.tax };
+  });
+}
+
+/** What the next raises are worth in monthly cash. */
+export function raiseSteps(lpa: number): { lpa: number; monthly: number; extra: number }[] {
+  const now = computeInHand(lpa).monthly;
+  const steps = lpa < 20 ? [1, 2, 3] : [2, 5, 10];
+  return steps.map((s) => {
+    const monthly = computeInHand(lpa + s).monthly;
+    return { lpa: lpa + s, monthly, extra: monthly - now };
   });
 }
 
@@ -132,3 +172,11 @@ export const NOINDEX_INHAND_SLUGS: ReadonlySet<string> = new Set(
     12.8, 13.2, 14.2, 16.8, 20.5, 21.5, 22.5, 23.5, 24.5, 25.5, 27.5, 31, 33,
   ].map(lpaSlug),
 );
+
+/** Bands that are in the index, nearest to `lpa` first. */
+export function nearestIndexed(lpa: number, count: number): number[] {
+  return INHAND_LPA.filter((v) => v !== lpa && !NOINDEX_INHAND_SLUGS.has(lpaSlug(v)))
+    .sort((a, b) => Math.abs(a - lpa) - Math.abs(b - lpa))
+    .slice(0, count)
+    .sort((a, b) => a - b);
+}

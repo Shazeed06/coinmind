@@ -1,15 +1,20 @@
 ﻿import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { graph, breadcrumb, collectionPage } from "@/lib/ld";
 import Link from "next/link";
 
+const TITLE = "Compare Investments, Tax and Loans in India (2026)";
+const DESC =
+  "Plain comparisons for Indian savers: SIP vs FD, PPF vs NPS, old vs new tax regime, prepay or invest and more, each with a worked example after tax.";
+
 export const metadata: Metadata = {
-  title: { absolute: "Financial Comparisons India: SIP vs FD, PPF & Tax Regimes" },
-  description: "Side-by-side financial comparisons for Indian investors: SIP vs FD, PPF vs NPS, old vs new tax regime, rent vs buy, loan prepayment vs investing, and more.",
+  title: { absolute: TITLE },
+  description: DESC,
   alternates: { canonical: `${site.url}/comparisons` },
   openGraph: {
     locale: "en_IN",
-    title: "Financial Comparisons India | CoinMind",
-    description: "Make smarter money decisions with data-driven comparisons of India's most important financial choices.",
+    title: TITLE,
+    description: DESC,
     url: `${site.url}/comparisons`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
@@ -21,33 +26,32 @@ const COMPARISONS = [
     items: [
       {
         title: "SIP vs FD",
-        desc: "Mutual fund SIP vs fixed deposit - returns, risk, liquidity and tax implications compared.",
+        desc: "₹10,000 a month for 10 years: about ₹19.69 lakh in a fund earning 10%, ₹15.08 lakh in a 6.5% FD, after 30% tax.",
         href: "/comparisons/sip-vs-fd",
-        badge: "Most read",
       },
       {
         title: "PPF vs FD",
-        desc: "Public Provident Fund vs Fixed Deposit - which is better for long-term tax-free savings?",
+        desc: "PPF pays 7.1% tax-free. An FD must pay 10.32% to match it in the 30% slab.",
         href: "/comparisons/ppf-vs-fd",
       },
       {
         title: "PPF vs NPS",
-        desc: "Compare India's two flagship retirement savings instruments on returns, lock-in and tax.",
+        desc: "A set tax-free return, or market growth with part of the money going to a pension.",
         href: "/comparisons/ppf-vs-nps",
       },
       {
         title: "NPS vs EPF",
-        desc: "Employee Provident Fund vs National Pension System - for salaried Indians planning retirement.",
+        desc: "What each pays, how employer money is taxed, and the new ₹25,000 PF wage limit.",
         href: "/comparisons/nps-vs-epf",
       },
       {
-        title: "SIP vs Lumpsum",
-        desc: "Monthly SIP or one-time lumpsum investment - which strategy suits your situation?",
+        title: "SIP vs lumpsum",
+        desc: "₹12 lakh invested at once or over 12 months, in a rising and a falling market.",
         href: "/comparisons/sip-vs-lumpsum",
       },
       {
-        title: "Mutual Fund vs Stocks",
-        desc: "DIY equity investing vs mutual funds - risk, effort, returns and suitability compared.",
+        title: "Mutual fund vs stocks",
+        desc: "Time, cost and risk of picking shares yourself against buying a fund.",
         href: "/comparisons/mutual-fund-vs-stocks",
       },
     ],
@@ -56,40 +60,39 @@ const COMPARISONS = [
     category: "Tax",
     items: [
       {
-        title: "Old Regime vs New Regime",
-        desc: "Which income tax regime saves you more? Side-by-side breakeven analysis by income and deductions.",
+        title: "Old vs new tax regime",
+        desc: "Tax in both regimes from ₹8 lakh to ₹50 lakh, and the deductions the old regime needs to win.",
         href: "/comparisons/old-vs-new-tax-regime",
-        badge: "Most read",
       },
       {
         title: "ELSS vs PPF for 80C",
-        desc: "Best 80C investment - ELSS mutual funds or PPF? Returns, lock-in and tax treatment compared.",
+        desc: "3-year or 15-year lock-in for Section 80C. ELSS needs about 8% a year to match PPF after tax.",
         href: "/comparisons/elss-vs-ppf",
       },
       {
-        title: "NPS Tier-I vs Tier-II",
-        desc: "What is the difference between NPS Tier-I and Tier-II accounts, and when to use each?",
+        title: "NPS Tier 1 vs Tier 2",
+        desc: "Tier 1 is locked and saves tax. Tier 2 is open and mostly does not.",
         href: "/comparisons/nps-tier-1-vs-tier-2",
       },
     ],
   },
   {
-    category: "Loans & Big Decisions",
+    category: "Loans and big decisions",
     items: [
       {
-        title: "Rent vs Buy",
-        desc: "Should you rent or buy a home in India? A financial model with city-specific price-to-rent ratios.",
+        title: "Rent vs buy",
+        desc: "Compare the long-term cost of renting and buying the same home with your own numbers.",
         href: "/calculators/rent-vs-buy",
         badge: "Calculator",
       },
       {
-        title: "Home Loan Prepayment vs Investing",
-        desc: "Should you prepay your home loan or invest the extra EMI? A post-tax return comparison.",
+        title: "Prepay home loan or invest",
+        desc: "With an 8.5% loan, ₹5 lakh must earn about 9.6% a year to beat prepayment.",
         href: "/comparisons/loan-prepayment-vs-investing",
       },
       {
-        title: "FD vs Debt Mutual Fund",
-        desc: "Fixed deposits vs debt mutual funds - post-tax returns, liquidity and risk profile compared.",
+        title: "FD vs debt mutual fund",
+        desc: "Both are taxed at your slab rate. The difference is safety, timing of tax and access.",
         href: "/comparisons/fd-vs-debt-mutual-fund",
       },
     ],
@@ -98,13 +101,13 @@ const COMPARISONS = [
     category: "Insurance",
     items: [
       {
-        title: "Term vs ULIP vs Endowment",
-        desc: "Pure term insurance vs ULIPs vs traditional endowment plans - the total cost of mixing insurance and investment.",
+        title: "Term vs ULIP vs endowment",
+        desc: "₹1 lakh a year for 20 years: life cover and value after tax for each.",
         href: "/comparisons/term-vs-ulip-vs-endowment",
       },
       {
-        title: "Health Insurance: Floater vs Individual",
-        desc: "Family floater vs individual health insurance policies - which offers better coverage per rupee?",
+        title: "Health insurance: floater vs individual",
+        desc: "How a shared family cover and separate covers pay the same hospital bills.",
         href: "/comparisons/floater-vs-individual-health-insurance",
       },
     ],
@@ -112,14 +115,20 @@ const COMPARISONS = [
 ];
 
 export default function ComparisonsPage() {
+  const schema = graph([
+    breadcrumb([{ name: "Home", path: "/" }, { name: "Comparisons", path: "/comparisons" }]),
+    collectionPage(TITLE, DESC, COMPARISONS.flatMap((c) => c.items.map((i) => ({ name: i.title, url: i.href })))),
+  ]);
+
   return (
     <main className="container-main py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <header className="grid items-center gap-x-14 gap-y-6 pb-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div>
           <p className="text-sm font-bold text-gold-ink">Comparisons</p>
-          <h1 className="font-display mt-3 text-4xl text-ink leading-[1.05] sm:text-6xl">Financial Comparison Engine</h1>
+          <h1 className="font-display mt-3 text-4xl text-ink leading-[1.05] sm:text-6xl">Compare your money options</h1>
           <p className="mt-5 text-lg text-ink-soft max-w-2xl">
-          Side-by-side analyses of India&apos;s most important financial choices - built on real numbers, not opinions. Each comparison uses the same metrics so you can make a fair decision.
+          SIP or FD? Old or new tax regime? Each page here answers one question. It puts the same amount in both options, takes off tax and shows when the other choice wins.
         </p>
       </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -155,7 +164,7 @@ export default function ComparisonsPage() {
       <div className="grid gap-x-12 gap-y-2 border-t border-line pt-10 lg:grid-cols-[240px_minmax(0,1fr)]">
         <h2 className="font-display text-2xl text-ink">How our comparisons work</h2>
         <p className="max-w-2xl text-ink-soft">
-          Every comparison on CoinMind uses real current rates from official sources (RBI, SEBI, Income Tax Dept), shows post-tax returns, and discloses its assumptions. We do not accept payment to favour any product or instrument.
+          Every comparison lists its sources and the date it was checked, and shows values after tax. Where a return is not guaranteed, we show several rates instead of one. We do not accept payment to favour any product. For today&apos;s rates in one place, see <Link href="/finance-today" className="underline decoration-gold decoration-2 underline-offset-4">current interest rates in India</Link>.
           See our <Link href="/editorial-policy" className="underline decoration-gold decoration-2 underline-offset-4">editorial policy</Link> and{" "}
           <Link href="/affiliate-disclosure" className="underline decoration-gold decoration-2 underline-offset-4">affiliate disclosure</Link>.
         </p>

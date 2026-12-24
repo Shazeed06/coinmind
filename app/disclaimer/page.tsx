@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { publisherRef } from "@/lib/ld";
 import { LegalPage } from "@/components/LegalPage";
 import { AlertCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: { absolute: `Disclaimer · ${site.name}` },
-  description: `${site.name} is an educational finance tool site. Calculators provide estimates, not financial advice. Not SEBI registered.`,
+  description: "CoinMind is not a SEBI-registered adviser. Calculator results are estimates, not financial, tax or investment advice. Confirm figures before you act.",
   alternates: { canonical: `${site.url}/disclaimer` },
   openGraph: {
     type: "website",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_IN",
     title: `Disclaimer · ${site.name}`,
-    description: `${site.name} is an educational finance tool site. Calculators provide estimates, not financial advice. Not SEBI registered.`,
+    description: "CoinMind is not a SEBI-registered adviser. Calculator results are estimates, not financial, tax or investment advice. Confirm figures before you act.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
 };
@@ -25,7 +26,8 @@ export default function DisclaimerPage() {
     "@type": "WebPage",
     name: "Disclaimer",
     url: `${site.url}/disclaimer`,
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: publisherRef(),
+    dateModified: "2026-12-24",
   };
 
   return (
@@ -34,7 +36,8 @@ export default function DisclaimerPage() {
       <LegalPage
         pill="Disclaimer"
         title="Disclaimer"
-        subtitle={`${site.name} is not a SEBI-registered investment adviser. Calculators are educational estimates - not financial, tax or investment advice.`}
+        subtitle={`${site.name} is not a SEBI-registered investment adviser. Calculators are educational estimates and not financial, tax or investment advice.`}
+        lastUpdated="24 December 2026"
         icon={<AlertCircle className="h-6 w-6 text-amber-400" />}
       >
         <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200">
@@ -57,13 +60,14 @@ export default function DisclaimerPage() {
           <section>
             <h2 className="h3 text-text">Calculator outputs are estimates</h2>
             <p className="body text-text-muted mt-3">
-              Calculator results are mathematical estimates based on the formula, assumptions and inputs shown. They are not forecasts, guarantees or predictions of actual financial outcomes. Real-world results will differ due to market volatility, changing interest rates, regulatory changes, fees, taxes and individual circumstances.
+              Calculator results are mathematical estimates based on the formula, assumptions and inputs shown. They are not forecasts, guarantees or predictions of actual financial outcomes. Your actual result will differ because returns, interest rates, rules, fees and taxes change.
             </p>
             <ul className="mt-3 space-y-2 text-text-muted body">
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> SIP projections assume constant returns. Actual mutual fund returns vary and are not guaranteed.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Tax calculations are illustrative. Your actual tax depends on your full income, all deductions, and may require professional computation.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Interest rate-based calculators use publicly available rates that may change.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Retirement and inflation projections depend on long-term assumptions that will not hold exactly.</li>
+              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> Gold, silver and currency figures are reference estimates. Fuel prices are the price on the date shown. Your jeweller, bank or pump sets the price you pay.</li>
             </ul>
           </section>
 
@@ -75,16 +79,16 @@ export default function DisclaimerPage() {
           </section>
 
           <section>
-            <h2 className="h3 text-text">Past performance is not indicative of future results</h2>
+            <h2 className="h3 text-text">Past returns do not predict future returns</h2>
             <p className="body text-text-muted mt-3">
-              Any historical returns, rates or figures used in illustrations are informational only. Past performance of any investment is not a reliable indicator of future results.
+              A past return or rate shown on the site is a record of what happened. It does not tell you what an investment will earn next.
             </p>
           </section>
 
           <section>
             <h2 className="h3 text-text">Consult a professional</h2>
             <p className="body text-text-muted mt-3">
-              For decisions that materially affect your finances - tax filing, investment allocation, insurance selection, retirement planning or loan structuring - consult a qualified professional: a SEBI-registered investment adviser, a Chartered Accountant, or another licensed financial professional.
+              Before a large decision about tax, investing, insurance, retirement or a loan, consult a qualified professional: a SEBI-registered investment adviser, a Chartered Accountant, or another licensed financial professional.
             </p>
           </section>
 
@@ -98,7 +102,7 @@ export default function DisclaimerPage() {
           <section>
             <h2 className="h3 text-text">Accuracy</h2>
             <p className="body text-text-muted mt-3">
-              We work hard to keep our calculators and guides accurate. However, financial rules change frequently. While we update after every relevant regulatory change, there may be brief periods where a rate or rule is not yet updated. Always verify current rates and rules with the official source before making financial decisions. See our <Link href="/sources" className="text-brand underline underline-offset-2">official sources</Link> page.
+              Rates and rules change, and we make mistakes. The ones we have found are on the <Link href="/corrections" className="text-brand underline underline-offset-2">corrections page</Link>. Check the current rate or rule with the official body before you act. See our <Link href="/sources" className="text-brand underline underline-offset-2">official sources</Link> page.
             </p>
           </section>
         </div>

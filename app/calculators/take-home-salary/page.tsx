@@ -1,116 +1,129 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import Link from "next/link";
 import TakeHomeSalaryCalculator from "@/components/calc/TakeHomeSalaryCalculator";
 import CalcPage from "@/components/calc/CalcPage";
-import { INHAND_LPA, lpaSlug, lpaLabel } from "@/lib/pseo-inhand";
+import { INHAND_LPA, computeInHand, lpaSlug, lpaLabel } from "@/lib/pseo-inhand";
+import { formatCurrency } from "@/lib/format";
 
-const CALC = calculators.find((c) => c.slug === "take-home-salary")!;
 export const metadata = calcMeta(
   "take-home-salary",
-  "In-Hand Salary Calculator India (FY 2026-27): CTC to Monthly Pay",
-  "Convert your annual CTC (₹5L, ₹12L, ₹17.5L, ₹25L, ₹50L+) into exact monthly in-hand take-home salary after New vs Old Regime tax, EPF, gratuity & PT."
+  "In-Hand Salary Calculator 2026-27: CTC to Monthly Pay",
+  "Free in-hand salary calculator for India. Enter your CTC to see monthly take-home pay after PF, gratuity, professional tax and income tax for FY 2026-27."
 );
+
+const inr = formatCurrency;
+const ten = computeInHand(10);
+const tenCapped = computeInHand(10, 50, true);
+const eighteen = computeInHand(18);
+const TABLE_LPA = [3, 4, 5, 6, 8, 10, 12, 15, 18, 20, 25, 30, 40, 50];
 
 export default function Page() {
   return (
     <CalcPage
       slug="take-home-salary"
-      title="Take-Home Salary Calculator"
-      subtitle="A free CTC to in-hand salary calculator for India - turn your annual CTC into a real monthly take-home figure in seconds."
+      title="In-Hand Salary Calculator"
+      subtitle="Enter your CTC to see what reaches your bank account each month in FY 2026-27."
       quickAnswer={{
-        title: "FY 2026-27 Take-Home Formula (New Regime + ₹75,000 Standard Deduction)",
-        text: "Under India's New Tax Regime for FY 2026-27, salaries up to ₹12.75L pay ₹0 income tax after the ₹75,000 standard deduction and Section 87A rebate. Enter any CTC below to see monthly bank credit after 12% employee EPF and professional tax.",
-        formula: "Monthly In-Hand = (Gross Salary − Employee PF − Professional Tax − Income Tax) ÷ 12",
+        title: "How to work out in-hand salary",
+        text: `Take employer PF and gratuity out of your CTC to get gross salary. Then subtract your own PF, professional tax and income tax, and divide by 12. A 10 LPA CTC gives about ${inr(ten.monthly)} a month, with no income tax, because salary up to ₹12.75 lakh is tax-free under the new regime.`,
+        formula: "Monthly in-hand = (Gross salary − Your PF − Professional tax − Income tax) ÷ 12",
       }}
       calculator={<TakeHomeSalaryCalculator />}
-      intro="Your CTC is what a company spends on you, not what lands in your bank account. The gap between CTC vs in-hand salary trips up even experienced professionals every time they switch jobs. Between employer PF, gratuity, your own PF contribution, professional tax and income tax, the take-home is always lower than the headline number on your offer letter. This free take-home salary calculator is a CTC to in-hand salary calculator built for India: it breaks down every deduction so you know your actual monthly in-hand salary before you accept an offer. If you have been trying to understand how in-hand salary vs CTC in India really works, this is the full breakdown, plus a tool that does the math for you."
+      intro="CTC is what the company spends on you, so it is always more than your salary. This calculator takes out each part that does not reach your bank. Use it before you accept an offer, to compare two offers, or to check a payslip."
       how={{
-        heading: "How your in-hand salary is calculated",
+        heading: "How in-hand salary is calculated from CTC",
         body: (
           <>
             <p>
-              We start from your annual CTC and estimate Basic salary at around
-              50% of CTC, since most Indian companies structure it that way. Two
-              items inside your CTC never reach you as cash: the employer&apos;s
-              PF contribution (12% of Basic) and gratuity (4.81% of Basic).
-              Removing these gives your gross salary, which is the actual pay the
-              company runs deductions on.
+              The calculator starts with basic salary at 50% of CTC, which you can change. Employer PF
+              (12% of basic) and gratuity (4.81% of basic) are part of CTC but are not paid to you each
+              month. CTC minus these two is your gross salary.
             </p>
             <p>
-              From gross, we subtract your own deductions. Your employee PF is
-              another 12% of Basic and goes into your retirement account.
-              Professional tax is a flat state levy of about ₹2,400 a year. Income
-              tax is calculated under the new regime for FY 2026-27, applying the
-              ₹75,000 standard deduction and the Section 87A rebate, which makes
-              tax zero up to ₹12 lakh of taxable income; a 4% health and education
-              cess is added on any tax due.
+              Three deductions come out of gross salary. Your own PF is 12% of basic. Professional tax is
+              taken as ₹2,400 a year. Income tax follows the new regime for FY 2026-27 unless you tick the old
+              regime box. The new regime has a ₹75,000
+              standard deduction, a Section 87A rebate and 4% cess.
             </p>
             <p>
-              Whatever remains after all three deductions is your net in-hand pay.
-              Divide it by twelve and you have your realistic monthly take-home.
-              Actual figures vary with company structure, allowances and chosen
-              tax regime, so treat this as a close estimate rather than a payslip.
+              PF makes the biggest difference between two offers with the same CTC. The EPF wage ceiling
+              rose from ₹15,000 to ₹25,000 a month on 17 September 2026 (
+              <Link href="/calculators/epf-wage-ceiling" className="text-forest underline underline-offset-2">
+                see what that changes for you
+              </Link>
+              ). An employer who stops PF at the
+              ceiling deducts ₹3,000 a month. On 10 LPA that gives about {inr(tenCapped.monthly)} in hand
+              each month, against {inr(ten.monthly)} when PF is paid on the full basic.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "How is in-hand salary calculated from CTC?",
-          a: "Start with CTC, remove employer PF and gratuity to get gross salary, then subtract employee PF, professional tax and income tax. What is left is your annual in-hand pay, which you divide by twelve for the monthly figure.",
+          q: "What is the difference between CTC, gross and in-hand salary?",
+          a: `CTC is the full cost to the company, including employer PF and gratuity. Gross salary is CTC without those two. In-hand salary is gross minus your PF, professional tax and income tax. On an 18 LPA CTC, gross is about ${inr(eighteen.gross / 12)} a month and in-hand is about ${inr(eighteen.monthly)}.`,
         },
         {
-          q: "What is the difference between CTC and in-hand salary?",
-          a: "CTC is the total cost a company bears for you, including contributions like employer PF and gratuity that you never receive as cash. In-hand salary is what actually reaches your bank account each month after every deduction.",
+          q: "How much PF is deducted from my salary?",
+          a: "Your share is 12% of basic pay plus dearness allowance. Your employer may stop at the wage ceiling of ₹25,000 a month, which makes the deduction ₹3,000. The PF line on your payslip shows which method is used. The money goes to your EPF account and earns interest.",
         },
         {
-          q: "How much tax do I pay on a ₹12 lakh salary?",
-          a: "Under the new regime for FY 2026-27, income up to ₹12 lakh of taxable income attracts zero tax thanks to the Section 87A rebate, and the ₹75,000 standard deduction lifts that threshold further on salary. So a salary around ₹12 lakh typically results in no income tax.",
+          q: "Is bonus included in in-hand salary?",
+          a: "Not in the monthly figure, unless it is paid every month. Joining bonus, performance pay and stock are often counted in CTC. Take them out before you use the calculator, so the result matches a normal month.",
         },
         {
-          q: "Why is my in-hand less than my CTC?",
-          a: "CTC bundles in employer PF, gratuity and other contributions that are costs to the company but not paid to you directly. On top of that, your own PF, professional tax and income tax are deducted from gross, so the amount you take home is always noticeably lower than the CTC figure.",
+          q: "Should I choose the old or new tax regime?",
+          a: "The new regime usually gives more in hand if you have few deductions. The old regime can win if you claim large amounts for HRA, Section 80C, 80D and home loan interest. Tick the old regime box in the calculator, enter your deductions and compare the two results.",
         },
         {
-          q: "CTC vs in-hand salary: why is the gap so large?",
-          a: "CTC vs in-hand salary differ because CTC bundles costs you never receive as cash: the employer's PF contribution (12% of basic) and a gratuity provision (about 4.81% of basic). Your gross salary is CTC minus those two. From gross, your own PF, professional tax and income tax are then deducted. What survives is your in-hand pay, which is why an ₹18 lakh CTC can land around ₹1.2 lakh a month rather than the ₹1.5 lakh the headline suggests.",
+          q: "Which states do not charge professional tax?",
+          a: "Delhi, Haryana, Uttar Pradesh and Rajasthan are among the states that do not charge professional tax. Where it applies, it cannot be more than ₹2,500 a year. If your state does not charge it, tick the box in the calculator. Your in-hand pay will be ₹200 a month higher.",
         },
         {
-          q: "How does this take home calculator convert CTC to in-hand salary?",
-          a: "The take home calculator estimates Basic at around 50% of CTC and splits the rest into HRA and allowances. It removes the employer PF contribution and gratuity provision to reach your gross salary, then subtracts your employee PF (12% of Basic), professional tax (about ₹2,400 a year) and income tax under the new regime for FY 2026-27, before showing the monthly figure that remains.",
-        },
-        {
-          q: "In-hand salary vs CTC in India: what actually gets deducted?",
-          a: "Six things sit between CTC and in-hand salary in India: employer PF and gratuity (part of CTC but never paid to you as cash), then your own PF, professional tax and income tax deducted from gross. Under the new regime for FY 2026-27, taxable income up to ₹12,00,000 is effectively tax-free after the Section 87A rebate, and salaried people also get a ₹75,000 standard deduction, so lower salaries often keep their entire gross apart from PF and professional tax.",
-        },
-        {
-          q: "Is employer PF part of CTC?",
-          a: "Yes, in almost every Indian offer letter. The employer's 12% of Basic contribution to your provident fund is shown inside the CTC figure even though it never reaches your bank account. It is still your money, just parked in your EPF account earning interest until you withdraw or transfer it. The same applies to the gratuity provision of about 4.81% of Basic. That is why this take home calculator strips both out before it works out gross salary.",
-        },
-        {
-          q: "How can I increase my in-hand salary without a raise?",
-          a: "Three levers usually help. Ask HR whether the Basic component can be structured lower within legal limits, since employer and employee PF are both percentages of Basic. Claim the allowances your package already contains, such as HRA if you pay rent, so less of the salary is taxable under the old regime. And compare the two regimes properly: with few deductions to claim, the new regime for FY 2026-27 usually leaves more in hand thanks to the ₹75,000 standard deduction and the Section 87A rebate.",
-        },
-        {
-          q: "Is professional tax the same in every Indian state?",
-          a: "No. Professional tax is levied by state governments, so both the rate and whether it applies at all depend on where you work. States including Maharashtra, Karnataka, West Bengal and Tamil Nadu charge it on a small slab basis, while several states such as Delhi and Haryana do not levy it. The law caps the total at ₹2,500 a year per person. This calculator assumes about ₹2,400 a year, so adjust your expectation if your state charges less or nothing at all.",
+          q: "Can I increase my in-hand salary without a raise?",
+          a: "Ask HR whether PF can be paid on the wage ceiling, which gives more cash now but less for retirement. Ask about employer NPS under Section 80CCD(2), which lowers taxable income in the new regime. If you are in the old regime, submit your rent and investment proofs on time.",
         },
       ]}
       sources={[
         { label: "Income Tax Department", href: "https://www.incometax.gov.in" },
         { label: "EPFO", href: "https://www.epfindia.gov.in" },
+        { label: "Ministry of Labour: FAQs on the labour codes", href: "https://labour.gov.in/en/faqs-labour-codes" },
       ]}
       extra={
         <div className="max-w-3xl">
-          <h2 className="font-display text-2xl text-ink">
-            In-hand salary by CTC
-          </h2>
+          <h2 className="font-display text-2xl text-ink">In-hand salary chart by CTC, FY 2026-27</h2>
           <p className="mt-3 text-ink-soft leading-relaxed">
-            Already know your package? Jump straight to a full breakdown for
-            your CTC. Each page shows the monthly figure, every deduction, and
-            how the answer changes with your basic-salary percentage.
+            Basic is 50% of CTC, PF is on full basic and tax is under the new regime.
           </p>
+          <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-card">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-line text-left">
+                  <th className="px-4 sm:px-5 py-3 font-semibold text-ink">CTC</th>
+                  <th className="px-4 sm:px-5 py-3 text-right font-semibold text-ink">In hand a month</th>
+                  <th className="px-4 sm:px-5 py-3 text-right font-semibold text-ink">Tax a year</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TABLE_LPA.map((v) => {
+                  const r = computeInHand(v);
+                  return (
+                    <tr key={v} className="border-b border-line last:border-0">
+                      <td className="px-4 sm:px-5 py-3">
+                        <Link href={`/in-hand-salary/${lpaSlug(v)}`} className="text-forest underline underline-offset-2">
+                          {lpaLabel(v)}
+                        </Link>
+                      </td>
+                      <td className="px-4 sm:px-5 py-3 text-right font-semibold text-ink">{inr(r.monthly)}</td>
+                      <td className="px-4 sm:px-5 py-3 text-right text-ink-soft">{inr(r.tax)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="mt-10 text-xl text-ink">Find your exact CTC</h3>
           <div className="mt-5 flex flex-wrap gap-2.5">
             {INHAND_LPA.map((v) => (
               <Link
@@ -127,7 +140,7 @@ export default function Page() {
             Related salary &amp; tax tools
           </h2>
           <p className="mt-3 text-ink-soft leading-relaxed">
-            Once you know your take-home, dig into the pieces that shape it:
+            Check each part that shapes your in-hand pay:
           </p>
           <ul className="mt-4 space-y-2 text-ink-soft leading-relaxed">
             <li>

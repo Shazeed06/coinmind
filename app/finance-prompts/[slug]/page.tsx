@@ -19,10 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = promptBySlug(slug);
   if (!p) return {};
-  const rawTitle = `${p.title} | AI Finance Prompt`;
-  const title = rawTitle.length > 60 ? p.title.slice(0, 56) + "…" : rawTitle;
-  const rawDesc = `${p.description} Copy-paste prompt, how to use it, and tips. Free.`;
-  const description = rawDesc.length > 155 ? rawDesc.slice(0, 152) + "…" : rawDesc;
+  const title = p.title;
+  const description = p.description;
   return {
     title: { absolute: title },
     description,
@@ -43,9 +41,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!p) notFound();
 
   const faqs = [
-    { q: `Which AI is best for the ${p.title} prompt?`, a: `It works on ${p.bestWith.join(", ")}. ${p.bestWith[0]} is a strong first choice for this kind of task. Paste the prompt, fill in your numbers, and ask follow-up questions to refine the output.` },
-    { q: "Is the result financial advice?", a: "No. These prompts make an AI reason like an analyst, but AI can make mistakes and does not know your full situation. Treat the output as educational, verify every number (CoinMind's free calculators help), and consult a SEBI-registered adviser or a licensed professional before any major decision." },
-    { q: "Is it safe to paste my financial details?", a: "Share amounts, categories and rates — never account numbers, passwords, card numbers, PAN or Aadhaar. You don't need identifiers for the analysis." },
+    { q: "Which AI can I use this prompt with?", a: `You can paste it into ${p.bestWith.join(", ")} or a similar assistant. We have not compared their answers. Check the figures whichever one you use.` },
+    { q: "Is the result financial advice?", a: "No. An AI tool can get numbers and rules wrong, and it only knows what you type. Check each figure, and speak to a SEBI-registered adviser or a tax professional before a large decision." },
+    { q: "Is it safe to paste my financial details?", a: "Share amounts, categories and rates only. Never paste account numbers, card numbers, passwords, OTPs, PAN or Aadhaar." },
   ];
 
   const related = FINANCE_PROMPTS.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
@@ -53,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const more = related.length ? related : fallback;
 
   const schema = graph([
-    article(p.title, p.description, "2026-10-27"),
+    article(p.title, p.description, "2026-12-24"),
     breadcrumb([
       { name: "Home", path: "/" },
       { name: "Finance Prompts", path: "/finance-prompts" },
@@ -75,7 +73,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <header className={s.head}>
         <div className={s.badges}>
           <span className={s.cat}>{p.category}</span>
-          <span className={s.best}>Best with {p.bestWith.join(" · ")}</span>
+          <span className={s.best}>Works in {p.bestWith.join(" · ")}</span>
           </div>
         <h1 className="h1-article">{p.title}</h1>
         <p className={s.desc}>{p.description}</p>
@@ -98,7 +96,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </section>
 
         <section className={s.sec}>
-          <h2>Pro tips</h2>
+          <h2>Tips</h2>
           <ul className={s.tips}>
             {p.tips.map((t, i) => (
               <li key={i}><span>{t}</span></li>
@@ -106,7 +104,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </ul>
           {p.relatedCalc && (
             <p className={s.verify}>
-              Verify the numbers with CoinMind&rsquo;s{" "}
+              Check the numbers with CoinMind&rsquo;s{" "}
               <Link href={p.relatedCalc.href}>{p.relatedCalc.label}</Link>.
             </p>
           )}

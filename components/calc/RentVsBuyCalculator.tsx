@@ -57,7 +57,6 @@ export default function RentVsBuyCalculator() {
     const maintenance = price * 0.01 * years;
 
     const homeValueEnd = price * safePow(1 + appreciation / 100, years);
-    const buyNetWorth = homeValueEnd - outstanding;
     const buyOutflow = down + emisPaid + maintenance;
 
     // --- RENT path ---
@@ -70,29 +69,34 @@ export default function RentVsBuyCalculator() {
       yearlyRent *= 1 + g;
     }
 
-    // The renter invests: (a) the down payment saved upfront, plus
-    // (b) each month the surplus when EMI + maintenance exceeds that year's rent.
+    // Both people spend the same each month. The renter invests (a) the down
+    // payment saved upfront, plus (b) the gap in months when owning costs more.
+    // The buyer invests the gap in months when rent costs more.
     const rInvest = investReturn / 100 / 12;
     const maintPerMonth = price * 0.01 * (1 / 12); // owner's monthly upkeep
 
     // (a) Down payment invested for the whole stay.
     let corpus = down * safePow(1 + rInvest, stayMonths);
 
-    // (b) Monthly surplus invested; rent steps up each year.
+    // (b) Monthly gap invested; rent steps up each year, the EMI stops when the
+    // loan ends.
+    let buyerSavings = 0;
     let monthlyRent = rent;
     for (let y = 0; y < years; y++) {
-      const ownerMonthlyCost = emi + maintPerMonth;
-      const surplus = Math.max(0, ownerMonthlyCost - monthlyRent);
-      if (surplus > 0) {
-        for (let mo = 0; mo < 12; mo++) {
-          const monthsLeft = stayMonths - (y * 12 + mo) - 1;
-          corpus += surplus * safePow(1 + rInvest, Math.max(0, monthsLeft));
-        }
+      for (let mo = 0; mo < 12; mo++) {
+        const month = y * 12 + mo;
+        const ownerMonthlyCost = (month < n ? emi : 0) + maintPerMonth;
+        const gap = ownerMonthlyCost - monthlyRent;
+        const grownGap =
+          Math.abs(gap) * safePow(1 + rInvest, stayMonths - month - 1);
+        if (gap > 0) corpus += grownGap;
+        else buyerSavings += grownGap;
       }
       monthlyRent *= 1 + g;
     }
 
     const rentNetWorth = corpus;
+    const buyNetWorth = homeValueEnd - outstanding + buyerSavings;
 
     // --- Verdict: compare end net worth ---
     const diff = buyNetWorth - rentNetWorth;
@@ -102,6 +106,7 @@ export default function RentVsBuyCalculator() {
       emi,
       buyNetWorth,
       buyOutflow,
+      buyerSavings,
       homeValueEnd,
       outstanding,
       totalRent,
@@ -232,10 +237,21 @@ export default function RentVsBuyCalculator() {
             If you buy
           </p>
           <Stat
-            label="Net worth (home − loan left)"
+            label={
+              result.buyerSavings > 0
+                ? "Net worth (home − loan left + savings)"
+                : "Net worth (home − loan left)"
+            }
             value={formatCurrency(result.buyNetWorth, currency)}
             accent="forest"
           />
+          {result.buyerSavings > 0 && (
+            <Stat
+              label="Savings once rent costs more than owning"
+              value={formatCurrency(result.buyerSavings, currency)}
+              accent="ink"
+            />
+          )}
           <Stat
             label="Total cash paid out"
             value={formatCurrency(result.buyOutflow, currency)}
@@ -263,7 +279,9 @@ export default function RentVsBuyCalculator() {
           Estimate only, not advice. The result swings heavily on your
           assumptions: home appreciation, investment return and how long
           you stay. Buying assumes roughly 1% of the price a year in maintenance;
-          renting assumes you invest the down payment and any monthly saving.
+          renting assumes you invest the down payment. In any month, whoever
+          pays less invests the difference. Stamp duty, registration, brokerage
+          and tax are left out.
         </p>
       </div>
     </div>

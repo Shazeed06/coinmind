@@ -1,80 +1,152 @@
+import Link from "next/link";
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import TdsCalculator from "@/components/calc/TdsCalculator";
 import CalcPage from "@/components/calc/CalcPage";
-import { Formula, Eq } from "@/components/calc/Formula";
+import { DataTable } from "@/components/ui/DataTable";
 
-const CALC = calculators.find((c) => c.slug === "tds")!;
-export const metadata = calcMeta("tds", CALC.title + " - Tax Deducted at Source", CALC.blurb);
+export const metadata = calcMeta(
+  "tds",
+  "TDS Calculator FY 2026-27: Rates and Limits by Payment",
+  "Work out TDS on interest, rent, professional fees, contractors and commission for FY 2026-27. See each rate and limit, and the no-PAN rate."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="tds"
-      title="TDS Calculator"
-      subtitle="Estimate the tax deducted at source on a payment and see the net amount the recipient receives."
+      title="TDS calculator"
+      subtitle="Find how much TDS is deducted from a payment, and when none is due."
+      quickAnswer={{
+        title: "Quick answer",
+        text: "TDS is tax deducted before you are paid. For FY 2026-27 it is 10% on bank interest above ₹50,000 a year, or ₹1 lakh for people aged 60 and above. It is 10% on professional fees above ₹50,000 and 2% on commission above ₹20,000. Without a PAN it is usually 20%.",
+      }}
       calculator={<TdsCalculator />}
-      intro="TDS (Tax Deducted at Source) is tax that the payer deducts before releasing a payment and deposits with the government on the recipient's behalf. It applies to interest, professional fees, rent, contractor payments, commission and more, each governed by its own section of the Income Tax Act with a set rate. This TDS calculator online takes a payment type and amount and instantly shows the rate that applies, the tax to be deducted and the net amount actually paid, so both the deductor and the recipient know exactly where they stand."
+      intro="The TDS calculator covers common payments to residents. It checks the limit first: no TDS is due up to the limit, but once the limit is crossed TDS applies to the whole amount, not only the part above it."
       how={{
-        heading: "How TDS is calculated",
+        heading: "TDS rates and limits for FY 2026-27",
         body: (
           <>
             <p>
-              For most sections, TDS is a flat percentage of the payment,
-              deducted at the time the amount is paid or credited:
+              The Income-tax Act, 2025 puts almost all TDS rates in one section, 393. Most people still know them by the old section numbers, so the table shows those.
             </p>
-            <Formula>
-              <Eq name="TDS">Payment amount × TDS rate for the section</Eq>
-            </Formula>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Payment</th>
+                    <th>Old section</th>
+                    <th>TDS rate</th>
+                    <th>No TDS up to</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Salary</td>
+                    <td>192</td>
+                    <td>Slab rate</td>
+                    <td>Taxable income with nil tax</td>
+                  </tr>
+                  <tr>
+                    <td>Bank or post office interest</td>
+                    <td>194A</td>
+                    <td>10%</td>
+                    <td>₹50,000 a year (₹1,00,000 from age 60)</td>
+                  </tr>
+                  <tr>
+                    <td>Interest from others</td>
+                    <td>194A</td>
+                    <td>10%</td>
+                    <td>₹10,000 a year</td>
+                  </tr>
+                  <tr>
+                    <td>Professional fees</td>
+                    <td>194J</td>
+                    <td>10%</td>
+                    <td>₹50,000 a year</td>
+                  </tr>
+                  <tr>
+                    <td>Technical services, call centres</td>
+                    <td>194J</td>
+                    <td>2%</td>
+                    <td>₹50,000 a year</td>
+                  </tr>
+                  <tr>
+                    <td>Contractor: individual or HUF</td>
+                    <td>194C</td>
+                    <td>1%</td>
+                    <td>₹30,000 a payment, ₹1,00,000 a year</td>
+                  </tr>
+                  <tr>
+                    <td>Contractor: company or firm</td>
+                    <td>194C</td>
+                    <td>2%</td>
+                    <td>₹30,000 a payment, ₹1,00,000 a year</td>
+                  </tr>
+                  <tr>
+                    <td>Rent of building paid by a business</td>
+                    <td>194I</td>
+                    <td>10%</td>
+                    <td>₹50,000 a month</td>
+                  </tr>
+                  <tr>
+                    <td>Rent paid by an individual tenant</td>
+                    <td>194-IB</td>
+                    <td>2%</td>
+                    <td>₹50,000 a month</td>
+                  </tr>
+                  <tr>
+                    <td>Commission or brokerage</td>
+                    <td>194H</td>
+                    <td>2%</td>
+                    <td>₹20,000 a year</td>
+                  </tr>
+                  <tr>
+                    <td>Sale of land or building</td>
+                    <td>194-IA</td>
+                    <td>1%</td>
+                    <td>Below ₹50 lakh</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
+            <h3 className="pt-3 font-display text-xl text-ink">TDS example</h3>
             <p>
-              For example, a &#8377;1,00,000 professional fee under Section 194J
-              at 10% means &#8377;10,000 is deducted and &#8377;90,000 is paid
-              out. Common current rates are 10% for interest (194A), professional
-              fees (194J) and rent on land or buildings (194I), 1-2% for
-              contractor payments (194C) and 5% for commission (194H).{" "}
-              <strong>Salary</strong> (Section 192) is different. It is
-              deducted at your average income-tax slab rate, so use the income
-              tax calculator instead. If the recipient has not provided a PAN,
-              Section 206AA requires TDS at a higher 20%.
+              A bank pays you ₹60,000 of FD interest in a year. You are below 60, so the limit is ₹50,000. TDS is 10% of the full ₹60,000, which is ₹6,000. If the interest were ₹50,000, there would be no TDS.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">TDS without a PAN</h3>
+            <p>
+              If you do not give a valid PAN, the payer deducts 20%, or the normal rate if that is higher. The rule is in section 397, which replaced section 206AA.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">How to avoid TDS when you owe no tax</h3>
+            <p>
+              You can give the bank Form 121 if your tax for the year is nil. Form 121 replaced Forms 15G and 15H from 1 April 2026. If TDS was already deducted, file your income tax return to get the extra amount back. The deduction shows in Form 26AS and in your Annual Information Statement.
+            </p>
+            <p>
+              Related pages: <Link href="/calculators/income-tax" className="text-forest font-medium hover:underline">income tax calculator</Link>, <Link href="/calculators/fd" className="text-forest font-medium hover:underline">FD calculator</Link>, <Link href="/calculators/crypto-tax" className="text-forest font-medium hover:underline">crypto tax calculator</Link> and <Link href="/calculators/gst" className="text-forest font-medium hover:underline">GST calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "What is a TDS calculator?",
-          a: "A TDS calculator is an online tool that works out the tax deducted at source on a payment. You pick the payment type (such as interest, rent, professional fees, contractor payment or commission) and enter the amount, and it shows the applicable TDS rate, the tax deducted and the net amount the recipient receives.",
+          q: "Is TDS the final tax?",
+          a: "No. TDS is an advance payment. Interest with 10% TDS is still taxed at your slab rate. If your slab is 30%, you pay the balance. If your tax is nil, you get a refund.",
         },
         {
-          q: "How does the TDS on interest calculator work?",
-          a: "TDS on interest under Section 194A is generally 10% of the interest paid, deducted once the interest crosses the annual threshold. On ₹50,000 of interest that is ₹5,000 of TDS, leaving ₹45,000. If the recipient has not given a PAN, the rate rises to 20% under Section 206AA.",
+          q: "Is TDS charged on the GST part of a bill?",
+          a: "No, if GST is shown separately on the invoice. TDS on professional fees, rent and contracts is worked out on the amount before GST.",
         },
         {
-          q: "What is the TDS rate if there is no PAN?",
-          a: "Under Section 206AA, if the recipient does not provide a PAN, TDS must be deducted at 20% or the normal section rate, whichever is higher. For most payments that means a flat 20%, which is why sharing a valid PAN with the deductor matters.",
+          q: "Does my tenant have to deduct TDS on rent?",
+          a: "An individual tenant deducts 2% TDS only if the rent is above ₹50,000 a month. It is deducted once, from the last month's rent of the year or of the tenancy.",
         },
         {
-          q: "How does a TDS on salary calculator work?",
-          a: "TDS on salary under Section 192 is not a flat rate. The employer estimates your annual income, applies the income-tax slabs, and deducts roughly one-twelfth of the yearly tax each month. Use an income tax calculator to estimate the annual liability, then divide by 12 for the monthly TDS.",
-        },
-        {
-          q: "How do I claim a TDS refund?",
-          a: "You claim it by filing your income tax return. If the tax deducted across the year exceeds your actual liability, the excess is refunded to your pre-validated bank account after the return is processed. First check that every deduction appears in your Form 26AS and Annual Information Statement, because you can only claim credit for TDS the deductor has actually reported against your PAN. If an entry is missing, ask the deductor to correct their TDS return.",
-        },
-        {
-          q: "Can I avoid TDS using Form 15G or Form 15H?",
-          a: "Yes, if your total income for the year falls below the taxable limit. Form 15H is for people aged 60 and above, and Form 15G for everyone else who qualifies. You submit it to the bank or payer at the start of the financial year, and they then release the payment without deducting TDS. It is a declaration, not a loophole: filing one when your income is in fact taxable can attract penalties, so use it only when you genuinely qualify.",
-        },
-        {
-          q: "What is TDS on the purchase of property?",
-          a: "Section 194IA requires the buyer, not the seller, to deduct TDS at 1% when buying immovable property above the notified value threshold, currently ₹50 lakh. It is deposited using Form 26QB, and the buyer issues Form 16B to the seller. No TAN is needed, but the seller's PAN is essential, since Section 206AA pushes the rate to 20% without it. Agricultural land is excluded. Verify the current threshold and rate with the Income Tax Department.",
-        },
-        {
-          q: "What is the TDS rate and threshold on rent?",
-          a: "Two sections apply. Section 194I covers businesses and others liable to audit, deducting 10% on rent for land or buildings above an annual threshold, and a lower rate on plant and machinery. Section 194IB covers individuals and HUFs not under audit who pay a high monthly rent, requiring a smaller deduction once a year or when the tenancy ends, filed through Form 26QC. Confirm the current thresholds with the Income Tax Department before deducting.",
+          q: "When is TDS on salary deducted?",
+          a: "Every month. Your employer estimates your tax for the year in the regime you chose and divides it over the months. There is no TDS if the estimated tax is zero.",
         },
       ]}
       sources={[
+        { label: "Income-tax Act, 2025 and Rules, 2026", href: "https://www.incometaxindia.gov.in" },
         { label: "Income Tax Department", href: "https://www.incometax.gov.in" },
       ]}
     />

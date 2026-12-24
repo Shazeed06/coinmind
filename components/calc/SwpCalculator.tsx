@@ -17,6 +17,7 @@ export default function SwpCalculator() {
     const monthlyRate = rate / 100 / 12;
     let balance = corpus;
     let paid = 0;
+    let withdrawn = 0;
     let exhausted: number | null = null;
 
     for (let m = 1; m <= totalMonths; m++) {
@@ -25,16 +26,17 @@ export default function SwpCalculator() {
       if (grown >= withdrawal) {
         balance = grown - withdrawal;
         paid += 1;
+        withdrawn += withdrawal;
       } else {
         // Corpus can't cover a full withdrawal. Pay out whatever is left and stop.
         paid += grown > 0 ? 1 : 0;
+        withdrawn += Math.max(grown, 0);
         balance = 0;
         exhausted = Math.ceil(m / 12);
         break;
       }
     }
 
-    const withdrawn = withdrawal * paid;
     // Returns earned across the plan = (money withdrawn + money still invested) − money put in.
     const earned = Math.max(withdrawn + balance - corpus, 0);
 

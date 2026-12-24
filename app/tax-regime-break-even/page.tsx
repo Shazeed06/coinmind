@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { authorRef, publisherRef } from "@/lib/ld";
 import { formatCurrency } from "@/lib/format";
 import {
   BREAKEVEN_GRID,
@@ -10,9 +11,9 @@ import AuthorReviewBox from "@/components/AuthorReviewBox";
 import FaqAccordion from "@/components/FaqAccordion";
 import { IconArrow, IconCalculator } from "@/components/icons";
 
-const title = "Old vs New Tax Regime: The Exact Break-Even Deduction";
+const title = "Tax Regime Break-Even: Deductions the Old Regime Needs";
 const description =
-  "The exact deduction amount at which the old regime beats the new one, computed for every income from ₹6 lakh to ₹50 lakh. Full grid, methodology shown.";
+  "How much you must claim for the old tax regime to beat the new one: ₹5.44 lakh at a ₹15 lakh salary, ₹8 lakh above ₹24 lakh. Table for FY 2026-27.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -47,7 +48,7 @@ const faqs = [
   },
   {
     q: "Does the break-even keep rising with income?",
-    a: "No, and this surprises people. Once your income is high enough that both regimes are taxing you at 30% at the margin, from roughly ₹24 lakh upward, the break-even settles at a flat ₹8,00,000 and stays there. Whether you earn ₹25 lakh or ₹50 lakh, the answer is the same ₹8 lakh of deductions.",
+    a: "No. Once your income is high enough that both regimes are taxing you at 30% at the margin, from roughly ₹24 lakh upward, the break-even settles at a flat ₹8,00,000 and stays there. Whether you earn ₹25 lakh or ₹50 lakh, the answer is the same ₹8 lakh of deductions.",
   },
   {
     q: "Is ₹8 lakh of deductions actually achievable?",
@@ -72,15 +73,10 @@ export default function Page() {
         headline: title,
         description,
         image: [`${site.url}/opengraph-image`],
-        author: {
-          "@type": "Person",
-          name: site.author.fullName,
-          jobTitle: site.author.credential,
-          url: `${site.url}/authors/${site.author.slug}`,
-        },
-        publisher: { "@type": "Organization", name: site.name, url: site.url },
+        author: authorRef(),
+        publisher: publisherRef(),
         datePublished: "2026-07-24",
-        dateModified: "2026-07-24",
+        dateModified: "2026-12-24",
         mainEntityOfPage: `${site.url}/tax-regime-break-even`,
       },
       {
@@ -123,22 +119,23 @@ export default function Page() {
 
       <header className="mt-6">
         <span className="inline-flex items-center gap-2 rounded-full bg-forest-soft px-3 py-1.5 text-xs font-semibold text-forest">
-          <IconCalculator className="h-3.5 w-3.5" /> FY 2026-27 · Computed, not
-          estimated
+          <IconCalculator className="h-3.5 w-3.5" /> FY 2026-27 · Checked
+          24 December 2026
         </span>
         <h1 className="mt-4 text-4xl sm:text-5xl text-ink leading-[1.05]">
-          Old vs New Tax Regime: The Exact Break-Even
+          How much deduction makes the old tax regime better?
         </h1>
         <p className="mt-3 text-lg text-ink-soft leading-relaxed">
-          Every guide says the answer &ldquo;depends on your deductions&rdquo;
-          and then stops. This page gives the number: for each income, the exact
-          deductions at which the old regime stops costing you more.
+          The old regime beats the new one only when your deductions pass a set
+          amount. At a ₹15 lakh salary that amount is ₹5.44 lakh. At ₹20 lakh it
+          is about ₹7.09 lakh, and above about ₹24 lakh it stays at ₹8 lakh.
+          Up to ₹12.75 lakh the new regime charges no tax at all.
         </p>
       </header>
 
       <section className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-forest">
-          Quick answer
+          How to use the table
         </p>
         <p className="mt-2 text-forest-deep leading-relaxed text-[1.05rem]">
           Find your salary in the table below and read the break-even column. If
@@ -146,7 +143,11 @@ export default function Page() {
           and HRA exemption added together) come to more than that number, the
           old regime saves you money. If they come to less, the new regime wins.
           For most salaried people without a large HRA claim, the new regime
-          wins at almost every income level.
+          wins at almost every income level. For slabs and examples, see{" "}
+          <Link href="/comparisons/old-vs-new-tax-regime" className="underline">
+            old vs new tax regime
+          </Link>
+          .
         </p>
       </section>
 
@@ -212,7 +213,7 @@ export default function Page() {
       {/* The two findings */}
       <section className="mt-12">
         <h2 className="font-display text-2xl text-ink">
-          Two things the grid shows that nobody mentions
+          Why ₹12.75 lakh and ₹24 lakh matter
         </h2>
 
         <div className="mt-5 space-y-6 text-ink-soft leading-relaxed">
@@ -240,7 +241,7 @@ export default function Page() {
             </strong>{" "}
             It settles at a flat {formatCurrency(800000)} and stays there
             whether you earn ₹25 lakh, ₹40 lakh or ₹50 lakh. The reason is
-            simple once you see it: at those incomes both regimes are taxing
+            simple: at those incomes both regimes are taxing
             your marginal rupee at 30%, so every additional rupee of salary adds
             the same tax under both systems and cancels out of the comparison.
             What is left is a constant gap, and a constant gap needs a constant
@@ -372,7 +373,7 @@ export default function Page() {
 
       <div className="mt-8 rounded-2xl border border-line bg-paper-2 p-6 text-sm text-ink-soft leading-relaxed">
         <strong className="text-ink">A note on accuracy:</strong> these figures
-        are computed from the FY 2026-27 slabs as they stand on 24 July 2026 and
+        are computed from the FY 2026-27 slabs as they stand on 24 December 2026 and
         are general educational information, not personalised tax advice. Slabs,
         rebate limits and deduction ceilings change with each Budget. Confirm
         the current rules on <strong className="text-ink">incometax.gov.in</strong>{" "}

@@ -98,6 +98,21 @@ const SUBSCRIBER_PRESETS = [
   { label: "5M Subs", views: 7000000 },
 ];
 
+/* Rupees per unit, for the USD and GBP display only. Source: open.er-api.com,
+   24 December 2026. */
+const INR_PER_USD = 92.9;
+const INR_PER_GBP = 118.5;
+
+/* Shorts RPM is only a few rupees, so rounding it to whole rupees misleads. */
+function formatRpm(value: number, currency: Currency): string {
+  return new Intl.NumberFormat(currencyMeta[currency].locale, {
+    style: "currency",
+    currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: value < 10 ? 2 : 0,
+  }).format(value);
+}
+
 export default function YouTubeEarningsCalculator() {
   const [currency, setCurrency] = useState<Currency>("INR");
   const [monthlyViews, setMonthlyViews] = useState(300000);
@@ -161,8 +176,8 @@ export default function YouTubeEarningsCalculator() {
   }, [monthlyViews, effectiveRpmInr, includeSponsorship, selectedNiche, format]);
 
   // Convert for selected currency display
-  // Approximate USD rate ~85 INR / USD, GBP ~108 INR / GBP
-  const fxMultiplier = currency === "USD" ? 1 / 85.5 : currency === "GBP" ? 1 / 108.5 : 1;
+  const fxMultiplier =
+    currency === "USD" ? 1 / INR_PER_USD : currency === "GBP" ? 1 / INR_PER_GBP : 1;
 
   const displayMonthlyTotal = totalMonthlyInr * fxMultiplier;
   const displayDailyTotal = totalDailyInr * fxMultiplier;
@@ -175,7 +190,7 @@ export default function YouTubeEarningsCalculator() {
     const text = `YouTube Earnings Estimate (CoinMind):
 Monthly Views: ${monthlyViews.toLocaleString("en-IN")} (${format === "long" ? "Long-form" : "Shorts"})
 Niche: ${selectedNiche.name} | Geography: ${geo.label}
-Effective RPM: ${formatCurrency(displayRpm, currency)} / 1K views
+Effective RPM: ${formatRpm(displayRpm, currency)} / 1K views
 Monthly AdSense: ${formatCurrency(displayAdSense, currency)}
 Monthly Sponsorships: ${formatCurrency(displaySponsorship, currency)}
 Total Monthly Earnings: ${formatCurrency(displayMonthlyTotal, currency)}
@@ -221,7 +236,7 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
             >
               <Video className="mr-1.5 inline h-4 w-4" aria-hidden="true" />Long-form Videos
               <span className="block text-xs font-normal text-ink-faint mt-0.5">
-                Avg. ₹40 - ₹400+ RPM
+                Est. ₹25 to ₹250 RPM
               </span>
             </button>
             <button
@@ -235,7 +250,7 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
             >
               YouTube Shorts
               <span className="block text-xs font-normal text-ink-faint mt-0.5">
-                Avg. ₹1.5 - ₹4 RPM
+                Est. ₹1.50 to ₹3.50 RPM
               </span>
             </button>
           </div>
@@ -360,9 +375,9 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
         {/* Sponsorship Toggle */}
         <div className="mt-6 flex items-center justify-between rounded-xl border border-line bg-paper p-3.5">
           <div>
-            <p className="text-sm font-medium text-ink">Include Brand Deals & Sponsorships</p>
+            <p className="text-sm font-medium text-ink">Include brand deals</p>
             <p className="text-xs text-ink-faint mt-0.5">
-              Top Indian creators earn 50% to 200% more from sponsorships than AdSense alone.
+              Adds an assumed share of ad revenue that depends on the niche. Many channels have no brand deals.
             </p>
           </div>
           <button
@@ -391,7 +406,7 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
               Estimated Monthly Earnings
             </p>
             <span className="rounded-md bg-forest/10 px-2 py-0.5 text-xs font-semibold text-forest">
-              RPM: {formatCurrency(displayRpm, currency)} / 1K
+              RPM: {formatRpm(displayRpm, currency)} / 1K
             </span>
           </div>
 
@@ -411,7 +426,7 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
               </span>
             </div>
             <div className="rounded-xl border border-line bg-card p-3">
-              <span className="text-[11px] font-medium text-ink-faint block">Annual Potential</span>
+              <span className="text-[11px] font-medium text-ink-faint block">12 months at this rate</span>
               <span className="text-base font-bold text-forest">
                 {formatCompact(displayYearlyTotal, currency)}
               </span>
@@ -433,7 +448,7 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
               />
             )}
             <Stat
-              label="Net Monthly Total"
+              label="Total before tax"
               value={formatCurrency(displayMonthlyTotal, currency)}
               accent="forest"
             />
@@ -442,14 +457,16 @@ Calculate your earnings at https://coinmind.in/calculators/youtube-earnings`;
           {/* Reality Check Callout for 1 Million Views */}
           <div className="mt-5 rounded-xl border border-line bg-card p-4 text-xs leading-relaxed text-ink-soft">
             <strong className="text-ink font-semibold block mb-1">
-              <Lightbulb className="mr-1.5 inline h-4 w-4" aria-hidden="true" />1 Million Views Reality Check:
+              <Lightbulb className="mr-1.5 inline h-4 w-4" aria-hidden="true" />What 1 million views would pay
             </strong>
             For 1 Million views in {selectedNiche.name.split(",")[0]}, YouTube AdSense in India
-            typically pays{" "}
+            pays an estimated{" "}
             <span className="font-semibold text-forest">
               {formatCurrency((1000000 / 1000) * effectiveRpmInr * fxMultiplier, currency)}
             </span>
-            . Channels producing 8+ minute videos with 2-3 mid-rolls can earn up to 40% higher.
+            {" "}at this RPM and audience mix. YouTube does not publish RPM by niche, so
+            use your own RPM from YouTube Studio if you have it.
+            {currency !== "INR" && ` Converted at ₹${INR_PER_USD} per dollar and ₹${INR_PER_GBP} per pound (24 December 2026).`}
           </div>
         </div>
 

@@ -1,86 +1,97 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import SwpCalculator from "@/components/calc/SwpCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import { Formula, Eq } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "swp")!;
-export const metadata = calcMeta("swp", CALC.title + " - Systematic Withdrawal Plan", CALC.blurb);
+export const metadata = calcMeta(
+  "swp",
+  "SWP Calculator: Monthly Income and How Long It Lasts",
+  "See how long your money lasts with a monthly withdrawal. ₹1 crore at 8% pays ₹50,000 a month for 20 years with about ₹1.98 crore left over."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="swp"
       title="SWP Calculator"
-      subtitle="Plan a steady monthly income from your mutual-fund corpus, and see if it lasts."
+      subtitle="See how much monthly income your investment can pay and when it may run out."
       calculator={<SwpCalculator />}
-      intro="A Systematic Withdrawal Plan (SWP) lets you invest a lump sum in a mutual fund and draw a fixed amount every month, while the money you haven't withdrawn yet stays invested and keeps growing. It's the mirror image of a SIP, and one of the most popular ways Indian investors turn a retirement corpus into a predictable monthly paycheck. This SWP calculator simulates your plan month by month so you can see your total withdrawals, the balance left at the end, and, crucially, whether your corpus can survive the full period at the withdrawal rate you've chosen."
+      quickAnswer={{
+        title: "How long will ₹1 crore last with an SWP?",
+        text: "At a steady 8% a year, ₹1 crore can pay ₹50,000 a month for 20 years and still leave about ₹1.98 crore. At ₹1 lakh a month, it runs out in about 13 years and 10 months. The withdrawal stays the same every month, so inflation reduces what it buys.",
+      }}
+      intro="A systematic withdrawal plan (SWP) pays you a fixed amount from a mutual fund every month while the rest stays invested. Enter the investment, the monthly withdrawal, the return and the years. The result is before tax and exit load."
       how={{
         heading: "How an SWP is calculated",
         body: (
           <>
             <p>
-              Unlike a simple formula, an SWP is easiest to model month by month.
-              This calculator runs the following two steps for every month of your
-              plan:
+              The calculator repeats this step for every month of your plan:
             </p>
             <Formula>
-              <Eq name="balance">balance × (1 + annualRate/12/100) − monthlyWithdrawal</Eq>
+              <Eq name="new balance">old balance × (1 + yearly return ÷ 12) − monthly withdrawal</Eq>
             </Formula>
             <p>
-              Each month your remaining balance first earns one month of return
-              (the annual rate divided by 12), and then your fixed withdrawal is
-              taken out. Because the balance keeps compounding on whatever is
-              left, early withdrawals hurt the corpus far less than they would if
-              the money simply sat in cash. If at any point the balance can no
-              longer cover a full withdrawal, the calculator flags the year your
-              corpus runs out.
+              If the balance cannot cover a full withdrawal, the calculator pays
+              what is left and shows the year the money ran out.
+            </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">How long ₹1 crore lasts at 8% a year</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">Monthly withdrawal</th>
+                    <th className="px-3 py-2.5 font-semibold">Same amount every month</th>
+                    <th className="px-3 py-2.5 font-semibold">Raised 6% every year</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹33,000</td><td className="px-3 py-2.5">Does not run out</td><td className="px-3 py-2.5">About 38 years</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹40,000</td><td className="px-3 py-2.5">Does not run out</td><td className="px-3 py-2.5">About 29 years</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹50,000</td><td className="px-3 py-2.5">Does not run out</td><td className="px-3 py-2.5">About 21 years</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹75,000</td><td className="px-3 py-2.5">About 28 years</td><td className="px-3 py-2.5">About 13 years</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹1,00,000</td><td className="px-3 py-2.5">About 14 years</td><td className="px-3 py-2.5">About 10 years</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              The calculator above uses the first method. The last column shows why inflation matters: a withdrawal that looks safe can run out once you raise it every year to keep up with prices.
             </p>
             <p>
-              Planning the other side of the journey? Use CoinMind&apos;s{" "}
-              <strong>SIP</strong> and <strong>retirement</strong> calculators to
-              first build the corpus, then come back here to plan how to draw it
-              down.
+              Still building the money? Start with the <Link href="/calculators/sip" className="font-semibold text-forest hover:underline">SIP calculator</Link> or the <Link href="/calculators/retirement" className="font-semibold text-forest hover:underline">retirement calculator</Link>. For the meaning of the term, see <Link href="/glossary/swp" className="font-semibold text-forest hover:underline">what an SWP is</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "What is an SWP?",
-          a: "A Systematic Withdrawal Plan lets you redeem a fixed amount from a mutual-fund investment at regular intervals, usually monthly. The rest of your money stays invested and continues to earn returns, so an SWP can provide a steady income stream while still growing the remaining corpus.",
-        },
-        {
           q: "How is an SWP different from a lump-sum withdrawal?",
-          a: "A lump-sum withdrawal takes everything out at once, ending all future growth and often triggering a large tax event in a single year. An SWP spreads withdrawals over time, so the un-withdrawn balance keeps compounding and your capital-gains tax is spread across many years and units.",
+          a: "Taking everything out ends the growth and puts the whole gain in one tax year. An SWP sells a few units each month, so the rest stays invested and the gain is spread over many years.",
         },
         {
           q: "Is SWP income taxable?",
-          a: "Yes. Each SWP withdrawal is treated as a partial redemption, and only the gains portion of each withdrawal is taxable as capital gains, not the whole amount. The rate depends on the fund type and how long those units were held. This calculator shows gross figures before tax; consult a tax advisor for your specific situation.",
+          a: "Yes, but only the gain in each withdrawal is taxed. For equity funds, units held more than 12 months are taxed at 12.5% on gains above ₹1.25 lakh a year, and newer units at 20%, plus 4% cess. For debt funds bought since 1 April 2023, the gain is taxed at your slab rate.",
         },
         {
           q: "Will my money run out?",
-          a: "It depends on your withdrawal rate versus your return rate. If you withdraw more than your corpus earns, the balance shrinks every month and will eventually hit zero. This calculator simulates every month and warns you of the exact year your corpus would run out, so you can lower the withdrawal or adjust expectations before committing.",
-        },
-        {
-          q: "Why is SWP popular for retirement income?",
-          a: "Retirees often want a dependable monthly payout without cashing out their whole portfolio. An SWP delivers that predictable income while keeping the balance invested for growth and inflation protection, and it's more tax-efficient than dividends because only the gains in each withdrawal are taxed.",
+          a: "It will if you keep taking out more than the investment earns. ₹1 crore at 8% earns about ₹66,700 in the first month, so a higher withdrawal eats into your money from the start. A bad market in the early years can make it run out sooner than the result shows.",
         },
         {
           q: "What is a safe SWP withdrawal rate?",
-          a: "A common starting point is to withdraw no more than about 4% of your corpus in the first year, which on ₹1 crore is roughly ₹33,000 a month. Many Indian planners prefer 3 to 3.5% because inflation here has historically run higher. The real test is whether your withdrawal rate sits below your expected return with room to spare. Set the withdrawal too close to the return and one bad market stretch can permanently shrink the corpus.",
+          a: "A common starting point is up to 4% of the money in the first year, or about ₹33,000 a month on ₹1 crore. That rule comes from US data. If the money must last more than 30 years, 3% to 3.5% leaves more room. No rate is fully safe.",
         },
         {
-          q: "Which type of fund is best for an SWP?",
-          a: "It depends on how long the plan must last. For income needed within a few years, debt or conservative hybrid funds reduce the risk that a market fall forces you to sell units cheaply. For a 15 or 20 year drawdown, a balanced advantage or equity-oriented hybrid fund is often used so the corpus keeps growing against inflation. Running an SWP out of a pure equity fund is possible but exposes each monthly redemption to sequence-of-returns risk.",
+          q: "What type of fund is used for an SWP?",
+          a: "It depends on when you need the money. Money for the next 2 to 3 years is safer in options that do not swing much. Money for later years can take more risk to keep up with inflation. This calculator does not recommend any fund.",
         },
         {
           q: "Is an SWP better than a fixed deposit for monthly income?",
-          a: "Usually on tax, not always on certainty. FD interest is added to your income and taxed at your slab rate, so a 30% slab taxpayer loses a large slice. In an SWP only the gains portion of each withdrawal is taxed, and as capital gains rather than at slab rates, so the effective tax is typically much lower. The trade-off is that FD returns are contractually fixed while an SWP depends on markets and can deplete faster than planned.",
+          a: "A fixed deposit pays a known amount and suits people who cannot take risk. An SWP can last longer if returns are good, but it can also run out early. FD interest is taxed in full at your slab rate, while an SWP is taxed only on the gain in each withdrawal.",
         },
         {
           q: "Can I change or stop my SWP later?",
-          a: "Yes. An SWP is an instruction to the fund house, not a locked contract. You can raise or lower the monthly amount, change the withdrawal date, pause it, or cancel it entirely, usually with a few working days of notice. That flexibility is worth using: if markets fall sharply, trimming the withdrawal for a while leaves more units invested to recover. Re-run this calculator at the new amount to see how the revised plan changes the year your corpus runs out.",
+          a: "Yes. You can change the amount or date, or stop it, by giving the fund house or platform a few days' notice. Taking less for some time after a market fall leaves more units to recover.",
         },
       ]}
     />

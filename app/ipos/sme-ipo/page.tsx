@@ -1,154 +1,123 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { authorRef, publisherRef } from "@/lib/ld";
 import FaqAccordion from "@/components/FaqAccordion";
 
+const TITLE = "SME IPO: Minimum Investment, Rules and Risks";
+const DESCRIPTION =
+  "An SME IPO needs more than ₹2 lakh per application today. SEBI has approved ₹1 lakh, but it is not in force yet. See the rules, risks and how to apply.";
+
 export const metadata: Metadata = {
-  title: { absolute: "SME IPO: Meaning, Risks & How to Apply | CoinMind" },
-  description:
-    "SME IPO guide for Indian retail investors: how NSE Emerge and BSE SME work, minimum lot sizes, risk factors, liquidity, and post-listing performance.",
+  title: { absolute: `${TITLE} | CoinMind` },
+  description: DESCRIPTION,
   keywords: [
     "SME IPO",
-    "SME IPO this week",
-    "SME IPO GMP today",
+    "SME IPO minimum investment",
+    "SME IPO rules",
+    "what is SME IPO",
     "NSE Emerge IPO",
     "BSE SME IPO",
-    "SME IPO list 2026",
-    "what is SME IPO",
-    "SME IPO minimum investment",
+    "SME IPO lot size",
   ],
   alternates: { canonical: `${site.url}/ipos/sme-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "SME IPO Explained: Meaning, Risks & How to Apply (India)",
-    description:
-      "Guide to SME IPOs in India: NSE Emerge & BSE SME platforms, ₹1 lakh+ lot sizes, key risks, liquidity factors and how retail investors can apply.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${site.url}/ipos/sme-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SME IPO Explained: Meaning, Risks & How to Apply (India)",
-    description: "Guide to SME IPOs in India: NSE Emerge & BSE SME platforms, ₹1 lakh+ lot sizes, key risks, liquidity factors and how retail investors can apply.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
 };
 
-export const revalidate = 3600; // 1 hour background revalidation
+const LAST_UPDATED = "24 December 2026";
+const NSE_CIRCULAR = "https://nsearchives.nseindia.com/content/circulars/IPO68604.pdf";
+const SEBI_NEWS =
+  "https://www.businesstoday.in/markets/ipo-corner/story/sebi-cuts-sme-ipo-minimum-investment-from-rs2-lakh-to-rs1-lakh-allows-single-share-trading-575129-2026-12-22";
 
-
-const DIFFERENCES = [
-  { feature: "Listing platform", sme: "NSE Emerge or BSE SME", main: "NSE and BSE main board" },
-  { feature: "Company size", sme: "Small & medium enterprises (smaller post-issue capital)", main: "Larger, established companies" },
-  { feature: "Minimum application", sme: "~₹1-1.5 lakh for one lot", main: "~₹14,000-15,000 for one lot" },
-  { feature: "Minimum allottees required", sme: "50 investors", main: "1,000 investors" },
-  { feature: "Offer document review", sme: "Primarily reviewed by the exchange", main: "Reviewed by SEBI" },
-  { feature: "Market making", sme: "Mandatory market maker for an initial period", main: "Not required" },
-  { feature: "Liquidity after listing", sme: "Lower - fewer buyers and sellers", main: "Higher" },
-  { feature: "Migration", sme: "Can migrate to the main board once eligible", main: "Not applicable" },
+const RULE_CHANGES = [
+  { rule: "Minimum application", now: "2 lots, worth more than ₹2 lakh", approved: "₹1 lakh" },
+  { rule: "Minimum number of people who must get shares", now: "200", approved: "500" },
+  { rule: "Trading after listing", now: "In fixed lots", approved: "One share at a time, after a separate circular" },
+  { rule: "Market maker (a firm that must quote buy and sell prices)", now: "Compulsory for a set period", approved: "Not compulsory, after a separate circular" },
+  { rule: "Profit the company needs", now: "Operating profit of ₹1 crore or more in two of the last three years", approved: "Average operating profit of ₹3 crore or more over three years, or a larger share sold to institutions" },
 ];
 
 const RISKS = [
-  {
-    title: "High minimum ticket size",
-    body: "One SME lot typically costs ₹1 lakh or more, so a single application ties up a large amount and makes it hard to diversify across issues.",
-  },
-  {
-    title: "Low liquidity",
-    body: "SME shares trade in larger market lots with far fewer participants than main-board stocks, so exiting a position - especially a big one - can be slow and move the price against you.",
-  },
-  {
-    title: "High volatility",
-    body: "Thin trading and smaller floats mean SME prices can swing sharply in both directions, and post-listing moves are often larger than on the main board.",
-  },
-  {
-    title: "Thinner disclosure & research",
-    body: "Smaller companies usually have shorter track records and little analyst coverage, so you are relying heavily on the prospectus and your own diligence.",
-  },
-  {
-    title: "Concentration & promoter risk",
-    body: "Revenue is often concentrated in a few customers or one product line, and governance standards vary widely between issuers.",
-  },
+  { title: "Large amount in one company", body: "One SME application ties up more than ₹2 lakh. The same money could be spread over about 13 mainboard lots." },
+  { title: "Hard to sell", body: "SME shares trade in fixed lots and have fewer buyers. You may have to wait, or accept a lower price, to get out." },
+  { title: "Sharp price moves", body: "When few shares change hands, a small order can move the price a lot in either direction." },
+  { title: "Less information", body: "The exchange reviews an SME offer document, not SEBI. Few analysts follow these companies after listing." },
+  { title: "Small business risk", body: "Many SME companies depend on a few customers or one product. Losing one can hurt profit badly." },
 ];
 
 const HOW_TO_APPLY = [
-  { step: "1", title: "Use a demat + trading account", body: "Apply through any broker that supports SME IPOs (Zerodha, Groww, Angel One, Upstox and others). The same demat account you use for mainboard IPOs works." },
-  { step: "2", title: "Check you can fund one full lot", body: "SME lots are large - often ₹1 lakh or more - so confirm your bank account can block the full minimum application amount via UPI or ASBA." },
-  { step: "3", title: "Apply in the retail or HNI category", body: "Pick the SME issue in your broker's IPO section, choose the number of lots (minimum one) and bid at the cut-off price within the subscription window." },
-  { step: "4", title: "Amount is blocked, not debited", body: "As with mainboard IPOs, ASBA/UPI blocks the money in your bank account and debits it only if you are allotted shares; otherwise it is released." },
-  { step: "5", title: "Allotment and listing", body: "SME allotment also uses a lottery when oversubscribed. If allotted, shares are credited to your demat before listing on NSE Emerge or BSE SME." },
+  { title: "Open the IPO section of your broker app or bank", body: "The demat account you use for mainboard IPOs works for SME IPOs too." },
+  { title: "Read the offer document", body: "Look at who the customers are, how much debt there is, and what the IPO money will be used for." },
+  { title: "Bid for two lots at a price inside the band", body: "Individual investors cannot choose the cut-off price in an SME IPO. You type the price yourself." },
+  { title: "Accept the UPI request by 5 pm on closing day", body: "Bidding closes at 4 pm. You cannot lower or cancel an SME bid once it is placed." },
+  { title: "Check your allotment", body: "Results come out one working day after closing. If you get nothing, the money is released the next working day." },
 ];
 
 const FAQS = [
   {
-    q: "What is an SME IPO?",
-    a: "An SME IPO is a public issue by a small or medium-sized enterprise that lists on a dedicated exchange platform - NSE Emerge or BSE SME - instead of the main board. It lets smaller companies raise growth capital through a lighter listing process than a full mainboard IPO, which is why the minimum investment and risks are different.",
+    q: "Has the SME IPO minimum come down to ₹1 lakh?",
+    a: "Not yet. SEBI's board approved the cut on 22 December 2026, and reports say the new rules have a 90-day changeover after they are notified. Until then the minimum stays above ₹2 lakh.",
   },
   {
-    q: "What is the minimum investment in an SME IPO?",
-    a: "SME IPOs have a much larger lot size than mainboard issues, so one lot typically costs around ₹1 lakh to ₹1.5 lakh - the minimum you can apply for. That high ticket size is set deliberately so that mainly informed, higher-net-worth investors participate. Exact lot values vary by issue and are stated in the prospectus.",
+    q: "Can I sell SME IPO shares on listing day?",
+    a: "Yes, if there are buyers. SME shares are bought and sold in fixed lots for now, so you cannot sell a few shares at a time.",
   },
   {
-    q: "Are SME IPOs risky?",
-    a: "Yes - SME IPOs carry higher risk than mainboard IPOs. The companies are smaller with shorter track records, the shares trade with low liquidity and high volatility, and the ₹1 lakh+ minimum makes it hard to diversify. They can deliver strong gains, but the downside can be severe, so size any exposure carefully and read the prospectus in full.",
+    q: "Can an SME company move to the main board?",
+    a: "Yes. A company listed on NSE Emerge or BSE SME can shift to the main board after it meets the exchange's size, profit and listing-period rules. There is no guarantee that it will.",
   },
   {
-    q: "Where do SME IPOs list?",
-    a: "SME IPOs list on one of two dedicated platforms: NSE Emerge (run by the National Stock Exchange) or BSE SME (run by the BSE). These platforms have lighter eligibility rules than the main board. A company that grows and meets the criteria can later migrate from the SME platform to the main board.",
-  },
-  {
-    q: "How is SME IPO allotment different?",
-    a: "The mechanics are similar - oversubscribed issues are allotted by lottery and funds are blocked via ASBA/UPI - but an SME IPO needs a minimum of only 50 allottees versus 1,000 for a mainboard IPO, and the lot sizes are far larger. Because fewer lots are on offer, allotment in a popular SME issue can be very competitive.",
-  },
-  {
-    q: "Which SME and Mainboard IPOs are active in December 2026?",
-    a: "The SME calendar turns over weekly on NSE Emerge and BSE SME, so check our live IPO tracker for current listings. Note that December 2026's major offers—Carlsberg India, Anjali Labtech, Svatantra Microfin, Sagar Defence Engineering, Supreet Chemicals, and Krishna Buildspace—are Mainboard IPOs rather than SME issues.",
+    q: "How are SME IPO gains taxed?",
+    a: "The same way as other listed shares. Gains within 12 months are taxed at 20%. After 12 months, gains above ₹1.25 lakh a year are taxed at 12.5%. A 4% cess is added to the tax.",
   },
 ];
 
 export default function SmeIpoPage() {
-  // Date the content was last reviewed by hand, not the build date.
-  const reviewedOn = "18 December 2026";
-  const reviewedIso = "2026-12-18";
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "SME IPO Explained - Meaning, Risks & How to Apply in India",
-    description:
-      "Guide to SME IPOs in India: NSE Emerge & BSE SME platforms, ₹1 lakh+ lot sizes, key risks, liquidity factors and how retail investors can apply.",
-    url: `${site.url}/ipos/sme-ipo`,
-    author: { "@type": "Person", name: site.author.fullName },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
-    datePublished: "2026-10-18",
-    dateModified: "2026-12-18",
-    mainEntityOfPage: `${site.url}/ipos/sme-ipo`,
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "IPO Tracker", item: `${site.url}/ipos` },
-      { "@type": "ListItem", position: 3, name: "SME IPO", item: `${site.url}/ipos/sme-ipo` },
-    ],
-  };
+  const pageUrl = `${site.url}/ipos/sme-ipo`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: TITLE,
+      description: DESCRIPTION,
+      url: pageUrl,
+      author: authorRef(),
+      publisher: publisherRef(),
+      datePublished: "2026-10-18",
+      dateModified: "2026-12-24",
+      mainEntityOfPage: pageUrl,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQS.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: "IPO Tracker", item: `${site.url}/ipos` },
+        { "@type": "ListItem", position: 3, name: "SME IPO", item: pageUrl },
+      ],
+    },
+  ];
 
   return (
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       {/* Hero */}
       <section className="section-pad bg-white border-b border-border">
@@ -162,67 +131,62 @@ export default function SmeIpoPage() {
           </nav>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight leading-tight">
-            SME IPO - Meaning, Risks &amp; How to Apply
+            SME IPO: Minimum Investment, Rules and Risks
           </h1>
           <p className="mt-3 text-text-muted max-w-[680px] leading-relaxed">
-            A plain-English guide to SME IPOs in India - what they are, where they list, how they differ from mainboard IPOs, the ₹1 lakh+ minimum lot, the risks to weigh and the step-by-step application process.
+            An SME IPO is a share sale by a small or medium company that lists on NSE Emerge or BSE SME, not the main board. An individual must apply for two lots worth more than ₹2 lakh. SEBI approved a cut to ₹1 lakh on 22 December 2026, but it is not in force yet.
           </p>
-          <p className="mt-2 text-xs text-text-muted">Last updated: {reviewedOn} · <span className="text-amber-600">Educational guide, not investment advice.</span></p>
+          <p className="mt-2 text-xs text-text-muted">Last updated: {LAST_UPDATED}</p>
         </div>
       </section>
 
       <div className="bg-paper-2/40">
         <div className="container-main max-w-[900px] py-10 sm:py-14 space-y-8">
 
-          {/* Quick answer block */}
-          <div className="rounded-2xl border border-border bg-surface p-5">
-            <h2 className="text-base font-bold text-text mb-2">What is an SME IPO, in short</h2>
-            <p className="text-sm text-text leading-relaxed font-semibold">
-              An <strong className="text-brand">SME IPO</strong> is a public issue by a small or medium-sized enterprise that lists on a dedicated platform - <strong className="text-brand">NSE Emerge</strong> or <strong className="text-brand">BSE SME</strong> - rather than the main board. It uses a lighter listing process, carries a much larger minimum lot (often ₹1 lakh or more) and has lower liquidity and higher volatility than a mainboard IPO.
-            </p>
-          </div>
-
-          {/* SME vs Mainboard */}
+          {/* Rules now and approved */}
           <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-1">SME vs mainboard IPO - key differences</h2>
-            <p className="text-sm text-text-muted mb-3">
-              Both are ways for a company to go public, but the platform, size, costs and rules differ. Here is how they compare at a glance.
+            <h2 className="font-bold text-text mb-3">SME IPO rules today and what SEBI has approved</h2>
+            <p className="text-sm text-text-muted mb-4">
+              The rules in the middle column apply now. SEBI&apos;s board cleared the changes in the last column on 22 December 2026. They start only after SEBI notifies them.
             </p>
             <div className="overflow-x-auto rounded-xl border border-border">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-paper-2 text-ink-soft border-b border-line">
-                    <th className="text-left px-4 py-3 font-semibold">Feature</th>
-                    <th className="text-left px-4 py-3 font-semibold">SME IPO</th>
-                    <th className="text-left px-4 py-3 font-semibold">Mainboard IPO</th>
+                    <th className="text-left px-4 py-3 font-semibold">Rule</th>
+                    <th className="text-left px-4 py-3 font-semibold">Now</th>
+                    <th className="text-left px-4 py-3 font-semibold">Approved, not in force</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {DIFFERENCES.map((row) => (
-                    <tr key={row.feature} className="border-b border-border last:border-0 align-top">
-                      <td className="px-4 py-3 font-medium text-text">{row.feature}</td>
-                      <td className="px-4 py-3 text-text-muted">{row.sme}</td>
-                      <td className="px-4 py-3 text-text-muted">{row.main}</td>
+                  {RULE_CHANGES.map((row) => (
+                    <tr key={row.rule} className="border-b border-border last:border-0 align-top">
+                      <th scope="row" className="text-left px-4 py-3 font-medium text-text">{row.rule}</th>
+                      <td className="px-4 py-3 text-text-muted">{row.now}</td>
+                      <td className="px-4 py-3 text-text-muted">{row.approved}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <p className="text-xs text-text-muted mt-3">
-              Exact thresholds (lot values, capital limits and eligibility) are set by SEBI and the exchanges and can change - verify the current rules on the NSE Emerge and BSE SME pages.
+              Sources: <a href={NSE_CIRCULAR} target="_blank" rel="noopener noreferrer" className="text-gold-ink underline underline-offset-2">NSE circular of June 2025</a> for the current bidding rules and <a href={SEBI_NEWS} target="_blank" rel="noopener noreferrer" className="text-gold-ink underline underline-offset-2">Business Today&apos;s report</a> on the approved changes.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-sm">
-              <Link href="/ipos/mainboard-vs-sme-ipo" className="rounded-full bg-brand/10 text-brand px-3 py-1 font-medium hover:underline">
-                → Mainboard vs SME IPO - full comparison
-              </Link>
-            </div>
+          </div>
+
+          {/* Cost */}
+          <div className="rounded-2xl border border-border bg-white p-5">
+            <h2 className="font-bold text-text mb-3">Why an SME IPO costs more than ₹2 lakh</h2>
+            <p className="text-sm text-text-muted leading-relaxed">
+              The high SME IPO minimum is deliberate. SEBI wants only people who can afford a loss to apply for small, risky companies. Since July 2025 an individual has had to bid for two lots, and the total must be above ₹2 lakh. A mainboard IPO usually costs ₹13,000 to ₹15,000 for one lot.
+            </p>
           </div>
 
           {/* Risks */}
           <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">Risks of SME IPOs</h2>
+            <h2 className="font-bold text-text mb-3">Risks of an SME IPO</h2>
             <p className="text-sm text-text-muted mb-4">
-              SME IPOs can deliver strong gains, but they sit higher on the risk scale than mainboard issues. Weigh these before you apply.
+              SME IPOs carry more risk than mainboard IPOs, mainly because the companies are small and the shares are hard to sell.
             </p>
             <div className="space-y-3">
               {RISKS.map((r) => (
@@ -238,9 +202,9 @@ export default function SmeIpoPage() {
           <div className="rounded-2xl border border-border bg-white p-5">
             <h2 className="font-bold text-text mb-4">How to apply for an SME IPO</h2>
             <ol className="space-y-3 text-sm text-text-muted">
-              {HOW_TO_APPLY.map((item) => (
-                <li key={item.step} className="flex gap-3">
-                  <span className="h-6 w-6 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">{item.step}</span>
+              {HOW_TO_APPLY.map((item, i) => (
+                <li key={item.title} className="flex gap-3">
+                  <span className="h-6 w-6 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
                   <div>
                     <p className="font-medium text-text">{item.title}</p>
                     <p className="mt-0.5">{item.body}</p>
@@ -250,49 +214,35 @@ export default function SmeIpoPage() {
             </ol>
           </div>
 
-          {/* Subscription trend context */}
-          <div className="rounded-2xl bg-paper-2 border border-line border-l-4 border-l-gold p-5">
-            <h2 className="font-bold text-ink mb-2">SME IPO Demand &amp; Volatility Context</h2>
-            <p className="text-sm text-ink-soft leading-relaxed">
-              While selective high-growth SME debuts such as{" "}
-              <Link href="/ipos/ss-retail-ipo" className="text-gold-ink font-semibold hover:underline">SS Retail (NSE: SSRETAIL)</Link>{" "}
-              drew strong oversubscription in 2026, regulatory tightening and thinner secondary liquidity have also produced sharp post-listing pullbacks across smaller issues. Treat red-hot subscription spikes cautiously and never assume guaranteed listing gains.
-            </p>
-          </div>
-
-          {/* Where to find live SME issues */}
-          <div className="rounded-2xl border border-line bg-white p-5">
-            <h2 className="font-bold text-ink mb-2">Comparing Active Mainboard Issues in Dec 2026</h2>
-            <p className="text-sm text-ink-soft leading-relaxed">
-              Current high-interest December 2026 offers—including{" "}
-              <Link href="/ipos/carlsberg-india-ipo" className="text-gold-ink font-semibold hover:underline">Carlsberg India</Link>,{" "}
-              <Link href="/ipos/anjali-labtech-ipo" className="text-gold-ink font-semibold hover:underline">Anjali Labtech</Link>,{" "}
-              <Link href="/ipos/svatantra-microfin-ipo" className="text-gold-ink font-semibold hover:underline">Svatantra Microfin</Link>, and{" "}
-              <Link href="/ipos/sagar-defence-engineering-ipo" className="text-gold-ink font-semibold hover:underline">Sagar Defence Engineering</Link>
-              —are <strong>Mainboard IPOs</strong> listing on NSE &amp; BSE mainboards rather than NSE Emerge or BSE SME.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">
-              <Link href="/ipos" className="rounded-full bg-ink text-white px-3.5 py-1.5 font-medium hover:opacity-90">Live IPO Calendar →</Link>
-              <Link href="/ipos/ipo-gmp-today" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 font-medium hover:border-line-strong">IPO GMP Guide</Link>
-            </div>
-          </div>
-
           {/* FAQ */}
           <section className="space-y-4">
-            <h2 className="font-display text-xl sm:text-2xl text-ink">SME IPO - FAQs</h2>
+            <h2 className="font-display text-xl sm:text-2xl text-ink">SME IPO: common questions</h2>
             <FaqAccordion items={FAQS} />
           </section>
+
+          {/* Related links */}
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <h2 className="font-bold text-ink mb-3">Related IPO pages</h2>
+            <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
+              <Link href="/ipos/mainboard-vs-sme-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Mainboard vs SME IPO</Link>
+              <Link href="/ipos/ipo-allotment-status" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">How to check IPO allotment</Link>
+              <Link href="/ipos/upcoming-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Upcoming IPOs and dates</Link>
+              <Link href="/glossary/ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">What is an IPO?</Link>
+              <Link href="/calculators/capital-gains" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Capital gains tax calculator</Link>
+              <Link href="/ipos" className="rounded-full bg-ink text-white px-3 py-1 font-medium hover:opacity-90">All IPOs →</Link>
+            </div>
+          </div>
 
           {/* Disclaimer */}
           <div className="rounded-xl border border-line bg-paper-2 p-4">
             <p className="text-sm text-ink-soft">
-              <strong>Disclaimer:</strong> This page is educational and is <strong>not investment advice</strong>. SME IPOs are high-risk, low-liquidity investments and are not suitable for everyone. Subscription figures are market-outlook estimates, not audited statistics, and grey market premium (GMP) is an informal, unregulated sentiment indicator, not a prediction of returns. Verify all rules, lot sizes and company data from official SEBI, NSE Emerge and BSE SME sources and read the prospectus before applying. Consider consulting a SEBI-registered adviser.
+              <strong>Disclaimer:</strong> This page is for information only and is not investment advice. SME IPO rules are changing, so check the offer document and the NSE or BSE circular before you apply.
             </p>
           </div>
 
           <div className="text-center">
             <Link href="/ipos" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline underline-offset-2">
-              ← View all IPOs on the CoinMind IPO Calendar
+              ← View all IPOs on the CoinMind IPO calendar
             </Link>
           </div>
 

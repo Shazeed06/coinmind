@@ -4,37 +4,47 @@ import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
 import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
 import RateChart from "../_parts/RateChart";
-import { Crumb, JumpNav, ChipLinks, Stats } from "../_parts/Parts";
+import { Crumb, JumpNav, ChipLinks } from "../_parts/Parts";
+import { datasetLd } from "../_parts/dataset";
 import s from "../research.module.css";
 
+const PATH = "/research/income-tax-slabs-history";
+const TITLE = "Income Tax Slab History: FY 2014-15 to FY 2026-27";
+const DESC =
+  "Year-wise income tax slabs in India from FY 2014-15 to FY 2026-27, new and old regime, with standard deduction and rebate limits for every year.";
+
 export const metadata: Metadata = {
-  title: { absolute: "Income Tax Slabs FY 2026-27 & History (2014–2026): Old vs New" },
-  description: "Current FY 2026-27 New Tax Regime slabs (₹0 tax up to ₹12 lakh) plus complete Indian income tax slab history since FY 2014-15.",
-  keywords: ["income tax slabs fy 2026-27", "new tax regime slabs 2026", "income tax slab history india", "old vs new tax slabs"],
-  alternates: { canonical: `${site.url}/research/income-tax-slabs-history` },
+  title: { absolute: TITLE },
+  description: DESC,
+  keywords: ["income tax slab history india", "income tax slabs year wise", "new tax regime slabs history", "old tax regime slabs"],
+  alternates: { canonical: `${site.url}${PATH}` },
   openGraph: {
     locale: "en_IN",
-    title: "Income Tax Slab History India - New & Old Regime Since 2014",
-    description: "Complete income tax slab history for India: new regime slabs for every year since FY 2020-21, and old regime history since FY 2014-15. Official data.",
-    url: `${site.url}/research/income-tax-slabs-history`,
+    title: TITLE,
+    description: DESC,
+    url: `${site.url}${PATH}`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Income Tax Slab History India - New & Old Regime Since 2014",
-    description: "Complete income tax slab history for India: new regime slabs for every year since FY 2020-21, and old regime history since FY 2014-15. Official data.",
+    title: TITLE,
+    description: DESC,
     images: ["/opengraph-image"],
   },
 };
 
 const TAX_HISTORY_FAQS = [
   {
-    q: "What are the current New Tax Regime slabs for FY 2026-27?",
-    a: "For FY 2026-27: Up to ₹4L is Nil, ₹4–8L is 5%, ₹8–12L is 10%, ₹12–16L is 15%, ₹16–20L is 20%, ₹20–24L is 25%, and above ₹24L is 30%. With Section 87A rebate (up to ₹60,000) and ₹75,000 standard deduction, salaried income up to ₹12.75 lakh pays zero tax.",
+    q: "What replaced the assessment year from April 2026?",
+    a: "The Income-tax Act, 2025 came into force on 1 April 2026 and uses the term tax year. Income earned from 1 April 2026 to 31 March 2027 belongs to tax year 2026-27, which is the same period as FY 2026-27.",
   },
   {
-    q: "Did Old Tax Regime slabs change in FY 2026-27?",
-    a: "No. Old Tax Regime slabs (Nil up to ₹2.5L, 5% for ₹2.5–5L, 20% for ₹5–10L, 30% above ₹10L) have remained unchanged since FY 2014-15.",
+    q: "Did women ever have a separate tax slab in India?",
+    a: "Yes, but it ended before the years on this page. A higher tax-free limit for women was last available in FY 2011-12. Since FY 2012-13 slabs do not differ between men and women.",
+  },
+  {
+    q: "Which regime applies if I do not choose one?",
+    a: "The new regime. It has been the default since FY 2023-24. You must opt for the old regime if you want deductions such as section 80C or the house rent exemption.",
   },
 ];
 
@@ -48,7 +58,15 @@ const SLABS_CURRENT: Slab[] = [
   { range: "₹20 lakh to ₹24 lakh", rate: "25%" },
   { range: "Above ₹24 lakh", rate: "30%" },
 ];
-const SLABS_MID: Slab[] = [
+const SLABS_FY25: Slab[] = [
+  { range: "Up to ₹3 lakh", rate: "Nil" },
+  { range: "₹3 lakh to ₹7 lakh", rate: "5%" },
+  { range: "₹7 lakh to ₹10 lakh", rate: "10%" },
+  { range: "₹10 lakh to ₹12 lakh", rate: "15%" },
+  { range: "₹12 lakh to ₹15 lakh", rate: "20%" },
+  { range: "Above ₹15 lakh", rate: "30%" },
+];
+const SLABS_FY24: Slab[] = [
   { range: "Up to ₹3 lakh", rate: "Nil" },
   { range: "₹3 lakh to ₹6 lakh", rate: "5%" },
   { range: "₹6 lakh to ₹9 lakh", rate: "10%" },
@@ -66,16 +84,37 @@ const SLABS_FIRST: Slab[] = [
   { range: "Above ₹15 lakh", rate: "30%" },
 ];
 const SLABS_OLD: Slab[] = [
-  { range: "Up to ₹2.5 lakh (₹3L for 60+, ₹5L for 80+)", rate: "Nil" },
+  { range: "Up to ₹2.5 lakh", rate: "Nil" },
   { range: "₹2.5 lakh to ₹5 lakh", rate: "5%" },
   { range: "₹5 lakh to ₹10 lakh", rate: "20%" },
   { range: "Above ₹10 lakh", rate: "30%" },
 ];
 
-const toSeries = (name: string, color: string, rows: Slab[]) => ({
+const OLD_CHANGES = [
+  { year: "FY 2019-20 to 2026-27", band: "5%", std: "₹50,000", rebate: "₹12,500 up to ₹5 lakh", cess: "4%" },
+  { year: "FY 2018-19", band: "5%", std: "₹40,000", rebate: "₹2,500 up to ₹3.5 lakh", cess: "4%" },
+  { year: "FY 2017-18", band: "5%", std: "None", rebate: "₹2,500 up to ₹3.5 lakh", cess: "3%" },
+  { year: "FY 2016-17", band: "10%", std: "None", rebate: "₹5,000 up to ₹5 lakh", cess: "3%" },
+  { year: "FY 2014-15 to 2015-16", band: "10%", std: "None", rebate: "₹2,000 up to ₹5 lakh", cess: "3%" },
+];
+
+const NEW_CHANGES = [
+  { year: "FY 2025-26 and 2026-27", std: "₹75,000", rebate: "₹60,000 up to ₹12 lakh", salary: "₹12.75 lakh" },
+  { year: "FY 2024-25", std: "₹75,000", rebate: "₹25,000 up to ₹7 lakh", salary: "₹7.75 lakh" },
+  { year: "FY 2023-24", std: "₹50,000", rebate: "₹25,000 up to ₹7 lakh", salary: "₹7.5 lakh" },
+  { year: "FY 2020-21 to 2022-23", std: "None", rebate: "₹12,500 up to ₹5 lakh", salary: "₹5 lakh" },
+];
+
+// The tax rate on the last rupee earned at each income level (₹ lakh), so the three sets of
+// slabs can be compared at the same income level.
+const LEVELS = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26];
+const CURRENT_AT = [0, 0, 5, 5, 10, 10, 15, 15, 20, 20, 25, 25, 30];
+const FY25_AT = [0, 5, 5, 10, 10, 15, 20, 30, 30, 30, 30, 30, 30];
+const FIRST_AT = [0, 5, 10, 15, 15, 20, 25, 30, 30, 30, 30, 30, 30];
+const toSeries = (name: string, color: string, rates: number[]) => ({
   name,
   color,
-  points: rows.map((r, i) => ({ label: "Slab " + (i + 1), value: r.rate === "Nil" ? 0 : parseFloat(r.rate) })),
+  points: LEVELS.map((l, i) => ({ label: `₹${l}L`, value: rates[i] })),
 });
 
 function SlabTable({ rows }: { rows: Slab[] }) {
@@ -84,7 +123,7 @@ function SlabTable({ rows }: { rows: Slab[] }) {
       <table>
         <thead>
           <tr>
-            <th>Income Range</th>
+            <th>Taxable income</th>
             <th className={s.r}>Rate</th>
           </tr>
         </thead>
@@ -103,23 +142,31 @@ function SlabTable({ rows }: { rows: Slab[] }) {
 
 export default function IncomeTaxSlabsHistoryPage() {
   const schema = graph([
-    article(
-      "Income Tax Slabs FY 2026-27 & History (2014–2026)",
-      "New and old tax regime slabs in India from FY 2014-15 through FY 2026-27.",
-      "2026-11-25"
-    ),
+    { ...article(TITLE, DESC, "2026-11-25"), dateModified: "2026-12-24" },
     breadcrumb([
       { name: "Home", path: "/" },
       { name: "Research Hub", path: "/research" },
-      { name: "Income Tax Slabs History", path: "/research/income-tax-slabs-history" },
+      { name: "Income Tax Slabs History", path: PATH },
     ]),
+    datasetLd({
+      name: "Income tax slabs in India, FY 2014-15 to FY 2026-27",
+      description:
+        "Income tax slabs and rates for individuals in India under the new regime (from FY 2020-21) and the old regime (from FY 2014-15), with the standard deduction, section 87A rebate and cess that applied in each year.",
+      path: PATH,
+      temporalCoverage: "2014-04-01/2027-03-31",
+      variables: ["Taxable income range", "Tax rate (%)", "Standard deduction", "Section 87A rebate", "Cess (%)"],
+      published: "2026-11-25",
+      modified: "2026-12-24",
+      sources: ["https://www.incometax.gov.in/", "https://www.indiabudget.gov.in/"],
+      keywords: ["income tax slabs", "new tax regime", "old tax regime", "India"],
+    }),
     faqPage(TAX_HISTORY_FAQS),
   ]);
 
   const series = [
-    toSeries("FY 2020-21 to 2022-23", "#b9b7ae", SLABS_FIRST),
-    toSeries("FY 2023-24 & 2024-25", "#0e0e10", SLABS_MID),
-    toSeries("FY 2025-26 & 2026-27", "#f4b21b", SLABS_CURRENT),
+    toSeries("FY 2020-21 to 2022-23", "#b9b7ae", FIRST_AT),
+    toSeries("FY 2024-25", "#0e0e10", FY25_AT),
+    toSeries("FY 2025-26 and 2026-27", "#f4b21b", CURRENT_AT),
   ];
 
   return (
@@ -127,39 +174,49 @@ export default function IncomeTaxSlabsHistoryPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Crumb />
 
-      <h1 className={s.title}>Income Tax Slab History (2014-2026)</h1>
-      <p className={s.lede}>New and old regime tax slabs for every financial year, sourced from Finance Acts and Income Tax Department notifications.</p>
-      <p className={s.source}>Source: Income Tax Department, Finance Acts 2014-2025 · Last updated: September 2026</p>
+      <h1 className={s.title}>Income tax slab history (FY 2014-15 to FY 2026-27)</h1>
+      <p className={s.lede}>India&apos;s new regime slabs have changed three times since FY 2020-21, and the FY 2026-27 slabs are the same as FY 2025-26. Salaried people now pay no tax up to ₹12.75 lakh, against ₹7.75 lakh in FY 2024-25. The old regime slabs last changed in FY 2017-18.</p>
+      <p className={s.source}>
+        Source: Finance Acts and the <a href="https://www.incometax.gov.in/" rel="noopener" target="_blank">Income Tax Department</a> · Reviewed: 24 December 2026
+      </p>
 
       <section className={s.hero} id="chart">
-        <RateChart series={series} label="New regime tax rate for each slab, compared across three eras" />
+        <RateChart series={series} label="New regime tax rate on the last rupee earned at each income level from ₹2 lakh to ₹26 lakh, three sets of slabs compared" />
         <div className={s.legend}>
           {series.map((x) => (
             <span key={x.name}><i style={{ background: x.color }} />{x.name}</span>
-                ))}
+          ))}
         </div>
       </section>
 
-      <JumpNav items={[{ id: "chart", label: "Chart" }, { id: "new", label: "New regime" }, { id: "old", label: "Old regime" }, { id: "faq", label: "FAQs" }]} />
+      <JumpNav items={[{ id: "chart", label: "Chart" }, { id: "new", label: "New regime slabs" }, { id: "limits", label: "Tax-free limits" }, { id: "old", label: "Old regime" }, { id: "faq", label: "FAQs" }]} />
 
       <section className={s.section} id="new">
-        <h2>New Regime - Slab History</h2>
-        <p>The new tax regime was introduced in Budget 2020 (FY 2020-21). It became the default regime from FY 2023-24, and was significantly revised in Budget 2025 (FY 2025-26).</p>
+        <h2>New tax regime slabs, year by year</h2>
+        <p>The new tax regime began in FY 2020-21 and became the default in FY 2023-24. Its slabs were changed for FY 2023-24, FY 2024-25 and FY 2025-26. Budget 2026 left them alone for FY 2026-27. A 4% cess is added to the tax in every year shown.</p>
 
         <div className={s.era}>
           <div className={s.eraHead}>
-            <span className={[s.eraTag, s.eraNow].join(" ")}>FY 2025-26 &amp; 2026-27 (Current)</span>
-        </div>
-          <SlabTable rows={SLABS_CURRENT} />
-          <p className={s.note}>Standard deduction: ₹75,000. Section 87A rebate: up to ₹60,000 (effective zero tax up to ₹12 lakh income).</p>
-        </div>
-
-        <div className={s.era}>
-          <div className={s.eraHead}>
-            <span className={[s.eraTag, s.eraMid].join(" ")}>FY 2023-24 &amp; 2024-25</span>
+            <span className={[s.eraTag, s.eraNow].join(" ")}>FY 2025-26 &amp; 2026-27 (current)</span>
           </div>
-          <SlabTable rows={SLABS_MID} />
-          <p className={s.note}>Standard deduction: ₹50,000 (from FY 2023-24). 87A rebate: up to ₹25,000 (zero tax up to ₹7 lakh).</p>
+          <SlabTable rows={SLABS_CURRENT} />
+          <p className={s.note}>Standard deduction ₹75,000. Rebate up to ₹60,000 makes tax nil up to ₹12 lakh of taxable income.</p>
+        </div>
+
+        <div className={s.era}>
+          <div className={s.eraHead}>
+            <span className={[s.eraTag, s.eraMid].join(" ")}>FY 2024-25</span>
+          </div>
+          <SlabTable rows={SLABS_FY25} />
+          <p className={s.note}>Standard deduction raised to ₹75,000. Rebate up to ₹25,000 made tax nil up to ₹7 lakh.</p>
+        </div>
+
+        <div className={s.era}>
+          <div className={s.eraHead}>
+            <span className={[s.eraTag, s.eraMid].join(" ")}>FY 2023-24</span>
+          </div>
+          <SlabTable rows={SLABS_FY24} />
+          <p className={s.note}>First year with a standard deduction (₹50,000) in the new regime. Tax nil up to ₹7 lakh.</p>
         </div>
 
         <div className={s.era}>
@@ -167,26 +224,56 @@ export default function IncomeTaxSlabsHistoryPage() {
             <span className={s.eraTag}>FY 2020-21 to 2022-23</span>
           </div>
           <SlabTable rows={SLABS_FIRST} />
-          <p className={s.note}>Original new regime: no standard deduction, no exemptions, no most deductions. Optional (old regime was default).</p>
+          <p className={s.note}>The first version. It had seven rates and no standard deduction, and people had to opt in.</p>
+        </div>
+      </section>
+
+      <section className={s.section} id="limits">
+        <h2>How the tax-free salary limit has grown in the new regime</h2>
+        <p>The new regime&apos;s tax-free salary has gone from ₹5 lakh in FY 2020-21 to ₹12.75 lakh in FY 2026-27. The limit is the rebate income plus the standard deduction. Just above the limit, marginal relief stops the tax from being more than the extra income.</p>
+        <div className={s.table}>
+          <table>
+            <thead><tr><th>Year</th><th>Standard deduction</th><th>Rebate (87A)</th><th>Tax-free salary</th></tr></thead>
+            <tbody>
+              {NEW_CHANGES.map((r) => (
+                <tr key={r.year}><td>{r.year}</td><td>{r.std}</td><td>{r.rebate}</td><td className={s.em}>{r.salary}</td></tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
       <section className={s.section} id="old">
-        <h2>Old Regime - Current Slabs</h2>
-        <p>The old regime slabs have not changed since FY 2014-15. Only the basic exemption limit has stayed at ₹2.5 lakh (₹3L for 60+, ₹5L for 80+).</p>
+        <h2>Old tax regime slabs since FY 2014-15</h2>
+        <p>The old regime slabs for people under 60 have been the same since FY 2017-18. The nil limit is ₹3 lakh for ages 60 to 79 and ₹5 lakh from age 80.</p>
         <SlabTable rows={SLABS_OLD} />
-        <p className={s.note}>Standard deduction: ₹50,000 (from FY 2018-19). 87A rebate: up to ₹12,500 (zero tax up to ₹5 lakh). Plus 4% health and education cess on all tax.</p>
+        <p>Before FY 2017-18 the ₹2.5 lakh to ₹5 lakh band was taxed at 10%, not 5%. The standard deduction, rebate and cess also changed along the way.</p>
+        <div className={s.table}>
+          <table>
+            <thead><tr><th>Year</th><th>Rate on ₹2.5–5 lakh</th><th>Standard deduction</th><th>Rebate (87A)</th><th>Cess</th></tr></thead>
+            <tbody>
+              {OLD_CHANGES.map((r) => (
+                <tr key={r.year}><td>{r.year}</td><td className={s.em}>{r.band}</td><td>{r.std}</td><td>{r.rebate}</td><td>{r.cess}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className={s.section} id="faq">
-        <h2>Income Tax Slab FAQs</h2>
+        <h2>Income tax slab FAQs</h2>
         <FaqAccordion items={TAX_HISTORY_FAQS} />
       </section>
 
+      <p className={s.note}>
+        To see which regime costs you less this year, read <Link href="/comparisons/old-vs-new-tax-regime">old vs new tax regime</Link>.
+      </p>
+
       <ChipLinks items={[
-          { label: "Income Tax Calculator", href: "/calculators/income-tax" },
-          { label: "Old vs New Regime Comparison", href: "/comparisons/old-vs-new-tax-regime" },
-          { label: "Research Hub", href: "/research" },
+          { label: "Income tax calculator", href: "/calculators/income-tax" },
+          { label: "Break-even deductions", href: "/tax-regime-break-even" },
+          { label: "Take-home salary calculator", href: "/calculators/take-home-salary" },
+          { label: "Research hub", href: "/research" },
       ]} />
     </main>
   );

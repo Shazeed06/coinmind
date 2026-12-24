@@ -1,20 +1,28 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import DiscountCalculator from "@/components/calc/DiscountCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import { Formula, Eq } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "discount")!;
-export const metadata = calcMeta("discount", CALC.title + " - Sale Price & Savings", CALC.blurb);
+export const metadata = calcMeta(
+  "discount",
+  "Discount Calculator: Sale Price, Savings and % Off",
+  "Find the final price and savings on any discount. 30% off ₹2,499 is ₹1,749.30, so you save ₹749.70. Also covers extra discounts and flat offers."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="discount"
       title="Discount Calculator"
-      subtitle="See the sale price and exactly how much you save on any percent-off deal."
+      subtitle="Find the price after a discount and how much you save."
       calculator={<DiscountCalculator />}
-      intro="A discount calculator turns a headline percentage off into the two numbers you actually care about: the final price you pay, and the amount you save. Enter the original price and the discount percentage, and it instantly works out the sale price and your savings. It is the quick answer to 'how much will I save?' on any sale, clearance, coupon or promo code, in store or online, in dollars, pounds or rupees."
+      quickAnswer={{
+        title: "How do I calculate a discount?",
+        text: "Multiply the price by the discount percentage and divide by 100 to get the saving. Subtract it from the price. For 30% off ₹2,499, the saving is ₹749.70 and you pay ₹1,749.30. A quicker way is to multiply by what is left: ₹2,499 × 0.70.",
+        formula: "Final price = price × (100 − discount%) ÷ 100",
+      }}
+      intro="Enter the original price and the discount. For an offer with an extra discount on top, take the first result and enter it again as the price with the second discount."
       how={{
         heading: "How the discount is calculated",
         body: (
@@ -28,48 +36,53 @@ export default function Page() {
               <Eq name="amount saved">original price × (discount% ÷ 100)</Eq>
               <Eq name="final price">original price − amount saved</Eq>
             </Formula>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">Final price after a discount</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">Original price</th>
+                    <th className="px-3 py-2.5 font-semibold">10% off</th>
+                    <th className="px-3 py-2.5 font-semibold">20% off</th>
+                    <th className="px-3 py-2.5 font-semibold">30% off</th>
+                    <th className="px-3 py-2.5 font-semibold">50% off</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹500</td><td className="px-3 py-2.5">₹450</td><td className="px-3 py-2.5">₹400</td><td className="px-3 py-2.5">₹350</td><td className="px-3 py-2.5">₹250</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹1,000</td><td className="px-3 py-2.5">₹900</td><td className="px-3 py-2.5">₹800</td><td className="px-3 py-2.5">₹700</td><td className="px-3 py-2.5">₹500</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹2,000</td><td className="px-3 py-2.5">₹1,800</td><td className="px-3 py-2.5">₹1,600</td><td className="px-3 py-2.5">₹1,400</td><td className="px-3 py-2.5">₹1,000</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹5,000</td><td className="px-3 py-2.5">₹4,500</td><td className="px-3 py-2.5">₹4,000</td><td className="px-3 py-2.5">₹3,500</td><td className="px-3 py-2.5">₹2,500</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">₹10,000</td><td className="px-3 py-2.5">₹9,000</td><td className="px-3 py-2.5">₹8,000</td><td className="px-3 py-2.5">₹7,000</td><td className="px-3 py-2.5">₹5,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">Two discounts in a row</h3>
             <p>
-              For example, a 25% discount on a $100 item saves you $25 and brings
-              the price to $75. Stacked or extra discounts are applied one after
-              another, not added together. An extra 10% off an
-              already-reduced price comes off the new lower figure, not the
-              original.
+              The second discount is taken from the lower price, so you cannot add them. 50% off and then 20% off a ₹1,000 item gives ₹500 and then ₹400. That is 60% off in total, not 70%.
+            </p>
+            <p>
+              For other percentage sums, use the <Link href="/calculators/percentage-calculator" className="font-semibold text-forest hover:underline">percentage calculator</Link>. To add or remove tax from a price, use the <Link href="/calculators/gst" className="font-semibold text-forest hover:underline">GST calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "How do I calculate a discount?",
-          a: "Multiply the original price by the discount percentage divided by 100 to get the amount saved, then subtract that from the original price for the final sale price. For example, 30% off a $80 item is 80 × 0.30 = $24 saved, so you pay $56. This discount calculator does both steps for you instantly.",
-        },
-        {
-          q: "How much will I save with a percent-off deal?",
-          a: "Your saving equals the original price times the discount percentage. A 40% off deal on a $150 product saves you $60. Enter your own price and percentage above and the calculator shows the exact savings and the final price you'll pay at the till.",
-        },
-        {
-          q: "How do I work out the sale price after a discount?",
-          a: "Subtract the discount amount from the original price. A quick shortcut: if something is 20% off, you pay 80% of the price, so multiply by 0.80. This sale price calculator handles any percentage, so you never have to do the mental maths in the shop.",
-        },
-        {
-          q: "How do stacked or double discounts work?",
-          a: "Extra discounts apply to the reduced price, not the original. An item at 50% off then an extra 20% off is not 70% off. The second 20% comes off the already-halved price, giving a total of 60% off. Apply each discount in turn to get the true final price.",
-        },
-        {
           q: "How do I find what percentage discount I was given?",
-          a: "Divide the amount you saved by the original price, then multiply by 100. If a shirt listed at Rs 2,499 is selling for Rs 1,499, you saved Rs 1,000, and 1000 / 2499 x 100 works out to about 40% off. This is the quickest way to check whether an advertised sale is as generous as the banner claims, or whether the original price was quietly inflated first.",
+          a: "Divide the saving by the original price and multiply by 100. A shirt marked ₹2,499 and sold for ₹1,499 saves ₹1,000, which is about 40% off.",
         },
         {
           q: "Is GST charged before or after the discount?",
-          a: "Under Indian GST rules, tax is charged on the transaction value, so a discount shown on the face of the invoice at the time of sale reduces the amount GST is calculated on. If a product listed at Rs 10,000 carries a Rs 2,000 invoice discount, GST applies to Rs 8,000. Discounts given later, after the invoice is issued, only reduce the taxable value if specific conditions in the GST law are met, so check gst.gov.in for the current rules.",
+          a: "After, if the discount is shown on the bill at the time of sale. On a ₹10,000 item with ₹2,000 off on the invoice, GST is charged on ₹8,000. For packed goods, the MRP already includes GST, so a discount on MRP is a discount on the full price.",
         },
         {
           q: "What does 'up to 70% off' actually mean?",
-          a: "It means the deepest discount in that range is 70%, not that everything is 70% off. Usually only a handful of slow-moving sizes or colours carry the maximum reduction while most stock sits nearer the bottom of the range. Ignore the banner and calculate the real discount on the specific item you want: compare its listed price with what you are actually being asked to pay.",
+          a: "It means the largest discount in the sale is 70%. Many items may have much less off. Check the price of the item you want against what it sold for before the sale.",
         },
         {
-          q: "Is a flat Rs 500 off better than a percentage discount?",
-          a: "It depends entirely on the price. A flat Rs 500 off beats 10% off on anything below Rs 5,000, and loses on anything above it, because at Rs 5,000 the two are identical. Buy-one-get-one deals are effectively 50% off only if you genuinely want both items. Work out the rupee saving each way and compare, rather than trusting which offer sounds bigger.",
+          q: "Is a flat ₹500 off better than 10% off?",
+          a: "At ₹5,000, a flat ₹500 off and 10% off are the same. Below ₹5,000 the flat ₹500 saves more. Above it, 10% saves more, unless the offer has an upper limit.",
         },
       ]}
     />

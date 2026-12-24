@@ -93,7 +93,8 @@ export default function PercentageCalculator() {
     const from = parse(chA);
     const to = parse(chB);
     if (from === null || to === null || from === 0) return null;
-    const value = ((to - from) / from) * 100;
+    // Divide by the size of the base so a rise from a negative number reads as a rise.
+    const value = ((to - from) / Math.abs(from)) * 100;
     const direction = value > 0 ? "increase" : value < 0 ? "decrease" : "change";
     return {
       display: `${fmt(Math.abs(value))}%`,

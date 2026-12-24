@@ -1,46 +1,144 @@
+import Link from "next/link";
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import GstCalculator from "@/components/calc/GstCalculator";
 import CalcPage from "@/components/calc/CalcPage";
-import { Formula, Eq, Frac } from "@/components/calc/Formula";
+import { Formula, Eq } from "@/components/calc/Formula";
+import { DataTable } from "@/components/ui/DataTable";
 
-const CALC = calculators.find((c) => c.slug === "gst")!;
-export const metadata = calcMeta("gst", CALC.title + " - Add or Remove GST (5%, 12%, 18%, 28%)", CALC.blurb);
+export const metadata = calcMeta(
+  "gst",
+  "GST Calculator: Add or Remove GST at 5%, 18% or 40%",
+  "Add GST to a price or take it out of a bill at the current 3%, 5%, 18% and 40% rates. Shows the CGST and SGST split with worked examples."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="gst"
-      title="GST Calculator"
-      subtitle="Add or remove GST in seconds, at any rate, with the CGST/SGST split."
+      title="GST calculator"
+      subtitle="Add GST to a price, or find the GST inside a total."
+      quickAnswer={{
+        title: "Quick answer",
+        text: "India's main GST rates are 5%, 18% and 40% since 22 September 2025. The old 12% and 28% slabs ended for almost all goods. To add 18% GST, multiply the price by 1.18: ₹10,000 becomes ₹11,800. To remove it, divide by 1.18: ₹11,800 contains ₹1,800 of GST.",
+      }}
       calculator={<GstCalculator />}
-      intro="Goods and Services Tax (GST) is India's unified indirect tax, replacing the older patchwork of VAT, service tax and excise with a single levy collected at each stage of the supply chain. Whether you are a business issuing invoices, a freelancer quoting a client, or a shopper checking whether a restaurant bill adds up, this GST calculator handles both directions: add GST to a base price to get the invoice total, or work backward to find the base price and tax hidden inside a GST-inclusive amount. It also splits the tax into CGST and SGST for sales within a state, or shows it as IGST for inter-state supplies, so your invoice lines match what the law expects."
+      intro="The GST calculator works both ways. Choose Add GST if your price is before tax, or Remove GST if the bill already includes it. The old 12% and 28% rates are kept for checking older invoices."
       how={{
-        heading: "How GST is calculated",
+        heading: "How to add and remove GST",
         body: (
           <>
-            <p>To <strong>add</strong> GST, multiply the base price by the rate:</p>
             <Formula>
-              <Eq name="GST">base × rate%</Eq>
-              <Eq name="Total">base + GST</Eq>
+              <Eq name="Price with GST">Price × (1 + rate ÷ 100)</Eq>
+              <Eq name="Price before GST">Total ÷ (1 + rate ÷ 100)</Eq>
             </Formula>
-            <p>To <strong>remove</strong> GST from an inclusive amount:</p>
-            <Formula>
-              <Eq name="Base"><Frac top="total × 100" bottom="100 + rate" /></Eq>
-            </Formula>
-            <p>For sales within a state, GST is split equally into CGST and SGST. For inter-state sales, a single IGST applies.</p>
+            <p>
+              To remove GST, divide. Do not subtract the percentage from the total. 18% of ₹11,800 is ₹2,124, but the GST inside the bill is only ₹1,800.
+            </p>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Price before GST</th>
+                    <th>With 5% GST</th>
+                    <th>With 18% GST</th>
+                    <th>With 40% GST</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>₹1,000</td>
+                    <td>₹1,050</td>
+                    <td>₹1,180</td>
+                    <td>₹1,400</td>
+                  </tr>
+                  <tr>
+                    <td>₹5,000</td>
+                    <td>₹5,250</td>
+                    <td>₹5,900</td>
+                    <td>₹7,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹10,000</td>
+                    <td>₹10,500</td>
+                    <td>₹11,800</td>
+                    <td>₹14,000</td>
+                  </tr>
+                  <tr>
+                    <td>₹50,000</td>
+                    <td>₹52,500</td>
+                    <td>₹59,000</td>
+                    <td>₹70,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
+            <h3 className="pt-3 font-display text-xl text-ink">GST rates in India now</h3>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rate</th>
+                    <th>What it covers</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nil</td>
+                    <td>Fresh food, individual life and health insurance premiums</td>
+                  </tr>
+                  <tr>
+                    <td>3%</td>
+                    <td>Gold, silver and jewellery</td>
+                  </tr>
+                  <tr>
+                    <td>5%</td>
+                    <td>Most packaged food, medicines and other daily needs</td>
+                  </tr>
+                  <tr>
+                    <td>18%</td>
+                    <td>Most other goods and services, including electronics, small cars and cement</td>
+                  </tr>
+                  <tr>
+                    <td>40%</td>
+                    <td>Luxury and harmful goods, such as large cars and sugary fizzy drinks</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
+            <p>
+              The exact rate depends on the HSN code of the product, so check your code on the CBIC website before you raise an invoice.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">CGST, SGST and IGST</h3>
+            <p>
+              GST on a sale within one state is split equally into CGST and SGST. At 18%, each is 9%. A sale to another state carries a single IGST of 18%. The buyer pays the same total either way.
+            </p>
+            <p>
+              Buying jewellery? The <Link href="/gold-rate" className="text-forest font-medium hover:underline">gold rate page</Link> shows prices before GST. For other taxes, see the <Link href="/calculators/tds" className="text-forest font-medium hover:underline">TDS calculator</Link>, and <Link href="/blog/gst-registration-process-india" className="text-forest font-medium hover:underline">how to register for GST</Link> if you run a business. For US sales tax or UK VAT, use the <Link href="/calculators/sales-tax" className="text-forest font-medium hover:underline">sales tax calculator</Link>.
+            </p>
           </>
         ),
       }}
       faqs={[
-        { q: "What are the GST rate slabs in India?", a: "The main slabs are 5%, 12%, 18% and 28%. Essentials attract lower rates while luxury and 'sin' goods attract the highest. A few items are exempt or zero-rated." },
-        { q: "What's the difference between CGST, SGST and IGST?", a: "For a sale within the same state, GST splits into CGST (central) and SGST (state) equally. For a sale between states, a single IGST applies at the full rate." },
-        { q: "How do I find the price before GST?", a: "Use 'Remove GST' mode and enter the final GST-inclusive amount. The calculator extracts the original base price and the tax portion." },
-        { q: "Who needs to charge GST?", a: "Businesses above the turnover threshold must register for and charge GST. Thresholds differ for goods and services and by state. Check the current rules for your case." },
-        { q: "How do I calculate 18% GST on Rs 1,000?", a: "To add GST, multiply the base by the rate: Rs 1,000 x 18% = Rs 180, so the invoice total is Rs 1,180. For a sale within one state that Rs 180 is shown as Rs 90 CGST and Rs 90 SGST; for an inter-state sale it appears as a single Rs 180 IGST line. To go the other way, base = total x 100 / (100 + rate), so an inclusive Rs 1,180 works back to Rs 1,000 base and Rs 180 tax." },
-        { q: "What is input tax credit and who can claim it?", a: "Input tax credit lets a registered business set off the GST it paid on purchases against the GST it collects on sales, so tax is effectively paid only on the value it adds. To claim it you need a valid tax invoice from a registered supplier, the goods or services must actually have been received, and the supplier must have reported the invoice so it appears in your GSTR-2B. Blocked categories exist, so check the credit rules on gst.gov.in." },
-        { q: "Is GST included in the MRP?", a: "Yes. Maximum Retail Price on a packaged product is inclusive of all taxes, including GST, so a retailer cannot legally add GST on top of the MRP. If you want to know the pre-tax value of something bought at MRP, use the Remove GST mode with the applicable rate. Restaurants, hotels and services are different: they usually quote a pre-tax price and add GST separately on the bill." },
-        { q: "Do GST rates change, and how do I check the current rate?", a: "Yes. The GST Council meets periodically and has revised both the rate slabs and the classification of individual goods and services several times since GST began, so a rate that was correct last year may not be correct today. Always confirm the rate for your specific HSN or SAC code on the official portal at gst.gov.in or with your tax adviser before issuing an invoice, and treat any rate you enter into this calculator as your own input." },
+        {
+          q: "Are the 12% and 28% GST rates still in use?",
+          a: "The 56th GST Council meeting replaced them from 22 September 2025. Most 12% goods moved to 5% and most 28% goods moved to 18%. Use the old rates only for invoices dated before the change.",
+        },
+        {
+          q: "Is GST charged on the discounted price?",
+          a: "GST is charged on the price after a discount, if the discount is shown on the invoice. A ₹1,000 item sold at ₹800 with 18% GST costs ₹944.",
+        },
+        {
+          q: "How do I find the GST rate from a bill?",
+          a: "Divide the GST amount by the price before GST and multiply by 100. If the price is ₹2,000 and the GST is ₹360, the rate is 18%.",
+        },
+        {
+          q: "Do I pay GST on an MRP price?",
+          a: "MRP already includes GST. A shop cannot add GST on top of the MRP.",
+        },
+      ]}
+      sources={[
+        { label: "PIB: GST rates decided at the 56th GST Council meeting", href: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163560" },
+        { label: "Central Board of Indirect Taxes and Customs", href: "https://www.cbic.gov.in" },
       ]}
     />
   );

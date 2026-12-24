@@ -658,7 +658,7 @@ input[type="range"]::-moz-range-thumb {
 /* end bleep-article */
 
 /* ---------- compact FAQ ---------- */
-.fq { isolation: isolate; overflow-anchor: none; }
+.fq { isolation: isolate; overflow-anchor: none; overflow-x: clip; }
 .fq details { border-bottom: 1px solid var(--color-line); }
 .fq details:first-child { border-top: 1px solid var(--color-line); }
 .fq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 0; font-size: 0.98rem; font-weight: 600; line-height: 1.45; cursor: pointer; list-style: none; }

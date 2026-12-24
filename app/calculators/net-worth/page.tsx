@@ -1,12 +1,13 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import NetWorthCalculator from "@/components/calc/NetWorthCalculator";
 import { Formula, Eq } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "net-worth",
-  "Net Worth Calculator India - Know Your Financial Position",
-  "Calculate your net worth instantly by listing your assets and liabilities. Track your financial health with India's simplest net worth tracker."
+  "Net Worth Calculator India: Assets Minus Liabilities",
+  "Add up what you own and subtract what you owe to find your net worth. Covers savings, EPF, mutual funds, gold, home and loans. Free, no sign-up."
 );
 
 export default function Page() {
@@ -14,31 +15,40 @@ export default function Page() {
     <CalcPage
       slug="net-worth"
       title="Net Worth Calculator"
-      subtitle="List your assets and liabilities to see your true financial position in seconds."
+      subtitle="List what you own and what you owe to see where you stand."
       calculator={<NetWorthCalculator />}
       sources={[
-        { label: "Reserve Bank of India - Household Financial Savings", href: "https://www.rbi.org.in" },
-        { label: "SEBI - Investor Education", href: "https://investor.sebi.gov.in" },
+        { label: "EPFO - Member services", href: "https://www.epfindia.gov.in" },
+        { label: "SEBI - Investor education", href: "https://investor.sebi.gov.in" },
       ]}
-      intro="Your net worth is the single most important number in personal finance - it tells you where you actually stand. It is calculated by adding up everything you own (assets: cash, investments, EPF, real estate, gold) and subtracting everything you owe (liabilities: home loan, car loan, credit card balances). A positive and growing net worth is a sign of financial health; a negative one means your debts exceed your assets. This calculator lets you enter any combination of assets and liabilities to see your net worth instantly - and you can add custom rows to match your own situation."
+      quickAnswer={{
+        title: "How do I calculate my net worth?",
+        text: "Add the current value of everything you own, then subtract everything you owe. If you have ₹12 lakh in savings and EPF, a home worth ₹60 lakh and a home loan of ₹40 lakh, your net worth is ₹32 lakh. Use today's value, not the price you paid.",
+        formula: "Net worth = assets − liabilities",
+      }}
+      intro="Change the sample rows below or add your own. Nothing you enter is sent to us. Your net worth on one day matters less than whether it rises from year to year."
       how={{
         heading: "How net worth is calculated",
         body: (
           <>
-            <p>
-              Net worth is straightforward: subtract what you owe from what you own.
-            </p>
+            <p>The calculation has one step:</p>
             <Formula>
-              <Eq name="Net Worth">Total Assets − Total Liabilities</Eq>
+              <Eq name="Net worth">total assets − total liabilities</Eq>
             </Formula>
             <p>
-              <strong>Assets</strong> include liquid assets (cash, savings accounts, fixed deposits), investment assets (mutual funds, stocks, PPF, NPS, EPF), physical assets (real estate at current market value, gold, vehicles), and any other valuables.
+              <strong>Assets:</strong> bank balances, deposits, mutual funds, shares,
+              EPF, PPF, NPS, gold, property and vehicles.
             </p>
             <p>
-              <strong>Liabilities</strong> include all outstanding loan balances (home loan, car loan, personal loan, education loan) and revolving credit (credit card outstanding, buy-now-pay-later balances).
+              <strong>Liabilities:</strong> what is left to pay on home, car, personal
+              and education loans, credit cards and pay-later accounts.
             </p>
             <p>
-              Use current market values for assets - not purchase price. For real estate, use what you could sell it for today, not what you paid.
+              For a home, use a price you could realistically sell it for today.
+              For gold, use the current rate without making charges.
+            </p>
+            <p>
+              See the <Link href="/glossary/net-worth" className="font-semibold text-forest hover:underline">meaning of net worth</Link> for more examples. To check savings, debt and insurance together, use the <Link href="/calculators/financial-health" className="font-semibold text-forest hover:underline">financial health calculator</Link>.
             </p>
           </>
         ),
@@ -46,23 +56,23 @@ export default function Page() {
       faqs={[
         {
           q: "What is a good net worth at my age?",
-          a: "A commonly cited benchmark (from Thomas Stanley's research) is: net worth ≈ age × gross annual income / 10. So at age 30 with ₹10 LPA income, a rough target is ₹30 lakh. However, these are rough guidelines - what matters most is that your net worth is positive and growing year over year.",
+          a: "There is no official figure. One rule of thumb, from the US book The Millionaire Next Door, is age × yearly income ÷ 10. For a 30-year-old earning ₹10 lakh, it gives ₹30 lakh, which is too high for most people early in a career. Compare with your own figure last year instead.",
         },
         {
           q: "Should I include my house in net worth?",
-          a: "Yes, but use the current market value and subtract any outstanding home loan. Your home is an asset - but note it is also illiquid. Many financial planners track 'liquid net worth' (excluding primary residence) as a separate metric.",
+          a: "Yes, at today's value, with the home loan left to pay listed as a liability. Since you cannot spend the home you live in, also look at your net worth without it.",
         },
         {
           q: "Should I include my EPF in net worth?",
-          a: "Yes. Your EPF accumulation is your money and should be counted as an asset. You can find the current balance on the EPFO member portal or your payslip.",
+          a: "Yes. It is your money, even if you cannot use it yet. You can see the balance in your passbook on the EPFO member portal.",
         },
         {
           q: "How often should I calculate my net worth?",
-          a: "Once a quarter is a good cadence. Annual reviews tied to your birthday or the financial year end (March 31) also work well. The goal is to track the trend over time, not stress about daily fluctuations.",
+          a: "Once or twice a year is enough for most people. Pick a fixed date, such as 31 March, so that you compare like with like.",
         },
         {
           q: "What does a negative net worth mean?",
-          a: "It means your liabilities exceed your assets. This is common early in life - especially after an education loan or home purchase. The priority should be paying down high-interest debt (personal loans, credit cards) first, while building liquid assets.",
+          a: "You owe more than you own. This is common soon after an education loan. Pay the costliest debt first, usually credit cards and personal loans, and keep a small emergency fund so you do not borrow again.",
         },
       ]}
     />

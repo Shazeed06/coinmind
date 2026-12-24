@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { publisherRef } from "@/lib/ld";
 import { LegalPage } from "@/components/LegalPage";
 import { Shield } from "lucide-react";
 
 export const metadata: Metadata = {
   title: { absolute: `Privacy Policy · ${site.name}` },
-  description: `${site.name}'s privacy policy: what data we collect, how we use it, and your rights. CoinMind calculators run in your browser and never upload your financial data.`,
+  description: "What CoinMind collects: analytics, ads and session replay data, but not a record of your calculator figures. See which tools send text to an AI service.",
   alternates: { canonical: `${site.url}/privacy` },
   openGraph: {
     type: "website",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_IN",
     title: `Privacy Policy · ${site.name}`,
-    description: `${site.name}'s privacy policy: what data we collect, how we use it, and your rights. Calculators run in your browser and never upload your financial data.`,
+    description: "What CoinMind collects: analytics, ads and session replay data, but not a record of your calculator figures. See which tools send text to an AI service.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
 };
@@ -24,7 +25,8 @@ export default function PrivacyPage() {
     "@type": "WebPage",
     name: "Privacy Policy",
     url: `${site.url}/privacy`,
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: publisherRef(),
+    dateModified: "2026-12-24",
   };
 
   return (
@@ -32,49 +34,58 @@ export default function PrivacyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LegalPage
         pill="Privacy Policy"
-        title="Privacy Policy"
-        subtitle="Your calculator inputs stay in your browser - we never upload the numbers you enter. Here's exactly what we do and don't collect."
-        lastUpdated="December 2026"
+        title="Privacy policy"
+        subtitle="Calculators do their sums in your browser, and we keep no record of the figures. The site does use analytics, session replay and ad cookies, and the AI tools send your text to an outside service."
+        lastUpdated="24 December 2026"
         icon={<Shield className="h-6 w-6 text-[#f4b21b]" />}
         numbered={false}
       >
         <div className="space-y-10">
           <section>
             <h2 className="h3 text-text">The short version</h2>
-            <ul className="mt-3 space-y-2 text-text-muted body">
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> <span><strong>Your calculator inputs stay in your browser.</strong> We never collect the numbers you enter into any calculator.</span></li>
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We use Google Analytics 4 to understand aggregate traffic. It is anonymised.</li>
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We use Microsoft Clarity for heatmaps and session replay. It records how pages are used, not the numbers you type into calculators.</li>
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We use Google AdSense to serve ads. Google sets cookies for this.</li>
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> We do not sell your data to anyone.</li>
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> You can opt out of analytics cookies at any time.</li>
+            <ul className="mt-3 space-y-2 text-text-muted body list-disc pl-5">
+              <li>Calculators work in your browser. We do not save the figures you enter.</li>
+              <li>Your figures go into a link only if you press Share in a calculator that supports it, such as SIP, EMI, goal or income tax.</li>
+              <li>AI tools send the text you type to an outside AI service to get an answer.</li>
+              <li>We use Google Analytics, Microsoft Clarity and Google AdSense. They set cookies.</li>
+              <li>We do not sell your data. There are no accounts to sign up for.</li>
             </ul>
           </section>
 
           <section>
             <h2 className="h3 text-text">1. What we collect</h2>
 
-            <h3 className="font-semibold text-text mt-6">Calculator inputs</h3>
+            <h3 className="font-semibold text-text mt-6">Calculator figures</h3>
             <p className="body text-text-muted mt-2">
-              All calculations run in your browser using JavaScript. The numbers you enter into calculators are <strong>never sent to our servers</strong>. We have no visibility into what you calculate.
+              Calculators run in your browser using JavaScript, and we do not store what you enter. If you press Share in the SIP, EMI, goal, income tax or what-if calculator, the link you copy contains your figures, so anyone you send it to can see them. It does not contain your name.
             </p>
 
-            <h3 className="font-semibold text-text mt-6">Analytics data</h3>
+            <h3 className="font-semibold text-text mt-6">Budget planner, invoice and resume tools</h3>
             <p className="body text-text-muted mt-2">
-              We use Google Analytics 4 (GA4) to collect aggregate, anonymised data about how the site is used: pages visited, approximate location (country/city), device type, referral source and session duration. IP addresses are anonymised. We do not enable user-level tracking.
+              These tools save your work in your own browser so that it is there when you come back. Clearing your browser data deletes it.
+            </p>
+
+            <h3 className="font-semibold text-text mt-6">AI assistant and AI writing tools</h3>
+            <p className="body text-text-muted mt-2">
+              The AI assistant, the AI writing tools and the AI help in the resume builder send your text through our server to an outside AI provider (DeepSeek, Groq or Google Gemini) to produce the answer. The provider handles it under its own privacy policy, and may do so outside India. Do not type your PAN, Aadhaar, account numbers, passwords or anything confidential. Our server also uses your IP address for a short time to limit the number of requests.
+            </p>
+
+            <h3 className="font-semibold text-text mt-6">Analytics</h3>
+            <p className="body text-text-muted mt-2">
+              Google Analytics 4 records the pages you visit, your approximate location, device type, how you arrived and how long you stayed. It uses a cookie to recognise a returning browser. Google says GA4 does not store IP addresses.
             </p>
 
             <h3 className="font-semibold text-text mt-6">Heatmaps and session replay</h3>
             <p className="body text-text-muted mt-2">
-              We use Microsoft Clarity to see how people actually use the site: heatmaps of where visitors click and scroll, and session replays that reconstruct a visit as a sequence of page views, clicks, scrolls and mouse movement. This is behavioural, not personal: Clarity masks text input by default, and the figures you type into a calculator stay in your browser and are never sent to us or to Microsoft. We use it to find layout and usability problems, nothing else.
+              Microsoft Clarity records clicks, scrolls and mouse movement, and can replay a visit. We use it to find pages that are hard to use. By default, Clarity hides what is typed into form fields.
             </p>
 
             <h3 className="font-semibold text-text mt-6">Contact form</h3>
             <p className="body text-text-muted mt-2">
-              If you contact us via the contact form or email, we collect only the information you provide (name, email address, message). We use this solely to respond to your enquiry.
+              The contact form opens a message in your own email app. We receive your email address, your name and what you write, and use them to reply to you.
             </p>
 
-            <h3 className="font-semibold text-text mt-6">Advertising &amp; Google AdSense Cookies</h3>
+            <h3 className="font-semibold text-text mt-6">Google AdSense</h3>
             <p className="body text-text-muted mt-2">
               We use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites on the internet. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to {site.name} and/or other sites. You may opt out of personalised advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">adssettings.google.com</a> or via <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">aboutads.info/choices</a>.
             </p>
@@ -83,11 +94,11 @@ export default function PrivacyPage() {
           <section>
             <h2 className="h3 text-text">2. How we use data</h2>
             <ul className="mt-3 space-y-2 text-text-muted body">
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> To understand which pages and tools are used most, so we can improve them.</li>
+              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> To see which pages and tools are used most and which have problems.</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> To diagnose technical errors (via server logs).</li>
               <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> To respond to your messages if you contact us.</li>
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">✗</span> We do not use data for targeted advertising beyond what Google AdSense does automatically.</li>
-              <li className="flex items-start gap-2"><span className="text-brand shrink-0">✗</span> We do not sell or share your data with third parties for marketing.</li>
+              <li className="flex items-start gap-2"><span className="text-brand shrink-0">▸</span> To show ads through Google AdSense, which may personalise them.</li>
+              <li className="flex items-start gap-2"><span className="text-brand shrink-0">✗</span> We do not sell your data or send marketing emails.</li>
             </ul>
           </section>
 
@@ -109,7 +120,7 @@ export default function PrivacyPage() {
                   <tr>
                     <td className="py-2 pr-4">_ga, _ga_*</td>
                     <td className="py-2 pr-4">Google Analytics</td>
-                    <td className="py-2">Aggregate, anonymised usage analytics</td>
+                    <td className="py-2">Counts visits and recognises a returning browser</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-4">_clck, _clsk</td>
@@ -122,9 +133,9 @@ export default function PrivacyPage() {
                     <td className="py-2">Ad targeting and measurement (AdSense)</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4">cm_cookie_consent</td>
+                    <td className="py-2 pr-4">coinmind-consent (browser storage, not a cookie)</td>
                     <td className="py-2 pr-4">{site.name}</td>
-                    <td className="py-2">Remembers your cookie preference</td>
+                    <td className="py-2">Remembers your choice on the cookie banner</td>
                   </tr>
                 </tbody>
               </table>
@@ -140,17 +151,19 @@ export default function PrivacyPage() {
               <li><strong>Google Analytics 4</strong> - <a href="https://policies.google.com/privacy" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
               <li><strong>Google AdSense</strong> - <a href="https://policies.google.com/privacy" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
               <li><strong>Microsoft Clarity</strong> - <a href="https://privacy.microsoft.com/privacystatement" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a></li>
+              <li><strong>AI providers</strong> (AI tools only) - <a href="https://www.deepseek.com" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">DeepSeek</a>, <a href="https://groq.com/privacy-policy/" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Groq</a> or <a href="https://policies.google.com/privacy" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google</a></li>
               <li><strong>Cloudflare Workers</strong> (hosting &amp; edge security) - <a href="https://www.cloudflare.com/privacypolicy/" className="text-brand underline underline-offset-2" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a></li>
             </ul>
           </section>
 
           <section>
-            <h2 className="h3 text-text">5. Your rights</h2>
+            <h2 className="h3 text-text">5. Your choices</h2>
             <p className="body text-text-muted mt-3">
-              You can opt out of analytics cookies using our cookie consent banner. You can also opt out of personalised ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">adssettings.google.com</a>.
+              If you choose Reject on the cookie banner, Google Analytics, Microsoft Clarity and Google Tag Manager stop, and their analytics cookies are deleted. They do not load on later visits from the same browser. Ads still appear, but they are not personalised, and Google may still use cookies for basic ad delivery. To see the banner again, clear this site&apos;s data in your browser. You can also use Google&apos;s{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">Analytics opt-out add-on</a>. You can turn off personalised ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">adssettings.google.com</a>.
             </p>
             <p className="body text-text-muted mt-3">
-              For any privacy-related enquiry, email us at{" "}
+              To ask what we hold about you, or to have an email deleted, write to{" "}
               <a href={`mailto:${site.email}`} className="text-brand underline underline-offset-2">{site.email}</a>.
             </p>
           </section>
@@ -158,14 +171,14 @@ export default function PrivacyPage() {
           <section>
             <h2 className="h3 text-text">6. Data retention</h2>
             <p className="body text-text-muted mt-3">
-              Google Analytics data is retained for 14 months by default. Contact form messages are retained for up to 1 year unless you request deletion.
+              Google Analytics and Microsoft Clarity delete their data on their own schedules. We keep emails for as long as we need them to deal with your question, and delete them if you ask.
             </p>
           </section>
 
           <section>
             <h2 className="h3 text-text">7. Changes to this policy</h2>
             <p className="body text-text-muted mt-3">
-              Material changes will be noted at the top of this page with a new effective date. We will not reduce your rights without notice.
+              The date at the top shows the last change. On 24 December 2026 we described the AI tools, removed calculator figures from page addresses and made Reject on the cookie banner switch off analytics.
             </p>
           </section>
         </div>

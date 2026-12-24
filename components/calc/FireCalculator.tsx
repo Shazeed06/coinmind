@@ -127,15 +127,15 @@ export default function FireCalculator() {
         <div className="rounded-xl bg-bg-alt border border-border p-4 text-xs text-ink-faint">
           <p><strong className="text-ink">FIRE types:</strong></p>
           <ul className="mt-2 space-y-1">
-            <li><strong>Lean FIRE</strong> - frugal lifestyle, 20-25× expenses</li>
-            <li><strong>Regular FIRE</strong> - comfortable lifestyle, 25× expenses</li>
-            <li><strong>Fat FIRE</strong> - generous lifestyle, 33× expenses</li>
-            <li><strong>Coast FIRE</strong> - invest until corpus grows by itself</li>
+            <li><strong>Lean FIRE</strong> - 25× a frugal yearly budget</li>
+            <li><strong>Regular FIRE</strong> - 25× your current yearly spending</li>
+            <li><strong>Fat FIRE</strong> - 25× a larger yearly budget</li>
+            <li><strong>Coast FIRE</strong> - enough saved that growth alone reaches the number by a normal retirement age</li>
           </ul>
         </div>
 
         <p className="text-xs text-ink-faint">
-          Based on the 4% safe withdrawal rate (Bengen, 1994). Actual results depend on market returns, inflation and lifestyle changes.
+          Based on the 4% withdrawal rule (Bengen, 1994), which was tested on US data over 30 years. A longer retirement needs a larger multiple, such as 30× to 33×. Actual results depend on market returns, inflation and lifestyle changes.
         </p>
       </div>
     </div>

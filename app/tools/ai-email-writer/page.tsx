@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: "Is what I type stored or read by anyone?",
-    a: "Your key points travel over an encrypted connection to the AI model that writes the draft, and CoinMind does not save them, log them or tie them to an account. Because the text does leave your device, leave out passwords, bank details, contract terms and anything else you would not put in a plain email.",
+    a: "Your text goes through our server to an outside AI provider, which writes the reply. CoinMind does not save it, but the provider's own data rules apply to it. Do not paste passwords, bank details, PAN, Aadhaar or anything confidential.",
   },
   {
     q: "How long an email or cover letter can it produce?",
@@ -233,7 +233,7 @@ export default function Page() {
               All tools
             </h3>
             <p className="mt-1.5 text-sm text-ink-soft">
-              Browse every free, private, browser-based tool on CoinMind.
+              See all of CoinMind&rsquo;s free tools.
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-forest">
               Browse &rarr;

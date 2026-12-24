@@ -50,11 +50,12 @@ function mk(path: string, d: SeoDef): Metadata {
 // kept: two competing title sets for the same URL is how titles drift.
 
 export const HOME = mk("/", {
-  title: "CoinMind: Financial Calculators India | SIP, In-Hand Salary & Tax (2026)",
-  desc: "Calculate SIP returns, take-home salary after tax (FY 2026-27), loan EMI, and live gold rate. 100% free, instant personal finance tools for India with zero sign-up.",
+  title: "Financial Calculators India: In-Hand Salary, SIP, EMI & Tax",
+  desc: "Free financial calculators for India. Work out in-hand salary, income tax for FY 2026-27, SIP returns and loan EMI, with the formula shown. No sign-up.",
   keywords: [
-    "SIP calculator India",
+    "financial calculator India",
     "in hand salary calculator",
+    "SIP calculator India",
     "income tax calculator FY 2026-27",
     "EMI calculator India",
     "gold rate today",
@@ -86,46 +87,46 @@ export function toolMeta(slug: string, title: string, desc: string): Metadata {
 // ----------------------- STATIC PAGES -----------------------
 
 export const ABOUT = mk("/about", {
-  title: "About CoinMind - Free Finance Calculators & AI Tool Reviews",
-  desc: "CoinMind is built by Sahil (CA Final candidate) to make financial calculators, planning tools, and AI reviews genuinely free. No sign-up, no upsell, no jargon.",
+  title: "About CoinMind: Who Runs It and How It Works",
+  desc: "CoinMind is an independent site with free money calculators and guides for India. See who runs it, how it earns money and where the figures come from.",
   keywords: ["about CoinMind", "free finance calculators", "Sahil", "personal finance India", "finance tools"],
 });
 
 export const CALCULATORS = mk("/calculators", {
-  title: "Free Financial Calculators India - SIP, EMI, Tax & More",
-  desc: "Free financial calculators for India: SIP, EMI, income tax, FD, PPF, NPS, retirement, GST and more. Instant, private, works in INR, USD and GBP. No sign-up.",
+  title: "Financial Calculators India: SIP, EMI, Tax and Salary",
+  desc: "Free financial calculators for India: in-hand salary, income tax, EMI, SIP, FD, PPF, EPF, NPS and GST. FY 2026-27 rules, worked examples and no sign-up.",
   keywords: ["financial calculators", "free calculators India", "SIP calculator", "EMI calculator", "income tax calculator", "investment calculator", "retirement calculator"],
 });
 
 export const NEWS = mk("/news", {
-  title: "Finance & AI News - Plain-English Explainers",
-  desc: "Original, plain-English explainers of the finance and AI news that matters. Updated by CoinMind's editorial team.",
+  title: "Money News Explained: RBI, Tax, SEBI, UPI and AI",
+  desc: "What the latest RBI, income tax, SEBI and UPI changes mean for your loan EMI, tax, savings and SIP, explained in plain English with worked examples.",
   keywords: ["finance news", "AI news", "personal finance explainers", "market updates India", "AI developments"],
 });
 
 export const BLOG = mk("/blog", {
-  title: "Personal Finance & AI Blog - Guides, Comparisons & How-Tos",
-  desc: "Personal finance and AI guides written for India: investing, mutual funds, income tax, credit scores, side income and AI tools. Jargon-free, updated regularly.",
+  title: "Personal Finance Guides for India: Tax, SIP, Credit, Loans",
+  desc: "Plain guides for India on income tax, salary, mutual funds, credit scores, loans and AI tools, with worked examples and free calculators for your own numbers.",
   keywords: ["personal finance guides", "investing tips India", "mutual funds guide", "tax saving tips", "AI guides", "money management"],
 });
 
 export const GLOSSARY = mk("/glossary", {
   title: "Finance Glossary - Investing, Tax & AI Terms Explained",
-  desc: "Finance glossary in plain English. Look up SIP, EMI, CAGR, LTCG, NAV, XIRR and AI terms like LLM and neural network, each with an example and a calculator link.",
+  desc: "Finance glossary in plain English. Look up SIP, EMI, CAGR, LTCG, NAV, XIRR, Form 16 and AI terms like LLM, each with a short meaning and an Indian example.",
   keywords: ["finance glossary", "AI glossary", "finance terms", "SIP meaning", "EMI meaning", "CAGR explained", "AI terms"],
 });
 
 // "best free ai tools directory" is one of this page's highest-impression
 // queries in GSC, so the title says both "free" and "directory" outright.
 export const AI_TOOLS = mk("/ai-tools", {
-  title: "Best Free AI Tools 2026 - Directory, Pricing & Reviews",
-  desc: "Free directory of 20+ AI tools from the USA, China and India. Compare ChatGPT, Claude, Gemini and DeepSeek on real pricing, strengths and what each is best for.",
+  title: "AI Tools Price in India: ChatGPT, Claude, Gemini and More",
+  desc: "What 23 AI tools cost in India, which have a free plan and what each is good at. Covers ChatGPT, Claude, Gemini, DeepSeek and Indian AI tools.",
   keywords: ["best AI tools", "best free AI tools directory", "AI tools 2026", "AI tools", "ChatGPT vs Claude", "DeepSeek", "AI tools India", "AI tool comparison", "free AI tools"],
 });
 
 export const TOOLS = mk("/tools", {
-  title: "Free Online Tools - PDF, Image, Text, AI & Calculators",
-  desc: "Free browser tools: merge and split PDFs, compress and convert images, count words, generate passwords and QR codes, plus AI writing tools. No sign-up.",
+  title: "Free Money Tools: Budget, Invoice, Income Rank and Resume",
+  desc: "Plan a monthly budget, see where your income ranks in India, compare tax regimes, make an invoice or build a resume. Free, with no sign-up.",
   keywords: ["free online tools", "resume builder", "PDF tools", "image compressor", "free utilities", "browser tools"],
 });
 
@@ -133,8 +134,8 @@ export const TOOLS = mk("/tools", {
 // moves into the title rather than sitting only in the description.
 export const RESUME: Metadata = {
   ...mk("/resume-builder", {
-    title: "Free Resume Builder - ATS CV Maker, No Sign-Up",
-    desc: "Build an ATS-friendly resume in minutes, free. Live A4 preview, one-click PDF download, no sign-up and no watermark. Works entirely in your browser.",
+    title: "Free Resume Builder: Make a CV and Save It as a PDF",
+    desc: "Fill in a form, see your resume beside it and save it as a PDF. Free, with no sign-up and no watermark.",
     keywords: ["free resume builder", "free CV maker no sign up", "CV maker", "resume template", "ATS resume", "biodata maker", "resume PDF", "online resume creator"],
   }),
   robots: { index: false, follow: true },

@@ -5,11 +5,6 @@
 // Section 87A rebate that zeroes tax up to ₹12L taxable income, surcharge with
 // marginal relief above ₹50 lakh, and the 4% health & education cess charged on
 // tax plus surcharge.
-//
-// NOTE: components/calc/IncomeTaxCalculator.tsx does not yet model surcharge,
-// so above ₹50 lakh of taxable income the interactive calculator understates
-// the liability that these pages report. The calculator needs the same
-// surcharge and marginal-relief logic added before the two agree again.
 
 type Slab = { upto: number; rate: number };
 
@@ -20,7 +15,7 @@ type Slab = { upto: number; rate: number };
  * build-time new Date(): a page that rebuilds nightly must not claim it was
  * reviewed nightly.
  */
-export const TAX_RULES_REVIEWED = "2026-09-04"; // ISO yyyy-mm-dd
+export const TAX_RULES_REVIEWED = "2026-12-24"; // ISO yyyy-mm-dd
 
 const MONTH_NAMES = [
   "January",
@@ -37,7 +32,7 @@ const MONTH_NAMES = [
   "December",
 ];
 
-/** "2026-09-04" -> "4 September 2026". Used for the visible reviewed line. */
+/** "2026-12-24" -> "24 December 2026". Used for the visible reviewed line. */
 export function formatReviewDate(iso: string = TAX_RULES_REVIEWED): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!m) return iso;

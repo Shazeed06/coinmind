@@ -56,13 +56,19 @@ export const trafficPosts4: Post[] = [
   },
   {
     slug: "best-investment-apps-india-2026",
-    title: "Best Investment Apps in India 2026: Groww, Zerodha, Angel One & More Compared",
-    metaTitle: "Best Investment Apps India 2026: Groww, Zerodha & Fees",
+    title: "Investment Apps in India: Charges Compared at Three Brokers",
+    metaTitle: "Best Investment App in India: Charges and Safety Checks",
     excerpt:
-      "A detailed comparison of India's top investment and trading apps -- features, fees, ease of use, and which platform suits beginners, active traders, and mutual fund investors.",
+      "Compare account opening, yearly and brokerage charges at Zerodha, Groww and Upstox from their own pages, and see how to check that an app is safe to use.",
     category: "Investing",
-    readMinutes: 10,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Compare the yearly account charge as well as brokerage.",
+      "Match the broker's registration number on SEBI's website.",
+      "Check that your shares show in the CDSL or NSDL statement.",
+    ],
     date: "Aug 22, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "best investment app india",
       "groww vs zerodha",
@@ -72,40 +78,52 @@ export const trafficPosts4: Post[] = [
     ],
     art: { variant: "candles", palette: "deep" },
     bodyMarkdown:
-      "Investing from your phone has become the default for millions of Indians. Whether you want to start a monthly SIP in mutual funds, trade stocks, or build a diversified portfolio, the app you choose shapes your experience, fees, and long-term returns.\n\nWith over 15 crore demat accounts in India as of 2026, the competition among brokerages is fierce. This guide compares the most popular investment apps on the parameters that actually matter -- charges, ease of use, fund selection, research tools, and customer support.\n\n## How We Evaluated\n\nWe tested each app on the following criteria:\n\n- **Account opening speed**: Time from download to first trade.\n- **Brokerage and fees**: Equity delivery, intraday, F&O, and mutual fund charges.\n- **User interface**: Clean design, search functionality, and navigation.\n- **Research and tools**: Charts, screeners, fundamental data, and learning resources.\n- **Mutual fund selection**: Direct plan availability, SIP flexibility, and goal-based features.\n- **Customer support**: Response time via chat, email, and phone.\n- **Regulatory standing**: SEBI registration, exchange memberships, and compliance track record.\n\n## Top Investment Apps Compared\n\n| Feature | Zerodha Kite | Groww | Angel One | Upstox | Paytm Money | 5paisa |\n|---|---|---|---|---|---|---|\n| Equity Delivery Fee | Zero | Zero | Zero | Zero | Zero | Zero |\n| Intraday Fee | Rs 20/order | Rs 20/order | Rs 20/order | Rs 20/order | Rs 20/order | Rs 20/order |\n| F&O Fee | Rs 20/order | Rs 20/order | Rs 20/order | Rs 20/order | Rs 20/order | Rs 20/order |\n| MF Direct Plans | Yes | Yes | Yes | Yes | Yes | Yes |\n| SIP Starting From | Rs 100 | Rs 100 | Rs 100 | Rs 100 | Rs 100 | Rs 100 |\n| IPO Apply | Yes | Yes | Yes | Yes | Yes | Yes |\n| US Stocks | No (via partners) | Yes (in-app) | Yes | No | No | No |\n| Account Opening Fee | Rs 200 | Free | Free | Free | Free | Free |\n| AMC (Annual) | Rs 300 | Zero | Zero | Zero | Zero | Rs 299 |\n\n## Detailed App Reviews\n\n### Zerodha Kite\n\nZerodha is India's largest broker by active clients. Kite is known for its clean, fast trading interface. The charting tools (powered by TradingView) are excellent for technical analysis. Zerodha's ecosystem includes Console (reports), Varsity (free learning), and Coin (mutual funds).\n\n**Best for**: Intermediate to advanced traders who value speed, charting, and a no-nonsense interface.\n\n**Limitations**: Account opening charge of Rs 200 and annual maintenance of Rs 300. Customer support can be slow during market hours. No in-app US stock investing.\n\n### Groww\n\nGroww started as a mutual fund platform and expanded into stocks, ETFs, and US equities. Its interface is the most beginner-friendly -- clean categories, simple language, and an intuitive SIP setup flow. Groww also offers fixed deposits, digital gold, and IPO applications.\n\n**Best for**: Beginners and mutual fund investors who want everything in one simple app.\n\n**Limitations**: Charting and research tools are less advanced than Zerodha. Serious traders may find it limiting.\n\n### Angel One\n\nAngel One (formerly Angel Broking) combines flat-fee trading with strong research. The app includes AI-powered stock recommendations, a portfolio health check, and SmartAPI for algo traders. The Super App redesign has made it more modern.\n\n**Best for**: Investors who want built-in research and recommendations alongside trading.\n\n**Limitations**: The app can feel cluttered with notifications and prompts. Some users report aggressive upselling of margin products.\n\n### Upstox\n\nBacked by Ratan Tata and Tiger Global, Upstox offers a pro-grade charting experience with TradingView integration. The interface is clean, and account opening is fast. Equity delivery and mutual funds are commission-free.\n\n**Best for**: Cost-conscious traders who want pro-level charts without Zerodha's annual fee.\n\n**Limitations**: Mutual fund selection and goal-based features are less developed. Customer support responsiveness varies.\n\n### Paytm Money\n\nIntegrated with the Paytm ecosystem, this app is convenient for users already on Paytm. It offers direct mutual funds, stocks, ETFs, and NPS. The mutual fund advisory feature recommends portfolios based on goals.\n\n**Best for**: Paytm users who want a unified financial app experience.\n\n**Limitations**: Trading tools are basic. Not ideal for active intraday or F&O traders.\n\n### 5paisa\n\nOne of the most affordable platforms with a Rs 20 flat fee across segments. 5paisa offers a robo-advisory feature, research reports, and margin trading. The app has improved significantly in recent updates.\n\n**Best for**: Budget-conscious investors looking for the lowest possible fees.\n\n**Limitations**: User interface lags behind Groww and Zerodha in polish. Annual maintenance of Rs 299 applies.\n\n## Mutual Fund Investors: Which App to Choose?\n\nIf your primary goal is SIP investing in mutual funds, prioritise these factors:\n\n1. **Direct plan availability**: All major apps now offer direct plans (lower expense ratio than regular plans).\n2. **SIP flexibility**: Look for daily, weekly, and monthly SIP options with easy pause and modification.\n3. **Goal-based investing**: Groww and Paytm Money offer goal planners that suggest fund allocations.\n4. **Exit load and tax info**: The best apps show exit load and capital gains tax estimates before you redeem.\n\nUse our [SIP calculator](/calculators/sip) to estimate how your monthly investments will grow over time.\n\n## Stock Traders: Which App to Choose?\n\n- **Casual traders** (a few trades per month): Groww or Angel One for simplicity.\n- **Active traders** (daily intraday or F&O): Zerodha Kite or Upstox for charting and execution speed.\n- **Algo traders**: Zerodha (via Kite Connect API) or Angel One (SmartAPI).\n\n## Security Considerations\n\nAll SEBI-registered brokers are required to:\n\n- Segregate client funds from their own.\n- Use two-factor authentication (2FA) for logins.\n- Maintain records with depositories (CDSL/NSDL).\n\nYour shares are held in your demat account with the depository, not with the broker. Even if a broker shuts down, your holdings are safe.\n\n**Tips for staying safe**:\n- Enable biometric or app lock.\n- Never share your OTP or MPIN with anyone.\n- Use a unique password for your trading account.\n- Check your monthly Consolidated Account Statement (CAS) from NSDL/CDSL.\n\n## How to Open a Demat Account\n\n1. Download your chosen app.\n2. Enter your PAN, Aadhaar, and bank details.\n3. Complete e-KYC via Aadhaar OTP or DigiLocker.\n4. Sign digitally and submit.\n5. Most apps activate your account within 24--48 hours.\n\nYou need: PAN card, Aadhaar card (linked to mobile), a bank account with your name, and a selfie/photo for verification.\n\n## FAQ\n\n**Q: Which is the best investment app for beginners in India?**\nA: Groww is generally considered the most beginner-friendly due to its clean interface, simple SIP setup, and educational content. Paytm Money is another good option for those already in the Paytm ecosystem.\n\n**Q: Is Groww better than Zerodha?**\nA: It depends on your needs. Groww is simpler for mutual funds and beginners. Zerodha offers superior charting, faster execution, and a more powerful ecosystem for active traders. Both charge zero brokerage on equity delivery.\n\n**Q: Are investment apps safe in India?**\nA: Yes, as long as you use SEBI-registered brokers. Your shares are held with NSDL or CDSL depositories, not with the broker, so your holdings are protected even if the broker faces issues.\n\n**Q: Can I invest in US stocks from India?**\nA: Yes. Groww and Angel One offer in-app US stock investing under the RBI's Liberalised Remittance Scheme (LRS). You can invest up to USD 250,000 per financial year.\n\n**Q: What is the minimum amount to start investing?**\nA: Most apps allow SIPs starting from Rs 100 per month. For stock trading, you can buy a single share, which could be as low as a few rupees depending on the company.\n\nThis article is for educational purposes and does not constitute financial advice.",
+      `The best investment app depends on what you buy. For mutual fund SIPs, choose one that offers direct plans with no fee. For shares, compare the yearly account charge and the brokerage on each order. Zerodha, Groww and Upstox differ on both. Always check that the broker is registered with SEBI before you add money.
+
+## Charges at Zerodha, Groww and Upstox
+
+| Charge | Zerodha | Groww | Upstox |
+| --- | --- | --- | --- |
+| Account opening | Free for resident individuals | Free | Check when signing up |
+| Yearly maintenance | Free in year 1, then ₹300 + GST | ₹0 | ₹0 in year 1 |
+| Equity brokerage | See the charge page | ₹20 or 0.1% per order, whichever is lower, minimum ₹5 | Up to ₹20 per order |
+
+We read these on the [Zerodha](https://zerodha.com/charges/), [Groww](https://groww.in/pricing) and [Upstox](https://upstox.com/brokerage-charges/) charge pages on 24 December 2026. Charges change, and some are for a limited time. The three are examples of large brokers, not a ranking.
+
+Government and exchange charges, such as STT, stamp duty and GST, are the same everywhere.
+
+## What brokerage costs a small investor
+
+If you buy ₹5,000 of shares once a month and pay ₹5 per order, that is ₹60 a year. At ₹20 per order it is ₹240 a year. For a long-term investor, a ₹300 yearly charge can matter more than brokerage. For someone who trades every day, brokerage matters more.
+
+## Which kind of app you need
+
+| You want to | Look for |
+| --- | --- |
+| Run mutual fund SIPs | Direct plans, no platform fee, easy pause and exit |
+| Buy shares and hold | Low yearly charge, clear reports for tax |
+| Apply for IPOs | UPI-based application |
+| Buy ETFs | Low brokerage, a good order screen |
+| Invest in US shares | Total cost, including currency conversion |
+
+You can also buy direct mutual funds on the fund house website or MF Central, with no app in between.
+
+## How to check that an app is safe
+
+1. Find the company's SEBI registration number on its website and match it on SEBI's site.
+2. Download the app only from the link on the official website. Fake trading apps copy the names of real ones.
+3. After buying, check that the shares show in the statement from CDSL or NSDL.
+4. Add money only from your own bank account to the broker's official account or by UPI. Real brokers never take money into a personal account.
+5. Turn on two-factor login and add a nominee.
+
+## If something goes wrong
+
+Write to the broker's grievance email first. If it is not solved, file a complaint on SEBI's SCORES portal, and then use the online dispute system called SMART ODR.
+
+Ready to start? See the [steps to open a demat account](/blog/how-to-open-demat-account) and the [basics of buying shares](/blog/stock-market-beginners-india). Test a monthly plan on the [SIP calculator](/calculators/sip).`,
     faq: [
-      {
-        q: "Which is the best investment app for beginners in India?",
-        a: "Groww is generally considered the most beginner-friendly due to its clean interface, simple SIP setup, and educational content.",
-      },
-      {
-        q: "Is Groww better than Zerodha?",
-        a: "It depends on your needs. Groww is simpler for mutual funds and beginners. Zerodha offers superior charting, faster execution, and a more powerful ecosystem for active traders.",
-      },
-      {
-        q: "Are investment apps safe in India?",
-        a: "Yes, as long as you use SEBI-registered brokers. Your shares are held with NSDL or CDSL depositories, not with the broker.",
-      },
-      {
-        q: "Can I invest in US stocks from India?",
-        a: "Yes. Groww and Angel One offer in-app US stock investing under the RBI's Liberalised Remittance Scheme (LRS). You can invest up to USD 250,000 per financial year.",
-      },
-      {
-        q: "What is the minimum amount to start investing?",
-        a: "Most apps allow SIPs starting from Rs 100 per month. For stock trading, you can buy a single share, which could be as low as a few rupees.",
-      },
-      {
-        q: "Can I have demat accounts with multiple brokers in India?",
-        a: "Yes, you can open demat accounts with multiple SEBI-registered brokers simultaneously. There is no legal limit. However, each account has its own annual maintenance charges, so consolidate your holdings where possible to save on fees.",
-      },
-      {
-        q: "What happens to my shares if a broker shuts down in India?",
-        a: "Your shares are safe because they are held in your demat account with CDSL or NSDL depositories, not with the broker. If a broker shuts down, you can transfer your holdings to another broker by submitting a transfer request to the depository.",
-      },
-      {
-        q: "Is Zerodha safe for long-term investing?",
-        a: "Yes. Zerodha is SEBI-registered, holds memberships with NSE and BSE, and your securities are stored with CDSL. It is India's largest broker by active clients with a strong compliance track record. Always verify by checking your monthly CAS statement from NSDL/CDSL.",
-      },
+      { q: "Can I move my shares from one app to another?", a: "Yes. You can transfer holdings between demat accounts online through CDSL Easiest or NSDL Speed-e, or with a delivery slip. Moving to your own account is not a sale, so there is no capital gains tax." },
+      { q: "Do free apps make money in other ways?", a: "Yes. Brokers earn from brokerage, interest on margin funding, other financial products and partner offers. Look at prompts to trade more with that in mind." },
     ],
   },
   {
@@ -373,13 +391,19 @@ export const trafficPosts4: Post[] = [
   },
   {
     slug: "atal-pension-yojana-guide",
-    title: "Atal Pension Yojana (APY) 2026: Eligibility, Benefits, Chart & How to Apply Online",
-    metaTitle: "Atal Pension Yojana (APY) 2026: Chart, Rules & Apply",
+    title: "Atal Pension Yojana (APY): Contribution Chart and Exit Rules",
+    metaTitle: "Atal Pension Yojana: Contribution Chart and Rules 2026",
     excerpt:
-      "Everything about the Atal Pension Yojana -- eligibility criteria, pension amounts, contribution chart by age, tax benefits, and a step-by-step guide to apply online or through your bank.",
+      "APY pays ₹1,000 to ₹5,000 a month from age 60. A 25-year-old pays ₹376 a month for ₹5,000. See the chart, who cannot join and the rules for early exit.",
     category: "Personal Finance",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "APY guarantees at least ₹1,000 to ₹5,000 a month from age 60.",
+      "A ₹5,000 pension costs ₹210 a month at 18 and ₹1,454 at 40.",
+      "The pension does not rise with prices.",
+    ],
     date: "Aug 22, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "atal pension yojana",
       "apy scheme",
@@ -389,40 +413,49 @@ export const trafficPosts4: Post[] = [
     ],
     art: { variant: "shield", palette: "forest" },
     bodyMarkdown:
-      "The Atal Pension Yojana (APY) is a government-backed pension scheme designed to provide guaranteed monthly pensions to workers in the unorganised sector after they turn 60. Launched in 2015, it remains one of the simplest and most affordable retirement planning tools available in India, especially for those without employer-provided pension benefits.\n\nWhether you are a small shopkeeper, a freelancer, a gig worker, or a homemaker, APY offers guaranteed pension income for life with very modest monthly contributions.\n\n## What Is the Atal Pension Yojana?\n\nAPY is administered by the Pension Fund Regulatory and Development Authority (PFRDA) under the National Pension System (NPS) architecture. The key features are:\n\n- **Guaranteed pension**: Rs 1,000, Rs 2,000, Rs 3,000, Rs 4,000, or Rs 5,000 per month after age 60.\n- **Government-backed**: The pension amount is guaranteed by the Government of India.\n- **Spouse benefit**: After the subscriber's death, the spouse receives the same pension for life.\n- **Nominee benefit**: After both subscriber and spouse pass away, the nominee receives the accumulated corpus.\n- **Voluntary scheme**: You choose the pension amount and contribution frequency.\n\n## Eligibility Criteria\n\n| Criterion | Requirement |\n|---|---|\n| Age | 18--40 years |\n| Citizenship | Indian citizen |\n| Bank account | Savings account with any bank |\n| Aadhaar | Linked to bank account |\n| Mobile number | Registered with the bank |\n| Not a taxpayer | From October 2022, individuals who are or have been income tax payers are not eligible to join APY |\n\nIf you are between 18 and 40, you can join. The earlier you join, the lower your monthly contribution. The scheme requires contributions until age 60, when the pension starts.\n\n## APY Contribution Chart\n\nThe monthly contribution depends on your age at enrollment and the desired pension amount.\n\n### Monthly Contribution for Rs 5,000/month Pension\n\n| Age at Joining | Monthly Contribution | Total Contribution (till 60) | Pension Corpus |\n|---|---|---|---|\n| 18 | Rs 210 | Rs 1,05,840 | Rs 8,50,000 |\n| 20 | Rs 248 | Rs 1,19,040 | Rs 8,50,000 |\n| 25 | Rs 376 | Rs 1,57,920 | Rs 8,50,000 |\n| 30 | Rs 577 | Rs 2,07,720 | Rs 8,50,000 |\n| 35 | Rs 902 | Rs 2,70,600 | Rs 8,50,000 |\n| 40 | Rs 1,454 | Rs 3,48,960 | Rs 8,50,000 |\n\n### Monthly Contribution for Rs 3,000/month Pension\n\n| Age at Joining | Monthly Contribution | Total Contribution (till 60) |\n|---|---|---|\n| 18 | Rs 126 | Rs 63,504 |\n| 25 | Rs 226 | Rs 94,920 |\n| 30 | Rs 347 | Rs 1,24,920 |\n| 35 | Rs 543 | Rs 1,62,900 |\n| 40 | Rs 873 | Rs 2,09,520 |\n\n### Monthly Contribution for Rs 1,000/month Pension\n\n| Age at Joining | Monthly Contribution | Total Contribution (till 60) |\n|---|---|---|\n| 18 | Rs 42 | Rs 21,168 |\n| 25 | Rs 76 | Rs 31,920 |\n| 30 | Rs 116 | Rs 41,760 |\n| 35 | Rs 181 | Rs 54,300 |\n| 40 | Rs 291 | Rs 69,840 |\n\nThe key insight: joining at 18 costs Rs 210/month for a Rs 5,000 pension. Joining at 40 costs Rs 1,454/month for the same pension. Starting early is dramatically cheaper.\n\n## How APY Pension Works After 60\n\nOnce you turn 60:\n\n1. **You receive a guaranteed monthly pension** of Rs 1,000/2,000/3,000/4,000/5,000 (based on your chosen plan) for the rest of your life.\n2. **After your death**, your spouse receives the same pension amount for their lifetime.\n3. **After both subscriber and spouse pass away**, the nominee receives the accumulated corpus (Rs 1.7 lakh for Rs 1,000 pension, Rs 8.5 lakh for Rs 5,000 pension).\n\nThe pension is credited to your bank account monthly.\n\n## Tax Benefits\n\n- Contributions to APY qualify for deduction under **Section 80CCD(1)** of the Income Tax Act, within the overall Section 80C limit of Rs 1.5 lakh.\n- An additional deduction of up to Rs 50,000 is available under **Section 80CCD(1B)** for NPS contributions (APY is part of NPS).\n- However, note the eligibility restriction: from October 2022, income tax payers cannot newly enroll in APY.\n\nUse our [income tax calculator](/calculators/income-tax) to see how pension contributions affect your tax liability.\n\n## How to Apply for APY Online\n\n### Method 1: Through Net Banking\n\n1. Log in to your bank's net banking portal (SBI, PNB, Bank of Baroda, HDFC, ICICI, and most banks support this).\n2. Navigate to \"Social Security Schemes\" or \"Government Schemes\" section.\n3. Select \"Atal Pension Yojana.\"\n4. Choose your pension amount (Rs 1,000--5,000), contribution frequency (monthly, quarterly, or half-yearly), and nominee details.\n5. Confirm and submit. Contributions will auto-debit from your savings account.\n\n### Method 2: Through Mobile Banking App\n\nMost bank apps (SBI YONO, iMobile, BHIM, etc.) offer APY enrollment under the government schemes section. The process mirrors net banking.\n\n### Method 3: At Your Bank Branch\n\n1. Visit your bank branch with Aadhaar card and bank passbook.\n2. Fill the APY registration form (available at the branch or download from npscra.nsdl.co.in).\n3. Submit the form. The bank processes your enrollment within 2--5 working days.\n\n### Method 4: Through eNPS Portal\n\n1. Visit enps.nsdl.com.\n2. Select \"Atal Pension Yojana\" under registration.\n3. Authenticate with Aadhaar OTP.\n4. Select your pension amount and contribution frequency.\n5. Make the first contribution online.\n\n## Withdrawal and Exit Rules\n\n### Normal Exit (at age 60)\n\nThe pension starts automatically. The subscriber receives the chosen monthly pension. The corpus remains with the government.\n\n### Premature Exit (before age 60)\n\n- **Voluntary exit**: You receive only the accumulated contributions plus net actual returns (not the guaranteed amount). This is generally not advisable.\n- **Death before 60**: The spouse can either continue the APY account (and receive pension at 60) or close the account and receive the accumulated corpus.\n- **Terminal illness or disability**: Premature closure is allowed with full accumulated corpus.\n\n### Default on Contributions\n\n- If contributions are not paid, a penalty of Rs 1--10 per month (depending on the contribution amount) is charged.\n- After 6 months of default, the account is frozen.\n- After 12 months, the account is deactivated.\n- After 24 months, the account is closed, and you receive only the accumulated amount minus penalties.\n\nSet up auto-debit from your bank account to avoid defaults.\n\n## APY vs Other Pension Options\n\n| Feature | APY | NPS (National Pension System) | EPF (Employees' Provident Fund) |\n|---|---|---|---|\n| Who can join | Any Indian citizen 18--40 | Any Indian citizen 18--70 | Salaried employees |\n| Pension guaranteed | Yes | No (market-linked) | Partial (via EPS) |\n| Max pension | Rs 5,000/month | No cap | Based on EPS formula |\n| Investment choice | No | Yes (equity, debt, govt bonds) | Fixed by EPFO |\n| Tax benefit | Sec 80CCD | Sec 80CCD | Sec 80C |\n| Flexibility | Low | High | Low |\n\nAPY is best for those who want a simple, guaranteed pension with minimal decision-making. NPS is better for those who want higher potential returns and are comfortable with market-linked investments.\n\n## Who Should Join APY?\n\n- **Self-employed individuals**: Shopkeepers, freelancers, consultants, and gig workers without employer pensions.\n- **Homemakers**: Anyone with a savings account can enroll. Even a Rs 42/month contribution secures a Rs 1,000 lifetime pension.\n- **Young workers**: Starting at 18--25 makes the contributions very affordable.\n- **Those wanting guaranteed income**: Unlike NPS, APY guarantees the pension amount regardless of market performance.\n\n## FAQ\n\n**Q: Can I have both APY and NPS accounts?**\nA: Yes. APY is a subset of NPS, but you can maintain both an APY account and a separate NPS Tier-I account. The tax benefits are subject to overall limits under Section 80CCD.\n\n**Q: Can I change my pension amount after enrolling?**\nA: Yes. You can upgrade or downgrade your pension amount once per year during the month of April. Visit your bank or use net banking to make the change.\n\n**Q: Is the APY pension taxable?**\nA: Yes. The monthly pension received after 60 is added to your taxable income and taxed at your applicable income tax slab rate. However, if your total income is below the basic exemption limit, no tax is payable.\n\n**Q: What happens if my bank account does not have sufficient balance for the auto-debit?**\nA: A penalty of Rs 1--10 per month is charged for default. After 6 months of non-payment, the account is frozen. Maintain sufficient balance or set reminders for the debit date.\n\n**Q: Can NRI (Non-Resident Indians) open an APY account?**\nA: No. APY is available only to resident Indian citizens. If you become an NRI after opening the account, the account will be closed, and accumulated savings will be returned.\n\nThis article is for educational purposes and does not constitute financial advice.",
+      `Atal Pension Yojana (APY) is a government pension scheme that pays a guaranteed minimum of ₹1,000 to ₹5,000 a month from age 60. You can join from 18 to 40 through a bank or post office savings account. What you pay depends on your age when you join. For a ₹5,000 pension, it is ₹210 a month at 18, ₹577 at 30 and ₹1,454 at 40.
+
+In January 2026 the Union Cabinet approved [continuing the scheme until 2030-31](https://www.pmindia.gov.in/en/news_updates/cabinet-approves-for-continuation-of-atal-pension-yojana-apy-and-extension-of-funding-support-for-promotional-and-developmental-activities-and-gap-funding-till-2030-31/).
+
+## APY contribution chart
+
+Monthly contribution until age 60:
+
+| Age at joining | ₹1,000 pension | ₹2,000 pension | ₹3,000 pension | ₹4,000 pension | ₹5,000 pension |
+| --- | --- | --- | --- | --- | --- |
+| 18 | ₹42 | ₹84 | ₹126 | ₹168 | ₹210 |
+| 25 | ₹76 | ₹151 | ₹226 | ₹301 | ₹376 |
+| 30 | ₹116 | ₹231 | ₹347 | ₹462 | ₹577 |
+| 35 | ₹181 | ₹362 | ₹543 | ₹722 | ₹902 |
+| 40 | ₹291 | ₹582 | ₹873 | ₹1,164 | ₹1,454 |
+
+You can also pay every quarter or half year.
+
+## Who can join Atal Pension Yojana
+
+You need to be an Indian citizen aged 18 to 40 with a savings account. Anyone who is or has been an income tax payer cannot join from 1 October 2022 onwards. If a person joined after that date and is found to be a taxpayer, the account is closed and the money paid in is returned.
+
+## What APY pays after 60
+
+1. You receive the chosen pension every month for life.
+2. After your death, your spouse gets the same pension.
+3. After both have died, the nominee gets the saved amount. This is about ₹1.7 lakh for a ₹1,000 pension and ₹8.5 lakh for a ₹5,000 pension.
+
+## APY exit before 60
+
+If you leave early by choice, you get back what you paid plus the actual net interest earned, after account charges. Any government contribution and the interest on it are not paid. If the subscriber dies before 60, the spouse can keep the account running or close it and take the amount.
+
+## Is ₹5,000 a month enough?
+
+The APY pension does not rise with prices. At 5% inflation, ₹5,000 paid 30 years from now would buy what about ₹1,157 buys today. APY works best as a base, with other savings on top. Compare it with [NPS](/blog/nps-explained) and estimate your need on the [retirement calculator](/calculators/retirement). The [NPS calculator](/calculators/nps) shows the pension from larger monthly amounts.
+
+## How to open an APY account
+
+Ask at your bank or post office, or look for APY in your bank's net banking or mobile app. Choose the pension amount, name a nominee and allow auto-debit. Keep enough balance on the due date, because late payments attract a small charge.`,
     faq: [
-      {
-        q: "Can I have both APY and NPS accounts?",
-        a: "Yes. APY is a subset of NPS, but you can maintain both an APY account and a separate NPS Tier-I account. Tax benefits are subject to overall limits under Section 80CCD.",
-      },
-      {
-        q: "Can I change my pension amount after enrolling?",
-        a: "Yes. You can upgrade or downgrade your pension amount once per year during the month of April by visiting your bank or using net banking.",
-      },
-      {
-        q: "Is the APY pension taxable?",
-        a: "Yes. The monthly pension received after 60 is added to your taxable income and taxed at your applicable slab rate. If total income is below the exemption limit, no tax is payable.",
-      },
-      {
-        q: "What happens if my bank account does not have sufficient balance for the auto-debit?",
-        a: "A penalty of Rs 1-10 per month is charged for default. After 6 months of non-payment, the account is frozen. Maintain sufficient balance or set reminders.",
-      },
-      {
-        q: "Can NRI open an APY account?",
-        a: "No. APY is available only to resident Indian citizens. If you become an NRI after opening the account, the account will be closed and accumulated savings returned.",
-      },
-      {
-        q: "What is the maximum pension under Atal Pension Yojana?",
-        a: "The maximum guaranteed pension under APY is Rs 5,000 per month, which you receive after turning 60 for the rest of your life. After your death, your spouse receives the same Rs 5,000 per month, and after both pass away, the nominee receives the corpus of Rs 8.5 lakh.",
-      },
-      {
-        q: "Can I withdraw APY money before age 60?",
-        a: "Premature withdrawal is allowed only in case of terminal illness or death of the subscriber. Voluntary exit before 60 returns only your accumulated contributions plus actual returns, not the guaranteed pension corpus. It is generally not advisable to exit early.",
-      },
-      {
-        q: "Is APY better than PPF for retirement savings?",
-        a: "APY provides a guaranteed lifetime pension starting at 60, while PPF gives a lump sum at maturity. APY is better for assured monthly income in old age. PPF offers higher flexibility and a larger corpus for those who can invest up to Rs 1.5 lakh per year. Ideally, use both for a balanced retirement strategy.",
-      },
+      { q: "Can I change my APY pension amount later?", a: "Yes. You can move to a higher or lower pension once in a financial year through your bank. The contribution then changes, and you pay or receive the difference." },
+      { q: "Can a husband and wife both open APY accounts?", a: "Yes, if each meets the age and tax conditions and has a savings account. Each gets a separate pension." },
+      { q: "Can I have two APY accounts?", a: "No. One person can hold only one APY account." },
     ],
   },
   {

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { FUEL_CITIES } from "@/lib/fuel-data";
+import { FUEL_CITIES, FUEL_CHECKED_ON, PPAC_PRICE_URL, formatFuelDate } from "@/lib/fuel-data";
 import { graph, breadcrumb, collectionPage } from "@/lib/ld";
 
+const CHECKED = formatFuelDate(FUEL_CHECKED_ON);
+const TITLE = "Petrol Price in India by City (December 2026)";
+const DESCRIPTION = `petrol price per litre in ${FUEL_CITIES.length} Indian cities, including Delhi, Mumbai, Bangalore and Chennai. Checked on ${CHECKED}, with the source and state tax.`;
+
 export const metadata: Metadata = {
-  title: { absolute: "Petrol Price Today in India - All Cities (2026)" },
-  description: "Petrol price today in all major Indian cities — Delhi, Mumbai, Chennai, Kolkata, Bangalore and 15+ more. Current fuel rates per litre, price breakdown, and FAQs.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   robots: { index: false, follow: true },
   alternates: { canonical: `${site.url}/petrol-price` },
   openGraph: {
@@ -14,22 +18,26 @@ export const metadata: Metadata = {
     url: `${site.url}/petrol-price`,
     siteName: site.name,
     locale: "en_IN",
-    title: "Petrol Price Today in India by City",
-    description: "Current petrol price in Delhi, Mumbai, Chennai, Bangalore and 15+ Indian cities.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Petrol price India" }],
   },
 };
 
 export default function Page() {
+  const byPrice = [...FUEL_CITIES].sort((a, b) => a.petrol - b.petrol);
+  const low = byPrice[0];
+  const high = byPrice[byPrice.length - 1];
+
   const jsonLd = graph([
     breadcrumb([
       { name: "Home", path: "/" },
       { name: "Petrol Price" },
     ]),
     collectionPage(
-      "Petrol Price Today in India by City",
-      "Current petrol price today in all major Indian cities.",
-      FUEL_CITIES.map((c) => ({ name: `Petrol Price in ${c.name}`, url: `/petrol-price/${c.slug}` }))
+      "Petrol price in India by city",
+      `Petrol price per litre in ${FUEL_CITIES.length} Indian cities, checked on ${CHECKED}.`,
+      FUEL_CITIES.map((c) => ({ name: `Petrol price in ${c.name}`, url: `/petrol-price/${c.slug}` }))
     ),
   ]);
 
@@ -48,19 +56,22 @@ export default function Page() {
 
       <header className="mt-6">
         <div className="inline-flex items-center gap-2 rounded-full bg-forest-soft px-3 py-1 text-xs font-medium text-forest mb-3">
-          Reference city rates (Nov 2026 benchmark)
+          Checked on <time dateTime={FUEL_CHECKED_ON}>{CHECKED}</time>
         </div>
         <h1 className="font-display text-3xl sm:text-4xl text-ink leading-tight">
-          Petrol Price Today in India
+          Petrol price in India by city
         </h1>
         <p className="mt-3 text-lg text-ink-soft leading-relaxed">
-          Current petrol rates in major Indian cities. Prices vary by state due to different VAT and local levies.
+          On {CHECKED}, petrol cost between ₹{low.petrol.toFixed(2)} a litre in {low.name} and
+          ₹{high.petrol.toFixed(2)} in {high.name}, among the {FUEL_CITIES.length} cities below. We check these
+          prices by hand. They are not a live feed, so confirm today&apos;s rate at the pump or in your oil
+          company&apos;s app.
         </p>
       </header>
 
       {/* City grid */}
       <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-5">Petrol price by city</h2>
+        <h2 className="font-display text-xl text-ink mb-5">Petrol price per litre in {FUEL_CITIES.length} cities</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {FUEL_CITIES.map((c) => (
             <Link
@@ -87,14 +98,24 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Info */}
       <section className="mt-12 rounded-2xl border border-line bg-paper-2 p-6">
-        <h2 className="font-display text-lg text-ink">Why petrol prices differ across cities</h2>
+        <h2 className="font-display text-lg text-ink">Why petrol prices differ between cities</h2>
         <p className="mt-3 text-sm text-ink-soft leading-relaxed">
-          Petrol prices in India vary by ₹5–₹20/litre across cities due to state Value Added Tax (VAT). States like Rajasthan, Maharashtra, and Telangana levy higher VAT, while Delhi and Chandigarh have lower rates. The central excise duty (around ₹19.90/litre) is uniform across India. Oil marketing companies (IOC, BPCL, HPCL) revise prices based on international crude oil costs; in practice, prices have been stable for extended periods.
+          State tax is the main reason. Central excise on petrol is the same everywhere, ₹11.90 a litre since the
+          cut in March 2026. Each state then adds its own VAT: 19.40% in Delhi, 25% plus ₹5.12 a litre in
+          Maharashtra and 35.20% in Telangana. Freight from the depot adds a small amount.
         </p>
         <p className="mt-3 text-sm text-ink-soft leading-relaxed">
-          For daily commuters, the per-kilometre fuel cost matters more than the per-litre price. A car getting 15 km/l in Hyderabad (₹107.41/L) costs ₹7.16/km — compared to ₹6.31/km in Delhi (₹94.72/L), a difference of less than one rupee per kilometre.
+          For a car that runs 15 km on a litre, petrol costs ₹{(high.petrol / 15).toFixed(2)} a km in {high.name} and
+          ₹{(low.petrol / 15).toFixed(2)} a km in {low.name}.
+        </p>
+      </section>
+
+      <section className="mt-8 rounded-2xl border border-line bg-paper-2 p-6">
+        <h2 className="font-display text-lg text-ink">When petrol prices last changed</h2>
+        <p className="mt-3 text-sm text-ink-soft leading-relaxed">
+          Pump prices rose in steps during May 2026. Petrol in Delhi went from ₹94.77 to ₹102.12 a litre, and the
+          PPAC table shows no change in the four metro cities from the end of May to 24 December 2026.
         </p>
       </section>
 
@@ -104,24 +125,29 @@ export default function Page() {
           href="/diesel-price"
           className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors"
         >
-          Diesel price today →
+          Diesel price by city →
         </Link>
         <Link
-          href="/gold-rate"
-          className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors"
-        >
-          Gold rate today →
-        </Link>
-        <Link
-          href="/calculators/emi"
+          href="/calculators/car-loan-emi"
           className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors"
         >
           Car loan EMI calculator →
         </Link>
+        <Link
+          href="/tools/budget-planner"
+          className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-5 py-3 text-sm font-medium text-ink hover:border-forest transition-colors"
+        >
+          Monthly budget planner →
+        </Link>
       </section>
 
       <p className="mt-8 text-xs text-ink-faint">
-        Prices are as per latest available revision. Actual rates at fuel stations may vary slightly.
+        Sources, read on {CHECKED}: the{" "}
+        <a href={PPAC_PRICE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          PPAC metro price table
+        </a>{" "}
+        for Delhi, Mumbai, Chennai and Kolkata, and oil company pump prices as listed by Goodreturns for the other
+        cities. Excise and VAT are from PPAC tables posted in March and August 2026.
       </p>
     </div>
   );

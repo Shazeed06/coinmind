@@ -34,8 +34,11 @@ export function shortDate(iso: string, year = false): string {
   });
 }
 
-/** One line that stays true on whichever day the page is read. */
-export function phaseLabel(dates: IpoDates, phase: IpoPhase): string {
+/**
+ * One line that stays true on whichever day the page is read. Listing dates are
+ * tentative, so "Listed" is only claimed once a listing price has been recorded.
+ */
+export function phaseLabel(dates: IpoDates, phase: IpoPhase, listingConfirmed = false): string {
   switch (phase) {
     case "Upcoming":
       return `Opens ${shortDate(dates.open)}`;
@@ -46,6 +49,6 @@ export function phaseLabel(dates: IpoDates, phase: IpoPhase): string {
     case "Allotment Out":
       return `Listing due ${shortDate(dates.list)}`;
     case "Listed":
-      return `Listed ${shortDate(dates.list, true)}`;
+      return `${listingConfirmed ? "Listed" : "Listing was due"} ${shortDate(dates.list, true)}`;
   }
 }

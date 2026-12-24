@@ -49,9 +49,11 @@ export default function GoldBillCalculator({
     return Math.round((weight || 0) * makingFixed);
   }, [metal, karat, makingType, makingPct, makingFixed, baseMetalCost, weight]);
 
-  const gstMetal = Math.round(baseMetalCost * 0.03); // 3% on raw metal
-  const gstMaking = Math.round(makingCost * 0.05);   // 5% on making job work
-  const totalGst = gstMetal + gstMaking;
+  // A jewellery sale is one supply: GST is 3% of metal + making charge. The 5%
+  // rate is only for job work on the customer's own metal (GST Council FAQ on
+  // gems and jewellery).
+  const isBullion = metal === "GOLD" && karat === "24K";
+  const totalGst = Math.round((baseMetalCost + makingCost) * 0.03);
   const grandTotal = baseMetalCost + makingCost + totalGst;
 
   return (
@@ -60,10 +62,10 @@ export default function GoldBillCalculator({
         <div>
           <h3>
             <Calculator className="h-5 w-5 text-ink" aria-hidden="true" />
-            Jewellery Bill & Making Charges Calculator ({cityName})
+            Jewellery bill calculator ({cityName})
           </h3>
           <p>
-            Cross-verify your jeweller&apos;s invoice: Pure metal value + Making charges + 3% GST.
+            Metal value + making charge + 3% GST on the total. Change the making charge to match your bill.
           </p>
         </div>
         <div className={s.seg} role="group" aria-label="Metal">
@@ -81,12 +83,12 @@ export default function GoldBillCalculator({
         <div className={s.fields}>
           {metal === "GOLD" ? (
             <div role="group" aria-labelledby={`${id}-purity`}>
-              <span id={`${id}-purity`} className={s.lab}>Select Purity</span>
+              <span id={`${id}-purity`} className={s.lab}>Purity</span>
               <div className={s.opts}>
                 {[
-                  { k: "22K", l: "22K (916)", d: "Jewellery standard" },
-                  { k: "24K", l: "24K (999)", d: "Pure coin/bar" },
-                  { k: "18K", l: "18K (750)", d: "Diamond jewellery" },
+                  { k: "22K", l: "22K (916)", d: "Most jewellery" },
+                  { k: "24K", l: "24K (999)", d: "Coins and bars" },
+                  { k: "18K", l: "18K (750)", d: "Stone-set pieces" },
                 ].map((item) => (
                   <button
                     key={item.k}
@@ -103,11 +105,11 @@ export default function GoldBillCalculator({
             </div>
           ) : (
             <div role="group" aria-labelledby={`${id}-grade`}>
-              <span id={`${id}-grade`} className={s.lab}>Select Silver Grade</span>
+              <span id={`${id}-grade`} className={s.lab}>Silver grade</span>
               <div className={`${s.opts} ${s.two}`}>
                 {[
-                  { k: "999", l: "999 Fine Silver", d: "Pure bullion / coins" },
-                  { k: "925", l: "925 Sterling Silver", d: "Silver jewellery / utensils" },
+                  { k: "999", l: "999 Fine Silver", d: "Coins and bars" },
+                  { k: "925", l: "925 Sterling Silver", d: "Jewellery and utensils" },
                 ].map((item) => (
                   <button
                     key={item.k}
@@ -127,7 +129,7 @@ export default function GoldBillCalculator({
           {/* Weight Input */}
           <div>
             <div className={s.labRow}>
-              <label htmlFor={`${id}-w`} className={s.lab}>Weight (Grams)</label>
+              <label htmlFor={`${id}-w`} className={s.lab}>Weight</label>
               <b>₹{ratePerGram.toLocaleString("en-IN")}/g</b>
             </div>
             <div className={s.input}>
@@ -153,10 +155,10 @@ export default function GoldBillCalculator({
           </div>
 
           {/* Making Charges */}
-          {karat !== "24K" && (
+          {!isBullion && (
             <div>
               <div className={s.labRow}>
-                <span className={s.lab}>Making Charges (Jeweller Workmanship)</span>
+                <span className={s.lab}>Making charge</span>
                 <div className={s.mini} role="group" aria-label="Making charge type">
                   <button type="button" aria-pressed={makingType === "PERCENT"} onClick={() => setMakingType("PERCENT")}>
                     Percentage %
@@ -171,7 +173,7 @@ export default function GoldBillCalculator({
                 <div>
                   <div className={s.rateLine}>
                     <span>Rate: {makingPct}%</span>
-                    <span>Standard branded: 12% to 16%</span>
+                    <span>Ask your jeweller for theirs</span>
                   </div>
                   <input
                     type="range"
@@ -206,40 +208,33 @@ export default function GoldBillCalculator({
         {/* Invoice Summary Card */}
         <div className={s.bill} aria-live="polite">
           <header>
-            <span>Estimated Invoice</span>
-            <span>BIS Hallmarked</span>
+            <span>Estimated bill</span>
+            <span>Not a quote</span>
           </header>
 
           <div className={s.lines}>
             <div>
-                <span>Pure Metal ({weight}g @ ₹{ratePerGram.toLocaleString("en-IN")})</span>
+                <span>Metal ({weight}g @ ₹{ratePerGram.toLocaleString("en-IN")})</span>
               <b>₹{baseMetalCost.toLocaleString("en-IN")}</b>
               </div>
 
-              {karat !== "24K" && (
+              {!isBullion && (
               <div>
-                  <span>Making Charges ({makingType === "PERCENT" ? `${makingPct}%` : `₹${makingFixed}/g`})</span>
+                  <span>Making charge ({makingType === "PERCENT" ? `${makingPct}%` : `₹${makingFixed}/g`})</span>
                 <b>₹{makingCost.toLocaleString("en-IN")}</b>
                 </div>
               )}
 
             <div>
-                <span>3% GST on Metal</span>
-              <b>₹{gstMetal.toLocaleString("en-IN")}</b>
+                <span>{makingCost > 0 ? "3% GST on metal and making charge" : "3% GST"}</span>
+              <b>₹{totalGst.toLocaleString("en-IN")}</b>
               </div>
-
-              {makingCost > 0 && (
-              <div>
-                  <span>5% GST on Making Charges</span>
-                <b>₹{gstMaking.toLocaleString("en-IN")}</b>
-                </div>
-              )}
             </div>
 
           <div className={s.totalRow}>
             <div>
-              <p className={s.cap}>Total Payable</p>
-              <p className={s.ok}>All taxes &amp; billing included</p>
+              <p className={s.cap}>Total</p>
+              <p className={s.ok}>Includes 3% GST</p>
             </div>
             <p className={s.grand}>₹{grandTotal.toLocaleString("en-IN")}</p>
           </div>
@@ -247,7 +242,14 @@ export default function GoldBillCalculator({
           <div className={s.alert}>
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>
-                <strong>Buyer Alert:</strong> Mandatory 6-digit alphanumeric <strong>HUID laser code</strong> must match on your physical jewellery and GST bill. Verify it on the free <strong>BIS CARE</strong> app.
+                {metal === "GOLD" ? (
+                  <>
+                    Hallmarked gold jewellery carries a six-character <strong>HUID code</strong>. Check it in the free{" "}
+                    <strong>BIS Care</strong> app before you pay.
+                  </>
+                ) : (
+                  <>Ask whether the piece is BIS hallmarked, and get the weight and purity written on the bill.</>
+                )}
               </span>
             </div>
           </div>

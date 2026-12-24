@@ -1,339 +1,141 @@
 import Link from "next/link";
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import HraCalculator from "@/components/calc/HraCalculator";
 import CalcPage from "@/components/calc/CalcPage";
-import {
-  Building2,
-  FileText,
-  ShieldCheck,
-  AlertTriangle,
-  CheckCircle2,
-} from "lucide-react";
+import { DataTable } from "@/components/ui/DataTable";
 
-const CALC = calculators.find((c) => c.slug === "hra")!;
 export const metadata = calcMeta(
   "hra",
-  "HRA Calculator India FY 2026-27 - Calculate House Rent Allowance Exemption",
-  CALC.blurb
+  "HRA Calculator FY 2026-27: Tax-Free HRA and Tax Saved",
+  "Find your tax-free HRA for FY 2026-27. Bengaluru, Hyderabad, Pune and Ahmedabad now get the 50% limit. See the formula and an example."
 );
 
 export default function Page() {
   return (
     <CalcPage
       slug="hra"
-      title="HRA Calculator"
-      subtitle="Calculate your House Rent Allowance tax exemption under Section 10(13A), see your taxable HRA, and estimate your tax savings under the Old Regime for FY 2026-27."
+      title="HRA calculator"
+      subtitle="See how much of your HRA is tax-free and how much tax it saves."
       quickAnswer={{
-        title: "Quick Answer (HRA Exemption Formula & Conditions):",
-        text: "HRA exemption is granted under Section 10(13A) of the Income Tax Act (Old Regime only). Exemption is the minimum of: (1) Actual HRA received, (2) Rent paid minus 10% of basic salary, or (3) 50% of basic salary for Delhi/Mumbai/Kolkata/Chennai (40% for other cities).",
-        formula: "Exemption = Min(Actual HRA, Rent Paid − 10% Salary, 50% or 40% Salary) | Old Tax Regime",
+        title: "Quick answer",
+        text: "Your tax-free HRA is the lowest of three amounts: the HRA you receive, rent paid minus 10% of basic salary, and 50% of basic salary in eight cities or 40% elsewhere. From FY 2026-27 the 50% cities include Bengaluru, Hyderabad, Pune and Ahmedabad. It applies only in the old tax regime.",
+        formula: "Exempt HRA = lowest of (HRA received, rent − 10% of basic, 50% or 40% of basic)",
       }}
       calculator={<HraCalculator />}
-      intro="House Rent Allowance (HRA) is one of the most valuable salary components for salaried taxpayers in India who live in rented accommodation. Governed by Section 10(13A) and Rule 2A of the Income Tax Act, HRA is not automatically 100% tax-free. Your exemption is calculated as the lowest of three specific statutory limits. This calculator applies all three rules instantly, identifies the capping rule, and computes your net tax-free allowance, taxable HRA, and actual tax savings."
+      intro="The HRA calculator works out all three limits from your basic salary, HRA and rent, and shows which one decides your exemption. Basic salary here includes dearness allowance if it counts towards retirement benefits."
       how={{
-        heading: "How HRA Exemption Is Calculated in India",
+        heading: "How HRA exemption is calculated",
         body: (
-          <div className="space-y-8 text-ink">
-            {/* The 3 Golden Rules Grid */}
-            <div className="space-y-4">
-              <p className="text-ink-soft leading-relaxed">
-                Under <strong className="text-ink">Section 10(13A) read with Rule 2A</strong> of the Income Tax Rules, your exempt HRA is strictly the <strong className="text-forest">least (minimum)</strong> of the following three statutory amounts:
-              </p>
-
-              <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-line bg-card p-4 shadow-2xs">
-                  <span className="inline-block rounded-md bg-forest-soft px-2 py-0.5 text-xs font-bold text-forest">
-                    Rule 1
-                  </span>
-                  <h3 className="mt-2 text-sm font-semibold text-ink">Actual HRA Received</h3>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    The total House Rent Allowance paid to you by your employer for the financial year.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-line bg-card p-4 shadow-2xs">
-                  <span className="inline-block rounded-md bg-forest-soft px-2 py-0.5 text-xs font-bold text-forest">
-                    Rule 2
-                  </span>
-                  <h3 className="mt-2 text-sm font-semibold text-ink">50% or 40% of Basic</h3>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    <strong className="text-ink">50%</strong> of basic salary for 4 metros (Delhi, Mumbai, Kolkata, Chennai); <strong className="text-ink">40%</strong> for all other cities.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-line bg-card p-4 shadow-2xs">
-                  <span className="inline-block rounded-md bg-forest-soft px-2 py-0.5 text-xs font-bold text-forest">
-                    Rule 3
-                  </span>
-                  <h3 className="mt-2 text-sm font-semibold text-ink">Rent Paid − 10% Basic</h3>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    Actual rent paid minus 10% of your eligible salary (basic + qualifying DA).
-                  </p>
-                </div>
-              </div>
-
-              {/* Formula Banner */}
-              <div className="rounded-card border border-gold/40 bg-forest-soft/60 p-5 text-center">
-                <p className="text-xs font-bold uppercase tracking-wider text-forest">
-                  Statutory Exemption Formula
-                </p>
-                <p className="mt-2 text-lg font-semibold leading-relaxed text-ink">
-                  Exempt HRA = Minimum(Actual HRA, 50% / 40% of Basic, Rent Paid − 10% of Basic)
-                </p>
-                <p className="mt-2 text-sm text-ink-soft">
-                  Taxable HRA = Actual HRA Received − Exempt HRA (Added to gross salary)
-                </p>
-              </div>
-            </div>
-
-            {/* Step by Step Worked Example */}
-            <div className="space-y-4 pt-4 border-t border-line">
-              <h3 className="font-display text-xl text-ink">
-                Step-by-Step Calculation Example (FY 2026-27)
-              </h3>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                Suppose an employee lives in <strong className="text-ink">Delhi (Metro)</strong> and earns an annual basic salary of ₹6,00,000, receives ₹2,40,000 as annual HRA, and pays ₹18,000/month (₹2,16,000/year) in rent:
-              </p>
-
-              <div className="overflow-x-auto rounded-xl border border-line bg-card">
-                <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="border-b border-line bg-paper-2 font-semibold text-ink">
-                    <tr>
-                      <th className="p-3">Statutory Condition</th>
-                      <th className="p-3">Calculation Details</th>
-                      <th className="p-3 text-right">Computed Amount</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line text-ink-soft">
-                    <tr>
-                      <td className="p-3 font-medium text-ink">1. Actual HRA received</td>
-                      <td className="p-3">₹20,000 × 12 months</td>
-                      <td className="p-3 text-right font-semibold text-ink">₹2,40,000</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-medium text-ink">2. 50% of Basic Salary (Metro)</td>
-                      <td className="p-3">50% of ₹6,00,000</td>
-                      <td className="p-3 text-right font-semibold text-ink">₹3,00,000</td>
-                    </tr>
-                    <tr className="bg-forest-soft/40">
-                      <td className="p-3 font-medium text-forest flex items-center gap-1.5">
-                        <CheckCircle2 className="h-4 w-4 text-ink shrink-0" />
-                        3. Rent Paid − 10% of Basic
-                      </td>
-                      <td className="p-3 text-forest">₹2,16,000 − ₹60,000 (10% of ₹6L)</td>
-                      <td className="p-3 text-right font-bold text-forest">₹1,56,000 (Lowest)</td>
-                    </tr>
-                    <tr className="bg-paper-2/60 font-semibold text-ink">
-                      <td className="p-3" colSpan={2}>Exempt HRA (Tax-Free under Section 10(13A))</td>
-                      <td className="p-3 text-right text-forest text-base font-bold">₹1,56,000</td>
-                    </tr>
-                    <tr className="text-ink">
-                      <td className="p-3" colSpan={2}>Taxable HRA (₹2,40,000 − ₹1,56,000 added to salary)</td>
-                      <td className="p-3 text-right font-bold text-brass">₹84,000</td>
-                    </tr>
-                    <tr className="bg-forest-soft/20 text-forest font-semibold">
-                      <td className="p-3" colSpan={2}>Tax Saved (Assuming 20% slab + 4% cess = 20.8%)</td>
-                      <td className="p-3 text-right text-base font-bold">₹32,448</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Old vs New Tax Regime Comparison */}
-            <div className="space-y-4 pt-4 border-t border-line">
-              <h3 className="font-display text-xl text-ink">
-                Old vs New Tax Regime: Can You Claim HRA?
-              </h3>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                The most important rule in recent tax years: <strong className="text-ink">HRA exemption is ONLY available under the Old Tax Regime.</strong> Under the New Tax Regime (Section 115BAC), no HRA exemption is allowed; your entire HRA is fully taxable.
-              </p>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-line">
-                    <span className="font-semibold text-ink text-sm">Old Tax Regime</span>
-                    <span className="text-xs bg-forest-soft text-forest px-2 py-0.5 rounded-md font-semibold">HRA Allowed</span>
-                  </div>
-                  <ul className="mt-3 space-y-2 text-xs text-ink-soft leading-relaxed">
-                    <li className="flex items-start gap-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-ink shrink-0 mt-0.5" />
-                      <span>Section 10(13A) HRA tax exemption can be claimed in full.</span>
-                    </li>
-                    <li className="flex items-start gap-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-ink shrink-0 mt-0.5" />
-                      <span>Allows 80C (₹1.5L), 80D health insurance, and home loan interest.</span>
-                    </li>
-                    <li className="flex items-start gap-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-ink shrink-0 mt-0.5" />
-                      <span>Standard deduction of ₹50,000 for salaried employees.</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-line">
-                    <span className="font-semibold text-ink text-sm">New Tax Regime (Default)</span>
-                    <span className="text-xs bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md font-semibold">HRA Disallowed</span>
-                  </div>
-                  <ul className="mt-3 space-y-2 text-xs text-ink-soft leading-relaxed">
-                    <li className="flex items-start gap-1.5">
-                      <AlertTriangle className="h-3.5 w-3.5 text-ink shrink-0 mt-0.5" />
-                      <span>No HRA exemption: 100% of HRA received is added to taxable salary.</span>
-                    </li>
-                    <li className="flex items-start gap-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-ink shrink-0 mt-0.5" />
-                      <span>Offers lower slab rates and zero tax up to a ₹12.75 lakh salary (with standard deduction).</span>
-                    </li>
-                    <li className="flex items-start gap-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-ink shrink-0 mt-0.5" />
-                      <span>Standard deduction increased to ₹75,000 for salaried employees.</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <p className="text-xs text-ink-faint">
-                💡 <em>Rule of thumb:</em> If your total deductions (HRA + 80C + 80D + home loan interest) exceed ₹3.75 Lakhs to ₹4.25 Lakhs (depending on income), the Old Regime usually saves more tax. Compare both regimes with our{" "}
-                <Link href="/calculators/income-tax" className="text-forest underline font-medium">
-                  Income Tax Calculator
-                </Link>{" "}
-                or read our{" "}
-                <Link href="/tax-regime-break-even" className="text-forest underline font-medium">
-                  Tax Regime Break-Even Guide
-                </Link>.
-              </p>
-            </div>
-
-            {/* Documents Required & Compliance Rules */}
-            <div className="space-y-4 pt-4 border-t border-line">
-              <h3 className="font-display text-xl text-ink">
-                Documents Required to Claim HRA Exemption
-              </h3>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                To claim HRA through your employer’s payroll (via Form 12BB) or directly while filing your Income Tax Return (ITR-1 or ITR-2), keep the following records ready:
-              </p>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <div className="flex items-center gap-2 font-semibold text-sm text-ink">
-                    <FileText className="h-4 w-4 text-ink" />
-                    <span>Rent Receipts</span>
-                  </div>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    Monthly or quarterly rent receipts containing landlord name, address, rent amount, and tenant details. Revenue stamp required if cash payment exceeds ₹5,000.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <div className="flex items-center gap-2 font-semibold text-sm text-ink">
-                    <ShieldCheck className="h-4 w-4 text-ink" />
-                    <span>Landlord PAN (If Rent &gt; ₹1 Lakh)</span>
-                  </div>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    Mandatory under CBDT circular if annual rent exceeds ₹1,00,000 (i.e. ₹8,333/month). If landlord has no PAN, a signed declaration in Form 60 must be collected.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <div className="flex items-center gap-2 font-semibold text-sm text-ink">
-                    <Building2 className="h-4 w-4 text-ink" />
-                    <span>Rental Agreement</span>
-                  </div>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    A valid registered or notarized lease agreement stating the monthly rent, security deposit, tenancy period, and landlord and tenant terms.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <div className="flex items-center gap-2 font-semibold text-sm text-ink">
-                    <CheckCircle2 className="h-4 w-4 text-ink" />
-                    <span>Banking Proof / Bank Statement</span>
-                  </div>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    Bank statements showing regular electronic fund transfers (NEFT, RTGS, IMPS, or UPI) to your landlord. Provides unshakeable proof in case of tax scrutiny.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Special Scenarios */}
-            <div className="space-y-4 pt-4 border-t border-line">
-              <h3 className="font-display text-xl text-ink">
-                Common Special Scenarios &amp; Tax Rules
-              </h3>
-
-              <div className="space-y-3">
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <h4 className="font-semibold text-sm text-ink">
-                    Can I pay rent to my parents and claim HRA?
-                  </h4>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    <strong className="text-ink">Yes, absolutely.</strong> You can pay rent to your parents and claim HRA tax exemption provided: (1) your parents legally own the house (you cannot be a co-owner), (2) you actually transfer rent to their bank account every month, and (3) your parents declare this rental income in their personal income tax returns under <em>Income from House Property</em>. <strong>Caution:</strong> You cannot pay rent to your spouse, as husband and wife are legally viewed as living together.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <h4 className="font-semibold text-sm text-ink">
-                    Can I claim both HRA and Home Loan tax benefits together?
-                  </h4>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    <strong className="text-ink">Yes.</strong> If you own a home (e.g. in Pune or your hometown) on which you are paying home loan EMIs, but live in a rented accommodation in another city (e.g. Mumbai) due to employment, you can claim <em>both</em>: Section 10(13A) HRA exemption on rent paid, AND Section 24(b) home loan interest deduction (up to ₹2 Lakhs) + Section 80C principal repayment deduction.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <h4 className="font-semibold text-sm text-ink">
-                    What components count as &ldquo;Basic Salary&rdquo; for HRA?
-                  </h4>
-                  <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                    For HRA calculations under Rule 2A, &ldquo;Salary&rdquo; means <strong className="text-ink">Basic Salary + Dearness Allowance (DA)</strong> that forms part of retirement benefits, plus commission if it is based on a fixed percentage of turnover. Special allowances, bonus, medical allowance, and conveyance do <em>not</em> count as salary for HRA calculation.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <>
+            <p>
+              Rule 279 of the Income-tax Rules, 2026 sets the HRA limits. It replaced Rule 2A from tax year 2026-27. The exempt amount is the lowest of:
+            </p>
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li>the HRA you received</li>
+              <li>rent paid minus 10% of basic salary</li>
+              <li>50% of basic salary in the eight cities listed below, or 40% anywhere else</li>
+            </ul>
+            <h3 className="pt-3 font-display text-xl text-ink">Which cities get the 50% limit</h3>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Period</th>
+                    <th>50% of basic salary</th>
+                    <th>40% of basic salary</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>FY 2026-27 onward</td>
+                    <td>Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad</td>
+                    <td>All other places, including Noida and Gurugram</td>
+                  </tr>
+                  <tr>
+                    <td>FY 2025-26 and earlier</td>
+                    <td>Delhi, Mumbai, Kolkata, Chennai</td>
+                    <td>All other places</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
+            <p>
+              The city that matters is where your rented home is, not where your office is. The <Link href="/blog/hra-exemption-calculator-india" className="text-forest font-medium hover:underline">HRA metro cities list</Link> has more on the change.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">HRA example for FY 2026-27</h3>
+            <p>
+              Suppose you live in Bengaluru, your basic salary is ₹50,000 a month, HRA is ₹20,000 a month and rent is ₹18,000 a month.
+            </p>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Limit</th>
+                    <th>Yearly amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>HRA received</td>
+                    <td>₹2,40,000</td>
+                  </tr>
+                  <tr>
+                    <td>50% of basic salary</td>
+                    <td>₹3,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Rent paid minus 10% of basic salary (₹2,16,000 − ₹60,000)</td>
+                    <td>₹1,56,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
+            <p>
+              The lowest amount is ₹1,56,000, so that much HRA is tax-free. The other ₹84,000 is taxed. In the 20% slab the exemption saves ₹32,448, including 4% cess.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">HRA in the old and new tax regimes</h3>
+            <p>
+              The HRA exemption is not available in the new tax regime, where all HRA is taxed. The old regime allows it along with 80C, 80D and home loan interest. For most salaries the new regime still costs less unless your deductions are large. The <Link href="/tax-regime-break-even" className="text-forest font-medium hover:underline">break-even table</Link> shows how much you need at each salary.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Documents you need to claim HRA</h3>
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li>Rent receipts and proof of payment, such as bank transfers.</li>
+              <li>The rent agreement.</li>
+              <li>Form 124 for your employer. It replaced Form 12BB from FY 2026-27 and asks for the landlord&apos;s name, address and your relationship with them.</li>
+              <li>The landlord&apos;s PAN if your rent is above ₹1,00,000 a year.</li>
+            </ul>
+            <p>
+              Related pages: <Link href="/blog/hra-exemption-calculation" className="text-forest font-medium hover:underline">HRA rules explained</Link>, <Link href="/calculators/income-tax" className="text-forest font-medium hover:underline">income tax calculator</Link> and <Link href="/calculators/take-home-salary" className="text-forest font-medium hover:underline">take-home salary calculator</Link>.
+            </p>
+          </>
         ),
       }}
       faqs={[
         {
-          q: "How is HRA exemption calculated in India?",
-          a: "Under Section 10(13A) and Rule 2A of the Income Tax Act, HRA exemption is the least (minimum) of three statutory amounts: (1) Actual HRA received from your employer, (2) 50% of Basic Salary + DA for metro cities (40% for non-metro cities), and (3) Rent paid minus 10% of Basic Salary + DA. Whichever is lowest is 100% tax-free; the rest of your HRA is added to taxable salary.",
+          q: "Can I pay rent to my parents and claim HRA?",
+          a: "Yes, if the arrangement is real. Your parents must own the house, you must pay the rent into their account, and they must show it as income in their tax return. Form 124 asks you to state the relationship.",
         },
         {
-          q: "Which cities count as Metro for HRA exemption?",
-          a: "For income tax HRA calculation, only four cities are legally classified as metros: Delhi (NCR), Mumbai, Kolkata, and Chennai. For these four cities, the limit is 50% of basic salary. All other cities across India (including major IT hubs like Bengaluru, Hyderabad, Pune, Gurugram, Noida, and Ahmedabad) are categorized as Non-Metro, where the 40% limit applies.",
+          q: "Can I claim HRA and a home loan together?",
+          a: "Yes, in the old regime, if you live in a rented home and also have a loan on another house. A common case is a house in a different city from your workplace.",
         },
         {
-          q: "Can I claim HRA exemption under the New Tax Regime?",
-          a: "No. The HRA exemption under Section 10(13A) is exclusively available under the Old Tax Regime. If you opt for the New Tax Regime (Section 115BAC), your entire HRA is fully taxable. However, the new regime offers lower slab rates and a higher standard deduction of ₹75,000 for salaried employees.",
+          q: "What if I did not give rent proof to my employer?",
+          a: "You can claim the exemption in your income tax return and get the extra TDS back. File by the due date, which is 31 July for most salaried people. A late return is taxed under the new regime, so the HRA claim is lost.",
         },
         {
-          q: "When is Landlord PAN mandatory for HRA claim?",
-          a: "Under CBDT circulars, if your total rent paid exceeds ₹1,00,000 per year (which works out to ₹8,334 per month), submitting your landlord's PAN to your employer via Form 12BB is legally mandatory. If the landlord does not possess a PAN card, you must obtain a signed declaration in Form 60 from the landlord along with their ID proof.",
+          q: "I get no HRA. Can I claim rent?",
+          a: "You may claim rent under old section 80GG in the old regime, up to ₹5,000 a month and subject to income limits. It is for people who receive no HRA and own no home where they live or work.",
         },
         {
-          q: "What happens if rent paid is less than 10% of basic salary?",
-          a: "If your annual rent paid is less than or equal to 10% of your basic salary, Rule 3 (Rent Paid − 10% of Basic) becomes zero or negative. Because the exemption is the minimum of the three rules floored at zero, your exempt HRA becomes ₹0. In this case, your entire HRA allowance is taxable.",
-        },
-        {
-          q: "Can I claim HRA if I pay rent to my parents?",
-          a: "Yes, you can pay rent to your parents and claim HRA, provided the arrangement is genuine. Your parents must be the legal owners of the residential property, rent should be transferred via bank account (NEFT, UPI, or cheque), and your parents must declare this rental income under 'Income from House Property' in their income tax return. You cannot pay rent to your spouse.",
-        },
-        {
-          q: "Can I claim both HRA exemption and Home Loan tax deduction?",
-          a: "Yes. If you own a house purchased with a home loan but live in a rented home because your workplace is in another city (or the owned home is under construction or rented out), you can claim both: HRA exemption under Section 10(13A) for rent paid, and home loan interest deduction up to ₹2 Lakhs under Section 24(b) plus principal repayment under Section 80C.",
-        },
-        {
-          q: "Can I claim HRA directly in my ITR if not submitted to employer?",
-          a: "Yes. If you missed submitting rent receipts or Form 12BB to your employer before the payroll cutoff date, TDS will be deducted from your salary. However, you can still claim the eligible HRA exemption under Section 10(13A) directly while filing your Income Tax Return (ITR-1 or ITR-2) and claim a refund for the excess TDS deducted.",
+          q: "Why is my exempt HRA zero?",
+          a: "The exemption is zero when your rent is 10% of basic salary or less. With a basic salary of ₹50,000 a month, rent has to be more than ₹5,000 a month.",
         },
       ]}
       sources={[
-        { label: "Income Tax Department - Section 10(13A)", href: "https://www.incometax.gov.in" },
-        { label: "Income Tax Rules 1962 - Rule 2A", href: "https://incometaxindia.gov.in/rules/income-tax-rules-1962.aspx" },
-        { label: "CBDT Circular on Tax Deduction from Salaries", href: "https://www.incometaxindia.gov.in" },
+        { label: "Income-tax Act, 2025 and Rules, 2026", href: "https://www.incometaxindia.gov.in" },
+        { label: "Income Tax Department", href: "https://www.incometax.gov.in" },
+        { label: "Taxmann: HRA exemption under the Income-tax Act, 2025", href: "https://www.taxmann.com/post/blog/hra-exemption-calculation-income-tax-act-2025" },
       ]}
     />
   );

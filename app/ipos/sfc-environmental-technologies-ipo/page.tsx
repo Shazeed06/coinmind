@@ -1,33 +1,34 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
+import { formatPct, formatShare, getLiveIpos } from "@/lib/ipo-live";
 import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 
-export const revalidate = 3600;
+const TITLE = "SFC Environmental IPO: Listing and Share Price";
+const DESCRIPTION =
+  "SFC Environmental Technologies listed on 3 Nov 2026 at ₹355.10, 7.61% above its ₹330 issue price. See the latest share price, subscription and results.";
 
 export const metadata: Metadata = {
-  title: { absolute: "SFC Environmental Tech Share Price & IPO Recap: Listed ₹355.10, Now ~₹465+ | CoinMind" },
-  description:
-    "SFC Environmental Technologies (NSE: SFCTECH) listed 3 Nov 2026 at ₹355.10 (+7.61% over ₹330 issue price). Trades ~₹465–₹478 in Dec 2026. Check full IPO & registrar details.",
+  title: { absolute: `${TITLE} | CoinMind` },
+  description: DESCRIPTION,
   keywords: [
     "SFC Environmental Technologies IPO",
-    "SFCTECH share price",
     "SFC Environmental share price",
+    "SFCTECH share price",
     "SFC Environmental IPO listing price",
   ],
   alternates: { canonical: `${site.url}/ipos/sfc-environmental-technologies-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "SFC Environmental (SFCTECH) IPO Recap: Listed ₹355.10, Now ~₹465–₹478",
-    description:
-      "Water & wastewater specialist listed Nov 3, 2026 at ₹355.10 (+7.6%) and climbed above ₹465 in Dec 2026.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${site.url}/ipos/sfc-environmental-technologies-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SFC Environmental (SFCTECH): Listed ₹355.10, Now ~₹465–₹478",
-    description: "Post-listing recap: issue ₹330, debut ₹355.10, Dec 2026 price ~₹465–₹478.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
 };
@@ -37,83 +38,124 @@ const DATA: IpoPageConfig = {
   slug: "sfc-environmental-technologies-ipo",
   category: "Mainboard",
   status: "Listed",
-  statusLabel: "Listed 3 Nov 2026 · NSE: SFCTECH",
-  lastUpdated: "18 December 2026",
-  h1: "SFC Environmental Technologies IPO Recap: Listed ₹355.10, Now ~₹465–₹478",
+  statusLabel: "Listed 3 Nov 2026",
+  lastUpdated: "24 December 2026",
+  h1: "SFC Environmental Technologies IPO: Listing and Share Price",
   subtitle:
-    "Wastewater treatment leader SFC Environmental Technologies listed at ₹355.10 (+7.61%) on 3 November 2026 and has climbed more than 40% above its ₹330 issue price.",
+    "SFC Environmental Technologies builds systems that clean sewage and factory wastewater. It trades on NSE as SFCTECH and on BSE under code 545009.",
   quickAnswer:
-    "SFC Environmental Technologies ran its ₹667.53 crore IPO from 27–29 October 2026 at ₹313–₹330 per share (45-share lot). Listed on 3 November 2026 at ₹355.10 (+7.61% over ₹330) under NSE ticker SFCTECH, the stock trades around ₹465–₹478 in mid-December 2026.",
+    "SFC Environmental Technologies listed on 3 November 2026 at ₹355.10 on NSE, 7.61% above the ₹330 issue price. That was a gain of about ₹1,130 on one 45-share lot. It closed the first day at ₹426.10.",
   heroMetrics: [
-    { label: "Final Issue Price", value: "₹330", hint: "Band ₹313 – ₹330" },
-    { label: "Listing Price", value: "₹355.10", hint: "+7.61% debut (3 Nov 2026)" },
-    { label: "Dec 2026 Price", value: "~₹465–₹478", hint: "+41%–45% vs issue price", highlight: true },
-    { label: "NSE Symbol", value: "SFCTECH", hint: "Registrar: MUFG Intime" },
+    { label: "Issue price", value: "₹330", hint: "Band ₹313 – ₹330" },
+    { label: "Listing price", value: "₹355.10", hint: "+7.61% on 3 Nov 2026" },
+    { label: "Subscription", value: "9.47x", hint: "Retail 2.71x" },
+    { label: "First-day close", value: "₹426.10", hint: "NSE, 3 Nov 2026", highlight: true },
   ],
-  liveBanner: {
-    badge: "Post-Listing Update",
-    title: "NSE: SFCTECH · Up Over 40% From ₹330 IPO Price",
-    summary:
-      "After listing cleanly at ₹355.10 on 3 November 2026, sustained water-infra & ESG demand propelled SFCTECH into the ₹465–₹478 range by mid-December 2026.",
-    ctaLabel: "MUFG Intime Portal",
-    ctaHref: OFFICIAL_REGISTRARS.linkintime.url,
-  },
   details: [
-    { label: "Company Name", value: "SFC Environmental Technologies Limited" },
-    { label: "IPO Window", value: "27 October – 29 October 2026" },
-    { label: "Price Band & Issue Price", value: "₹313 – ₹330 (Issued at ₹330, Face Value ₹2)" },
-    { label: "Lot Size", value: "45 shares (₹14,850 retail min)" },
-    { label: "Issue Mix", value: "₹667.53 crore (₹150 Cr Fresh + ₹517.53 Cr OFS)" },
-    { label: "Listing Date & Debut", value: "3 November 2026 at ₹355.10 (+7.61%)" },
-    { label: "NSE Symbol", value: "SFCTECH" },
-    { label: "Mid-Dec 2026 Price", value: "Approximately ₹465 – ₹478 per share" },
-    { label: "Official Registrar", value: "MUFG Intime India Pvt. Ltd." },
+    { label: "Company", value: "SFC Environmental Technologies Limited" },
+    { label: "Issue size", value: "₹667.53 crore (₹150 crore new shares, ₹517.53 crore offer for sale)" },
+    { label: "Price band", value: "₹313 – ₹330 (issued at ₹330)" },
+    { label: "Lot size", value: "45 shares (₹14,850)" },
+    { label: "Bidding dates", value: "27 – 29 October 2026" },
+    { label: "Allotment", value: "30 October 2026" },
+    { label: "Listing", value: "3 November 2026 at ₹355.10 on NSE and ₹354.05 on BSE" },
+    { label: "NSE symbol / BSE code", value: "SFCTECH / 545009" },
+    { label: "ISIN", value: "INE0PKN01028" },
+    { label: "Subscription on the last day", value: "9.47x (QIB 18.81x, NII 12.81x, retail 2.71x)" },
+    { label: "Registrar", value: "MUFG Intime India (formerly Link Intime)" },
   ],
+  timeline: [
+    { stage: "Bidding opened", date: "27 Oct 2026" },
+    { stage: "Bidding closed", date: "29 Oct 2026" },
+    { stage: "Allotment", date: "30 Oct 2026" },
+    { stage: "Refunds and demat credit", date: "2 Nov 2026" },
+    { stage: "Listing", date: "3 Nov 2026", note: "Opened at ₹355.10 on NSE" },
+  ],
+  lots: [
+    { category: "Retail (minimum)", lots: "1", shares: "45", amount: "₹14,850" },
+    { category: "Retail (maximum)", lots: "13", shares: "585", amount: "₹1,93,050" },
+    { category: "Small HNI (minimum)", lots: "14", shares: "630", amount: "₹2,07,900" },
+    { category: "Big HNI (minimum)", lots: "68", shares: "3,060", amount: "₹10,09,800" },
+  ],
+  financials: [
+    { metric: "Total income (₹ crore)", fy24: "676.74", fy25: "726.96", fy26: "821.27", h1fy27: "137.90" },
+    { metric: "Profit after tax (₹ crore)", fy24: "144.17", fy25: "152.01", fy26: "160.21", h1fy27: "1.48" },
+    { metric: "EBITDA (₹ crore)", fy24: "193.25", fy25: "207.48", fy26: "235.81", h1fy27: "9.86" },
+  ],
+  interimLabel: "Q1 FY27",
+  aboutTitle: "What SFC Environmental Technologies does",
   aboutParagraphs: [
-    "SFC Environmental Technologies engineers water and municipal wastewater treatment plants, holding a commanding domestic share in Sequencing Batch Reactor (SBR) wastewater treatment systems.",
-    "Backed by policy mandates such as urban sewage remediation, Namami Gange, and industrial ESG water reuse, its ₹667.53 crore IPO debuted at ₹355.10 on 3 November 2026 and expanded further to ~₹465–₹478 by December.",
+    "SFC Environmental Technologies designs and supplies equipment for sewage plants and factory wastewater plants. Its main product, C-Tech, is a sequencing batch reactor (SBR), which treats water in timed steps in the same tank.",
+    "SFC had commissioned 728 wastewater installations by 31 July 2026. It also recycles treated water and operates two solid-waste plants in Goa. Its customers include construction contractors, city bodies and government-owned companies.",
+    "Of the ₹667.53 crore raised, ₹150 crore came to SFC. It planned to use ₹74.92 crore for working capital and ₹42.23 crore to repay loans. The other ₹517.53 crore went to shareholders who sold.",
   ],
   strengths: [
-    "Niche market leadership in SBR-based municipal and industrial wastewater treatment across India.",
-    "Policy-backed long-term water & sanitation capex cycle with strong secondary market momentum (+40%+ vs issue).",
-    "Clean NSE/BSE mainboard liquidity under SFCTECH.",
+    "SFC has over 80% of India's market for SBR wastewater technology, according to its offer document.",
+    "Repeat customers brought in 91.98% of SFC's revenue in FY26.",
+    "SFC's profit after tax rose from ₹144.17 crore in FY24 to ₹160.21 crore in FY26.",
   ],
   risks: [
-    "Municipal & EPC project collections can create quarterly revenue lumpiness and working capital stretch.",
-    "Rapid post-listing rally (+40%+ over ₹330) compresses near-term valuation cushion.",
-    "Heavy exposure to government water-infra tendering timelines.",
+    "Income is uneven. SFC earned ₹160.21 crore in FY26 but only ₹1.48 crore in the June 2026 quarter.",
+    "Payments from city bodies and contractors can arrive late.",
+    "About 78% of the IPO money went to selling shareholders, not to the business.",
   ],
   registrar: {
-    name: "MUFG Intime India",
+    name: "MUFG Intime",
     url: OFFICIAL_REGISTRARS.linkintime.url,
     steps: [
-      "Shares trade actively on NSE under SFCTECH since 3 November 2026.",
-      "Past IPO allotment queries can still be checked via MUFG Intime or BSE India portals.",
+      "SFC Environmental Technologies IPO allotment was finalised on 30 October 2026.",
+      "Open MUFG Intime's public issues page and pick SFC Environmental Technologies, if it is still in the list.",
+      "Enter your PAN, application number, DP/Client ID, or account number with IFSC.",
+      "If the issue is no longer listed, look for the shares in your demat statement for 2 November 2026.",
     ],
   },
   faqs: [
     {
-      q: "What is the NSE ticker and current price of SFC Environmental Technologies?",
-      a: "It trades under NSE symbol SFCTECH around ₹465–₹478 in mid-December 2026, compared to its ₹330 IPO issue price and ₹355.10 listing price.",
+      q: "How many SFC IPO applicants got shares?",
+      a: "1,62,214 applicants were allotted shares out of 2,77,886 applications, or about 58%.",
     },
     {
-      q: "When did SFC Environmental Technologies IPO list?",
-      a: "It listed on BSE and NSE on 3 November 2026 with a 7.61% debut gain at ₹355.10.",
+      q: "Is SFC Environmental Technologies a mainboard or SME company?",
+      a: "Mainboard. Its shares trade on the main boards of NSE and BSE, and one lot in the IPO cost ₹14,850.",
+    },
+    {
+      q: "What tax applies if I sell SFC IPO shares?",
+      a: "Profit on listed shares sold within 12 months is a short-term gain, taxed at 20% plus 4% cess. After 12 months, long-term gains above ₹1.25 lakh a year are taxed at 12.5% plus cess.",
     },
   ],
+  sources: [
+    { label: "Chittorgarh: SFC Environmental Technologies IPO", href: "https://www.chittorgarh.com/ipo/sfc-environmental-technologies-ipo/2070/" },
+  ],
   relatedLinks: [
-    { label: "EAAA India Alternatives (Listed)", href: "/ipos/eaaa-india-alternatives-ipo" },
-    { label: "SS Retail (Listed)", href: "/ipos/ss-retail-ipo" },
-    { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Supreet Chemicals IPO (Upcoming)", href: "/ipos/supreet-chemicals-ipo" },
+    { label: "EAAA India Alternatives IPO", href: "/ipos/eaaa-india-alternatives-ipo" },
+    { label: "SS Retail IPO", href: "/ipos/ss-retail-ipo" },
+    { label: "IPO calendar", href: "/ipos" },
+    { label: "How to check IPO allotment", href: "/ipos/ipo-allotment-status" },
+    { label: "Capital gains tax calculator", href: "/calculators/capital-gains" },
   ],
   datePublished: "2026-10-25",
-  dateModified: "2026-12-18",
-  headline: "SFC Environmental Technologies (SFCTECH): ₹355.10 Listing to ~₹465–₹478",
-  articleDescription:
-    "SFC Environmental Technologies IPO recap: ₹330 issue price, Nov 3 listing at ₹355.10 (+7.61%), NSE ticker SFCTECH & Dec 2026 share price.",
+  dateModified: "2026-12-24",
+  headline: "SFC Environmental Technologies IPO: Listing and Share Price",
+  articleDescription: DESCRIPTION,
 };
 
-export default function SfcEnvironmentalIpoPage() {
-  return <IpoDetailPage data={DATA} />;
+/** Adds the latest price when the feed answers, in place of the first-day close. */
+async function withLivePrice(): Promise<IpoPageConfig> {
+  const live = (await getLiveIpos()).find((i) => i.slug === DATA.slug)?.live;
+  if (!live) return DATA;
+  const price = formatShare(live.price);
+  const change = live.changePct === null ? "" : `${formatPct(live.changePct)} against the ₹330 issue price`;
+  return {
+    ...DATA,
+    quickAnswer: `${DATA.quickAnswer} The latest price is ${price} on ${live.date}${change && `, ${change}`}.`,
+    heroMetrics: [
+      ...DATA.heroMetrics.slice(0, 3),
+      { label: "Latest share price", value: price, hint: change ? `${change} · ${live.date}` : live.date, highlight: true },
+    ],
+    details: [...DATA.details, { label: "Latest share price", value: `${price} on ${live.date}` }],
+  };
+}
+
+export default async function SfcEnvironmentalIpoPage() {
+  return <IpoDetailPage data={await withLivePrice()} />;
 }

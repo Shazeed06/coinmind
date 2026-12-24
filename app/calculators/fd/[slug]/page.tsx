@@ -98,8 +98,8 @@ export default async function Page({
 
   // TDS thresholds quoted in the accuracy note at the foot of this page. Kept
   // in one place so the FAQ and the note can never drift apart.
-  const TDS_GENERAL = 40000;
-  const TDS_SENIOR = 50000;
+  const TDS_GENERAL = 50000;
+  const TDS_SENIOR = 100000;
 
   const faqs: { q: string; a: string }[] = [
     {
@@ -116,11 +116,11 @@ export default async function Page({
     },
     {
       q: "What is the TDS threshold on FD interest?",
-      a: `A bank deducts TDS once the interest it pays you in a financial year crosses the threshold in the Income Tax Act, which this page uses as ${formatCurrency(TDS_GENERAL)} for most depositors and ${formatCurrency(TDS_SENIOR)} for senior citizens. Interest of ${formatCurrency(y1.interest)} on a ${label} deposit at 7% ${
+      a: `A bank deducts TDS once the interest it pays you in a financial year crosses the threshold in the Income Tax Act, which for FY 2026-27 is ${formatCurrency(TDS_GENERAL)} for most depositors and ${formatCurrency(TDS_SENIOR)} for senior citizens. Interest of ${formatCurrency(y1.interest)} on a ${label} deposit at 7% ${
         y1.interest > TDS_GENERAL
           ? "is above the general threshold on its own, so expect TDS on it"
           : "is below the general threshold on its own, but every deposit you hold at the same bank is counted together"
-      }. These limits have been revised in recent budgets, so confirm the figure that applies to you with your bank or on the Income Tax Department website. TDS is not an extra tax: it is credited against your final liability when you file your return.`,
+      }. TDS is not an extra tax: it is credited against your final liability when you file your return.`,
     },
     {
       q: `Can I break a ${label} FD early, and what is the penalty?`,
@@ -351,7 +351,7 @@ export default async function Page({
       </div>
 
       <div className="mt-8 rounded-2xl border border-line bg-paper-2 p-6 text-sm text-ink-soft leading-relaxed">
-        <strong className="text-ink">A note on accuracy:</strong> these figures assume quarterly compounding at the stated rate for the full tenure. Actual bank FD rates vary by bank, deposit size, and senior citizen status. Interest earned is subject to TDS if it exceeds Rs 40,000 in a financial year (Rs 50,000 for senior citizens). Confirm the current rate with your bank before opening an FD.
+        <strong className="text-ink">A note on accuracy:</strong> these figures assume quarterly compounding at the stated rate for the full tenure. Actual bank FD rates vary by bank, deposit size, and senior citizen status. Interest earned is subject to 10% TDS if it exceeds ₹50,000 in a financial year (₹1,00,000 for senior citizens). Confirm the current rate with your bank before opening an FD.
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { setShareState, takeSharedInputs } from "@/lib/shareState";
 import { useMemo, useState, useCallback, useEffect } from "react";
 import { Currency, currencyMeta, formatCurrency, formatCompact } from "@/lib/format";
 import { Field, Donut, CurrencyToggle, Stat } from "./shared";
@@ -71,7 +72,7 @@ export default function SipCalculator() {
 
   // Read URL params on mount (client-only)
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
+    const sp = takeSharedInputs(["m", "r", "y", "s", "f"]);
     const m = sp.get("m"); if (m && !isNaN(+m)) setMonthly(+m);
     const r = sp.get("r"); if (r && !isNaN(+r)) setRate(+r);
     const y = sp.get("y"); if (y && !isNaN(+y)) setYears(+y);
@@ -79,7 +80,7 @@ export default function SipCalculator() {
     const f = sp.get("f"); if (f === "quarterly") setFreq("quarterly");
   }, []);
 
-  // Sync state → URL on every change
+  // Keep the current inputs ready for the Share button
   useEffect(() => {
     const sp = new URLSearchParams();
     sp.set("m", String(monthly));
@@ -87,13 +88,13 @@ export default function SipCalculator() {
     sp.set("y", String(years));
     if (stepUp > 0) sp.set("s", String(stepUp));
     if (freq !== "monthly") sp.set("f", freq);
-    window.history.replaceState(null, "", `${window.location.pathname}?${sp}`);
+    setShareState(sp);
   }, [monthly, rate, years, stepUp, freq]);
 
   const sym = currencyMeta[currency].symbol;
 
   const { invested, future, gains, ltcgTax, afterTax, realValue, yearRows } = useMemo(() => {
-    const invRate = 6.5;
+    const inflationRate = 6;
     const ltcgRate = 12.5;
     const ltcgExempt = 125000;
 
@@ -105,7 +106,7 @@ export default function SipCalculator() {
     const taxable = Math.max(0, capGain - ltcgExempt);
     const tax = taxable * (ltcgRate / 100);
     const after = result.fv - tax;
-    const real = result.fv / Math.pow(1 + invRate / 100, years);
+    const real = result.fv / Math.pow(1 + inflationRate / 100, years);
     const rows = computeYearTable(monthly, rate, years, stepUp, freq);
     return {
       invested: Math.round(result.invested),
@@ -124,9 +125,9 @@ Monthly: ${sym}${monthly} | Return: ${rate}% | Tenure: ${years}y | Step-up: ${st
 Invested: ${formatCurrency(invested, currency)}
 Maturity: ${formatCurrency(future, currency)}
 Returns: ${formatCurrency(gains, currency)}
-LTCG Tax: ${formatCurrency(ltcgTax, currency)}
+Tax if sold in one year (est.): ${formatCurrency(ltcgTax, currency)}
 After Tax: ${formatCurrency(afterTax, currency)}
-Real Value: ${formatCurrency(realValue, currency)}`;
+In today's money (6% inflation): ${formatCurrency(realValue, currency)}`;
     navigator.clipboard.writeText(text);
   }, [monthly, rate, years, stepUp, invested, future, gains, ltcgTax, afterTax, realValue, currency, sym]);
 
@@ -154,10 +155,10 @@ Real Value: ${formatCurrency(realValue, currency)}`;
         <div className="mt-5 space-y-6">
           <Field label={`${freq === "monthly" ? "Monthly" : "Quarterly"} investment`} value={monthly} onChange={setMonthly} min={500} max={500000} step={500} prefix={sym} />
           <Field label="Expected return rate (p.a.)" value={rate} onChange={setRate} min={1} max={30} step={0.5} suffix="%"
-            hint="Equity funds historically returned 10-14%. Use 10-12% for large-cap planning." />
+            hint="An assumption, not a promise. Try a lower rate such as 8% or 10% to see a weaker outcome." />
           <Field label="Time period" value={years} onChange={setYears} min={1} max={40} step={1} suffix="yrs" />
           <Field label="Annual step-up (%)" value={stepUp} onChange={setStepUp} min={0} max={30} step={1} suffix="%"
-            hint="Increase SIP by this % each year. 10% matches typical salary hikes. Set 0 for flat SIP." />
+            hint="Increase SIP by this % each year. Set 0 for a flat SIP." />
         </div>
 
         {showTable && yearRows.length > 0 && (
@@ -202,9 +203,9 @@ Real Value: ${formatCurrency(realValue, currency)}`;
           <Stat label="Est. returns" value={formatCurrency(gains, currency)} accent="brass" />
           <Stat label="Maturity value" value={formatCurrency(future, currency)} accent="forest" />
           {stepUp > 0 && <Stat label="Step-up boost" value={`${stepUp}% yearly`} accent="ink" />}
-          <Stat label="LTCG tax (est.)" value={formatCurrency(ltcgTax, currency)} accent="ink" />
-          <Stat label="After tax" value={formatCurrency(afterTax, currency)} accent="forest" />
-          <Stat label="Inflation-adjusted" value={formatCurrency(realValue, currency)} accent="ink" />
+          <Stat label="Tax if sold in one year (est.)" value={formatCurrency(ltcgTax, currency)} accent="ink" />
+          <Stat label="After that tax" value={formatCurrency(afterTax, currency)} accent="forest" />
+          <Stat label="In today's money (6% inflation)" value={formatCurrency(realValue, currency)} accent="ink" />
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">

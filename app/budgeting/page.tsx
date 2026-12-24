@@ -3,46 +3,36 @@ import HubPage from "@/components/HubPage";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Budgeting & Money Management India - Free Budget Planner & Guides" },
-  description: "Take control of your money. Free budget planner, 50/30/20 rule guide, expense tracking, emergency fund calculator, and money management tips for India.",
+  title: { absolute: "How to Make a Monthly Budget in India (50/30/20 Method)" },
+  description: "Make a monthly budget from your in-hand salary: 50/30/20 amounts for ₹30,000 to ₹2 lakh, a list of Indian expenses and a one-month plan.",
   alternates: { canonical: `${site.url}/budgeting` },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: `${site.url}/budgeting`,
     siteName: "CoinMind",
-    title: "Budgeting & Money Management India - Free Budget Planner & Guides",
-    description: "Take control of your money. Free budget planner, 50/30/20 rule guide, expense tracking, emergency fund calculator, and money management tips for India.",
+    title: "How to Make a Monthly Budget in India (50/30/20 Method)",
+    description: "Make a monthly budget from your in-hand salary: 50/30/20 amounts for ₹30,000 to ₹2 lakh, a list of Indian expenses and a one-month plan.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "CoinMind" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Budgeting & Money Management India - Free Budget Planner & Guides",
-    description: "Take control of your money. Free budget planner, 50/30/20 rule guide, expense tracking, emergency fund calculator, and money management tips for India.",
+    title: "How to Make a Monthly Budget in India (50/30/20 Method)",
+    description: "Make a monthly budget from your in-hand salary: 50/30/20 amounts for ₹30,000 to ₹2 lakh, a list of Indian expenses and a one-month plan.",
     images: ["/opengraph-image"],
   },
 };
 
 const BUDGETING_BODY = `
-## Why most Indian budgets fail in the second month
+## Start with in-hand pay, not CTC
 
-Almost everyone who starts budgeting builds a beautiful spreadsheet in month one and abandons it in month two. The reason is rarely discipline. It is that the budget was built on **gross salary instead of take-home pay**, ignored irregular expenses like insurance premiums and festival spending, and left no room for the ordinary human need to buy something unplanned.
+CTC includes money that never reaches your bank account, such as the employer's PF share and gratuity. Your own PF share and any tax come off as well. A ₹12 lakh CTC gives roughly ₹85,000 to ₹91,000 a month in the new tax regime, depending on how much PF is paid. This assumes basic pay is half of CTC. The [in-hand salary calculator](/calculators/take-home-salary) works out yours.
 
-A budget that survives has three properties: it starts from the money that actually lands in your bank account, it reserves cash for expenses that arrive once or twice a year, and it includes a guilt-free spending category. Everything below is built around those three ideas.
+If your income changes from month to month, plan on the lowest month of the past year. Decide in advance how to split anything above it.
 
-## Step one: find your real monthly income
+## 50/30/20 rule with rupee amounts
 
-Your CTC is not your income. Between CTC and your bank balance sit employer PF, gratuity, professional tax, TDS and any insurance premium your employer deducts. For a ₹12 lakh CTC in a metro, in-hand pay typically lands somewhere between ₹78,000 and ₹88,000 a month depending on structure and tax regime.
-
-Work out your figure with the [take-home salary calculator](/calculators/take-home-salary), and if you are unsure whether the old or new tax regime suits you, run both through the [income tax calculator](/calculators/income-tax) first. The answer can change your monthly budget by several thousand rupees.
-
-If your income is irregular (freelance, commission, business) budget on your **lowest month from the last twelve**, and treat everything above that as surplus to be allocated deliberately rather than absorbed into lifestyle.
-
-## The 50/30/20 rule, with real Indian numbers
-
-The rule splits take-home pay into three buckets: 50% needs, 30% wants, 20% savings and debt repayment. It is popular because it is memorable, and useful because it forces a savings rate rather than leaving savings as whatever is left over.
-
-| Take-home per month | Needs (50%) | Wants (30%) | Save & invest (20%) |
+| In-hand pay a month | Needs (50%) | Wants (30%) | Savings and extra loan payments (20%) |
 | --- | --- | --- | --- |
 | ₹30,000 | ₹15,000 | ₹9,000 | ₹6,000 |
 | ₹50,000 | ₹25,000 | ₹15,000 | ₹10,000 |
@@ -50,188 +40,131 @@ The rule splits take-home pay into three buckets: 50% needs, 30% wants, 20% savi
 | ₹1,20,000 | ₹60,000 | ₹36,000 | ₹24,000 |
 | ₹2,00,000 | ₹1,00,000 | ₹60,000 | ₹40,000 |
 
-Two honest adjustments for Indian conditions:
+Change the split when it does not fit:
 
-- **In Mumbai, Bengaluru or Delhi NCR, rent alone can be 30-40% of take-home.** If needs cross 50%, the rule is not broken. It is telling you that housing is squeezing everything else. Either accept a lower wants percentage temporarily, or change your housing.
-- **As income rises, the 20% should rise too.** Someone earning ₹2 lakh a month should be saving 30-40%, not 20%. Needs do not scale with income; lifestyle does, unless you stop it.
+- **High rent:** if needs cross 50%, reduce wants first and keep some saving, even 10%.
+- **Higher income:** needs do not double when pay does. At ₹2 lakh a month, 30% or more may be possible.
+- **No time to track:** save 20% on payday and spend the rest freely. This is called the 80/20 rule.
 
-An alternative worth knowing is the **80/20 rule**: save 20% first, automatically, on salary day, and spend the remaining 80% however you like without tracking. It is far less precise but dramatically easier to sustain, and for many people a sustained 20% beats a perfect budget abandoned in March.
+## Budget categories for an Indian household
 
-## Expense categories that actually match Indian life
+| Group | What goes in it |
+| --- | --- |
+| Needs | Rent or home loan EMI, society maintenance, groceries, electricity, water, gas, mobile, broadband, school fees, transport, insurance premiums, domestic help, minimum loan payments |
+| Wants | Eating out, food delivery, streaming plans, travel, gadgets, clothes beyond the basics, gifts |
+| Savings | Emergency fund, SIPs, PPF or NPS, goal savings, extra loan payments |
+| Yearly costs | Insurance renewals, festivals, weddings, school admission, vehicle service, home repairs, health check-ups |
 
-Generic budgeting apps use American categories. Here is a category list that reflects how money genuinely leaves an Indian household.
+The last row breaks most budgets. Add up a year of these costs, divide by 12 and save that amount every month in a separate account. This is called a sinking fund. If your yearly costs are ₹96,000, set aside ₹8,000 a month.
 
-**Fixed needs (usually 45-55%)**
+## Build the emergency fund first
 
-- Rent or home loan EMI, plus maintenance and property tax
-- Utilities: electricity, water, piped gas, broadband, mobile
-- Groceries and household staples
-- School fees, tuition and transport for children
-- Insurance premiums: term life, health, motor
-- Domestic help, cook, driver
-- Loan EMIs other than home: check the true cost of each with the [EMI calculator](/calculators/emi)
+Keep three to six months of essential costs where you can reach them within a day or two. Use nine months or more if your income is irregular or your family depends on one salary. If essentials cost ₹45,000 a month, three to six months is ₹1.35 lakh to ₹2.7 lakh.
 
-**Wants (aim for 25-30%)**
+Keep one month in a savings account and the rest in a sweep-in FD or liquid fund. The [savings hub](/savings) compares rates and access. Shares and gold are poor choices here, because their price may be down when you need the money.
 
-- Eating out, food delivery and coffee
-- Subscriptions: OTT, music, gym, cloud storage, apps
-- Travel and weekend outings
-- Clothes, gadgets and personal care beyond basics
-- Gifts and social spending
+## How to track spending without giving up
 
-**Save and invest (20% minimum)**
+1. **Two accounts, five minutes a month.** Bills and savings leave from one account. Spending money goes to the other. When the second account is empty, spending stops.
+2. **A weekly look, 15 minutes.** Scan your UPI, bank and card entries and mark anything you did not expect.
+3. **Full tracking, for two or three months.** Put every payment into the [budget planner](/tools/budget-planner). Once you know your real numbers, go back to option 1 or 2.
 
-- Emergency fund contributions until fully funded
-- Mutual fund SIPs: model these with the [SIP calculator](/calculators/sip)
-- PPF, NPS or other retirement contributions
-- Goal-specific savings such as a house down payment or a car
+## Leave room for rising prices
 
-**The category almost everyone forgets: annual and lumpy expenses**
+At 6% a year, a ₹50,000 monthly cost becomes about ₹66,900 in five years and ₹89,500 in ten. If your savings amount never changes, it buys less every year. Raise it whenever your pay rises. The [step-up SIP calculator](/calculators/step-up-sip) shows the effect.
 
-Insurance renewals, Diwali and wedding gifting, school admission fees, vehicle servicing, home repairs, travel for family functions, and the annual medical check-up. These easily total ₹80,000-₹2,00,000 a year for a middle-class household. Divide your realistic annual figure by twelve and treat it as a fixed monthly line called **sinking fund**. Park it in a separate savings account or liquid fund so it is genuinely there when the bill lands.
+## A one-month plan to start
 
-## How to actually track spending without hating it
+1. **Days 1 and 2:** find your in-hand pay and list every fixed payment.
+2. **Days 3 to 5:** total three months of bank, UPI and card spending by group.
+3. **Day 6:** add up yearly costs and divide by 12.
+4. **Day 7:** set your split for needs, wants and savings.
+5. **Day 8:** schedule the savings transfer for the day after payday.
+6. **Days 9 to 30:** use one account for spending and check it once a week.
 
-You need less tracking than you think. Three levels, pick the lightest one you will sustain:
+At the end of the month, adjust the numbers that were wrong. The second month's budget will be closer. When the emergency fund is full, the [investing hub](/investing) covers where the next rupee can go. For a bonus, the [lumpsum calculator](/calculators/lumpsum) shows what it could become.
 
-1. **Account-level (5 minutes a month).** Keep two accounts: one for fixed bills and savings transfers, one for spending. If the spending account lasts the month, you are on budget. No categorising at all.
-2. **Weekly review (15 minutes a week).** Open your bank and credit card apps every Sunday, skim the transactions, and note anything that surprised you. Most overspending is invisible only because nobody looks.
-3. **Full categorisation (30 minutes a month).** Export statements to a spreadsheet or use our [budget planner](/tools/budget-planner) to assign every transaction. Worth doing for two or three months to learn your real numbers, then downgrade to level 1 or 2.
+## Mistakes that break a budget
 
-The single highest-leverage habit is **automating the savings transfer for the day after salary credit**. Money that leaves before you see it is money you never had to resist spending.
-
-## The emergency fund comes before investing
-
-Before any SIP, build three to six months of essential expenses in cash. Essential means rent, food, utilities, EMIs, insurance and school fees, not your full spending. For a household with ₹45,000 of essential monthly costs, that is ₹1.35 lakh to ₹2.7 lakh.
-
-Sizing guidance:
-
-- Dual income, stable salaried jobs: **3 months**
-- Single earner, salaried: **6 months**
-- Freelance, commission or business income: **9-12 months**
-- Sole earner with dependants and a home loan: **9 months**
-
-Keep it in a sweep-in fixed deposit or a liquid fund, reachable within a day, not invested in equity. The [FD calculator](/calculators/fd) and the [savings hub](/savings) cover the options.
-
-## Beating inflation into your budget
-
-A budget built on today's prices quietly becomes wrong. At 6% inflation, a ₹50,000 monthly cost becomes about ₹67,000 in five years and ₹89,500 in ten. That is why a static savings amount is a shrinking savings rate in real terms.
-
-Two practical responses. First, **raise your SIP amount every year by at least your salary increment percentage**. A step-up SIP of 10% a year roughly doubles the final corpus over 20 years compared with a flat SIP. Second, run your long-term goals through the [inflation calculator](/calculators/inflation) so the target number reflects future prices, then size the monthly contribution with the [goal SIP calculator](/calculators/goal-sip).
-
-## Common budgeting mistakes
-
-- **Budgeting on CTC instead of in-hand pay.** Every number downstream is then wrong.
-- **No sinking fund.** Annual expenses then get funded by a credit card, which converts a planned cost into 36-42% annualised interest.
-- **Zero fun budget.** Budgets with no discretionary allowance fail the same way crash diets do.
-- **Tracking without acting.** Categorising six months of spending achieves nothing if the categories never change.
-- **Treating a bonus as a windfall.** Decide the split (say 50% to goals, 30% to debt, 20% to spending) before the money arrives.
-- **Carrying a credit card balance while running a SIP.** No investment reliably returns more than credit card interest costs. Clear that first.
-- **Ignoring lifestyle creep.** The most common reason a ₹2 lakh earner saves the same rupees as a ₹1 lakh earner is that every increment went straight into a bigger flat, a newer car and more subscriptions.
-
-## A 30-day plan to get started
-
-1. **Days 1-2:** Calculate your real take-home pay and list every fixed monthly commitment.
-2. **Days 3-5:** Pull three months of bank and card statements and total your actual spending by category. Expect a surprise.
-3. **Day 6:** Estimate your annual lumpy expenses and divide by twelve to set your sinking fund figure.
-4. **Day 7:** Write your 50/30/20 target, adjusted for your rent reality.
-5. **Day 8:** Set up an automatic transfer for the day after salary credit, emergency fund first, SIP second.
-6. **Days 9-30:** Spend from one account only, review weekly for fifteen minutes, and change nothing else.
-
-At the end of one month you will have something more valuable than a perfect budget: a realistic one. Check where you stand overall with the [net worth check](/tools/are-you-rich), and once the emergency fund is full, move on to the [investing hub](/investing) to put the 20% to work.
+- **Leaving no money for fun.** A plan with no treats rarely lasts.
+- **Paying yearly bills by credit card.** An unpaid balance often costs 36% to 45% a year.
+- **Investing while carrying card debt.** Clearing the card is the better use of the money.
+- **Letting every raise go into rent, a car or subscriptions.** Decide the savings share of a raise before it arrives.
 `;
 
 const BUDGETING_FAQS = [
   {
-    q: "What is the 50/30/20 rule and does it work in India?",
-    a: "The 50/30/20 rule allocates 50% of take-home pay to needs, 30% to wants and 20% to savings and debt repayment. It works well in India as a starting framework, but needs adjusting in expensive metros where rent alone can consume 30-40% of take-home pay. In that case, treat 20% savings as the non-negotiable number and squeeze the wants bucket rather than abandoning the rule.",
+    q: "Are EMIs a need or a savings item in the 50/30/20 rule?",
+    a: "The EMI you must pay counts as a need. Anything extra you pay to finish the loan early counts in the 20% for savings and debt.",
   },
   {
-    q: "How much should I save from a ₹50,000 monthly salary in India?",
-    a: "At minimum ₹10,000 a month, which is the 20% savings share of the 50/30/20 rule. If your rent is low or you live with family, aim for ₹15,000-₹20,000. Prioritise in this order: clear any credit card balance, build three to six months of essential expenses as an emergency fund, then start a monthly SIP with whatever remains.",
+    q: "Should I pay off a loan or invest first?",
+    a: "Clear credit card and personal loan balances first, because their rates are higher than any return you can count on. With a home loan, many people pay the EMI and invest at the same time. Keep the emergency fund in either case.",
   },
   {
-    q: "How do I make a monthly budget in India?",
-    a: "Start with your actual in-hand salary, not CTC. List fixed needs such as rent, EMIs, utilities, groceries, insurance and school fees. Add a sinking fund line equal to your annual lumpy expenses divided by twelve. Set your savings transfer to run automatically the day after salary credit. Whatever remains is your genuine discretionary spending for the month.",
+    q: "How can a couple share a budget?",
+    a: "Many couples use one joint account for shared bills and savings, and keep personal accounts for their own spending. Each person can pay in the same amount, or a share that matches their income.",
   },
   {
-    q: "What is a sinking fund and why do Indian budgets need one?",
-    a: "A sinking fund is a monthly set-aside for expenses that arrive once or twice a year: insurance renewals, festival and wedding gifting, school admission fees, vehicle servicing and home repairs. These commonly total ₹80,000 to ₹2 lakh a year for a middle-class household. Without a sinking fund, these bills get funded by credit cards at 36-42% annualised interest.",
+    q: "How much rent can I afford on my salary?",
+    a: "A common guide is up to 30% of in-hand pay. On ₹60,000 a month that is ₹18,000. In costly cities it may be higher, so check that needs as a whole stay close to half your income.",
   },
   {
-    q: "How much emergency fund do I need in India?",
-    a: "Three to six months of essential expenses for a salaried person, nine to twelve months if your income is from freelancing, commission or business. Essential expenses mean rent, food, utilities, EMIs, insurance and school fees, not your full lifestyle spending. Keep it in a sweep-in fixed deposit or a liquid fund so it is accessible within a day.",
-  },
-  {
-    q: "Should I pay off loans or invest first?",
-    a: "Compare interest rates. Credit card debt at 36-42% and personal loans at 12-18% should be cleared before investing, because no reliable investment beats those rates. Home loan interest at 8-9% is closer to expected equity returns and carries tax benefits, so it is usually reasonable to run a home loan alongside investing. Always keep the emergency fund intact regardless.",
-  },
-  {
-    q: "What is the best free budgeting app or tool for India?",
-    a: "For most people a simple spreadsheet plus the two-account method (one account for fixed bills and savings, one for spending) beats any app, because the friction of categorising in an app is what kills the habit. If you want structure without a spreadsheet, our free budget planner covers income, expenses and savings goals with no sign-up required.",
-  },
-  {
-    q: "How do I budget when my income is irregular?",
-    a: "Budget on your lowest-earning month from the past twelve and treat everything above that as surplus. Allocate the surplus deliberately: for example, half to the emergency fund until it reaches nine to twelve months, then split between investing and a tax reserve. Freelancers should also set aside advance tax quarterly rather than facing a large bill in March.",
-  },
-  {
-    q: "Why does my budget keep failing after a month or two?",
-    a: "The three usual causes are budgeting on CTC instead of take-home pay, forgetting annual and lumpy expenses so an unexpected bill blows up the plan, and leaving no discretionary spending allowance at all. Fix those three and the budget becomes something you can follow for years rather than weeks.",
-  },
-  {
-    q: "How much should I increase my savings each year?",
-    a: "At least by your salary increment percentage, and ideally more. A step-up SIP that rises 10% a year can produce roughly double the final corpus over 20 years compared with a flat SIP. Because inflation of around 6% doubles costs in about twelve years, a savings amount that never rises is effectively a shrinking savings rate.",
+    q: "How do freelancers set money aside for tax?",
+    a: "Move a fixed share of every payment to a separate account on the day it arrives. If your tax for the year is ₹10,000 or more after TDS, you usually pay advance tax in instalments. Those using the presumptive scheme can pay it all by 15 March.",
   },
 ];
 
 export default function Page() {
   return (
     <HubPage
-      title="Budgeting & Money Management"
-      description="Every rupee needs a job. Learn to budget, track expenses, build an emergency fund, and manage your money so it works for you instead of the other way around."
+      title="Monthly budget planning in India"
+      description="To make a monthly budget, start with your in-hand salary, set aside savings on payday, then plan bills and spending with what is left. The 50/30/20 rule is a common start: on ₹50,000 a month, that is ₹25,000 for needs, ₹15,000 for wants and ₹10,000 for savings and extra loan payments."
       badge="Budgeting Hub"
       kind="budgeting"
       sections={[
         {
-          title: "Budgeting Tools",
-          columns: 2,
-          links: [
-            { title: "Budget Planner", href: "/tools/budget-planner", desc: "Track income, expenses, and savings goals" },
-            { title: "Are You Rich?", href: "/tools/are-you-rich", desc: "See your income percentile in India" },
-            { title: "Net Worth Check", href: "/tools/are-you-rich", desc: "See where your net worth places you" },
-            { title: "Goal Planning", href: "/calculators/goal-sip", desc: "Plan and track financial milestones" },
-          ],
-        },
-        {
-          title: "Budgeting Guides",
-          columns: 2,
-          links: [
-            { title: "50/30/20 Budget Rule", href: "/blog/50-30-20-budget-rule", desc: "Simple budgeting framework with Indian examples" },
-            { title: "Emergency Fund Guide", href: "/blog/emergency-fund-guide", desc: "How much emergency savings you need and where to park it" },
-            { title: "Cut Your Electricity Bill", href: "/blog/how-to-reduce-electricity-bill", desc: "Practical ways to shrink a recurring household expense" },
-            { title: "AI Tools for Personal Finance", href: "/blog/best-ai-tools-for-personal-finance", desc: "Apps that help track spending and organise money" },
-          ],
-        },
-        {
-          title: "Related Calculators",
+          title: "Budgeting tools",
           columns: 3,
           links: [
-            { title: "Take-Home Salary Calculator", href: "/calculators/take-home-salary", desc: "Know your real in-hand pay" },
-            { title: "Inflation Calculator", href: "/calculators/inflation", desc: "See how inflation affects your budget" },
-            { title: "EMI Calculator", href: "/calculators/emi", desc: "Plan your loan EMIs" },
-            { title: "Goal SIP Calculator", href: "/calculators/goal-sip", desc: "Save for specific goals" },
-            { title: "FD Calculator", href: "/calculators/fd", desc: "Grow your emergency fund" },
-            { title: "Retirement Calculator", href: "/calculators/retirement", desc: "Plan your retirement savings" },
+            { title: "Budget Planner", href: "/tools/budget-planner", desc: "Enter income and expenses and see what is left" },
+            { title: "In-Hand Salary Calculator", href: "/calculators/take-home-salary", desc: "The amount that reaches your bank account" },
+            { title: "Emergency Fund Calculator", href: "/calculators/goal-emergency-fund", desc: "How much to save and how long it takes" },
+            { title: "Goal SIP Calculator", href: "/calculators/goal-sip", desc: "The monthly amount for a trip, car or down payment" },
+            { title: "Net Worth Calculator", href: "/calculators/net-worth", desc: "What you own minus what you owe" },
+            { title: "Financial Health Check", href: "/calculators/financial-health", desc: "Savings, debt and cover in one view" },
+          ],
+        },
+        {
+          title: "Budgeting guides",
+          columns: 2,
+          links: [
+            { title: "50/30/20 budget rule", href: "/blog/50-30-20-budget-rule", desc: "How to apply the rule and when to change it" },
+            { title: "Emergency fund guide", href: "/blog/emergency-fund-guide", desc: "How much to keep and where to keep it" },
+            { title: "CTC vs in-hand salary", href: "/blog/ctc-vs-in-hand-salary", desc: "Why the amount you receive is lower than the offer" },
+            { title: "AI tools for personal finance", href: "/blog/best-ai-tools-for-personal-finance", desc: "Apps that help sort and track spending" },
+          ],
+        },
+        {
+          title: "Where the savings can go",
+          columns: 3,
+          links: [
+            { title: "EMI Calculator", href: "/calculators/emi", desc: "Check what a loan does to your month" },
+            { title: "FD Calculator", href: "/calculators/fd", desc: "Keep near-term money in a deposit" },
+            { title: "SIP Calculator", href: "/calculators/sip", desc: "What a monthly investment could grow to" },
+            { title: "Inflation Calculator", href: "/calculators/inflation", desc: "How rising prices change the plan" },
+            { title: "Are You Rich?", href: "/tools/are-you-rich", desc: "See where your income places you in India" },
           ],
         },
       ]}
-      intro="A budget is not a restriction. It is a decision made in advance so you do not have to make it again every time you open a payment app. This hub covers the 50/30/20 rule adapted to Indian salaries and metro rents, the expense categories most people forget, and the automation that makes a budget survive past its second month."
+      intro="Open the budget planner to fill in your own numbers, or read on for the category list and a one-month plan."
       bodyMarkdown={BUDGETING_BODY}
       faqs={BUDGETING_FAQS}
       relatedHubs={[
         { title: "Savings", href: "/savings" },
-        { title: "Take-Home Salary", href: "/calculators/take-home-salary" },
+        { title: "In-hand salary", href: "/calculators/take-home-salary" },
         { title: "Investing", href: "/investing" },
+        { title: "Loans", href: "/loans" },
         { title: "Retirement", href: "/retirement" },
       ]}
     />

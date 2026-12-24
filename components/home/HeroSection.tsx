@@ -6,15 +6,15 @@ import h from "./hero.module.css";
 
 // The highest-intent pages, as quick jumps under the hero.
 const QUICK = [
-  { label: "SIP Calculator", href: "/calculators/sip" },
-  { label: "In-Hand Salary (FY 2026-27)", href: "/calculators/take-home-salary" },
-  { label: "₹1 Cr SIP Goal", href: "/calculators/crorepati-calculator" },
-  { label: "IPO GMP & Allotment", href: "/ipos" },
-  { label: "Gold Rate Live", href: "/gold-rate" },
-  { label: "Income Tax FY 26-27", href: "/calculators/income-tax" },
-  { label: "YouTube Earnings", href: "/calculators/youtube-earnings" },
-  { label: "EMI Calculator", href: "/calculators/emi" },
-  { label: "Zero Tax Salary", href: "/calculators/zero-tax-salary" },
+  { label: "In-hand salary", href: "/calculators/take-home-salary" },
+  { label: "Income tax FY 2026-27", href: "/calculators/income-tax" },
+  { label: "SIP calculator", href: "/calculators/sip" },
+  { label: "EMI calculator", href: "/calculators/emi" },
+  { label: "Upcoming IPOs", href: "/ipos/upcoming-ipo" },
+  { label: "IPO allotment status", href: "/ipos/ipo-allotment-status" },
+  { label: "Gold rate today", href: "/gold-rate" },
+  { label: "YouTube earnings", href: "/calculators/youtube-earnings" },
+  { label: "Days between dates", href: "/calculators/date-difference-calculator" },
 ];
 
 export default function HeroSection() {
@@ -22,19 +22,19 @@ export default function HeroSection() {
     <>
       <section className={h.hero} data-no-reveal>
         <HeroGold>
-          <p className={h.badge}>100% Free · No sign-up · Made for India</p>
+          <p className={h.badge}>Free · No sign-up · Made for India</p>
           <h1>
-            <span>India’s Smartest</span>{" "}
-            <span>Personal Finance</span>{" "}
-            <span className={h.gold}>Calculators &amp; Tools</span>
+            <span>Free financial</span>{" "}
+            <span>calculators</span>{" "}
+            <span className={h.gold}>for India</span>
         </h1>
           <p className={h.lead}>
-          Calculate SIP returns, take-home salary after tax (FY 2026-27), loan EMI, live gold rates, and IPO GMP in seconds. Accurate, private, and 100% free with no sign-up.
+          Work out your in-hand salary, income tax for FY 2026-27, SIP returns and loan EMI. Every calculator shows how it got the answer.
         </p>
           {/* A plain GET form, so search works without client JavaScript. */}
           <form action="/search" method="GET" role="search" className={h.find}>
             <label htmlFor="hero-search" className="sr-only">Search calculators, guides and tools</label>
-            <input id="hero-search" name="q" type="search" placeholder="Search calculators… SIP, home loan, income tax" />
+            <input id="hero-search" name="q" type="search" placeholder="Try: salary, home loan, income tax" />
             <button type="submit">Search</button>
         </form>
           <div className={h.acts}>

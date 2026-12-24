@@ -1,117 +1,243 @@
-import { CheckCircle2, XCircle } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { authorRef, publisherRef } from "@/lib/ld";
+import { OFFICIAL_REGISTRARS, type IpoItem } from "@/lib/ipo-data";
+import { getLiveIpos, groupIpos } from "@/lib/ipo-live";
+import { shortDate } from "@/lib/ipo-status";
 import FaqAccordion from "@/components/FaqAccordion";
 
+const TITLE = "IPO Allotment Status: Check by PAN, BSE & NSE";
+const DESCRIPTION =
+  "Check IPO allotment status by PAN on BSE, NSE, MUFG Intime, KFintech or Bigshare. See what each message means and what to do if money is still blocked.";
+
 export const metadata: Metadata = {
-  title: { absolute: "IPO Allotment Status: How to Check Online | CoinMind" },
-  description:
-    "How to check IPO allotment status online in India: step-by-step verification on BSE, NSE, Link Intime and KFintech using PAN, application number or DP ID.",
+  title: { absolute: `${TITLE} | CoinMind` },
+  description: DESCRIPTION,
   keywords: [
     "IPO allotment status",
-    "how to check IPO allotment status",
-    "IPO allotment status check online",
+    "IPO allotment status check by PAN",
+    "KFintech IPO allotment status",
+    "MUFG Intime IPO allotment status",
+    "Bigshare IPO allotment status",
     "BSE IPO allotment status",
-    "link intime IPO allotment",
-    "KFintech IPO allotment",
-    "IPO allotment by PAN",
-    "IPO allotment registrar",
   ],
   alternates: { canonical: `${site.url}/ipos/ipo-allotment-status` },
   openGraph: {
     locale: "en_IN",
-    title: "IPO Allotment Status: How to Check Online in India",
-    description:
-      "Step-by-step guide to check IPO allotment status via BSE, the registrars (MUFG Intime, KFintech) and your broker app, plus the T+ timeline and ASBA unblock process.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${site.url}/ipos/ipo-allotment-status`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "IPO Allotment Status: How to Check Online in India",
-    description: "Step-by-step guide to check IPO allotment status via BSE, the registrars (MUFG Intime, KFintech) and your broker app, plus the T+ timeline and ASBA unblock process.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
 };
 
-export const revalidate = 3600; // 1 hour background revalidation
+const LAST_UPDATED = "24 December 2026";
+const PAGE_URL = `${site.url}/ipos/ipo-allotment-status`;
+const T3_CIRCULAR =
+  "https://www.sebi.gov.in/legal/circulars/aug-2023/reduction-of-timeline-for-listing-of-shares-in-public-issue-from-existing-t-6-days-to-t-3-days_75122.html";
 
-const BSE_STEPS = [
-  "Go to the BSE allotment page: bseindia.com → Investors → Status of Issue Application (or search \"BSE IPO allotment\").",
-  "Under Issue Type, select \"Equity\" (or \"Equity SME\" for an SME IPO).",
-  "In the Issue Name dropdown, select the company's IPO (it appears only after the basis of allotment is finalised).",
-  "Enter your Application Number, or your PAN.",
-  "Verify the captcha and click \"Search\" to see how many shares, if any, were allotted to you.",
-];
+type Portal = { id: string; name: string; url: string; heading: string; intro: string; steps: string[]; note: string };
 
-const REGISTRAR_STEPS = [
-  "Identify the IPO's registrar - it is named in the RHP and on the BSE issue page (common ones are MUFG Intime/Link Intime and KFintech).",
-  "Open that registrar's official IPO allotment page directly (type the known URL or reach it from the BSE issue page - avoid search-ad links).",
-  "Select the specific IPO from the company dropdown.",
-  "Choose to search by PAN, Application Number, or Demat/Client ID.",
-  "Enter your details, complete the captcha and submit to view your allotment status.",
+const KFINTECH: Portal = {
+  id: "kfintech",
+  name: "KFintech",
+  url: "https://ipostatus.kfintech.com/",
+  heading: "How to check IPO allotment on KFintech",
+  intro: "KFintech (KFin Technologies) shows results only for IPOs where it is the registrar.",
+  steps: [
+    "Open ipostatus.kfintech.com. The older ris.kfintech.com page now only sends you here.",
+    "Choose the company under Select IPO.",
+    "Choose Application No, Demat Account or PAN, and type the number.",
+    "Enter the captcha and submit. Compare the Applied and Allotted numbers.",
+  ],
+  note: "If KFintech says \"Your allotment status was not found\", check that you picked the right IPO, then try your application number.",
+};
+
+const MUFG: Portal = {
+  id: "mufg-intime",
+  name: "MUFG Intime",
+  url: OFFICIAL_REGISTRARS.linkintime.url,
+  heading: "How to check IPO allotment on MUFG Intime (Link Intime)",
+  intro: "MUFG Intime is the new name of Link Intime. It is one of the busiest IPO registrars in India.",
+  steps: [
+    "Open the public issues page on in.mpms.mufg.com.",
+    "Choose the company from the list.",
+    "Choose PAN, App. No., DP/Client ID, or Account No. with IFSC, and type the details.",
+    "Search. The result shows the shares you applied for and the shares allotted.",
+  ],
+  note: "For help, write to ipo.helpdesk@in.mpms.mufg.com with your application number and PAN.",
+};
+
+const BIGSHARE: Portal = {
+  id: "bigshare",
+  name: "Bigshare",
+  url: OFFICIAL_REGISTRARS.bigshare.url,
+  heading: "How to check IPO allotment on Bigshare",
+  intro: "Bigshare Services handles many SME IPOs and some mainboard ones.",
+  steps: [
+    "Open the IPO status page on ipo.bigshareonline.com. If it is slow, pick another server on the same page.",
+    "Choose the company.",
+    "Choose Application No, Beneficiary ID (your demat number) or PAN, and type it.",
+    "Search, and compare the Applied and Alloted columns.",
+  ],
+  note: "For help, call Bigshare on 022-6263 8200 or write to info@bigshareonline.com.",
+};
+
+const BSE: Portal = {
+  id: "bse",
+  name: "BSE",
+  url: OFFICIAL_REGISTRARS.bse.url,
+  heading: "How to check IPO allotment on BSE",
+  intro: "BSE has one page for every registrar, so it is the easiest place to start. It works for applications sent through BSE.",
+  steps: [
+    "Open Status of Issue Application on bseindia.com.",
+    "Choose Equity as the issue type. Mainboard and SME IPOs are both under Equity.",
+    "Choose the company under Issue Name.",
+    "Enter your application number or your PAN.",
+    "Enter the captcha and submit. Look for Allotment Detail to see your shares.",
+  ],
+  note: "If BSE says the application was not processed through BSE, your broker sent it through NSE. Check NSE or the registrar instead.",
+};
+
+const NSE: Portal = {
+  id: "nse",
+  name: "NSE",
+  url: "https://www.nseindia.com/invest/check-trades-bids-verify-ipo-bids",
+  heading: "How to check IPO allotment on NSE",
+  intro: "NSE shows the bid you placed through NSE and the allotment sent to it by the registrar. You do not need to sign up.",
+  steps: [
+    "Open the page to verify IPO bids on nseindia.com.",
+    "Stay on the Equity & SME IPO bid details tab.",
+    "Choose the company symbol.",
+    "Enter your PAN or application number and submit.",
+  ],
+  note: "NSE keeps the details for up to 10 days after the IPO closes. After that, use the registrar.",
+};
+
+const PORTALS = [BSE, NSE, MUFG, KFINTECH, BIGSHARE];
+
+const PORTAL_FOR: Partial<Record<IpoItem["registrar"], Portal>> = {
+  KFintech: KFINTECH,
+  "Link Intime": MUFG,
+  Bigshare: BIGSHARE,
+};
+
+const STATUS_MESSAGES = [
+  {
+    message: "Allotted, with a number of shares",
+    meaning: "You got that many shares. Money is taken only for them.",
+    next: "Look for the shares in your demat account by the evening before listing.",
+  },
+  {
+    message: "Allotted shows fewer shares than Applied",
+    meaning: "You got part of what you asked for.",
+    next: "The rest of your blocked money is released.",
+  },
+  {
+    message: "Not Allotted, or 0",
+    meaning: "You did not get any shares.",
+    next: "The full amount is released. You can still buy the share after it lists.",
+  },
+  {
+    message: "No record found, or status not found",
+    meaning: "The site could not match your details. This does not prove that you missed out.",
+    next: "Check the IPO name and your PAN, then try your application number. If allotment is due today, try again at night.",
+  },
+  {
+    message: "Not bid or processed through BSE",
+    meaning: "Your application did not go through BSE.",
+    next: "Check on NSE or the registrar's site.",
+  },
+  {
+    message: "The IPO is not in the list",
+    meaning: "The result is not out yet, or another registrar handles this IPO.",
+    next: "Confirm the registrar in the table above or in the offer document (RHP).",
+  },
+  {
+    message: "Invalid PAN",
+    meaning: "The PAN was typed wrongly.",
+    next: "Type all 10 characters again, with no spaces.",
+  },
 ];
 
 const TIMELINE = [
-  { label: "IPO Closes (T day)", desc: "The subscription window shuts; your application money stays blocked (ASBA/UPI)." },
-  { label: "Basis of allotment finalised (around T+1)", desc: "The registrar, with the exchange, finalises who gets how many shares. Status goes live on BSE and the registrar site." },
-  { label: "Refunds / ASBA unblock (around T+1 to T+2)", desc: "For non-allottees, the blocked amount is released; for partial allotment, only the allotted value is debited." },
-  { label: "Shares credited to demat (around T+1, before listing)", desc: "Allotted shares are credited to your demat account, usually a day before listing." },
-  { label: "Listing day (around T+2 to T+3)", desc: "The stock debuts on the exchange; you can hold or sell." },
+  { label: "T: the day bidding closes", desc: "Accept the UPI request by 5 pm. If you do not, the application is not valid." },
+  { label: "T+1: allotment is decided", desc: "The registrar finalises allotment by 6 pm and the exchange approves it by 9 pm. Results usually appear that evening or at night." },
+  { label: "T+2: money and shares move", desc: "Blocked money must be released by 4 pm. Shares reach demat accounts by 6 pm." },
+  { label: "T+3: listing", desc: "The share starts trading on the exchange." },
 ];
 
-const REGISTRARS = [
-  { name: "MUFG Intime India (formerly Link Intime)", note: "One of the most widely used IPO registrars in India." },
-  { name: "KFin Technologies (KFintech)", note: "Handles a large share of mainboard and SME issues." },
-  { name: "Bigshare Services", note: "Common registrar for mid-size and SME IPOs." },
-  { name: "Cameo Corporate Services", note: "Registrar for a range of issues, including SME." },
+const STUCK_STEPS = [
+  "Wait until 4 pm on the second working day after the IPO closed. That is the deadline for banks to release the money.",
+  "Open your UPI app or net banking. See if the IPO mandate is still active or the amount still shows as blocked.",
+  "Complain to the bank that holds the money. Give the application number, the IPO name, the amount and the date of the mandate.",
+  "If the bank says it has no instruction, write to the IPO's registrar or lead manager with the same details and your PAN.",
+  "If nobody fixes it, file a complaint on SEBI's SCORES website. If that does not settle it, use the SMART ODR website.",
+];
+
+const NO_ALLOTMENT_REASONS = [
+  "Too many people applied. When retail applications exceed the lots available, a computer draw gives one lot each to the winners.",
+  "You applied more than once with the same PAN. All those applications can be rejected.",
+  "The bank account or UPI ID belonged to someone else. It must be yours.",
+  "The PAN in your demat account did not match the PAN of the bank account.",
+  "You did not accept the UPI request by 5 pm on closing day, or the account did not have enough money.",
 ];
 
 const FAQS = [
   {
-    q: "How do I check my IPO allotment status?",
-    a: "You can check in four ways: on the BSE website (Investors → Status of Issue Application), on the IPO's registrar website (such as MUFG Intime/Link Intime or KFintech), or inside your broker app. On BSE and the registrar you search using your PAN, application number, or demat/client ID. The status only appears once the basis of allotment is finalised, usually a day or two after the IPO closes.",
+    q: "Does applying for more lots improve my chance of allotment?",
+    a: "Not in the retail part when it is heavily oversubscribed. Every valid retail application then has the same chance of one lot, whether you asked for 1 lot or 13.",
   },
   {
-    q: "What are the IPO registrars in India?",
-    a: "A registrar (RTA) processes IPO applications and finalises the allotment. The most common ones are MUFG Intime India (formerly Link Intime) and KFin Technologies (KFintech), along with others such as Bigshare and Cameo. Each IPO names its registrar in the RHP and on the BSE issue page - always use that official registrar's site to check your status.",
+    q: "Can I check IPO allotment without a PAN?",
+    a: "Yes. BSE, NSE and the registrars also accept your application number, which is in your broker app or bank's IPO receipt. Registrars also accept your demat account number.",
   },
   {
-    q: "Why didn't I get an IPO allotment?",
-    a: "When an IPO is oversubscribed in the retail category, allotment is decided by a computerised lottery, so not every valid applicant receives shares. The more a category is oversubscribed, the lower the chance of getting even one lot. A technical rejection - such as multiple applications on the same PAN, a wrong demat ID, or an insufficient bank balance to block - can also mean no allotment.",
+    q: "Can my family members apply for the same IPO?",
+    a: "Yes, if each person has their own PAN, demat account and bank account. Each application must be paid from that person's own account or UPI ID.",
   },
   {
-    q: "When is IPO money refunded if I'm not allotted?",
-    a: "Because IPO applications use ASBA (Application Supported by Blocked Amount) or UPI, your money is only blocked, never actually debited, unless you are allotted shares. If you get no allotment, the block is released automatically - typically within a day or two of the basis of allotment being finalised. For UPI applications, the mandate is simply revoked.",
-  },
-  {
-    q: "How is allotment decided in oversubscription?",
-    a: "In the retail category, every valid applicant is treated equally: allotment is done by a computerised lottery for the minimum lot, so applying for more lots does not raise your odds of getting that first lot. Applying from different PANs (for example, family members with their own demat accounts) is the only legitimate way to increase overall chances. Larger categories like HNI and QIB follow a proportionate allotment method.",
-  },
-  {
-    q: "Can I check IPO allotment status by PAN?",
-    a: "Yes. Both the BSE allotment page and the registrar websites let you search by PAN, which is the easiest option if you do not have your application number handy. Enter your PAN, select the correct IPO from the dropdown, complete the captcha and submit. Only enter your PAN on the official BSE or registrar site - never on a third-party page that asks for it.",
+    q: "Is it safe to enter my PAN on an allotment site?",
+    a: "Enter it only on BSE, NSE or the registrar named in the offer document. An allotment check never needs an OTP, UPI PIN, card number or fee. If a site asks for one, close it.",
   },
 ];
 
-export default function IpoAllotmentStatusPage() {
-  // Date the content was last reviewed by hand, not the build date.
-  const reviewedOn = "18 December 2026";
-  const reviewedIso = "2026-12-18";
+function Steps({ items }: { items: string[] }) {
+  return (
+    <ol className="space-y-2">
+      {items.map((step, i) => (
+        <li key={step} className="flex gap-3 text-sm text-text-muted">
+          <span className="h-5 w-5 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
+          <span>{step}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export default async function IpoAllotmentStatusPage() {
+  const { open, awaiting, listed } = groupIpos(await getLiveIpos());
+  // Results due first, then issues still taking bids, then the newest listings.
+  const current = [...awaiting, ...open, ...listed.filter((i) => i.dates).slice(0, 3)].flatMap((ipo) => (ipo.dates ? [{ ipo, dates: ipo.dates }] : []));
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "IPO Allotment Status - How to Check Online in India",
-    description:
-      "Step-by-step guide to check IPO allotment status via BSE, the registrars and your broker app, plus the T+ timeline and ASBA unblock process.",
-    url: `${site.url}/ipos/ipo-allotment-status`,
-    author: { "@type": "Person", name: site.author.fullName },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    headline: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    author: authorRef(),
+    publisher: publisherRef(),
     datePublished: "2026-10-18",
-    dateModified: reviewedIso,
-    mainEntityOfPage: `${site.url}/ipos/ipo-allotment-status`,
+    dateModified: "2026-12-24",
+    mainEntityOfPage: PAGE_URL,
   };
 
   const faqJsonLd = {
@@ -130,19 +256,15 @@ export default function IpoAllotmentStatusPage() {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: site.url },
       { "@type": "ListItem", position: 2, name: "IPO Tracker", item: `${site.url}/ipos` },
-      { "@type": "ListItem", position: 3, name: "IPO Allotment Status", item: `${site.url}/ipos/ipo-allotment-status` },
+      { "@type": "ListItem", position: 3, name: "IPO Allotment Status", item: PAGE_URL },
     ],
   };
 
   const howToJsonLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "How to check IPO allotment status on BSE",
-    step: BSE_STEPS.map((s, i) => ({
-      "@type": "HowToStep",
-      position: i + 1,
-      text: s,
-    })),
+    name: BSE.heading,
+    step: BSE.steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
   };
 
   return (
@@ -164,121 +286,105 @@ export default function IpoAllotmentStatusPage() {
           </nav>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight leading-tight">
-            IPO Allotment Status: How to Check
+            IPO Allotment Status: How to Check by PAN
           </h1>
           <p className="mt-3 text-text-muted max-w-[680px] leading-relaxed">
-            After you apply for any IPO in India, you can check whether shares were allotted to you online - for free - on the <strong className="text-text">BSE website</strong>, the IPO&apos;s <strong className="text-text">registrar</strong>, or your <strong className="text-text">broker app</strong>. This is the generic, step-by-step guide that works for every IPO.
+            To check your IPO allotment status, open the registrar&apos;s site (MUFG Intime, KFintech or Bigshare), BSE or NSE. Choose the IPO and enter your PAN or application number. Results usually come out in the evening or at night, one working day after bidding closes. If you got no shares, your money is released the next working day.
           </p>
-          <p className="mt-2 text-xs text-text-muted">Last updated: {reviewedOn}</p>
+          <p className="mt-2 text-xs text-text-muted">Last updated: {LAST_UPDATED}</p>
         </div>
       </section>
 
       <div className="bg-paper-2/40">
         <div className="container-main max-w-[900px] py-10 sm:py-14 space-y-8">
 
-          {/* Quick answer */}
-          <div className="rounded-2xl border border-line bg-white p-5">
-            <p className="text-ink font-bold leading-relaxed">
-              To check IPO allotment status: go to the BSE allotment page (Investors → Status of Issue Application), pick the IPO and enter your PAN or application number. You can also check on the registrar&apos;s site (MUFG Intime/Link Intime or KFintech) or inside your broker app. The status goes live only after the basis of allotment is finalised, usually a day or two after the IPO closes.
-            </p>
-          </div>
+          {/* Current IPOs */}
+          {current.length > 0 && (
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="font-bold text-text mb-3">Allotment dates and check links for current IPOs</h2>
+              <p className="text-sm text-text-muted mb-4">Each IPO has one registrar. Use the link in its row to check your result on that registrar&apos;s own site.</p>
+              <div className="overflow-x-auto rounded-xl border border-border">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-paper-2 text-ink-soft border-b border-line">
+                      <th className="text-left px-4 py-3 font-semibold">IPO</th>
+                      <th className="text-left px-4 py-3 font-semibold">Status</th>
+                      <th className="text-left px-4 py-3 font-semibold">Allotment date</th>
+                      <th className="text-left px-4 py-3 font-semibold">Listing date</th>
+                      <th className="text-left px-4 py-3 font-semibold">Check on</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {current.map(({ ipo, dates }) => {
+                      const portal = PORTAL_FOR[ipo.registrar] ?? BSE;
+                      return (
+                        <tr key={ipo.slug} className="border-b border-border last:border-0 align-top">
+                          <th scope="row" className="text-left px-4 py-3 font-medium text-text">
+                            <Link href={`/ipos/${ipo.slug}`} className="underline underline-offset-2 hover:text-brand">{ipo.name}</Link>
+                          </th>
+                          <td className="px-4 py-3 text-text-muted">{ipo.statusText}</td>
+                          <td className="px-4 py-3 text-text-muted whitespace-nowrap">{shortDate(dates.allot)}</td>
+                          <td className="px-4 py-3 text-text-muted whitespace-nowrap">{shortDate(dates.list)}</td>
+                          <td className="px-4 py-3">
+                            <a href={portal.url} target="_blank" rel="noopener noreferrer" className="text-gold-ink font-semibold underline underline-offset-2">{portal.name}</a>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-text-muted mt-3">Dates come from each IPO&apos;s published timetable and can change. The offer document (RHP) names the registrar.</p>
+            </div>
+          )}
 
-          {/* Dec 2026 Active Pointer */}
-          <div className="rounded-2xl border border-line border-l-4 border-l-gold bg-paper-2 p-5">
-            <p className="text-sm text-ink-soft">
-              Checking a specific December 2026 IPO? See{" "}
-              <Link href="/ipos/oyo-ipo" className="text-gold-ink font-semibold underline hover:no-underline">OYO (PRISMOYO)</Link>,{" "}
-              <Link href="/ipos/carlsberg-india-ipo" className="text-gold-ink font-semibold underline hover:no-underline">Carlsberg India</Link>,{" "}
-              <Link href="/ipos/anjali-labtech-ipo" className="text-gold-ink font-semibold underline hover:no-underline">Anjali Labtech</Link>, or{" "}
-              <Link href="/ipos/jio-ipo-allotment-status" className="text-gold-ink font-semibold underline hover:no-underline">Jio Platforms</Link> allotment guides.
-            </p>
-          </div>
+          {/* Portals */}
+          {PORTALS.map((portal) => (
+            <div key={portal.id} id={portal.id} className="scroll-mt-24 rounded-2xl border border-border bg-white p-5">
+              <h2 className="font-bold text-text mb-3">{portal.heading}</h2>
+              <p className="text-sm text-text-muted mb-3">{portal.intro}</p>
+              <Steps items={portal.steps} />
+              <p className="text-sm text-text-muted mt-3">{portal.note}</p>
+              <a href={portal.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-full bg-ink text-white px-4 py-2 text-xs font-semibold hover:opacity-90">
+                Open the {portal.name} page
+              </a>
+            </div>
+          ))}
 
-          {/* Method 1: BSE */}
+          {/* Status messages */}
           <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">Method 1: Check on the BSE Website</h2>
-            <p className="text-sm text-text-muted mb-3">BSE lets you check allotment for any IPO (mainboard or SME) regardless of which registrar handled it - the simplest universal option.</p>
-            <ol className="space-y-2">
-              {BSE_STEPS.map((step, i) => (
-                <li key={i} className="flex gap-3 text-sm text-text-muted">
-                  <span className="h-5 w-5 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {/* Method 2: Registrar */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">Method 2: Check on the Registrar&apos;s Website</h2>
-            <ol className="space-y-2">
-              {REGISTRAR_STEPS.map((step, i) => (
-                <li key={i} className="flex gap-3 text-sm text-text-muted">
-                  <span className="h-5 w-5 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="text-xs text-text-muted mt-3">
-              <strong>Caution:</strong> Always reach the registrar through its official site or the BSE issue page. Fake &quot;allotment&quot; pages that ask for your PAN, demat, OTP or bank details are a common scam around popular IPOs - a genuine allotment check never needs your banking password or OTP.
-            </p>
-          </div>
-
-          {/* Method 3: NSE */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">Method 3: Check on the NSE Website</h2>
-            <ol className="space-y-2">
-              {[
-                "Open the NSE IPO bid-verification / allotment page.",
-                "First-time users register once using the \"Click here to sign up\" link and their PAN.",
-                "Sign in and select the IPO you applied to.",
-                "Enter your PAN or application number to see the status of applications linked to that PAN.",
-              ].map((step, i) => (
-                <li key={i} className="flex gap-3 text-sm text-text-muted">
-                  <span className="h-5 w-5 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="text-xs text-text-muted mt-3">NSE needs a one-time free registration with your PAN before you can look up an application - BSE and the registrar do not.</p>
-          </div>
-
-          {/* Method 4: Broker */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">Method 4: Check in Your Broker App</h2>
-            <p className="text-sm text-text-muted">
-              Most brokers (Zerodha, Groww, Angel One, Upstox, etc.) show your IPO application and allotment result in their IPO/Orders section once allotment is finalised. You will also get an SMS/email from CDSL or NSDL when shares are credited to your demat account - a reliable confirmation that you were allotted.
-            </p>
-          </div>
-
-          {/* Which registrar */}
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-3">Which Registrar Handles Which IPO?</h2>
-            <p className="text-sm text-text-muted mb-4">Every IPO appoints one registrar (also called an RTA - Registrar and Transfer Agent) to process applications and finalise allotment. You do not choose it - it is fixed for each issue and named in the RHP and on the BSE issue page. The common ones:</p>
+            <h2 className="font-bold text-text mb-3">What each IPO allotment message means</h2>
+            <p className="text-sm text-text-muted mb-4">The wording differs a little between sites. These are the results you may see and what to do next.</p>
             <div className="overflow-x-auto rounded-xl border border-border">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-paper-2 text-ink-soft border-b border-line">
-                    <th className="text-left px-4 py-3 font-semibold">Registrar</th>
-                    <th className="text-left px-4 py-3 font-semibold">Notes</th>
+                    <th className="text-left px-4 py-3 font-semibold">Message</th>
+                    <th className="text-left px-4 py-3 font-semibold">What it means</th>
+                    <th className="text-left px-4 py-3 font-semibold">What to do</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {REGISTRARS.map((r) => (
-                    <tr key={r.name} className="border-b border-border last:border-0 align-top">
-                      <td className="px-4 py-3 font-medium text-text">{r.name}</td>
-                      <td className="px-4 py-3 text-text-muted">{r.note}</td>
+                  {STATUS_MESSAGES.map((row) => (
+                    <tr key={row.message} className="border-b border-border last:border-0 align-top">
+                      <th scope="row" className="text-left px-4 py-3 font-medium text-text">{row.message}</th>
+                      <td className="px-4 py-3 text-text-muted">{row.meaning}</td>
+                      <td className="px-4 py-3 text-text-muted">{row.next}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-text-muted mt-3">Check the specific IPO&apos;s RHP or BSE issue page to confirm its registrar before visiting any registrar site.</p>
           </div>
 
-          {/* When is allotment out */}
+          {/* Timeline */}
           <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-bold text-text mb-4">When is Allotment Usually Out? (T+ Timeline)</h2>
+            <h2 className="font-bold text-text mb-3">When does IPO allotment come out?</h2>
+            <p className="text-sm text-text-muted mb-4">
+              IPO allotment is decided one working day after bidding closes, and the share lists two working days after that. SEBI&apos;s{" "}
+              <a href={T3_CIRCULAR} target="_blank" rel="noopener noreferrer" className="text-gold-ink underline underline-offset-2">T+3 rules</a>{" "}
+              set these deadlines. T is the closing day, and weekends and market holidays do not count.
+            </p>
             <ol className="relative border-l border-border ml-2">
               {TIMELINE.map((t) => (
                 <li key={t.label} className="ml-4 pb-5 last:pb-0">
@@ -288,45 +394,46 @@ export default function IpoAllotmentStatusPage() {
                 </li>
               ))}
             </ol>
-            <p className="text-xs text-text-muted mt-2">&quot;T&quot; is the day the IPO closes. Indian IPOs now follow a compressed timeline (often T+3 to listing), but the exact days vary per issue - always confirm from the RHP or exchange schedule.</p>
           </div>
 
-          {/* Allotted vs not */}
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-gold/40 bg-gold-soft/40 p-5">
-              <h2 className="font-bold text-ink mb-2"><CheckCircle2 className="mr-1.5 inline h-4 w-4 text-gold-ink" aria-hidden="true" />If you are allotted</h2>
-              <ul className="space-y-1.5 text-sm text-ink-soft">
-                <li className="flex gap-2"><span>•</span>The blocked amount is debited only for the shares allotted to you.</li>
-                <li className="flex gap-2"><span>•</span>Shares are credited to your demat a day before listing.</li>
-                <li className="flex gap-2"><span>•</span>On listing day you can hold for the long term or sell at the listing price.</li>
-              </ul>
+          {/* Money still blocked */}
+          <div id="money-blocked" className="scroll-mt-24 rounded-2xl border border-border bg-white p-5">
+            <h2 className="font-bold text-text mb-3">IPO money still blocked? What to do</h2>
+            <p className="text-sm text-text-muted mb-3">When you apply for an IPO, the money stays in your bank account but you cannot use it. If you get no shares, the bank must release it by 4 pm on T+2.</p>
+            <Steps items={STUCK_STEPS} />
+            <p className="text-sm text-text-muted mt-3">
+              Under SEBI rules, a bank that releases the money late owes you ₹100 a day or interest at 15% a year on the amount, whichever is higher. This runs from T+3 until the money is released.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">
+              <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener noreferrer" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">SEBI SCORES</a>
+              <a href="https://smartodr.in/" target="_blank" rel="noopener noreferrer" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">SMART ODR</a>
             </div>
-            <div className="rounded-2xl border border-line bg-paper-2 p-5">
-              <h2 className="font-bold text-ink mb-2"><XCircle className="mr-1.5 inline h-4 w-4 text-ink-faint" aria-hidden="true" />If you are not allotted</h2>
-              <ul className="space-y-1.5 text-sm text-ink-soft">
-                <li className="flex gap-2"><span>•</span>Your ASBA blocked amount is released/unblocked automatically.</li>
-                <li className="flex gap-2"><span>•</span>For UPI applications, the mandate is revoked - no money is debited.</li>
-                <li className="flex gap-2"><span>•</span>You can still buy the shares from the open market after listing.</li>
-              </ul>
-            </div>
+          </div>
+
+          {/* Reasons */}
+          <div className="rounded-2xl border border-border bg-white p-5">
+            <h2 className="font-bold text-text mb-3">Why you did not get IPO shares</h2>
+            <p className="text-sm text-text-muted mb-3">Most people miss an IPO allotment because of the draw, not a mistake. These are the usual reasons.</p>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm text-text-muted">
+              {NO_ALLOTMENT_REASONS.map((reason) => <li key={reason}>{reason}</li>)}
+            </ul>
           </div>
 
           {/* FAQ */}
           <section className="space-y-4">
-            <h2 className="font-display text-xl sm:text-2xl text-ink">IPO Allotment Status - FAQs</h2>
+            <h2 className="font-display text-xl sm:text-2xl text-ink">IPO allotment status: common questions</h2>
             <FaqAccordion items={FAQS} />
           </section>
 
           {/* Related links */}
           <div className="rounded-2xl border border-line bg-white p-5">
-            <h2 className="font-bold text-ink mb-3">December 2026 IPO Allotment Guides</h2>
+            <h2 className="font-bold text-ink mb-3">Related IPO pages</h2>
             <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
-              <Link href="/ipos/oyo-ipo" className="rounded-full bg-gold-soft border border-gold/40 text-gold-ink px-3 py-1 font-semibold hover:bg-gold/25">OYO (PRISMOYO)</Link>
-              <Link href="/ipos/carlsberg-india-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Carlsberg India</Link>
-              <Link href="/ipos/anjali-labtech-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Anjali Labtech</Link>
-              <Link href="/ipos/svatantra-microfin-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Svatantra Microfin</Link>
-              <Link href="/ipos/sagar-defence-engineering-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Sagar Defence</Link>
-              <Link href="/ipos/jio-ipo-allotment-status" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Jio Platforms</Link>
+              <Link href="/ipos/upcoming-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Upcoming IPOs and dates</Link>
+              <Link href="/ipos/ipo-gmp-today" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">What IPO GMP means</Link>
+              <Link href="/ipos/mainboard-vs-sme-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Mainboard vs SME IPO</Link>
+              <Link href="/ipos/jio-ipo-allotment-status" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">Jio IPO allotment</Link>
+              <Link href="/glossary/demat-account" className="rounded-full bg-paper-2 border border-line text-ink px-3 py-1 font-medium hover:border-line-strong">What is a demat account?</Link>
               <Link href="/ipos" className="rounded-full bg-ink text-white px-3 py-1 font-medium hover:opacity-90">All IPOs →</Link>
             </div>
           </div>
@@ -334,13 +441,13 @@ export default function IpoAllotmentStatusPage() {
           {/* Disclaimer */}
           <div className="rounded-xl border border-line bg-paper-2 p-4">
             <p className="text-sm text-ink-soft">
-              <strong>Disclaimer:</strong> This page is for educational purposes only and is not investment advice. Allotment and listing timelines are tentative and vary per issue. Always check your allotment on the official BSE or registrar website, and never enter your PAN, demat, OTP or banking details on any unofficial or search-ad page.
+              <strong>Disclaimer:</strong> CoinMind does not hold allotment results. This page explains how to check them on the official sites. It is for information only and is not investment advice.
             </p>
           </div>
 
           <div className="text-center">
             <Link href="/ipos" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline underline-offset-2">
-              ← View all IPOs on the CoinMind IPO Calendar
+              ← View all IPOs on the CoinMind IPO calendar
             </Link>
           </div>
 

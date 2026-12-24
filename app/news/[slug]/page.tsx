@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { newsArticles } from "@/lib/newsArticles";
 import { site } from "@/lib/site";
+import { WEBSITE_ID, authorRef, publisherRef } from "@/lib/ld";
 import { ChevronRight, Calculator, ArrowRight } from "lucide-react";
 import CoverArt from "@/components/CoverArt";
 import type { CoverVariant, CoverPalette } from "@/components/CoverArt";
@@ -84,7 +85,14 @@ export default async function Page({
 
   const art = artFor(article.slug, article.category);
   const more = newsArticles.filter((a) => a.slug !== article.slug).slice(0, 4);
-  const isoDate = new Date(article.date).toISOString();
+  // " UTC" keeps the day the same whatever timezone the build machine is in.
+  const isoDate = new Date(`${article.date} UTC`).toISOString();
+  // An edited article opens with "**Updated 24 December 2026.**". Reading the
+  // date from that line keeps the markup equal to what the reader sees.
+  const updated = article.bodyMarkdown.match(
+    /^\*\*Updated (\d{1,2} [A-Z][a-z]+ \d{4})\.\*\*/,
+  )?.[1];
+  const modifiedDate = updated ? new Date(`${updated} UTC`).toISOString() : isoDate;
 
   const graph: Record<string, unknown>[] = [
     {
@@ -94,22 +102,13 @@ export default async function Page({
       image: [`${site.url}/opengraph-image`],
       keywords: article.keywords.join(", "),
       articleSection: article.category,
-      author: {
-        "@type": "Person",
-        name: site.author.fullName,
-        url: `${site.url}/about`,
-        jobTitle: site.author.role,
-        description: site.author.bio,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: site.name,
-        url: site.url,
-        logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` },
-      },
+      author: authorRef(),
+      publisher: publisherRef(),
+      isPartOf: { "@id": WEBSITE_ID },
+      inLanguage: "en-IN",
       publishingPrinciples: `${site.url}/editorial-standards`,
       datePublished: isoDate,
-      dateModified: isoDate,
+      dateModified: modifiedDate,
       mainEntityOfPage: `${site.url}/news/${article.slug}`,
     },
     {

@@ -12,6 +12,7 @@ import SiteJsonLd from "@/components/SiteJsonLd";
 import ChromeGate from "@/components/ChromeGate";
 import SoftScroll from "@/components/motion/SoftScroll";
 import Clarity from "@/components/Clarity";
+import { consentBootScript } from "@/lib/consent";
 
 const funnelDisplay = localFont({
   src: "./fonts/funnel-display-latin-wght-normal.woff2",
@@ -111,6 +112,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${funnelSans.variable} ${funnelDisplay.variable} h-full`} data-scroll-behavior="smooth">
       <head>
+        {/* Must stay first: it tells the scripts below whether tracking was rejected. */}
+        <script dangerouslySetInnerHTML={{ __html: consentBootScript }} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="help" type="text/plain" href="/llms.txt" />

@@ -1,100 +1,114 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import Link from "next/link";
 import RentVsBuyCalculator from "@/components/calc/RentVsBuyCalculator";
 import CalcPage from "@/components/calc/CalcPage";
 import { Formula, Eq } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "rent-vs-buy")!;
-export const metadata = calcMeta("rent-vs-buy", CALC.title + " - Should You Buy?", CALC.blurb);
+export const metadata = calcMeta(
+  "rent-vs-buy",
+  "Rent vs Buy Calculator India: Which Leaves You Richer?",
+  "Compare buying a home with renting and investing the difference. Add price, rent, loan rate and years to see which leaves you with more money."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="rent-vs-buy"
       title="Rent vs Buy Calculator"
-      subtitle="Compare buying a home against renting and investing the difference, and see which leaves you wealthier."
+      subtitle="Compare what you would own after some years if you buy, or if you rent and invest."
       calculator={<RentVsBuyCalculator />}
-      intro="Buying a home is one of the biggest financial decisions you'll ever make, and it isn't always the smarter one. This rent vs buy calculator compares two honest paths over the years you plan to stay: buying with a home loan, or renting the same home and investing the money you would have tied up in a down payment and higher monthly costs. It weighs your loan EMIs, home appreciation, rising rent and investment returns to estimate the net worth you'd end up with either way, so you can decide with numbers instead of gut feel."
+      quickAnswer={{
+        title: "Is it better to rent or buy a home?",
+        text: "It depends on the years you stay, the rent and how fast prices rise. For an ₹80 lakh home against ₹25,000 rent, over 10 years, buying comes out ahead (₹98.5 lakh against ₹88.9 lakh) if prices rise 6% a year. If they rise 4%, renting wins by about ₹15 lakh.",
+      }}
+      intro="The calculator assumes both people spend the same amount every month. The one with the lower monthly cost invests the difference. The result compares what each owns at the end. Stamp duty, registration and tax savings are not included."
       how={{
         heading: "How the comparison works",
         body: (
           <>
             <p>
-              On the <strong>buy</strong> side, the calculator works out your
-              down payment, monthly EMI and how much loan is still outstanding
-              when you sell. It grows the home&apos;s value at your appreciation
-              rate and subtracts the remaining loan to get your ending net worth,
-              along with the total cash you paid out (down payment, EMIs and a
-              simple maintenance estimate of about 1% of the price a year).
+              <strong>If you buy:</strong> you pay the down payment, the EMI until
+              the loan ends, and about 1% of the price a year for upkeep. In
+              months when rent would cost more than owning, you invest the
+              difference. At the end you own the home&apos;s value minus the loan
+              left, plus those savings.
             </p>
             <p>
-              On the <strong>rent</strong> side, it assumes you invest the money
-              you didn&apos;t sink into a down payment, plus any month where
-              owning would have cost more than renting. That pot grows at your
-              expected investment return while your rent rises each year. The
-              final investment corpus is your net worth as a renter.
+              <strong>If you rent:</strong> you invest the down payment. In months
+              when owning would cost more than rent, you also invest the
+              difference. Rent rises every year.
             </p>
             <Formula>
-              <Eq name="Verdict">net worth (buy) − net worth (rent)</Eq>
+              <Eq name="Difference">what the buyer owns − what the renter owns</Eq>
             </Formula>
             <p>
-              Whichever path leaves you richer wins, and the calculator shows the
-              gap. Once you&apos;ve decided to buy, the{" "}
+              Decided to buy? Check the monthly payment in the{" "}
               <Link
                 href="/calculators/emi"
                 className="text-forest font-medium hover:underline"
               >
                 EMI calculator
               </Link>{" "}
-              breaks down your monthly payment, and the{" "}
+              and your loan limit in the{" "}
               <Link
                 href="/calculators/home-loan-eligibility"
                 className="text-forest font-medium hover:underline"
               >
                 home loan eligibility calculator
-              </Link>{" "}
-              shows how big a loan your income can actually support.
+              </Link>
+              .
+            </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">How the answer changes: ₹80 lakh home, ₹25,000 rent</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">What changes</th>
+                    <th className="px-3 py-2.5 font-semibold">Buyer owns</th>
+                    <th className="px-3 py-2.5 font-semibold">Renter owns</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">10 years, prices rise 6%</td><td className="px-3 py-2.5">₹98.5 lakh</td><td className="px-3 py-2.5">₹88.9 lakh</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">10 years, prices rise 4%</td><td className="px-3 py-2.5">₹73.6 lakh</td><td className="px-3 py-2.5">₹88.9 lakh</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">10 years, prices rise 8%</td><td className="px-3 py-2.5">₹1.28 crore</td><td className="px-3 py-2.5">₹88.9 lakh</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">20 years, prices rise 6%</td><td className="px-3 py-2.5">₹2.69 crore</td><td className="px-3 py-2.5">₹2.05 crore</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Assumes 20% down, 8.5% loan rate, 20-year loan, rent rising 7% a year and 8% return on investments. On an ₹80 lakh home, stamp duty and registration of 5% to 8% would cost the buyer another ₹4 to ₹6.4 lakh, which can change a close result.
+            </p>
+            <p>
+              Read more in <Link href="/blog/home-loan-vs-rent" className="font-semibold text-forest hover:underline">home loan vs rent</Link>, or plan the upfront cash in the <Link href="/calculators/goal-house-down-payment" className="font-semibold text-forest hover:underline">home down payment calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "Is it better to rent or buy a house?",
-          a: "It depends on how long you'll stay, how fast homes appreciate versus what your investments earn, and the gap between rent and an EMI. Over a short stay, renting and investing the down payment often wins because buying costs (down payment, interest-heavy early EMIs, stamp duty and maintenance) haven't had time to pay off. Over a long stay in a market where prices rise steadily, buying usually pulls ahead. Run your own numbers above. The honest answer changes with your assumptions.",
+          q: "What is the 5% rule for renting or buying?",
+          a: "It is a quick test from Canada and the US. Take 5% of the home price and divide by 12. If rent for a similar home is lower, renting may cost less. For ₹80 lakh, that is about ₹33,300 a month. Loan rates in India are higher, so 5% can understate the cost of owning here.",
         },
         {
-          q: "What is the 5% rule and the break-even point for buying?",
-          a: "A popular shortcut is the 5% rule: estimate the yearly cost of owning as roughly 5% of the home's value (about 1% maintenance, 1% property-related costs and 3% for the money tied up), then divide by 12. If that monthly figure is higher than the rent for a similar home, renting and investing the difference tends to win. The break-even point is the number of years you'd need to stay for buying to overtake renting, often somewhere between 5 and 10 years, but it varies a lot by city and interest rate.",
+          q: "When does renting make more sense?",
+          a: "Renting often works out better if you may move within a few years, if rent is low compared with the price, or if prices stay flat. It also keeps the down payment free for other needs.",
         },
         {
-          q: "When is renting the smarter choice?",
-          a: "Renting usually wins when you might move within a few years, when property prices are flat or falling, when rent is cheap relative to home prices, or when you can reliably earn more by investing the down payment than the home would appreciate. It also keeps you flexible and free of large upfront costs, money you can channel into a diversified portfolio instead of a single illiquid asset.",
-        },
-        {
-          q: "What hidden costs of buying does this calculator miss?",
-          a: "To stay simple the calculator focuses on the down payment, EMIs, home appreciation and a rough 1% maintenance estimate. Real purchases also carry stamp duty and registration, brokerage, property tax, home insurance, society or HOA fees, and selling costs when you exit. These extra costs push the break-even further out, so treat the result as an optimistic-to-fair estimate for buying rather than a floor.",
-        },
-        {
-          q: "Are these results financial advice?",
-          a: "No. This is an educational estimate that depends heavily on the assumptions you enter, especially home appreciation and investment return, which nobody can predict. Small changes to those inputs can flip the verdict. Use it to understand the trade-off and pressure-test your plan, then confirm the specifics with a qualified financial advisor before making a decision this large.",
+          q: "Which buying costs does this calculator leave out?",
+          a: "It leaves out stamp duty, registration, brokerage, property tax, home insurance, society charges and selling costs. To include stamp duty and registration roughly, compare the buyer's lead with 5% to 8% of the price.",
         },
         {
           q: "What is the price to rent ratio and what is a good number?",
-          a: "Divide the home price by the annual rent for a similar home. A ₹1 crore flat renting for ₹30,000 a month gives 10000000 ÷ 360000, a ratio of about 28. Broadly, a ratio under 15 favours buying, 15 to 20 is a toss-up, and above 20 tends to favour renting and investing the difference. Ratios in many Indian metros sit well above 25, which is why renting often looks better there than the cultural default suggests.",
+          a: "It is the home price divided by one year's rent. ₹1 crore ÷ ₹3.6 lakh is about 28. A higher number means rent is cheap compared with the price. A common rule of thumb is that above 20 tends to favour renting, but loan rates and price growth matter too.",
         },
         {
           q: "Do home loan tax benefits change the rent vs buy answer?",
-          a: "They can, but less than people expect. Under the old tax regime you may claim interest on a self-occupied home loan under Section 24(b) up to ₹2 lakh a year, and the principal repayment counts inside the ₹1.5 lakh Section 80C ceiling. Under the new regime most of that is unavailable for a self-occupied property. If you rent, HRA exemption offers its own relief. This calculator ignores both, so run your own regime through an income tax calculator before deciding.",
+          a: "They can help the buyer in the old tax regime, where up to ₹2 lakh a year of interest on a home you live in is deductible. The new regime does not allow it. Tenants in the old regime may claim HRA. The calculator leaves out both.",
         },
         {
           q: "How much rent should I pay relative to my income?",
-          a: "A widely used guideline is to keep rent at or below about 30% of your take-home pay, and no more than 40% if you live in an expensive metro and have few other commitments. On a ₹1,00,000 monthly in-hand salary that means roughly ₹30,000 of rent. The same test is worth applying to an EMI: if buying pushes your housing cost far past that share of income, the calculator may say buy while your monthly cash flow says otherwise.",
-        },
-        {
-          q: "How many years do I need to stay for buying to make sense?",
-          a: "Long enough for appreciation to cover the one-time costs of buying and selling. In India stamp duty and registration alone commonly run around 5 to 7% of the price depending on the state, and brokerage on both ends adds more. That is a large hole to climb out of, which is why the break-even usually lands somewhere between 5 and 10 years. If you may relocate or change cities inside that window, renting is generally the safer call.",
+          a: "A common guide is up to about 30% of take-home pay. On ₹1,00,000 a month, that is ₹30,000. Use the same check for an EMI, and remember that an owner also pays for upkeep.",
         },
       ]}
     />

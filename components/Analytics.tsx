@@ -7,22 +7,24 @@ import Script from "next/script";
 // fully loaded, so it stays off the critical path (better FCP/LCP/TBT) while
 // still firing on EVERY visit. Traffic counting stays accurate (unlike the
 // interaction-gated ad loader, GA must not miss bounce pageviews).
+//
+// Nothing loads if the visitor chose Reject on the cookie banner (lib/consent.ts).
 export default function Analytics({ gaId }: { gaId: string }) {
   if (!gaId) return null;
   return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-        strategy="lazyOnload"
-      />
-      <Script id="ga4-init" strategy="lazyOnload">
-        {`
+    <Script id="ga4-init" strategy="lazyOnload">
+      {`
+        if (!window.__noTracking) {
           window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
+          window.gtag = function(){dataLayer.push(arguments);};
           gtag('js', new Date());
           gtag('config', '${gaId}');
-        `}
-      </Script>
-    </>
+          var ga = document.createElement('script');
+          ga.async = true;
+          ga.src = 'https://www.googletagmanager.com/gtag/js?id=${gaId}';
+          document.head.appendChild(ga);
+        }
+      `}
+    </Script>
   );
 }

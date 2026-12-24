@@ -1,6 +1,6 @@
-import { org, website } from "@/lib/ld";
+import { org, person, website } from "@/lib/ld";
 
-// Sitewide Organization + WebSite structured data. Helps Google and AI answer
+// Sitewide Organization + WebSite + Person structured data. Helps Google and AI answer
 // engines understand who publishes the site, for richer results and citations.
 //
 // Each entity gets its own <script> tag so every top-level JSON object carries
@@ -16,6 +16,10 @@ export default function SiteJsonLd() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(website()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person()) }}
       />
     </>
   );

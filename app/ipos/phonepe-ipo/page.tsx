@@ -3,32 +3,32 @@ import { site } from "@/lib/site";
 import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
 import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 
-export const revalidate = 3600;
+const TITLE = "PhonePe IPO Date, Size and Price Band (2027)";
+const DESCRIPTION =
+  "PhonePe IPO date and price band are not announced. Reports point to early 2027. See the 5.07 crore share offer, who is selling, and its first profit.";
 
 export const metadata: Metadata = {
-  title: { absolute: "PhonePe IPO: UDRHP Addendum, H1 FY27 Profit & Feb–Mar 2027 Outlook | CoinMind" },
-  description:
-    "PhonePe IPO Dec 2026 update: Walmart-backed fintech filed UDRHP addendums reporting milestone H1 FY27 net profit, eyeing a Feb–Mar 2027 debut at $12B–$15B.",
+  title: { absolute: `${TITLE} | CoinMind` },
+  description: DESCRIPTION,
   keywords: [
     "PhonePe IPO",
-    "PhonePe IPO date 2027",
-    "PhonePe UDRHP addendum",
-    "PhonePe IPO valuation",
+    "PhonePe IPO date",
     "PhonePe IPO price band",
+    "PhonePe IPO size",
+    "PhonePe IPO valuation",
   ],
   alternates: { canonical: `${site.url}/ipos/phonepe-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "PhonePe IPO Status (Dec 2026): Active Banker Talks for Early 2027",
-    description:
-      "PhonePe filed UDRHP addendums highlighting H1 FY27 group net profit ahead of an expected Feb–Mar 2027 mainboard issue.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${site.url}/ipos/phonepe-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PhonePe IPO: Dec 2026 Status, H1 FY27 Profit & 2027 Timeline",
-    description: "Targeting $12B–$15B valuation via predominantly OFS in early 2027.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
 };
@@ -38,79 +38,96 @@ const DATA: IpoPageConfig = {
   slug: "phonepe-ipo",
   category: "Mainboard",
   status: "Upcoming",
-  statusLabel: "UDRHP Addendum Filed · Early 2027 Target",
-  lastUpdated: "18 December 2026",
-  h1: "PhonePe IPO: UDRHP Update, H1 FY27 Profit & 2027 Launch Outlook",
+  statusLabel: "Date not announced",
+  lastUpdated: "24 December 2026",
+  h1: "PhonePe IPO: Date, Size, Price Band and Latest Status",
   subtitle:
-    "Walmart-backed UPI payments leader PhonePe has revived active banker talks following updated DRHP addendums showing group-level H1 FY27 net profitability ahead of an early-2027 target.",
+    "PhonePe, the Walmart-owned UPI app, has SEBI's clearance but no launch date.",
   quickAnswer:
-    "After earlier 2026 market pauses, PhonePe filed addendums to its UDRHP reflecting a milestone group-level net profit in H1 FY27 and growing lending distribution traction. The issue is structured predominantly as an Offer for Sale (OFS) targeting a $12B–$15B valuation, with bankers positioning for a potential February–March 2027 debut.",
+    "PhonePe has not announced an IPO date or price band. News reports point to a listing between late January and March 2027. Existing shareholders plan to sell up to 5.07 crore shares, led by Walmart. PhonePe will not issue new shares, so none of the money goes to the company.",
   heroMetrics: [
-    { label: "Issue Structure", value: "Predom. OFS", hint: "Walmart & investor exit" },
-    { label: "Target Valuation", value: "$12B – $15B", hint: "Mainboard listing" },
-    { label: "Financial Highlight", value: "H1 FY27 Profit", hint: "Group-level net profit", highlight: true },
-    { label: "Target Window", value: "Feb–Mar 2027", hint: "RHP & price band TBA" },
+    { label: "IPO date", value: "Not announced", hint: "Reports say early 2027", highlight: true },
+    { label: "Issue size", value: "5.07 Cr shares", hint: "All offer for sale" },
+    { label: "Price band", value: "Not announced", hint: "Lot size also not set" },
+    { label: "H1 FY27 profit", value: "₹201.2 Cr", hint: "April – September 2026" },
   ],
   liveBanner: {
-    badge: "Pipeline Revived",
-    title: "Active Banker Preparation After H1 FY27 Profit Milestone",
+    badge: "No date yet",
+    title: "What has to happen next",
     summary:
-      "Exact price band, lot size, and open dates remain unconfirmed until PhonePe files its final Red Herring Prospectus (RHP) with SEBI and exchanges.",
-    ctaLabel: "Upcoming IPO Pipeline",
-    ctaHref: "/ipos/upcoming-ipo",
+      "PhonePe paused its IPO in March 2026 because of weak markets. On 8 December 2026 it added new results to its draft papers. An updated draft and then the final offer document (RHP) must follow. The RHP gives the dates, price band and lot size.",
+    ctaLabel: "IPOs expected in 2027",
+    ctaHref: "/ipos/upcoming-ipo-2027",
   },
   details: [
-    { label: "Company Name", value: "PhonePe Limited" },
-    { label: "Majority Shareholder", value: "Walmart Inc." },
-    { label: "Filing Status", value: "UDRHP + H1 FY27 financial addendums filed" },
-    { label: "Issue Structure", value: "Predominantly Offer for Sale (OFS)" },
-    { label: "Target Valuation", value: "$12 billion – $15 billion" },
-    { label: "Est. Timing", value: "Early 2027 (February – March 2027 tentative)" },
-    { label: "Price Band & Lot Size", value: "Not announced yet (awaits RHP)" },
+    { label: "Company", value: "PhonePe Limited" },
+    { label: "Main owner", value: "Walmart, through WM Digital Commerce Holdings" },
+    { label: "Issue type", value: "Offer for sale only, up to 5,06,60,446 shares" },
+    { label: "Walmart's part", value: "Up to 4.59 crore shares, about 9% of PhonePe" },
+    { label: "Other sellers", value: "Tiger Global and Microsoft, selling their full holdings" },
+    { label: "Reported value of PhonePe", value: "$10 billion to $15 billion (media reports, not confirmed)" },
+    { label: "Draft papers", value: "Updated draft January 2026; new results added 8 December 2026" },
+    { label: "Price band and lot size", value: "Not announced" },
   ],
+  financials: [
+    { metric: "Revenue from operations (₹ crore)", fy24: "5,064", fy25: "7,115", fy26: "7,920", h1fy27: "4,889" },
+    { metric: "Profit or loss (₹ crore)", fy24: "−1,996", fy25: "−1,727", fy26: "−2,792", h1fy27: "201.2" },
+  ],
+  aboutTitle: "How PhonePe makes money",
   aboutParagraphs: [
-    "PhonePe is India's highest-volume UPI payments platform, expanding steadily beyond consumer payments into merchant credit distribution, insurance broking, wealth management (Share.Market), and Indus Appstore.",
-    "During H1 FY27, PhonePe achieved a milestone group-level net profit—strengthening its equity story ahead of a revived early-2027 listing window after postponing earlier in 2026.",
+    "PhonePe is India's largest UPI app. It handled 45.3% of UPI payments on NPCI-listed apps in October 2026, ahead of Google Pay at 32.1%. It earns from shop payments, loans, insurance and investing.",
+    "PhonePe made its first half-year profit, ₹201.2 crore, in April to September 2026. Lending grew fastest: that income rose 143% to ₹901.9 crore. Shop payments brought in ₹2,161 crore.",
+    "Since 15 October 2026, shops pay a fee of 0.4% on many UPI payments above ₹2,000. Small shops are exempt, and customers do not pay it. Before that, UPI payments had carried no such fee since 2020.",
   ],
   strengths: [
-    "Dominant #1 UPI market share and deep merchant & rural consumer reach across India.",
-    "Milestone H1 FY27 net profitability with fast-scaling credit & financial-services distribution.",
-    "Strong anchor backing from majority owner Walmart.",
+    "PhonePe had 259 million monthly active users on 30 September 2026.",
+    "PhonePe's lending income more than doubled in a year.",
+    "PhonePe reported ₹7,354.5 crore in bank balances and investments on 30 September 2026.",
   ],
   risks: [
-    "Predominantly OFS structure sends proceeds to exiting holders rather than PhonePe's balance sheet.",
-    "NPCI market-share cap deadlines and zero-MDR UPI policies limit core transaction monetization.",
-    "RHP timeline remains sensitive to global equity volatility.",
+    "NPCI plans to cap any one app at 30% of UPI payments. PhonePe is above that, and the deadline is 31 December 2026 unless it is extended again.",
+    "PhonePe has shown a profit for only one half-year so far.",
+    "The IPO brings no money into PhonePe.",
   ],
   registrar: {
-    name: "BSE / Official RHP Registrar (TBA)",
+    name: "BSE status page",
     url: OFFICIAL_REGISTRARS.bse.url,
     steps: [
-      "PhonePe has not yet set bidding dates; registrar assignment confirms in the RHP.",
-      "Track CoinMind or BSE India's upcoming public issues list for confirmed RHP dates.",
+      "There is no PhonePe allotment to check yet, because bidding has not opened.",
+      "When it opens, the final offer document (RHP) will name the registrar.",
+      "After bidding closes, check with your PAN on the registrar's site or on BSE.",
     ],
   },
   faqs: [
     {
-      q: "When is the PhonePe IPO expected to launch now?",
-      a: "Following UDRHP addendums reporting H1 FY27 group profitability, market reports expect PhonePe to target a February–March 2027 launch, pending final RHP filing.",
+      q: "Why was the PhonePe IPO postponed in 2026?",
+      a: "PhonePe paused the plan in March 2026, when share markets were unsettled by the conflict in West Asia. It restarted in December 2026 by adding its new results to the draft papers.",
     },
     {
-      q: "Has PhonePe announced a price band or lot size?",
-      a: "No. Official price band and lot size are confirmed only when the Red Herring Prospectus (RHP) is published.",
+      q: "Can I buy PhonePe shares before the IPO?",
+      a: "Not on any stock exchange. Be careful with websites or messages that offer early PhonePe shares or guaranteed allotment. IPO applications go only through your bank or broker once bidding opens.",
+    },
+    {
+      q: "Are PhonePe's founders selling shares in the IPO?",
+      a: "No. Reports on the draft papers say the founders are not selling. Walmart, Tiger Global and Microsoft are.",
     },
   ],
+  sources: [
+    { label: "Entrackr: PhonePe H1 FY27 results", href: "https://entrackr.com/fintrackr/phonepe-posts-rs-201-cr-net-profit-in-h1-fy27-revenue-grows-25-12879242" },
+    { label: "Inc42: PhonePe eyes IPO by March 2027", href: "https://inc42.com/buzz/with-upi-mdr-clarity-phonepe-eyes-ipo-by-march-2027/" },
+    { label: "Indian Startup News: PhonePe may list in late January", href: "https://indianstartupnews.com/news/phonepe-may-list-in-late-january-at-a-valuation-of-up-to-15-billion-after-achieving-profitability-12898637" },
+  ],
   relatedLinks: [
+    { label: "IPOs expected in 2027", href: "/ipos/upcoming-ipo-2027" },
     { label: "Razorpay IPO", href: "/ipos/razorpay-ipo" },
-    { label: "Zepto IPO Pipeline", href: "/ipos/zepto-ipo" },
-    { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo" },
+    { label: "Zepto IPO", href: "/ipos/zepto-ipo" },
+    { label: "IPO calendar", href: "/ipos" },
+    { label: "What is an IPO?", href: "/glossary/ipo" },
   ],
   datePublished: "2026-09-16",
-  dateModified: "2026-12-18",
-  headline: "PhonePe IPO Update: H1 FY27 Net Profit Addendum & Early 2027 Outlook",
-  articleDescription:
-    "PhonePe IPO latest Dec 2026 update: UDRHP financial addendums, H1 FY27 net profit milestone, OFS structure & Feb–Mar 2027 outlook.",
+  dateModified: "2026-12-24",
+  headline: "PhonePe IPO: Date, Size, Price Band and Latest Status",
+  articleDescription: DESCRIPTION,
 };
 
 export default function PhonepeIpoPage() {

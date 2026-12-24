@@ -1,155 +1,93 @@
-import VsBand from "@/components/VsBand";
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
-import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
-import Link from "next/link";
-import FaqAccordion from "@/components/FaqAccordion";
+import ComparePage, { compareMetadata, CompareSection, InlineLink, type CompareMeta } from "@/components/compare/ComparePage";
 
-export const metadata: Metadata = {
-  title: { absolute: "NPS Tier 1 vs Tier 2 (2026): Tax Benefits, Lock-In & Rules" },
-  description: "NPS Tier 1 vs Tier 2: key differences in lock-in, tax benefits (80CCD(1B) & 80CCD(2)), withdrawal rules and when to use each account.",
-  keywords: ["nps tier 1 vs tier 2", "nps tier 2 tax benefits", "nps withdrawal rules", "nps 80ccd 1b"],
-  alternates: { canonical: `${site.url}/comparisons/nps-tier-1-vs-tier-2` },
-  openGraph: {
-    locale: "en_IN",
-    title: "NPS Tier 1 vs Tier 2 - Difference, Tax & Which to Use",
-    description: "NPS Tier 1 vs Tier 2: key differences in lock-in, tax benefits, withdrawal rules and when to use each account. Complete guide for Indian investors.",
-    url: `${site.url}/comparisons/nps-tier-1-vs-tier-2`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "NPS Tier 1 vs Tier 2 - Difference, Tax & Which to Use",
-    description: "NPS Tier 1 vs Tier 2: key differences in lock-in, tax benefits, withdrawal rules and when to use each account. Complete guide for Indian investors.",
-    images: ["/opengraph-image"],
-  },
+const META: CompareMeta = {
+  path: "/comparisons/nps-tier-1-vs-tier-2",
+  title: "NPS Tier 1 vs Tier 2: Difference, Tax, Withdrawal",
+  desc: "NPS Tier 1 is a locked pension account with tax benefits. Tier 2 lets you withdraw any time but gives no deduction. Rules and a worked example for 2026.",
+  keywords: ["nps tier 1 vs tier 2", "difference between nps tier 1 and tier 2", "nps tier 2 tax benefits", "nps tier 2 withdrawal"],
 };
 
-const TABLE = [
-  { param: "Purpose", t1: "Retirement savings (mandatory)", t2: "Flexible savings / investment account" },
-  { param: "Eligibility", t1: "All Indian citizens 18-70", t2: "Must have an active Tier 1 account first" },
-  { param: "Minimum contribution", t1: "₹500/contribution; ₹1,000/year minimum", t2: "₹250/contribution; no annual minimum" },
-  { param: "Lock-in", t1: "Until age 60 (with limited partial withdrawals)", t2: "No lock-in - full withdrawal anytime" },
-  { param: "Tax deduction (employee)", t1: "80CCD(1): up to ₹1.5L (part of 80C limit)", t2: "None - no tax deduction" },
-  { param: "Extra deduction", t1: "80CCD(1B): additional ₹50,000 (over 80C)", t2: "None" },
-  { param: "Employer contribution", t1: "80CCD(2): up to 10% of salary deductible (new regime eligible)", t2: "Not applicable" },
-  { param: "Tax on withdrawal", t1: "60% lumpsum tax-free at 60; 40% must buy annuity (taxable)", t2: "Gains taxed as per applicable slab (debt fund rules apply)" },
-  { param: "Partial withdrawal", t1: "After 3 years: up to 25% of own contributions for specific reasons", t2: "Full withdrawal at any time, no restrictions" },
-  { param: "Investment options", t1: "Auto choice or Active choice (E, C, G, A asset classes)", t2: "Same as Tier 1 (E, C, G asset classes)" },
-  { param: "Account closing", t1: "At 60 or after 20 years; before 60 only 20% lumpsum", t2: "Anytime - no penalty" },
-  { param: "Pension / annuity", t1: "40% must go to annuity at 60 (monthly pension)", t2: "No annuity requirement" },
-];
+export const metadata = compareMetadata(META);
 
-const NPS_FAQS = [
+const FAQS = [
   {
-    q: "Can I open an NPS Tier 2 account without NPS Tier 1?",
-    a: "No. An active NPS Tier 1 account is mandatory before you can open an NPS Tier 2 account.",
+    q: "Can I open NPS Tier 2 without Tier 1?",
+    a: "No. You need an active Tier 1 account first. If you close Tier 1, Tier 2 is closed too.",
   },
   {
-    q: "Are there any tax benefits on NPS Tier 2 for private employees?",
-    a: "No. Private sector and self-employed subscribers receive no Section 80C or 80CCD tax deduction on Tier 2 contributions, and gains are taxed at slab rates. Only Central Government employees get Section 80C benefit on Tier 2 with a 3-year lock-in.",
-  },
-  {
-    q: "What is the total tax deduction available in NPS Tier 1?",
-    a: "Tier 1 allows ₹1.5L under 80CCD(1) within 80C, an extra ₹50,000 under 80CCD(1B), and employer contribution under 80CCD(2) (eligible even in the New Tax Regime).",
+    q: "Can I move money from Tier 2 to Tier 1?",
+    a: "Yes. You can transfer money from Tier 2 to Tier 1 at any time. It then follows Tier 1 rules, including the lock-in. You cannot move money from Tier 1 to Tier 2.",
   },
 ];
 
 export default function NpsTier1VsTier2Page() {
-  const schema = graph([
-    article(
-      "NPS Tier 1 vs Tier 2 (2026): Tax Benefits, Lock-In & Rules",
-      "Comparison of NPS Tier 1 and Tier 2 accounts in India.",
-      "2026-11-25"
-    ),
-    breadcrumb([
-      { name: "Home", path: "/" },
-      { name: "Comparisons", path: "/comparisons" },
-      { name: "NPS Tier 1 vs Tier 2", path: "/comparisons/nps-tier-1-vs-tier-2" },
-    ]),
-    faqPage(NPS_FAQS),
-  ]);
-
   return (
-    <main className="cmp container-main py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mb-2">
-        <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← Comparison Engine</Link>
-      </div>
-      <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">NPS Tier 1 vs Tier 2</h1>
-      <p className="mt-3 text-ink-soft">NPS has two account types. Tier 1 is the main pension account - locked in till 60 with powerful tax benefits. Tier 2 is a flexible investment account with no lock-in but no tax perks.</p>
-
-      <VsBand sides={["Tier I", "Tier II"]} />
-
-      {/* Key insight */}
-      <div className="mt-6 rounded-xl border border-forest/30 bg-forest-soft p-5">
-        <p className="text-sm font-semibold text-forest-deep mb-1">Quick answer</p>
-        <p className="text-sm text-forest-deep">Tier 1 is for retirement savings - it has all the tax benefits but locks your money. Tier 2 is like a mutual fund with NPS's investment options - useful for medium-term goals, but gives no tax deduction (except for government employees under a special rule).</p>
-      </div>
-
-      {/* Full comparison table */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-4">Tier 1 vs Tier 2 - full comparison</h2>
-        <div className="rounded-xl border border-line overflow-hidden">
-          <table className="w-full text-sm">
-            <thead><tr className="bg-paper-2">
-              <th className="text-left px-4 py-3 text-ink-soft w-1/3">Parameter</th>
-              <th className="text-left px-4 py-3 text-forest font-semibold w-1/3">Tier 1</th>
-              <th className="text-left px-4 py-3 text-brass font-semibold w-1/3">Tier 2</th>
-            </tr></thead>
-            <tbody>
-              {TABLE.map((r, i) => (
-                <tr key={r.param} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft font-medium">{r.param}</td>
-                  <td className="px-4 py-2.5 text-ink">{r.t1}</td>
-                  <td className="px-4 py-2.5 text-ink">{r.t2}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* Tax benefit breakdown */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-3">NPS Tier 1 tax benefits (full picture)</h2>
-        <div className="space-y-3">
-          {[
-            { section: "80CCD(1)", limit: "₹1,50,000", note: "Self contribution, part of overall 80C limit" },
-            { section: "80CCD(1B)", limit: "+₹50,000", note: "Additional - OVER and ABOVE the 80C limit" },
-            { section: "80CCD(2)", limit: "10% of basic salary", note: "Employer contribution - also deductible in the new tax regime" },
-          ].map((r) => (
-            <div key={r.section} className="flex items-start gap-4 rounded-xl border border-line bg-card p-4">
-              <div className="shrink-0 rounded-lg bg-forest px-2.5 py-1 text-white text-xs font-bold">{r.section}</div>
-              <div>
-                <p className="font-semibold text-ink text-sm">{r.limit}</p>
-                <p className="text-xs text-ink-soft">{r.note}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 text-xs text-ink-faint">A salaried employee with a 10% employer NPS contribution at ₹1L/month basic can save ₹12L + ₹1.5L + ₹50K = ₹2L in deductions per year via NPS (employer + 80CCD(1B) only).</p>
-      </section>
-
-      <section className="mt-8 rounded-xl bg-paper-2 border border-line p-5">
-        <p className="font-semibold text-ink mb-2">When to use Tier 2</p>
-        <p className="text-sm text-ink-soft">Tier 2 is useful for government employees (Central Government employees get Tier 2 as a tax-saving option under Section 80C with a 3-year lock-in). For private sector employees, Tier 2 is mostly a curiosity - a liquid investment with NPS fund management, but no tax edge over a regular mutual fund.</p>
-      </section>
-
-      <section className="mt-8 space-y-3">
-        <h2 className="font-display text-xl text-ink">NPS Tier 1 vs Tier 2 FAQs</h2>
-        <FaqAccordion items={NPS_FAQS} />
-      </section>
-
-      <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">
-        {[
-          { label: "NPS vs EPF", href: "/comparisons/nps-vs-epf" },
-          { label: "PPF vs NPS", href: "/comparisons/ppf-vs-nps" },
-          { label: "Old vs New Regime", href: "/comparisons/old-vs-new-tax-regime" },
-        ].map((l) => (
-          <Link key={l.href} href={l.href} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors">{l.label}</Link>
-        ))}
-      </div>
-    </main>
+    <ComparePage
+      meta={META}
+      crumb="NPS Tier 1 vs Tier 2"
+      h1="NPS Tier 1 vs Tier 2: what is the difference?"
+      lead="NPS Tier 1 is the pension account. It gives tax benefits and is locked until 60 for most people. NPS Tier 2 is an optional add-on with the same fund managers. You can withdraw from it on any day, but it gives no tax deduction, except to central government staff who choose a 3-year lock-in."
+      sides={["Tier 1", "Tier 2"]}
+      sources="PFRDA exit rules amended 16 December 2025, Income Tax Department"
+      verdict={
+        <>
+          <strong>Tier 1</strong> suits retirement savings and employer contributions. <strong>Tier 2</strong> suits someone who already has Tier 1 and wants its low-cost funds without a lock-in. For a tax benefit, only Tier 1 helps most people.
+        </>
+      }
+      example={{
+        heading: "₹50,000 a year for 20 years in Tier 1 and in Tier 2",
+        intro: "Both accounts earn 10% a year in this example and grow to ₹31.50 lakh. The difference is tax and access. The tax rate used is 30% plus cess.",
+        head: ["Point", "Tier 1", "Tier 2"],
+        rows: [
+          ["Tax saved while investing (old regime)", "₹15,600 a year, ₹3.12 lakh in all", "Nil"],
+          ["Tax-free lump sum", "₹18.90 lakh (60%)", "Nil; your gain is taxed"],
+          ["Taxed lump sum", "₹6.30 lakh (20%)", "₹31.50 lakh, or about ₹24.79 lakh after tax"],
+          ["Must buy a pension", "₹6.30 lakh (20%)", "Nil"],
+        ],
+        note: (
+          <>
+            In the new regime your own Tier 1 deposit saves no tax, so the first row becomes nil. Try other amounts in the <InlineLink href="/calculators/nps">NPS calculator</InlineLink>.
+          </>
+        ),
+      }}
+      table={{
+        heading: "NPS Tier 1 vs Tier 2: main differences",
+        head: ["Point", "Tier 1", "Tier 2"],
+        rows: [
+          ["Purpose", "Retirement pension", "Flexible investment"],
+          ["Who can open it", "Citizens aged 18 or above", "Only someone with an active Tier 1"],
+          ["Yearly minimum", "₹1,000", "None"],
+          ["Withdrawal", "Up to 25% of your own contributions, at most 4 times before 60, at least 4 years apart", "Any amount on any working day"],
+          ["Your own deduction (old regime)", "Within the 80C limit, plus ₹50,000 under 80CCD(1B)", "None, except the central government 3-year option"],
+          ["Employer deduction", "Up to 14% of basic pay in the new regime; 10% in the old regime for private staff", "None"],
+          ["At exit (non-government)", "Up to 80% lump sum, 60% of it tax-free; at least 20% for a pension", "Full amount"],
+          ["At exit (government)", "Up to 60% lump sum; at least 40% for a pension", "Full amount"],
+          ["Tax on gains", "None while invested", "Commonly taxed at your slab rate when you withdraw"],
+        ],
+      }}
+      chooseHeading="When to use Tier 1 and when to use Tier 2"
+      choose={[
+        { title: "Tier 1 fits when", items: ["you are saving for life after 60", "your employer contributes to NPS", "you file under the old regime and want the extra ₹50,000 deduction"] },
+        { title: "Tier 2 fits when", items: ["you may need the money before 60", "you already run Tier 1 and like its funds", "you are a central government employee using the 3-year tax-saver option"] },
+      ]}
+      faqHeading="NPS Tier 1 vs Tier 2: common questions"
+      faqs={FAQS}
+      links={[
+        { label: "NPS vs EPF", href: "/comparisons/nps-vs-epf" },
+        { label: "PPF vs NPS", href: "/comparisons/ppf-vs-nps" },
+        { label: "NPS explained", href: "/blog/nps-explained" },
+        { label: "Retirement calculator", href: "/calculators/retirement" },
+      ]}
+      note="The 10% return is an example, not a forecast. The Income-tax Act has no separate rule for Tier 2 gains, so confirm the treatment with a tax adviser."
+    >
+      <CompareSection heading="How much tax can NPS Tier 1 save?">
+        <p>Tier 1 has three separate deductions. The first is up to 10% of salary inside the ₹1.5 lakh 80C limit. The second is ₹50,000 more under 80CCD(1B). Both need the old regime. The third is the employer&apos;s contribution under 80CCD(2), which works in both regimes.</p>
+        <p>On a basic salary of ₹1 lakh a month in the new regime, a 14% employer contribution is ₹1.68 lakh a year. It saves about ₹52,400 in the 30% slab.</p>
+      </CompareSection>
+      <CompareSection heading="Can you leave Tier 1 before 60?">
+        <p>Yes, with limits. A non-government member who joined on their own can take a normal exit after 15 years of membership. If you leave before that, at least 80% must buy a pension, unless the balance is ₹5 lakh or less, when you can take it all.</p>
+        <p>If your NPS came through an employer, the 15-year route does not apply in the same way. Ask your employer or the record-keeping agency before planning around it.</p>
+      </CompareSection>
+    </ComparePage>
   );
 }

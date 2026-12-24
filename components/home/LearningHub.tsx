@@ -5,11 +5,11 @@ import s from "./home.module.css";
 const CATEGORIES = ["Investing", "Tax", "Personal Finance", "Credit", "AI + Money", "AI Tools"];
 
 const FEATURED_SLUGS = [
-  "youtube-1-million-subscribers-and-100m-views-income-india",
   "belated-vs-revised-itr-31-december-2026-deadline",
+  "ctc-vs-in-hand-salary",
   "year-end-tax-saving-plan-fy-2026-27",
-  "itr-processing-time-status-2026",
-  "sbi-vs-hdfc-vs-icici-comparison",
+  "income-tax-refund-status",
+  "epf-withdrawal-online-2026",
   "youtube-earnings-per-million-views-india",
 ];
 
@@ -22,15 +22,10 @@ export default function LearningHub() {
       <div className={s.guides}>
         <div className={s.ghead}>
           <p className={s.kicker}>Guides</p>
-          <h2 className={s.h2}>Guides That Build Financial Confidence</h2>
-          <p className={s.sub}>Practical, jargon-free guides written for India.</p>
-          <details className={s.more}>
-            <summary>More about this</summary>
-            <p>Numbers alone do not build financial literacy. Our guides explain the concepts behind each calculator, from how SIP compounding works to which tax-saving instruments suit different income brackets, so you understand the why behind every decision you make.</p>
-          </details>
+          <h2 className={s.h2}>Money guides in plain English</h2>
+          <p className={s.sub}>Tax, salary, PF and investing, explained step by step for India.</p>
           <div className={s.gbtns}>
             <Link href="/blog" className={s.btn}>View all guides</Link>
-            <Link href="/blog" className={s.textLink}>Browse All {posts.length} Guides</Link>
               </div>
           <details className={s.more}>
             <summary>Topics</summary>

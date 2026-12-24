@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { ABOUT } from "@/lib/seo";
+import { ORG_ID, WEBSITE_ID, breadcrumb, graph } from "@/lib/ld";
 import { calculators, indexablePosts } from "@/lib/data";
 import { GLOSSARY } from "@/lib/glossary";
 import { Shield, Calculator, Users, ExternalLink } from "lucide-react";
@@ -19,18 +20,16 @@ const NUMBERS = [
 ];
 
 export default function Page() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    mainEntity: {
-      "@type": "Person",
-      name: site.author.fullName,
-      jobTitle: site.author.role,
-      description: site.author.bio,
+  const jsonLd = graph([
+    {
+      "@type": "AboutPage",
+      name: `About ${site.name}`,
       url: `${site.url}/about`,
-      worksFor: { "@type": "Organization", name: site.name, url: site.url },
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": ORG_ID },
     },
-  };
+    breadcrumb([{ name: "Home", path: "/" }, { name: "About" }]),
+  ]);
   const initials = `${site.author.firstName[0]}${site.author.lastName[0]}`;
 
   return (
@@ -41,19 +40,19 @@ export default function Page() {
       <div className={s.wrap}>
         <section className={s.hero}>
           <span className={s.ring} aria-hidden="true" />
-          <span className={s.pill}>About CoinMind · Independent Indian Personal Finance</span>
+          <span className={s.pill}>About CoinMind · Independent finance site, India</span>
           <h1 className={s.h1}>
-            We build tools that help you understand your money - without the jargon, sales pitch, or paywall.
+            Free money calculators and guides for India
           </h1>
           <p className={s.lede}>
-            Free calculators, guides and tools for every Indian financial decision. Every formula is documented, every source is cited, no login required.
+            CoinMind is an independent site run by {site.author.fullName}. It has free calculators and plain guides on tax, loans, savings and investing. There is no login and no paywall, and ads pay for it.
           </p>
           <div className={s.actions}>
             <Link href="/authors/sahil" className={s.ghost}>
               <Users size={16} aria-hidden="true" /> Meet the author
             </Link>
             <Link href="/calculators" className={s.solid}>
-              <Calculator size={16} aria-hidden="true" /> Free Calculators
+              <Calculator size={16} aria-hidden="true" /> See the calculators
             </Link>
         </div>
       </section>
@@ -84,10 +83,10 @@ export default function Page() {
               <Link href={`/authors/sahil`} className={s.link}>
                   {site.author.fullName}
                 </Link>
-                , who is pursuing the Chartered Accountancy (CA) Final. Every calculator, guide and comparison is researched, written and fact-checked by a human - AI is a research and drafting aid only and never publishes content unedited.
+                , a {site.author.credential}. He is responsible for every page. AI tools help with research, drafting and code.
               </p>
             <p>
-              Based in {site.author.location}. Self-funded, independent. We take no investment, sponsorship or paid placement from any financial product or company.
+              He is based in {site.author.location}. No bank, broker, fund house or lender pays for a review or a ranking on the site.
               </p>
             <Link href="/authors/sahil" className={s.more}>
               Full author profile <ExternalLink size={15} aria-hidden="true" />
@@ -97,39 +96,39 @@ export default function Page() {
 
         {/* Story */}
         <section className={s.story}>
-          <h2 className={s.h2Big}>Why We Built CoinMind: The Problem with Indian Finance Portals</h2>
+          <h2 className={s.h2Big}>Why the site exists</h2>
           <div className={s.cols}>
             <p>
-                Personal finance in India has historically been surrounded by two extremes: aggressive sales pitches disguised as educational articles, and dense statutory jargon that leaves everyday taxpayers confused. Most commercial portals require phone numbers, email addresses, and OTPs before revealing an EMI projection or tax breakdown, subsequently passing user leads to loan distributors or insurance brokers.
+                Some finance sites ask for a phone number before they show you an EMI or a tax figure. CoinMind does not. You enter your numbers, get the answer and leave.
               </p>
             <p>
-                CoinMind was built to provide a clean, unbiased alternative. We believe every salaried individual, small business owner, and investor in India deserves access to accurate, transparent financial mathematics without paying with their privacy or dealing with sales spam.
+                The guides explain the rule behind the number, such as why a ₹12.75 lakh salary pays no income tax in the new regime, so that you can check it yourself or ask a professional a better question.
               </p>
             </div>
         </section>
 
         {/* Timeline: how calculators are verified */}
         <section className={s.verify}>
-          <h2 className={s.h2}>How Our Calculators Are Built and Verified</h2>
+          <h2 className={s.h2}>How the calculators are made</h2>
           <p className={s.verifyLede}>
-            Accuracy in financial computation is non-negotiable. An incorrect tax slab or an improperly compounded annuity formula can lead to real-world planning mistakes. To guarantee absolute precision, our engineering and editorial team follows a rigorous 3-step validation framework:
+            Each calculator uses a standard formula and the current official rate. We still make mistakes. In December 2026 we fixed errors in take-home salary, gold, silver and fuel figures and listed them on the corrections page.
               </p>
           <InView className={s.timeline}>
             <span className={s.line} aria-hidden="true" />
             <div className={s.step} style={{ ["--i" as string]: 0 }}>
               <span className={s.dot} aria-hidden="true" />
-              <h3>1. Statutory Sourcing</h3>
-              <p>Formulas are taken directly from legislative acts (Income Tax Act 1961, RBI Master Directions, AMFI Guidelines, and Central Board of Direct Taxes notifications).</p>
+              <h3>1. Start from the official rule</h3>
+              <p>Tax slabs come from the Income Tax Department, PF rules from EPFO and lending rules from the RBI.</p>
             </div>
             <div className={s.step} style={{ ["--i" as string]: 1 }}>
               <span className={s.dot} aria-hidden="true" />
-              <h3>2. Dual Implementation</h3>
-              <p>Calculations are independently verified using automated unit test suites in TypeScript and cross-checked against official government calculators.</p>
+              <h3>2. State the assumptions</h3>
+              <p>The methodology page gives the formula for the main calculators and what each one leaves out.</p>
             </div>
             <div className={s.step} style={{ ["--i" as string]: 2 }}>
               <span className={s.dot} aria-hidden="true" />
-              <h3>3. Annual Budget Audits</h3>
-              <p>Following every Union Budget and RBI Monetary Policy announcement, our team reviews tax slabs, surcharge rates, standard deduction caps, and repo rate linkages.</p>
+              <h3>3. Check again after changes</h3>
+              <p>The Union Budget, RBI policy meetings and quarterly savings rate notices are the main times to recheck figures.</p>
             </div>
           </InView>
         </section>
@@ -137,41 +136,44 @@ export default function Page() {
         {/* Values */}
         <div className={s.values}>
           <section className={`${s.value} ${s.ink}`}>
-            <h2 className={s.h2}>Privacy by Design: Zero Gated Tools &amp; Client-Side Execution</h2>
+            <h2 className={s.h2}>Your figures</h2>
             <p>
-                Our calculators—including our SIP, EMI, Income Tax, HRA, and PPF calculators—run directly inside your web browser using modern client-side JavaScript. When you enter your salary, rent, loan balance, or monthly SIP amount, that information stays strictly inside your browser. We do not store, log, or transmit your confidential financial inputs to any remote server or marketing database.
+                Calculators run in your browser and we do not save what you enter. Some, such as SIP and income tax, add your figures to the page address so you can share the result.
               </p>
             <p>
-                There are no mandatory accounts, no credit card requirements, no paywalls, and no locked PDF downloads on CoinMind. Every feature is accessible to all visitors free of charge.
+                The AI tools are different: they send your text to an outside AI service. The{" "}
+              <Link href="/privacy" className={s.link}>privacy policy</Link>{" "}
+              explains both, along with analytics and ads.
               </p>
           </section>
 
           <section className={`${s.value} ${s.gold}`}>
-            <h2 className={s.h2}>How We Fund CoinMind</h2>
+            <h2 className={s.h2}>How the site is paid for</h2>
             <p>
-                {site.name} is free to use and will always remain free. We fund server hosting, continuous development, and research through Google AdSense and occasional affiliate links. If you click an affiliate link and make a purchase, we may earn a small referral commission at no additional cost to you.
+                {site.name} is free to use. Google AdSense ads pay for it. The calculators carry no affiliate offers today.
               </p>
             <p>
-              Crucially, commercial relationships never influence our editorial stance, calculator outcomes, or ratings. We do not accept sponsored reviews, pay-to-play rankings, or promotional articles from financial institutions.
+              We do not accept payment for reviews, rankings or articles, and an ad on a page is not our recommendation.
               </p>
             <Link href="/affiliate-disclosure" className={s.more}>
-              Full affiliate disclosure <ExternalLink size={15} aria-hidden="true" />
+              Affiliate disclosure <ExternalLink size={15} aria-hidden="true" />
               </Link>
           </section>
 
           <section className={`${s.value} ${s.paper}`}>
-            <h2 className={s.h2}>Open Transparency &amp; Corrections</h2>
+            <h2 className={s.h2}>Mistakes and corrections</h2>
             <p>
-                We believe in full transparency. When statutory regulations change or if a minor calculation bug is identified, we document the update openly on our public corrections log.
+                If an error changed a number or a rule, we fix it and list it with the date. Tell us about one at{" "}
+              <a href={`mailto:${site.email}`} className={s.link}>{site.email}</a>.
               </p>
             <div className={s.chips}>
                 {[
-                  { label: "Formulas documented", href: "/methodology" },
-                  { label: "Sources cited", href: "/sources" },
-                  { label: "Errors logged publicly", href: "/corrections" },
+                  { label: "Formulas", href: "/methodology" },
+                  { label: "Official sources", href: "/sources" },
+                  { label: "Corrections", href: "/corrections" },
                 ].map((item) => (
                 <Link key={item.href} href={item.href} className={s.chip}>
-                    ✓ {item.label}
+                    {item.label}
                   </Link>
                 ))}
               </div>
@@ -184,7 +186,7 @@ export default function Page() {
                 <div>
             <p className={s.noteHead}>{site.author.sebiDisclaimer}</p>
             <p>
-                    Everything on {site.name} is educational information to help you understand your options. For decisions that materially affect your money, consider speaking to a qualified professional.{" "}
+                    {site.name} gives general information. For a large money decision, speak to a qualified professional.{" "}
               <Link href="/disclaimer" className={s.link}>Full disclaimer →</Link>
                   </p>
                 </div>

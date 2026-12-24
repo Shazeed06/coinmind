@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { CheckCircle2, AlertCircle, ExternalLink, ArrowRight, ShieldCheck } from "lucide-react";
 import { site } from "@/lib/site";
+import { authorRef, publisherRef } from "@/lib/ld";
 import FaqAccordion from "@/components/FaqAccordion";
 import IpoDematCta from "@/components/IpoDematCta";
 import { connection } from "next/server";
@@ -79,14 +81,24 @@ export type IpoPageConfig = {
   articleDescription: string;
 };
 
-export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
+export default async function IpoDetailPage({
+  data,
+  extraSection,
+}: {
+  data: IpoPageConfig;
+  /** Page-specific card, shown after the business overview. */
+  extraSection?: ReactNode;
+}) {
   let { status, statusLabel } = data;
   if (data.dates) {
     // Render per request: a prerendered page would keep the status it had on deploy day.
     await connection();
+    // eslint-disable-next-line react-hooks/purity -- server component, after connection()
     status = ipoPhase(data.dates, Date.now());
     statusLabel = phaseLabel(data.dates, status);
   }
+  // With no timetable there is no allotment to check yet.
+  const hasAllotment = status !== "Upcoming" || data.dates !== undefined;
   const url = `${site.url}/ipos/${data.slug}`;
 
   const articleLd = {
@@ -95,8 +107,9 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
     headline: data.headline,
     description: data.articleDescription,
     url,
-    author: { "@type": "Person", name: site.author.fullName, url: `${site.url}/authors/${site.author.slug}` },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    image: `${site.url}/opengraph-image`,
+    author: authorRef(),
+    publisher: publisherRef(),
     datePublished: data.datePublished,
     dateModified: data.dateModified,
     mainEntityOfPage: url,
@@ -199,7 +212,7 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
           {/* GEO Quick Answer Block */}
           <div className="mt-6 rounded-2xl border border-line border-l-4 border-l-gold bg-paper-2/60 p-4 sm:p-5">
             <p className="text-[11px] font-bold uppercase tracking-wider text-gold-ink mb-1">
-              Quick Summary
+              Quick summary
             </p>
             <p className="text-sm text-ink leading-relaxed">{data.quickAnswer}</p>
           </div>
@@ -241,7 +254,7 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
           <div className="rounded-[24px] bg-white border border-line overflow-hidden">
             <div className="px-6 py-4 border-b border-line bg-paper-2/70">
               <h2 className="font-display text-lg font-semibold text-ink">
-                {data.companyName} IPO Key Details
+                {data.companyName} IPO key details
               </h2>
             </div>
             <div className="overflow-x-auto">
@@ -266,7 +279,7 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
               {data.timeline && data.timeline.length > 0 && (
                 <div className="rounded-[24px] bg-white border border-line p-6">
                   <h2 className="font-display text-lg font-semibold text-ink mb-4">
-                    IPO Schedule &amp; Important Dates
+                    {data.companyName} IPO dates
                   </h2>
                   <ol className="space-y-3">
                     {data.timeline.map((step, i) => (
@@ -292,7 +305,7 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
               {data.lots && data.lots.length > 0 && (
                 <div className="rounded-[24px] bg-white border border-line p-6">
                   <h2 className="font-display text-lg font-semibold text-ink mb-4">
-                    Lot Size &amp; Investment Calculator
+                    {data.companyName} IPO lot size and cost
                   </h2>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
@@ -326,7 +339,7 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
             <div className="rounded-[24px] bg-white border border-line overflow-hidden">
               <div className="px-6 py-4 border-b border-line bg-paper-2/70">
                 <h2 className="font-display text-lg font-semibold text-ink">
-                  Financial Snapshot (Reported Figures)
+                  {data.companyName} financials
                 </h2>
               </div>
               <div className="overflow-x-auto">
@@ -359,7 +372,7 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
           {/* Business Overview */}
           <div className="rounded-[24px] bg-white border border-line p-6 sm:p-7 space-y-3">
             <h2 className="font-display text-xl font-semibold text-ink">
-              {data.aboutTitle ?? `About ${data.companyName} & Business Model`}
+              {data.aboutTitle ?? `What ${data.companyName} does`}
             </h2>
             {data.aboutParagraphs.map((p, idx) => (
               <p key={idx} className="text-sm sm:text-[15px] text-ink-soft leading-relaxed">
@@ -368,12 +381,14 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
             ))}
           </div>
 
+          {extraSection}
+
           {/* Strengths & Risks */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="rounded-[24px] bg-white border border-line p-6">
               <div className="flex items-center gap-2 mb-3">
                 <CheckCircle2 className="h-5 w-5 text-gold-ink shrink-0" />
-                <h2 className="font-display text-lg font-semibold text-ink">Key Strengths</h2>
+                <h2 className="font-display text-lg font-semibold text-ink">Key strengths</h2>
               </div>
               <ul className="space-y-2.5">
                 {data.strengths.map((item, i) => (
@@ -388,7 +403,7 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
             <div className="rounded-[24px] bg-white border border-line p-6">
               <div className="flex items-center gap-2 mb-3">
                 <AlertCircle className="h-5 w-5 text-ink shrink-0" />
-                <h2 className="font-display text-lg font-semibold text-ink">Key Risks to Weigh</h2>
+                <h2 className="font-display text-lg font-semibold text-ink">Key risks</h2>
               </div>
               <ul className="space-y-2.5">
                 {data.risks.map((item, i) => (
@@ -402,15 +417,16 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
           </div>
 
           {/* Registrar Allotment Card (Dark Coin Highlight) */}
+          {hasAllotment && (
           <div className="rounded-[24px] bg-ink text-white p-6 sm:p-7">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <ShieldCheck className="h-5 w-5 text-gold" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-gold">Official Allotment Portal</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-gold">Official allotment page</span>
                 </div>
                 <h2 className="font-display text-lg sm:text-xl font-semibold text-white">
-                  How to Check {data.companyName} Allotment Status
+                  How to check {data.companyName} IPO allotment status
                 </h2>
               </div>
               <a
@@ -433,13 +449,14 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
               ))}
             </ol>
           </div>
+          )}
 
           <IpoDematCta />
 
           {/* FAQs */}
           <div className="rounded-[24px] bg-white border border-line p-6 sm:p-7">
             <h2 className="font-display text-xl font-semibold text-ink mb-4">
-              Frequently Asked Questions
+              Common questions
             </h2>
             <FaqAccordion items={data.faqs} />
           </div>
@@ -462,7 +479,7 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
           {/* Internal Links Cluster */}
           <div className="rounded-[24px] bg-white border border-line p-6">
             <h2 className="font-display text-base font-semibold text-ink mb-3">
-              Explore More IPOs &amp; Financial Calculators
+              More IPO pages and calculators
             </h2>
             <div className="flex flex-wrap gap-2">
               {data.relatedLinks.map((link) => (
@@ -477,7 +494,7 @@ export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
               ))}
             </div>
             <p className="mt-4 pt-4 border-t border-line text-xs text-ink-faint leading-relaxed">
-              Disclaimer: {site.author.sebiDisclaimer} GMP figures quoted on financial trackers are unofficial, unregulated, and fluctuate daily. Always read the company&apos;s Red Herring Prospectus (RHP) on SEBI/BSE/NSE before investing.
+              Disclaimer: {site.author.sebiDisclaimer} This page is information, not a recommendation to apply for or avoid any IPO. The red herring prospectus on the SEBI, BSE or NSE website is the document that counts.
             </p>
           </div>
         </div>

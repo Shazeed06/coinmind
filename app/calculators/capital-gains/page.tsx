@@ -1,79 +1,132 @@
+import Link from "next/link";
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import CapitalGainsCalculator from "@/components/calc/CapitalGainsCalculator";
 import CalcPage from "@/components/calc/CalcPage";
-import { Formula, Eq } from "@/components/calc/Formula";
+import { DataTable } from "@/components/ui/DataTable";
 
-const CALC = calculators.find((c) => c.slug === "capital-gains")!;
-export const metadata = calcMeta("capital-gains", CALC.title + " - LTCG & STCG", CALC.blurb);
+export const metadata = calcMeta(
+  "capital-gains",
+  "Capital Gains Tax Calculator FY 2026-27: LTCG and STCG",
+  "Work out LTCG and STCG tax on shares, mutual funds, property and gold for FY 2026-27, with 4% cess and the indexation option for old property."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="capital-gains"
-      title="Capital Gains Tax Calculator"
-      subtitle="Work out LTCG and STCG on shares, mutual funds, property and gold under FY 2026-27 rules."
+      title="Capital gains tax calculator"
+      subtitle="Find the tax on selling shares, funds, property or gold."
+      quickAnswer={{
+        title: "Quick answer",
+        text: "Profit on listed shares and equity funds held for more than 12 months is taxed at 12.5% above ₹1.25 lakh a year. If held for 12 months or less, it is taxed at 20%. Property and physical gold turn long-term after 24 months, at 12.5%. A 4% cess is added to the tax.",
+      }}
       calculator={<CapitalGainsCalculator />}
-      intro="Capital gains tax is the tax you pay on the profit made when you sell an asset (shares, mutual funds, property or gold) for more than you paid for it. How much you owe depends on the type of asset and how long you held it, because gains are split into short-term (STCG) and long-term (LTCG), each taxed differently. This capital gains tax calculator applies the FY 2026-27 rules for India to your buy price, sell price and holding period, then shows the gain, whether it is STCG or LTCG, any exemption, the taxable amount, the tax and your net proceeds. It works as an LTCG calculator and STCG calculator in one."
+      intro="The capital gains tax calculator takes your buy price, sell price and holding period and shows whether the gain is short-term or long-term, the tax with cess and what you keep. For land or a building bought before 23 July 2024 it also checks the tax with indexation and uses the lower one."
       how={{
-        heading: "How capital gains tax is calculated",
+        heading: "Capital gains tax rates for FY 2026-27",
         body: (
           <>
-            <p>Your capital gain is the sale price minus the purchase cost:</p>
-            <Formula>
-              <Eq name="Capital gain">Sale price − Purchase price</Eq>
-            </Formula>
+            <DataTable>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Asset</th>
+                    <th>Long-term if held for</th>
+                    <th>Long-term rate</th>
+                    <th>Short-term rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Listed shares, equity funds</td>
+                    <td>More than 12 months</td>
+                    <td>12.5% above ₹1.25 lakh a year</td>
+                    <td>20%</td>
+                  </tr>
+                  <tr>
+                    <td>Land or building</td>
+                    <td>More than 24 months</td>
+                    <td>12.5%, or 20% with indexation for older property</td>
+                    <td>Your slab</td>
+                  </tr>
+                  <tr>
+                    <td>Physical gold and jewellery</td>
+                    <td>More than 24 months</td>
+                    <td>12.5%</td>
+                    <td>Your slab</td>
+                  </tr>
+                  <tr>
+                    <td>Gold ETF (listed)</td>
+                    <td>More than 12 months</td>
+                    <td>12.5%</td>
+                    <td>Your slab</td>
+                  </tr>
+                  <tr>
+                    <td>Debt fund bought from 1 April 2023</td>
+                    <td>Never</td>
+                    <td>Your slab</td>
+                    <td>Your slab</td>
+                  </tr>
+                  <tr>
+                    <td>Debt fund bought before 1 April 2023</td>
+                    <td>More than 24 months</td>
+                    <td>12.5%</td>
+                    <td>Your slab</td>
+                  </tr>
+                </tbody>
+              </table>
+            </DataTable>
             <p>
-              The holding period then decides the category. For listed equity and
-              equity mutual funds, holding for more than 12 months makes the gain{" "}
-              <strong>long-term (LTCG)</strong>, taxed at 12.5% on the amount
-              above a &#8377;1,25,000 exemption each financial year; 12 months or
-              less is <strong>short-term (STCG)</strong>, taxed at 20%. For
-              property and gold, the cut-off is 24 months: long-term gains are
-              taxed at 12.5% without indexation under the rules that took effect
-              in 2024, while short-term gains are added to your income and taxed
-              at your slab. Debt mutual fund gains are taxed at your slab rate no
-              matter how long you hold them.
+              All rates are before 4% cess. These rates apply to sales from 23 July 2024.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Example: LTCG on shares</h3>
+            <p>
+              You buy shares for ₹1,00,000 and sell them after 18 months for ₹3,00,000. The gain is ₹2,00,000. The first ₹1,25,000 is exempt, so ₹75,000 is taxed at 12.5%. With cess the tax is ₹9,750. If you had sold within 12 months, the tax would be ₹41,600.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Example: property with and without indexation</h3>
+            <p>
+              You bought a flat in 2010-11 for ₹30 lakh and sell it in 2026-27 for ₹80 lakh.
+            </p>
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li>Without indexation, the gain is ₹50 lakh. Tax at 12.5% plus cess is ₹6,50,000.</li>
+              <li>With indexation, the cost becomes ₹30 lakh × 384 ÷ 167 = about ₹68.98 lakh. The gain is about ₹11.02 lakh. Tax at 20% plus cess is about ₹2,29,174.</li>
+            </ul>
+            <p>
+              You pay the lower amount. This choice is only for resident individuals and HUFs, and only for land or buildings bought before 23 July 2024.
+            </p>
+            <h3 className="pt-3 font-display text-xl text-ink">Ways the law lets you reduce the tax</h3>
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li><strong className="text-ink">Buy another home.</strong> Gains on a house can be exempt if you buy another within two years after the sale, or build one within three years (old section 54).</li>
+              <li><strong className="text-ink">Buy capital gain bonds.</strong> Up to ₹50 lakh of gain on land or a building can go into specified bonds within six months (old section 54EC).</li>
+              <li><strong className="text-ink">Use losses.</strong> A short-term loss can be set against any capital gain. A long-term loss can be set only against long-term gains. Unused losses carry forward for eight years if you file your return on time.</li>
+            </ul>
+            <p>
+              Related pages: <Link href="/blog/capital-gains-tax-mutual-funds-shares" className="text-forest font-medium hover:underline">capital gains tax on shares and mutual funds</Link>, <Link href="/calculators/crypto-tax" className="text-forest font-medium hover:underline">crypto tax calculator</Link>, <Link href="/calculators/income-tax" className="text-forest font-medium hover:underline">income tax calculator</Link> and <Link href="/calculators/cagr" className="text-forest font-medium hover:underline">CAGR calculator</Link>.
             </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "What is a capital gains tax calculator?",
-          a: "A capital gains tax calculator is an online tool that estimates the tax on the profit from selling an asset. You enter the asset type, buy price, sell price and holding period, and it classifies the gain as short-term (STCG) or long-term (LTCG), applies the exemption and rate, and shows the tax and net proceeds. This capital gains calculator India tool uses FY 2026-27 rules.",
+          q: "Do I pay capital gains tax if my income is below ₹12 lakh?",
+          a: "You may. The ₹12 lakh rebate in the new regime does not cancel tax on gains taxed at special rates. A resident with little other income can set the unused part of the ₹4 lakh basic limit against long-term gains and short-term gains on shares.",
         },
         {
-          q: "What is the difference between STCG and LTCG?",
-          a: "Short-term capital gains (STCG) arise when you sell within the holding threshold: 12 months for listed equity, 24 months for property and gold. Long-term capital gains (LTCG) apply beyond that. LTCG usually attracts a lower rate: 12.5% for equity above the ₹1,25,000 exemption, versus 20% STCG on equity.",
+          q: "Is tax due when I inherit or receive a gift from a relative?",
+          a: "No tax is due when you receive it. Tax arises when you sell. Your cost is what the previous owner paid, and their holding period is added to yours.",
         },
         {
-          q: "How much LTCG is tax-free on shares?",
-          a: "For listed equity and equity mutual funds, long-term capital gains up to ₹1,25,000 in a financial year are exempt. Only the gain above ₹1,25,000 is taxed, at 12.5%. This exemption does not apply to property, gold or debt funds, which follow different rules.",
+          q: "Is the ₹1.25 lakh limit per share or per year?",
+          a: "It is per person per financial year, for all long-term gains on listed shares and equity funds together. It cannot be carried to the next year.",
         },
         {
-          q: "How is capital gains tax on property calculated?",
-          a: "When you sell property held for more than 24 months, the long-term gain is taxed at 12.5% without indexation under the rules introduced in 2024. Sold within 24 months, the gain is short-term and added to your income at your slab rate. Always confirm the figure with the Income Tax Department and a SEBI-registered adviser, as rules change often.",
-        },
-        {
-          q: "Can I set off capital losses against capital gains?",
-          a: "Yes, within limits. A short-term capital loss can be set off against both short-term and long-term gains, but a long-term capital loss can only be set off against long-term gains. Capital losses can never be set off against salary or business income. Any unabsorbed loss can be carried forward for up to eight assessment years, but only if you file your return by the due date. Keep contract notes as proof.",
-        },
-        {
-          q: "How are debt mutual funds taxed?",
-          a: "Gains on specified debt mutual funds are added to your income and taxed at your slab rate regardless of how long you held them, so there is no concessional long-term rate and no Rs 1,25,000 exemption. That makes a debt fund broadly comparable to a fixed deposit on tax, though the tax is deferred until you redeem rather than accruing yearly. Check your fund's equity allocation, since hybrid funds can fall under different rules.",
-        },
-        {
-          q: "How can I save tax on long-term capital gains from property?",
-          a: "The Income Tax Act allows reinvestment reliefs. Section 54 exempts the gain if you buy or build another residential house within the prescribed window, and Section 54F offers similar relief when you sell an asset other than a house. Section 54EC lets you park the gain in specified bonds within six months, subject to an investment ceiling of Rs 50 lakh. Conditions and limits are detailed, so verify the current text on incometax.gov.in before you rely on any of them.",
-        },
-        {
-          q: "Do I pay capital gains tax on inherited or gifted assets?",
-          a: "You pay nothing at the moment you inherit an asset, but tax arises when you eventually sell it. Your cost of acquisition is generally the price the previous owner paid, and the previous owner's holding period counts towards yours, which often makes the gain long-term straight away. Gifts from specified relatives are similarly not taxed on receipt but carry the donor's cost forward. Keep the original purchase documents.",
+          q: "When do I pay the tax?",
+          a: "Pay it as advance tax in the quarter after the sale if your total tax due for the year is ₹10,000 or more. Otherwise pay it before you file your return.",
         },
       ]}
       sources={[
         { label: "Income Tax Department", href: "https://www.incometax.gov.in" },
+        { label: "Income-tax Act, 2025 and Rules, 2026", href: "https://www.incometaxindia.gov.in" },
       ]}
     />
   );

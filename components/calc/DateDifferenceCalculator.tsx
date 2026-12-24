@@ -63,23 +63,27 @@ function daysBetween(a: Date, b: Date): number {
   return Math.round((b.getTime() - a.getTime()) / MS_PER_DAY);
 }
 
-/* Calendar Y/M/D difference with borrowing, from earlier -> later. */
-function calendarDiff(start: Date, end: Date) {
-  let years = end.getUTCFullYear() - start.getUTCFullYear();
-  let months = end.getUTCMonth() - start.getUTCMonth();
-  let days = end.getUTCDate() - start.getUTCDate();
+/* Add calendar months, holding the day at the target month's last day when it
+   does not exist there (31 Jan + 1 month = 28 or 29 Feb). */
+function addMonths(d: Date, n: number): Date {
+  const first = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
+  const lastDay = new Date(
+    Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0),
+  ).getUTCDate();
+  first.setUTCDate(Math.min(d.getUTCDate(), lastDay));
+  return first;
+}
 
-  if (days < 0) {
-    months -= 1;
-    // Days in the month before `end`'s month: the month we borrow from.
-    const borrowFrom = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), 0));
-    days += borrowFrom.getUTCDate();
-  }
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-  return { years, months, days };
+/* Calendar Y/M/D difference, earlier -> later. Counts whole months first, then
+   the days left over. A start day the target month does not have (31 Jan + 1
+   month) is held at that month's last day, so days can never go negative. */
+function calendarDiff(start: Date, end: Date) {
+  let total =
+    (end.getUTCFullYear() - start.getUTCFullYear()) * 12 +
+    (end.getUTCMonth() - start.getUTCMonth());
+  if (end.getUTCDate() < start.getUTCDate()) total -= 1;
+  const days = daysBetween(addMonths(start, total), end);
+  return { years: Math.floor(total / 12), months: total % 12, days };
 }
 
 /* Count weekday vs weekend days across the span [start, end] inclusive of the
@@ -122,6 +126,7 @@ export default function DateDifferenceCalculator() {
   // Mode 1 state
   const [start, setStart] = useState<string>("");
   const [end, setEnd] = useState<string>(todayInput);
+  const [includeEnd, setIncludeEnd] = useState(false);
 
   // Mode 2 state
   const [baseDate, setBaseDate] = useState<string>(todayInput);
@@ -135,7 +140,9 @@ export default function DateDifferenceCalculator() {
 
     const swapped = b.getTime() < a.getTime();
     const lo = swapped ? b : a;
-    const hi = swapped ? a : b;
+    const last = swapped ? a : b;
+    // An inclusive count runs to the end of the last day, i.e. one day further.
+    const hi = includeEnd ? new Date(last.getTime() + MS_PER_DAY) : last;
 
     const totalDays = daysBetween(lo, hi);
     const cal = calendarDiff(lo, hi);
@@ -153,18 +160,20 @@ export default function DateDifferenceCalculator() {
       weekdays,
       weekends,
     };
-  }, [start, end]);
+  }, [start, end, includeEnd]);
 
   const result = useMemo(() => {
     const base = parseInput(baseDate);
-    const n = Number(amount);
+    const n = Math.trunc(Number(amount));
     if (!base || !Number.isFinite(n)) return null;
 
-    const out = new Date(base.getTime());
-    if (unit === "days") out.setUTCDate(out.getUTCDate() + n);
-    else if (unit === "weeks") out.setUTCDate(out.getUTCDate() + n * 7);
-    else if (unit === "months") out.setUTCMonth(out.getUTCMonth() + n);
-    else out.setUTCFullYear(out.getUTCFullYear() + n);
+    const out =
+      unit === "days"
+        ? new Date(base.getTime() + n * MS_PER_DAY)
+        : unit === "weeks"
+          ? new Date(base.getTime() + n * 7 * MS_PER_DAY)
+          : addMonths(base, unit === "months" ? n : n * 12);
+    if (Number.isNaN(out.getTime())) return null;
 
     return {
       date: out,
@@ -235,6 +244,15 @@ export default function DateDifferenceCalculator() {
                 className={inputClass}
               />
             </div>
+            <label className="flex items-center gap-2.5 text-sm font-medium text-ink-soft">
+              <input
+                type="checkbox"
+                checked={includeEnd}
+                onChange={(e) => setIncludeEnd(e.target.checked)}
+                className="h-4 w-4 accent-forest"
+              />
+              Include the end date (adds 1 day)
+            </label>
             {between?.swapped && (
               <p className="rounded-lg bg-forest-soft px-3 py-2 text-xs font-medium text-forest">
                 Your end date is before your start date. We&apos;ve swapped them so
@@ -352,10 +370,18 @@ export default function DateDifferenceCalculator() {
             </div>
 
             <div className="mt-5 rounded-xl bg-card border border-line p-4 text-sm text-ink-soft leading-relaxed">
-              Counts are the number of days that have{" "}
-              <strong className="text-ink">elapsed</strong> between the two dates.
-              To include both the first and last day (an{" "}
-              <strong className="text-ink">inclusive</strong> count), add one.
+              {includeEnd ? (
+                <>
+                  <strong className="text-ink">Inclusive</strong> count: both the
+                  first and the last day are counted.
+                </>
+              ) : (
+                <>
+                  <strong className="text-ink">Elapsed</strong> count: the start
+                  date is counted and the end date is not. Tick &ldquo;Include
+                  the end date&rdquo; to count both.
+                </>
+              )}
             </div>
           </>
         ) : (
@@ -383,8 +409,9 @@ export default function DateDifferenceCalculator() {
             <div className="mt-5 rounded-xl bg-card border border-line p-4 text-sm text-ink-soft leading-relaxed">
               Adding <strong className="text-ink">months</strong> or{" "}
               <strong className="text-ink">years</strong> keeps the same day
-              number where possible; if that day doesn&apos;t exist (e.g. 31
-              January + 1 month), the date rolls into the following month.
+              number where possible. If that day doesn&apos;t exist (e.g. 31
+              January + 1 month), you get the last day of the month: 28 or 29
+              February.
             </div>
           </>
         )}

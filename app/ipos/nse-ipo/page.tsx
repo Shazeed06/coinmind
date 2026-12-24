@@ -1,134 +1,171 @@
 ﻿import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
+import { formatPct, formatShare, getLiveIpos } from "@/lib/ipo-live";
 import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 
-export const revalidate = 3600;
+const TITLE = "NSE IPO: Share Price Today and Listing Price";
+const DESCRIPTION =
+  "NSE shares listed on BSE on 24 Sep 2026 at ₹1,800 against a ₹1,785 issue price. See the latest NSE share price, lot size, subscription and results.";
 
 export const metadata: Metadata = {
-  title: { absolute: "NSE Share Price & IPO Recap: Listed ₹1,800, Trading ~₹2,510+ | CoinMind" },
-  description:
-    "National Stock Exchange (NSE) IPO listed exclusively on BSE (544937) on 24 Sep 2026 at ₹1,800 vs ₹1,785 issue price. Trades ~₹2,510–₹2,590 (+40%+) in Dec 2026.",
+  title: { absolute: `${TITLE} | CoinMind` },
+  description: DESCRIPTION,
   keywords: [
     "NSE IPO",
     "NSE share price",
     "NSE IPO listing price",
-    "BSE 544937 NSE share price",
-    "National Stock Exchange share price",
-    "NSE IPO issue price",
+    "NSE IPO price band",
+    "NSE IPO lot size",
+    "BSE 544937",
   ],
   alternates: { canonical: `${site.url}/ipos/nse-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "NSE IPO & Share Price: Listed at ₹1,800 on BSE, Now ~₹2,510–₹2,590",
-    description:
-      "NSE listed exclusively on BSE (544937) on 24 Sep 2026 after receiving its Jan 2026 SEBI NOC. Full post-listing recap & fundamentals.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${site.url}/ipos/nse-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NSE Share Price (BSE: 544937) & Sept 2026 IPO Recap",
-    description: "Issue price ₹1,785, debut ₹1,800, Dec 2026 trading ~₹2,510–₹2,590. Full exchange economics & risks.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
 };
 
 const DATA: IpoPageConfig = {
-  companyName: "NSE (National Stock Exchange)",
+  companyName: "NSE",
   slug: "nse-ipo",
   category: "Mainboard",
   status: "Listed",
-  statusLabel: "Listed 24 Sep 2026 · BSE: 544937",
-  lastUpdated: "18 December 2026",
-  h1: "NSE IPO & Share Price: Issue Price ₹1,785, BSE Listing & Dec 2026 Performance",
+  statusLabel: "Listed 24 Sep 2026",
+  lastUpdated: "24 December 2026",
+  h1: "NSE IPO: Share Price Today, Listing Price and Details",
   subtitle:
-    "The National Stock Exchange of India debuted exclusively on BSE (scrip code 544937) on 24 September 2026 at ₹1,800 and has climbed over 40% to ~₹2,510–₹2,590 by December 2026.",
+    "Shares of the National Stock Exchange of India trade only on BSE, under code 544937.",
   quickAnswer:
-    "After receiving SEBI's No Objection Certificate (NOC) in January 2026, NSE launched its 100% Offer for Sale mainboard IPO in September 2026 at a ₹1,700–₹1,785 price band. Shares listed exclusively on BSE (code 544937) on 24 September 2026 at ₹1,800 (+0.84%) and have rallied post-listing to trade around ₹2,510–₹2,590 in mid-December 2026.",
+    "NSE shares listed on BSE on 24 September 2026 at ₹1,800, only 0.84% above the ₹1,785 issue price. That was a gain of ₹120 on one 8-share lot. The first day closed at ₹1,818, and the price rose in the months after.",
   heroMetrics: [
-    { label: "Final Issue Price", value: "₹1,785", hint: "Band ₹1,700 – ₹1,785" },
-    { label: "Listing Price (BSE)", value: "₹1,800", hint: "+0.84% debut (24 Sep)" },
-    { label: "Dec 2026 Price", value: "~₹2,510–₹2,590", hint: "+40%+ vs issue price", highlight: true },
-    { label: "Listing Exchange", value: "BSE: 544937", hint: "100% Offer for Sale" },
+    { label: "Issue price", value: "₹1,785", hint: "Band ₹1,700 – ₹1,785" },
+    { label: "Listing price", value: "₹1,800", hint: "+0.84% on 24 Sep 2026" },
+    { label: "Lot size", value: "8 shares", hint: "₹14,280 for one lot" },
+    { label: "First-day close", value: "₹1,818", hint: "BSE, 24 Sep 2026", highlight: true },
   ],
   liveBanner: {
-    badge: "Post-Listing Rally",
-    title: "BSE: 544937 · Trading +40%+ Above ₹1,785 IPO Issue Price",
+    badge: "Listed",
+    title: "Why NSE shares are not on NSE",
     summary:
-      "Because exchange regulations prohibit self-listing, NSE shares trade exclusively on BSE under scrip code 544937. After a flat ₹1,800 debut on 24 September 2026, institutional accumulation pushed the stock into the ₹2,510–₹2,590 zone by mid-December 2026.",
-    ctaLabel: "Check BSE Status Archive",
-    ctaHref: OFFICIAL_REGISTRARS.bse.url,
+      "An Indian stock exchange cannot list its own shares on its own platform. So NSE listed on BSE, just as BSE's shares trade on NSE. Search for code 544937 in your broker app.",
   },
   details: [
-    { label: "Company Name", value: "National Stock Exchange of India Limited (NSE)" },
-    { label: "SEBI NOC Milestone", value: "Granted in January 2026" },
-    { label: "Price Band & Issue Price", value: "₹1,700 – ₹1,785 per share (Issued at ₹1,785)" },
-    { label: "Offer Structure", value: "100% Offer for Sale (institutional & PSU bank sellers)" },
-    { label: "Listing Date", value: "24 September 2026" },
-    { label: "Listing Price", value: "₹1,800.00 per share on BSE (+0.84%)" },
-    { label: "BSE Scrip Code", value: "544937 (Listed exclusively on BSE)" },
-    { label: "Mid-Dec 2026 Price Range", value: "Approximately ₹2,510 – ₹2,590 per share" },
+    { label: "Company", value: "National Stock Exchange of India Limited" },
+    { label: "Promoter", value: "None (no identifiable promoter)" },
+    { label: "Issue size", value: "₹22,562.71 crore, all offer for sale (12.64 crore shares)" },
+    { label: "Price band", value: "₹1,700 – ₹1,785 (issued at ₹1,785)" },
+    { label: "Employee discount", value: "₹170 a share" },
+    { label: "Bidding dates", value: "17 – 21 September 2026" },
+    { label: "Allotment", value: "22 September 2026" },
+    { label: "Listing", value: "24 September 2026 at ₹1,800 on BSE only" },
+    { label: "BSE code", value: "544937" },
+    { label: "ISIN", value: "INE721I01024" },
+    { label: "Subscription on the last day", value: "5.71x (QIB 12.68x, NII 6.55x, retail 1.39x)" },
+    { label: "Registrar", value: "MUFG Intime India (formerly Link Intime)" },
   ],
   timeline: [
-    { stage: "SEBI NOC Cleared", date: "Jan 2026", note: "Resolved decade-long listing wait" },
-    { stage: "DRHP & Bidding", date: "Sep 2026", note: "₹1,700–₹1,785 price band" },
-    { stage: "BSE Listing Debut", date: "24 Sep 2026", note: "Listed at ₹1,800 (BSE 544937)" },
-    { stage: "Dec 2026 Trading", date: "Dec 2026", note: "~₹2,510–₹2,590 (+40%+ gain)" },
+    { stage: "Bidding opened", date: "17 Sep 2026" },
+    { stage: "Bidding closed", date: "21 Sep 2026" },
+    { stage: "Allotment", date: "22 Sep 2026" },
+    { stage: "Refunds and demat credit", date: "23 Sep 2026" },
+    { stage: "Listing on BSE", date: "24 Sep 2026", note: "Opened at ₹1,800" },
   ],
+  lots: [
+    { category: "Retail (minimum)", lots: "1", shares: "8", amount: "₹14,280" },
+    { category: "Retail (maximum)", lots: "14", shares: "112", amount: "₹1,99,920" },
+    { category: "Small HNI (minimum)", lots: "15", shares: "120", amount: "₹2,14,200" },
+    { category: "Big HNI (minimum)", lots: "71", shares: "568", amount: "₹10,13,880" },
+  ],
+  financials: [
+    { metric: "Total income (₹ crore)", fy24: "16,352", fy25: "19,177", fy26: "18,713", h1fy27: "5,252" },
+    { metric: "Profit after tax (₹ crore)", fy24: "8,306", fy25: "12,188", fy26: "10,302", h1fy27: "3,120" },
+    { metric: "EBITDA (₹ crore)", fy24: "11,624", fy25: "16,021", fy26: "14,519", h1fy27: "4,332" },
+  ],
+  interimLabel: "Q1 FY27",
+  aboutTitle: "How NSE makes money",
   aboutParagraphs: [
-    "National Stock Exchange of India Limited (NSE) is India's largest securities exchange, commanding dominant market share across equity cash delivery and index derivatives turnover while operating Nifty 50 index licensing and clearing infrastructure.",
-    "Following SEBI's landmark January 2026 NOC approval, public sector banks (such as SBI and Bank of Baroda), insurers, and global funds sold partial stakes through a 100% Offer for Sale without fresh dilution.",
-    "Because SEBI cross-listing rules bar an exchange from listing on its own platform, NSE debuted solely on BSE (scrip code 544937) on 24 September 2026 and rewarded post-listing holders with >40% appreciation.",
+    "NSE is India's largest stock exchange. In FY26 it handled 99.79% of cash-market turnover, 74.71% of equity futures and 99.48% of equity options turnover. It earns fees on trades, and also from clearing, listing, data and Nifty index licences.",
+    "NSE had 129 million unique investors and 3,005 listed companies on 30 June 2026.",
+    "The NSE IPO was entirely an offer for sale. Existing shareholders sold part of their holding, and NSE itself received no money.",
   ],
   strengths: [
-    "Near-monopoly derivatives & equity turnover franchise powering high operating leverage and free cash flow.",
-    "Owns flagship Nifty benchmark indices (Nifty 50, Bank Nifty) with recurring data & licensing fees.",
-    "Direct structural beneficiary of rising Indian retail Demat participation and SIP equity inflows.",
-    "Strong post-listing institutional demand lifting shares from ₹1,800 debut to ~₹2,510–₹2,590.",
+    "NSE handles almost all of India's cash-market and equity-options trading.",
+    "NSE earned ₹10,302 crore of profit on ₹18,713 crore of total income in FY26.",
+    "Index licences, data and listing fees add income that does not depend only on trades.",
   ],
   risks: [
-    "Regulatory sensitivity around F&O contract sizing, weekly expiry curbs, STT, or exchange transaction fee adjustments.",
-    "Cyclical slowdown in retail derivative volumes during prolonged sideways or bear markets directly affects turnover fees.",
-    "Valuation rerating above ₹2,500 demands consistent derivatives volume and index-revenue resilience.",
+    "NSE's profit fell from ₹12,188 crore in FY25 to ₹10,302 crore in FY26.",
+    "SEBI rules on futures and options, and changes in transaction tax, can cut trading and fees quickly.",
+    "NSE's fees fall when markets are quiet and people trade less.",
   ],
   registrar: {
-    name: "BSE India Investor Portal",
-    url: OFFICIAL_REGISTRARS.bse.url,
+    name: "MUFG Intime",
+    url: OFFICIAL_REGISTRARS.linkintime.url,
     steps: [
-      "NSE shares are already listed on BSE under scrip code 544937 since 24 September 2026.",
-      "Investors can track live market quotes on BSE India or their broker terminal.",
-      "Historical IPO allotment records can be referenced via BSE Issue Application Status or MUFG Intime.",
+      "NSE IPO allotment was finalised on 22 September 2026.",
+      "Open MUFG Intime's public issues page and pick National Stock Exchange of India, if it is still in the list.",
+      "Enter your PAN, application number, DP/Client ID, or account number with IFSC.",
+      "If the issue is no longer listed, look for the shares in your demat statement for 23 September 2026.",
     ],
   },
   faqs: [
     {
-      q: "Why did NSE list on BSE instead of NSE?",
-      a: "Under SEBI rules barring self-listing of stock exchanges, NSE cannot list its own shares on NSE and therefore listed exclusively on BSE under scrip code 544937 on 24 September 2026.",
+      q: "How do I buy NSE shares now?",
+      a: "Use any demat and trading account that lets you trade on BSE. Search for NSE or BSE code 544937 and choose BSE as the exchange. There is no minimum lot now, so you can buy a single share.",
     },
     {
-      q: "What was NSE's IPO issue price vs current share price?",
-      a: "NSE issued shares at ₹1,785 (upper end of ₹1,700–₹1,785), listed at ₹1,800 on 24 September 2026, and trades around ₹2,510–₹2,590 in mid-December 2026.",
+      q: "What tax applies if I sell NSE IPO shares?",
+      a: "Profit on listed shares sold within 12 months is a short-term gain, taxed at 20% plus 4% cess. After 12 months, long-term gains above ₹1.25 lakh a year are taxed at 12.5% plus cess.",
     },
     {
-      q: "Can retail investors buy NSE shares now?",
-      a: "Yes. NSE shares trade freely on BSE (code 544937) through any Indian Demat and trading account.",
+      q: "Is the NSE IPO the same as an IPO listed on NSE?",
+      a: "No. The NSE IPO sold shares of the exchange itself. Other companies list their own IPOs on NSE, and the IPO calendar shows those that are open now.",
     },
+  ],
+  sources: [
+    { label: "Chittorgarh: NSE IPO", href: "https://www.chittorgarh.com/ipo/nse-ipo/3151/" },
+    { label: "Kotak Neo: NSE IPO subscribed 5.71 times", href: "https://www.kotakneo.com/news/ipos/nse-ipo-subscription-5-71-times-final-day/" },
   ],
   relatedLinks: [
-    { label: "Reliance Jio Listing Recap", href: "/ipos/reliance-jio-ipo" },
-    { label: "EAAA India Alternatives (Listed)", href: "/ipos/eaaa-india-alternatives-ipo" },
-    { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo" },
-    { label: "Income Tax Calculator", href: "/calculators/income-tax" },
+    { label: "Jio IPO and share price", href: "/ipos/reliance-jio-ipo" },
+    { label: "EAAA India Alternatives IPO", href: "/ipos/eaaa-india-alternatives-ipo" },
+    { label: "IPO calendar", href: "/ipos" },
+    { label: "How to check IPO allotment", href: "/ipos/ipo-allotment-status" },
+    { label: "Capital gains tax calculator", href: "/calculators/capital-gains" },
   ],
   datePublished: "2026-09-16",
-  dateModified: "2026-12-18",
-  headline: "NSE IPO Recap & Share Price (BSE 544937): ₹1,785 Issue to ~₹2,510+ in Dec 2026",
-  articleDescription:
-    "Verified National Stock Exchange (NSE) post-listing recap: Jan 2026 SEBI NOC, Sept 24 BSE debut at ₹1,800, and Dec 2026 trading around ₹2,510–₹2,590.",
+  dateModified: "2026-12-24",
+  headline: "NSE IPO: Share Price Today, Listing Price and Details",
+  articleDescription: DESCRIPTION,
 };
 
-export default function NseIpoPage() {
-  return <IpoDetailPage data={DATA} />;
+/** Adds the latest price when the feed answers, in place of the first-day close. */
+async function withLivePrice(): Promise<IpoPageConfig> {
+  const live = (await getLiveIpos()).find((i) => i.slug === DATA.slug)?.live;
+  if (!live) return DATA;
+  const price = formatShare(live.price);
+  const change = live.changePct === null ? "" : `${formatPct(live.changePct)} against the ₹1,785 issue price`;
+  return {
+    ...DATA,
+    quickAnswer: `${DATA.quickAnswer} The latest price is ${price} on ${live.date}${change && `, ${change}`}.`,
+    heroMetrics: [
+      ...DATA.heroMetrics.slice(0, 3),
+      { label: "Latest share price", value: price, hint: change ? `${change} · ${live.date}` : live.date, highlight: true },
+    ],
+    details: [...DATA.details, { label: "Latest share price", value: `${price} on ${live.date}` }],
+  };
+}
+
+export default async function NseIpoPage() {
+  return <IpoDetailPage data={await withLivePrice()} />;
 }

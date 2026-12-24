@@ -9,31 +9,83 @@ import type { Post } from "./data";
 export const itrSeasonGuide: Post[] = [
   {
     slug: "penalty-for-filing-itr-after-31-july",
-    title: "ITR Late Filing Penalty After 31 July 2026",
+    title: "Is There a Late Fee If You Have No Tax to Pay? ITR Rules",
+    metaTitle: "ITR Late Fee When No Tax Is Due: Who Pays and Who Doesn't",
     excerpt:
-      "Missed the ITR deadline? Here is the exact late fee under Section 234F, the interest under 234A and 234B, and what you quietly lose beyond the money.",
+      "Yes, the late fee applies even with zero tax due if your income is above the exemption limit. See who pays ₹1,000, ₹5,000 or nothing for AY 2026-27.",
     category: "Tax",
-    readMinutes: 8,
-    date: "Jul 24, 2026",
-    keywords: [
-      "penalty for filing itr after 31st july",
-      "itr late fee 234f",
-      "fine for filing itr after due date",
-      "section 234a interest",
-      "belated return penalty",
+    readMinutes: 3,
+    keyTakeaways: [
+      "The late fee can apply even when you owe no tax.",
+      "It depends on income before deductions being above the basic exemption limit.",
+      "There is no section 234A interest if TDS and advance tax cover all your tax.",
     ],
+    faq: [
+      { q: "Will I get a notice if I had no tax and did not file?", a: "You can. The department compares AIS and TDS records with returns filed. If your income was above the exemption limit, filing was required even with no tax due." },
+    ],
+    date: "Jul 24, 2026",
+    updated: "Dec 24, 2026",
+    keywords: ["late fee if no tax due itr", "234f if tax is zero", "itr late fee for refund", "penalty for filing itr after 31st july", "nil return late fee"],
     art: { variant: "card", palette: "brass" },
     bodyMarkdown:
-      "If you miss the **31 July 2026** deadline for filing your return for FY 2025-26, you can still file, but it costs money, and the cost is not only the late fee everyone talks about. Here is the complete picture, in the order the charges actually hit you.\n\nThe short version: a late fee of **₹1,000 or ₹5,000** depending on your income, plus **1% a month interest** on any unpaid tax, plus the loss of your right to carry certain losses forward. For most salaried people whose tax was already deducted at source, the damage is limited to the late fee. For anyone with tax still payable, the interest is where it gets expensive.\n\n## The late fee under Section 234F\n\nThis is the headline penalty and it is a flat amount, not a percentage.\n\nIf your **total income is up to ₹5,00,000**, the late fee is **₹1,000**. If your total income is above ₹5,00,000, the late fee is **₹5,000**. There is no middle tier and no proportional scaling. Cross ₹5 lakh by a rupee and you pay the full ₹5,000.\n\nOne genuine relief: if your total income is below the basic exemption limit, meaning you were not required to file at all, no late fee applies even if you file after the deadline. People who file voluntarily to claim a refund on TDS often fall into this group.\n\nThe fee is charged when you file, not billed later. The portal computes it and adds it to your tax payable before it will let you submit.\n\n## Interest under Section 234A on unpaid tax\n\nSection 234F is fixed. Section 234A is not, and this is the charge that grows.\n\nIf you have **tax still payable** after accounting for TDS and advance tax, you are charged **1% simple interest per month or part of a month** on that unpaid amount, running from 1 August until the date you actually file. A part of a month counts as a full month, so filing on 2 September costs you two months of interest, not one and a bit.\n\nThe practical consequence is that delay is only cheap if you owe nothing. Someone with ₹80,000 of tax outstanding who files four months late pays roughly ₹3,200 in 234A interest on top of the ₹5,000 late fee. Someone whose employer already deducted the full TDS pays the ₹5,000 and nothing more.\n\nSections **234B and 234C** may apply separately if you were required to pay advance tax and did not. These are advance-tax defaults rather than late-filing penalties, so they can apply even to people who file on time, but they compound the bill for those who file late with tax outstanding.\n\n## What you lose that is not money\n\nThis is the part most people discover a year later, and it can cost far more than the fee.\n\nWhen you file a **belated return**, you **lose the right to carry forward most losses** to set against future income. Capital losses, business losses and speculative losses all fall away. Only **loss from house property** survives and can still be carried forward.\n\nFor an investor who booked ₹3 lakh of capital losses during the year and expected to offset them against next year's gains, that is a real, quantifiable loss of future tax relief, often tens of thousands of rupees, dwarfing the ₹5,000 fee.\n\nYou also generally **lose the ability to opt for the old tax regime**. The new regime is the default, and the choice to move to the old one is meant to be exercised in a return filed by the due date. If you have substantial HRA, 80C investments or home-loan interest that make the old regime better for you, filing late can quietly cost you that advantage. Because the mechanics here depend on whether you have business income and on the form you use, confirm your specific position on the income tax portal before assuming either way.\n\nFinally, if you are due a **refund**, filing late means you receive less **interest under Section 244A** on it, since that interest generally runs from the date of filing when the return is belated rather than from the start of the assessment year.\n\n## The deadline after the deadline\n\nMissing 31 July does not mean you have missed the year entirely.\n\nA **belated return** for FY 2025-26 can be filed until **31 December 2026**. A **revised return**, if you filed on time but got something wrong, has the same 31 December 2026 cut-off. Beyond that, an **updated return (ITR-U)** remains available for a longer window but carries substantial additional tax on top, so it is a last resort rather than a plan.\n\nThe rule of thumb is simple: file as soon as you realise you have missed it. The late fee does not increase with further delay, but the 234A interest does, month by month.\n\n## What to do this week if you have not filed\n\nIf the deadline has not yet passed, file now rather than reading further. The entire penalty regime above only starts once 31 July is behind you.\n\nIf it has passed, gather your **Form 16**, your **AIS and Form 26AS** from the portal, and your bank and capital gains statements, then file the belated return the same week. Check what tax is still outstanding before you file, because paying it reduces the 234A interest that keeps accruing. Our [income tax calculator](/calculators/income-tax) will tell you what you owe under each regime, and if you are unsure which form applies, our guide on [which ITR form you should file](/blog/which-itr-form-should-i-file) walks through it.\n\nOne more thing people forget: filing is not finished until you **e-verify**, and you have only 30 days from submission to do it. An unverified return is treated as never filed, which means the late fee and interest keep running as though you had done nothing.\n\nThis article is general educational information based on the rules as they stand for AY 2026-27, not personalised tax advice. Late fees, interest rates and deadlines can be amended, and the government has extended filing deadlines in some past years. Always confirm the current position on **incometax.gov.in** before you file, and consult a qualified chartered accountant for anything complex.",
+      `Yes. The late fee for filing after the due date applies even if you owe no tax, as long as your income before deductions is above the basic exemption limit. For FY 2025-26 that limit is ₹4 lakh in the new regime. The fee is ₹1,000 if total income is up to ₹5 lakh and ₹5,000 above that. Below the exemption limit, there is normally no fee.
+
+## Late fee when your tax is zero: common cases
+
+| Your situation for FY 2025-26 | Late fee |
+| --- | --- |
+| Income of ₹3.5 lakh, filing only to claim back TDS | Nil |
+| Income of ₹4.8 lakh, no tax after rebate | ₹1,000 |
+| Salary of ₹11 lakh, no tax after rebate | ₹5,000 |
+| Salary of ₹20 lakh, employer deducted full TDS | ₹5,000 |
+| Income of ₹3 lakh, but you hold foreign assets | Can apply, because you must file |
+
+The rebate that makes income up to ₹12 lakh tax-free reduces your tax, not your income. That is why someone with no tax to pay can still be charged ₹5,000.
+
+## No interest if no tax is unpaid
+
+Interest under section 234A is charged only on tax that remains unpaid after TDS and advance tax. If TDS covered everything, the late fee is the only cost. If some tax is due, see the [full late fee and interest example](/blog/itr-late-filing-penalty-2026).
+
+## If you are owed a refund
+
+You must file by 31 December 2026 to get a refund for FY 2025-26. The late fee is taken out of the refund. For example, a refund of ₹14,000 becomes ₹9,000 after a ₹5,000 fee. An updated return filed after December cannot be used to claim a refund.
+
+## When filing is required even below the limit
+
+You have to file whatever your income is if, during the year, you:
+
+- held foreign assets or could sign on a foreign account,
+- deposited more than ₹1 crore in current accounts,
+- spent more than ₹2 lakh on foreign travel, or
+- paid an electricity bill of more than ₹1 lakh.
+
+## Other things you lose by filing late
+
+You cannot carry forward capital or business losses from the year, and you cannot choose the old tax regime. A house property loss can still be carried forward. If neither matters to you and no tax is due, the late fee is the whole cost.
+
+## What to do now
+
+Check your AIS and Form 26AS, then follow the [steps to file a belated return](/blog/how-to-file-belated-return). E-verify within 30 days, or the return will be treated as filed on the later date. You can confirm that your tax is really nil on the [zero-tax salary calculator](/calculators/zero-tax-salary).`,
   },
   {
     slug: "how-to-e-verify-itr",
-    title: "How to E-Verify Your ITR: All 6 Methods and the 30-Day Rule",
+    title: "How to E-Verify Your ITR: 6 Methods and the 30-Day Limit",
+    metaTitle: "How to E-Verify ITR: 6 Methods and the 30-Day Limit",
     excerpt:
-      "Filing your ITR is not complete until you e-verify it. Here are all six methods, which one to use when, and what happens if you miss the 30-day window.",
+      "E-verify your ITR within 30 days of filing, or the filing date moves to the day you verify. Aadhaar OTP is quickest. See all six methods.",
     category: "Tax",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "You have 30 days from submission to e-verify.",
+      "Verify later and that date becomes your filing date.",
+      "If online methods fail, send a signed ITR-V by Speed Post.",
+    ],
+    faq: [
+      { q: "Do I need to e-verify a revised return as well?", a: "Yes. Every return needs its own verification within 30 days, including belated, revised and updated returns." },
+      { q: "Can someone else verify my return?", a: "Yes, an authorised signatory or representative registered on the portal can verify it for you." },
+    ],
     date: "Jul 24, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "how to e verify itr",
       "e verify itr through net banking",
@@ -43,16 +95,70 @@ export const itrSeasonGuide: Post[] = [
     ],
     art: { variant: "spark", palette: "forest" },
     bodyMarkdown:
-      "Submitting your return is only step one. Until you **e-verify** it, the Income Tax Department treats your return as **never filed**: no processing, no refund, and the late-filing clock keeps running as if you had done nothing at all.\n\nYou have **30 days from the date of submission** to complete verification. This is the single most common reason a return that felt finished in July produces a nasty surprise in September. The 30-day limit replaced the older 120-day window from 1 August 2022, so any guide still telling you that you have four months is out of date.\n\nThe fastest method is **Aadhaar OTP** and it takes under a minute. Everything else below exists for the cases where that does not work.\n\n## Method 1: Aadhaar OTP\n\nThis is the default choice and the one to try first. It requires only that your **mobile number is registered with Aadhaar** and that your PAN and Aadhaar are linked.\n\nOn the income tax portal go to **e-File**, then **Income Tax Returns**, then **e-Verify Return**. Choose the option to verify using an OTP sent to the mobile number registered with Aadhaar, tick the consent box, and generate the OTP. Enter the six-digit code within its validity period and the return is verified immediately.\n\nIf the OTP never arrives, the usual causes are a mobile number that was registered with Aadhaar years ago and since changed, or a PAN and Aadhaar that are not actually linked. Both need fixing at source. No amount of retrying will help. Move to another method if you need to verify today.\n\n## Method 2: Net banking\n\nThis works even when your Aadhaar mobile number is out of date, which makes it the most reliable fallback.\n\nSelect the net banking option on the e-Verify screen, choose your bank, and you are handed off to your bank's login page. After logging in, look for the income tax e-filing link inside your bank's portal. Banks place it in different menus, commonly under a tax or services section. Clicking it returns you to the income tax portal already authenticated, where you select the return and verify it.\n\nMost major banks support this, though the exact menu path differs and banks occasionally move it during redesigns. If you cannot find the link, your bank's own help pages are more current than any third-party guide, including this one.\n\n## Method 3: EVC through a pre-validated bank account\n\nAn **Electronic Verification Code** is a ten-digit code generated against a bank account you have already pre-validated on the portal.\n\nThe pre-validation itself is worth doing regardless of how you verify, because **your refund cannot be credited to an account that has not been pre-validated**. Go to your profile on the portal, open the bank account section, add your account with the correct IFSC, and let the portal validate it against your PAN. Validation usually completes within a day.\n\nOnce validated and EVC-enabled, you can generate an EVC on demand and use it to verify the return. The name on the bank account must match your PAN records. A mismatch is the most frequent reason pre-validation fails.\n\n## Method 4: EVC through a demat account\n\nMechanically identical to the bank account route, but using a demat account pre-validated with NSDL or CDSL. Useful if your bank is not EVC-enabled but your broker account is. The same name-matching requirement applies.\n\n## Method 5: Bank ATM\n\nA handful of banks let you generate an EVC at their ATM. You insert your card, choose the option to generate an EVC for income tax filing, and receive the code by SMS. It is a genuine fallback when you have no working internet banking and no Aadhaar OTP, though the list of participating banks is short and worth confirming with your own bank first.\n\n## Method 6: Digital Signature Certificate\n\nA **DSC** is mandatory for certain taxpayers, principally companies and those whose accounts require audit. For an ordinary salaried filer it is unnecessary and involves buying a certificate, so ignore it unless your case specifically requires it.\n\n## The offline route: sending ITR-V\n\nIf every electronic method fails, you can print the **ITR-V acknowledgement**, sign it in **blue ink**, and post it by ordinary or speed post to the Centralised Processing Centre in Bengaluru. Courier is not accepted.\n\nThis still has to reach CPC within the same 30-day window, and you carry the risk of postal delay, so treat it as a genuine last resort. The electronic methods verify instantly; the postal route can take weeks and leaves you without confirmation in the meantime.\n\n## What happens if you miss the 30 days\n\nYour return is treated as **not filed**. That is the whole consequence, and it cascades: no processing, no refund, and if the original deadline has passed, you are now looking at a belated return with the late fee and interest that come with it. Our guide to the [penalty for filing ITR after 31 July](/blog/penalty-for-filing-itr-after-31-july) sets out what that costs.\n\nThere is a remedy. You can file a **condonation of delay** request on the portal, explaining why verification was late. The department can accept it, in which case your original filing date is restored. It is a discretionary relief, not an entitlement, so it is worth writing a specific and honest reason rather than a generic one.\n\nThe far better plan is not to need it. Verify on the same day you file, not tomorrow, not at the weekend. The whole process takes a minute when it works, and the failure modes above all take days to fix.\n\n## After verification\n\nOnce verified, your return goes to CPC for processing. You will eventually receive an intimation under **Section 143(1)** confirming the department's computation against yours, and if a refund is due it is credited to your pre-validated bank account.\n\nWhile you wait, it is worth checking that the rest of your return holds together. If you are unsure you used the right form, our guide on [which ITR form to file](/blog/which-itr-form-should-i-file) explains the choice, and if you want to sanity-check the tax figure itself, run your numbers through our [income tax calculator](/calculators/income-tax) and compare it with what the portal computed.\n\nThis article is general educational information, not personalised tax advice. Portal navigation, bank menus and the list of participating institutions change from time to time, so confirm the current process on **incometax.gov.in** before you rely on any step described here.",
+      `To e-verify your ITR, log in to incometax.gov.in, open e-File, then Income Tax Returns, then e-Verify Return, and confirm with an Aadhaar OTP. You have 30 days from the date you submit the return. If you verify later than that, the date of verification counts as your filing date, which can turn an on-time return into a late one.
+
+Until you verify, the return is not processed and no refund is paid.
+
+## Six ways to e-verify an ITR
+
+| Method | What you need | Good to know |
+| --- | --- | --- |
+| Aadhaar OTP | Mobile number registered with Aadhaar | Quickest for most people |
+| Net banking | Online banking with a participating bank | Log in to your bank and open the e-filing link |
+| Bank account EVC | A bank account validated on the portal | Code comes by SMS and email |
+| Demat account EVC | A demat account validated on the portal | Same process as a bank account |
+| Bank ATM | Debit card of a participating bank | Only some banks offer it |
+| Digital signature (DSC) | A valid certificate | Required for companies and audit cases |
+
+EVC is a 10-character electronic verification code.
+
+## Steps to e-verify with Aadhaar OTP
+
+1. Log in at [incometax.gov.in](https://www.incometax.gov.in/).
+2. Go to e-File, then Income Tax Returns, then e-Verify Return.
+3. Find the return and select e-Verify.
+4. Choose the OTP sent to the mobile number registered with Aadhaar.
+5. Enter the six-digit OTP. Save the transaction ID you get.
+
+You can also verify without logging in, using the e-Verify Return link on the home page with your PAN, assessment year and acknowledgement number.
+
+## If the Aadhaar OTP does not arrive
+
+Your mobile number may not be linked to your Aadhaar, or it may have changed. Only an Aadhaar centre can update it. Use net banking or a bank account EVC in the meantime. If the portal says your PAN is inoperative, see our [PAN-Aadhaar link guide](/blog/pan-aadhaar-link-guide).
+
+## Sending a signed ITR-V by post
+
+If no online method works, print the ITR-V, sign it in blue ink and send it by Speed Post to the Centralised Processing Centre, Income Tax Department, Bengaluru 560500. It must be sent within the same 30 days. Keep the postal receipt. Couriers are not accepted.
+
+## If you missed the 30 days
+
+Verify now and submit a condonation request on the portal, under Services, with the reason for the delay. If it is approved, your original filing date is kept. If it is not, the return counts as filed on the day you verified, and the [late fee and interest](/blog/itr-late-filing-penalty-2026) may apply.
+
+For a belated return for FY 2025-26, submit by 31 December 2026 and verify straight away rather than using the 30 days.
+
+## After e-verification
+
+You will get a confirmation by email and SMS, and the status changes to show that the return is verified. Next, see [how long ITR processing takes](/blog/itr-processing-time-status-2026).`,
   },
   {
     slug: "itr-refund-status-meaning",
-    title: "ITR Refund Status Meanings: What Each One Actually Tells You",
+    title: "ITR Status Meanings: What Each Message on the Portal Says",
+    metaTitle: "ITR Status Meaning: Every Portal Message Explained",
     excerpt:
-      "Refund awaited, under processing, processed with no demand no refund - what every ITR refund status means, how long each lasts, and when to act.",
+      "What 'processed with no demand no refund', 'refund awaited', 'defective' and other ITR status messages mean, and which ones need you to act.",
     category: "Tax",
-    readMinutes: 9,
+    readMinutes: 3,
+    keyTakeaways: [
+      "Four statuses need action: pending e-verification, defective, demand due and refund failed.",
+      "\"No demand no refund\" means your figures were accepted.",
+      "A refund goes only to a validated account that matches your PAN name.",
+    ],
+    faq: [
+      { q: "What does 'refund adjusted against demand' mean?", a: "The department used your refund to clear tax due from an earlier year. You should first get a notice asking whether you agree, so respond within the time it gives." },
+      { q: "Why does my refund show as 'refund not determined'?", a: "It usually means the return has not been fully processed or no refund was found due. Check the intimation once the return is processed." },
+    ],
     date: "Jul 24, 2026",
+    updated: "Dec 24, 2026",
     keywords: [
       "itr refund status under processing means",
       "refund awaited meaning",
@@ -62,6 +168,44 @@ export const itrSeasonGuide: Post[] = [
     ],
     art: { variant: "chart", palette: "deep" },
     bodyMarkdown:
-      "Once your return is filed and verified, the portal starts showing you a status, and the wording is doing a poor job of telling you whether anything is wrong. Most of these statuses mean **wait**, a couple mean **act now**, and one that sounds alarming is usually harmless.\n\nHere is what each one actually means, roughly how long it lasts, and the point at which waiting stops being the right answer.\n\nYou can check your status by logging in at **incometax.gov.in** and opening **e-File**, then **Income Tax Returns**, then **View Filed Returns**. The **Know Your Refund Status** service on the same portal gives the same information keyed to your PAN and assessment year.\n\n## Submitted and pending for e-verification\n\nThis means your return exists but is **not yet filed** in any way that counts. Nothing will happen (no processing, no refund) until you verify it, and you have only 30 days from submission to do so.\n\nThis is not a waiting status. It is a to-do item. Our guide on [how to e-verify your ITR](/blog/how-to-e-verify-itr) covers all six methods, of which Aadhaar OTP takes about a minute.\n\n## Successfully e-verified\n\nVerification is done and your return is now queued at the Centralised Processing Centre. Nothing is required from you.\n\nThis status can persist for days or weeks. It is not a sign of a problem; it simply means CPC has not picked up your return yet, and the queue is longest in the weeks immediately after the filing deadline.\n\n## Under processing\n\nCPC is actively working through your return, matching what you declared against the TDS and income data it already holds from your AIS and Form 26AS.\n\nThis is the longest status and the one that generates the most anxiety. Processing commonly takes anywhere from a couple of weeks to a few months, and returns with capital gains, multiple income sources or mismatches take longer than a plain salary return.\n\nThere is genuinely nothing to do while this shows. It is worth acting only once you cross the timelines discussed at the end of this article.\n\n## Processed with no demand no refund\n\nThis reads like something went wrong. It usually did not.\n\nIt means CPC has finished, **agreed with your computation**, and concluded that you owe nothing further and are owed nothing back. Your tax was settled exactly by the TDS and advance tax already paid. For a salaried person whose employer deducted the right amount, this is the normal and correct outcome.\n\nIt only warrants a second look if you were **expecting** a refund. In that case something in your return differed from what the department holds: a deduction disallowed, an income added, a TDS credit not matched. The **Section 143(1) intimation** sent to your registered email sets out the department's figures next to yours, line by line. Open it and find the row that differs before assuming an error.\n\nThat email is password protected. The password is your **PAN in lowercase followed by your date of birth in DDMMYYYY format**, with no space between them.\n\n## Processed with refund due, and refund awaited\n\nCPC has agreed a refund is owed and it is on its way to being paid. This typically resolves within a few weeks.\n\nIf it sits at this status for an unusually long time, the most common cause by far is a **bank account that is not pre-validated**, or one whose name does not match your PAN records. Check the bank account section of your portal profile and confirm the account shows as validated and EVC-enabled. A refund cannot be credited to an unvalidated account, and the status will not tell you that is the problem.\n\n## Refund issued but not received\n\nThe department has released the money and it has not reached you. The gap is almost always at the bank end.\n\nCheck the account number and IFSC on the portal against your actual account, particularly if your bank has merged with another in recent years, which changes the IFSC and silently breaks previously valid records. A closed or dormant account will also reject the credit.\n\nWhere the credit has failed, the remedy is a **refund reissue request**, raised on the portal under the services section. Fix the bank details first, then raise the request. Reissuing to the same broken account simply fails again.\n\n## Processed with demand due\n\nThis one does require action. The department has computed **more tax than you paid** and is asking for the difference.\n\nDo not simply pay it. Open the 143(1) intimation and find where the two computations diverge. Genuine department errors are less common than genuine taxpayer omissions: forgotten savings-account interest, an FD whose TDS was deducted but whose income was not declared, or a deduction claimed without the underlying proof. But mismatched TDS credits do happen, and paying an incorrect demand is much harder to undo than disputing it.\n\nIf you agree with the demand, pay it through the portal. If you disagree, you can submit a response disagreeing with the demand and state your grounds. There are time limits on responding, so do not leave it.\n\n## Defective return under Section 139(9)\n\nYour return has a flaw that stops it being processed: commonly the wrong ITR form, or income declared in a way that does not reconcile.\n\nYou are given a window, typically 15 days, to file a corrected return. Miss it and the original return can be treated as invalid, which puts you back to square one with the deadline consequences that follow. The most frequent cause is a salaried person who sold shares or redeemed mutual funds filing ITR-1 when they needed ITR-2; our guide on [which ITR form you should file](/blog/which-itr-form-should-i-file) explains where that line falls.\n\n## When waiting stops being the right answer\n\nThere is no guaranteed processing time, but there are points where inaction becomes the wrong choice.\n\nIf your return has been **under processing for more than a few months** with no intimation, or shows a **refund due that has not moved in over a month**, it is reasonable to raise a **grievance** on the portal rather than continuing to wait. Grievances are filed under the services section and are answered in writing.\n\nWhen you do, be specific. State your PAN, the assessment year, the acknowledgement number, the date you filed, the date you e-verified, and the exact status currently showing. A grievance that says the refund has not arrived gets a generic reply; one that gives the department the reference numbers to look it up gets a real one.\n\nOne piece of good news while you wait: where a refund is delayed beyond the department's own timelines, **interest under Section 244A** is payable to you on the refund amount. It is not compensation for the inconvenience, but the delay is not entirely uncompensated.\n\nBefore raising anything, do check the basics: that the return was actually e-verified, and that your bank account is pre-validated. Between them, those two account for most refunds that appear to be stuck.\n\nThis article is general educational information, not personalised tax advice. Portal status wording, processing timelines and the grievance process change from time to time, so confirm the current position on **incometax.gov.in**, and consult a qualified chartered accountant if you receive a demand or a defective-return notice you do not understand.",
+      `Most ITR status messages mean you only have to wait. Four need action: pending for e-verification, defective, processed with demand due, and refund failed. "Processed with no demand no refund" means the department agreed with your figures, so you owe nothing and nothing is due to you.
+
+## ITR status messages at a glance
+
+| Status | Meaning | Do you need to act? |
+| --- | --- | --- |
+| Submitted and pending for e-verification | Filed but not verified | Yes, verify within 30 days |
+| Successfully e-verified | Waiting in the queue | No |
+| Under processing | Being checked at CPC | No |
+| Processed with no demand no refund | Your figures were accepted | No |
+| Processed with refund due | A refund was approved | Check your bank account is validated |
+| Processed with demand due | More tax is asked for | Yes, read the intimation |
+| Defective | The return has an error | Yes, correct it in the time given |
+| Refund failed or returned | The bank rejected the payment | Yes, request a reissue |
+| Transferred to Assessing Officer | A tax officer is handling it | Respond to any notice |
+
+You will find the status under e-File, then Income Tax Returns, then View Filed Returns on [incometax.gov.in](https://www.incometax.gov.in/).
+
+## Processed with no demand no refund
+
+This is the normal result when TDS and tax payments matched your tax exactly. If you expected a refund, open the intimation under section 143(1). It shows your figures next to the department's. Look for a TDS credit that was not matched, a deduction that was not accepted or income that was added.
+
+The intimation file is password-protected. The password is your PAN in lowercase followed by your date of birth as DDMMYYYY.
+
+## Processed with demand due
+
+The department calculated more tax than you paid. Compare the two columns in the intimation before paying. Common reasons are bank interest you left out, or TDS that your employer or bank has not reported. You can agree and pay, or disagree online with your reason under Pending Actions, Response to Outstanding Demand.
+
+## Defective return under section 139(9)
+
+The return is incomplete or in the wrong form. You normally get 15 days to correct it, and can ask for more time. If you do not respond, it can be treated as if you never filed. Using ITR-1 after selling shares is a frequent cause, so check [which ITR form you need](/blog/which-itr-form-should-i-file).
+
+## Refund awaited, issued or failed
+
+A refund goes only to an account that is validated on the portal and matches your PAN name. If the payment failed or never arrived, follow our guide to [checking and fixing a refund](/blog/income-tax-refund-status).
+
+## Under processing for a long time
+
+There is no fixed time for processing. If months have passed since you verified, check your bank validation and Form 26AS, then raise a grievance. Our guide to [ITR processing time](/blog/itr-processing-time-status-2026) covers the legal limit and what slows a return down.`,
   },
 ];

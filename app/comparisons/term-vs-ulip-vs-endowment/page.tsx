@@ -1,162 +1,96 @@
-import VsBand from "@/components/VsBand";
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
-import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
-import Link from "next/link";
-import FaqAccordion from "@/components/FaqAccordion";
+import ComparePage, { compareMetadata, CompareSection, InlineLink, type CompareMeta } from "@/components/compare/ComparePage";
 
-export const metadata: Metadata = {
-  title: { absolute: "Term vs ULIP vs Endowment: Which Life Insurance Is Best?" },
-  description: "Term plan vs ULIP vs endowment: a clear comparison of returns, costs, cover and who should choose what. Why most financial planners recommend term-only.",
-  keywords: ["term vs ulip vs endowment", "term insurance vs ulip india", "why avoid endowment policy", "term plan vs sip"],
-  alternates: { canonical: `${site.url}/comparisons/term-vs-ulip-vs-endowment` },
-  openGraph: {
-    locale: "en_IN",
-    title: "Term vs ULIP vs Endowment - Which Life Insurance Is Best?",
-    description: "Term plan vs ULIP vs endowment: a clear comparison of returns, costs, cover and who should choose what. Why most financial planners recommend term-only.",
-    url: `${site.url}/comparisons/term-vs-ulip-vs-endowment`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Term vs ULIP vs Endowment - Which Life Insurance Is Best?",
-    description: "Term plan vs ULIP vs endowment: a clear comparison of returns, costs, cover and who should choose what. Why most financial planners recommend term-only.",
-    images: ["/opengraph-image"],
-  },
+const META: CompareMeta = {
+  path: "/comparisons/term-vs-ulip-vs-endowment",
+  title: "Term Insurance vs ULIP vs Endowment Plan Compared",
+  desc: "Term insurance vs ULIP vs endowment: ₹1 lakh a year for 20 years worked out for each, with life cover, charges, tax on maturity and exit rules.",
+  keywords: ["term vs ulip vs endowment", "term insurance vs ulip", "ulip vs term plan and mutual fund", "endowment plan vs term insurance"],
 };
 
-const TABLE = [
-  { param: "Type", term: "Pure risk cover - no savings", ulip: "Insurance + market-linked investment", endo: "Insurance + guaranteed savings" },
-  { param: "Sum assured (₹50L cover)", term: "₹800-1,500/month premium", ulip: "₹5,000-15,000/month premium", endo: "₹4,000-12,000/month premium" },
-  { param: "Maturity benefit", term: "Nil (unless return-of-premium)", ulip: "Fund value (market-linked, can lose value)", endo: "Sum assured + bonus (4-5%)" },
-  { param: "Death benefit", term: "Full sum assured to nominee", ulip: "Higher of sum assured or fund value", endo: "Sum assured (sometimes + bonus)" },
-  { param: "Investment return (internal)", term: "N/A - it is pure insurance", ulip: "4-8% (net of charges) - highly variable", endo: "3.5-5% (implicit IRR)" },
-  { param: "Transparency", term: "Very clear - premium, cover, term", ulip: "Complex: mortality charge, fund management fee, admin charges", endo: "Low - bonus rates not guaranteed" },
-  { param: "Lock-in / surrender", term: "No lock-in; cancel anytime", ulip: "5-year lock-in; heavy surrender charges before 5 years", endo: "Heavy loss if surrendered early (below paid-up value)" },
-  { param: "Tax benefit", term: "80C (premium); 10(10D) (death benefit)", ulip: "80C; 10(10D) maturity tax-free if premium ≤ 10% of sum assured", endo: "80C; 10(10D) if premium ≤ 10% of sum assured" },
-  { param: "Flexibility", term: "Can be increased/decreased or canceled", ulip: "Can switch funds; top-up allowed", endo: "Very rigid - fixed premium for full term" },
-  { param: "Recommended by?", term: "Virtually all financial planners, SEBI registered advisors", ulip: "Primarily insurance agents (high commission)", endo: "LIC agents / traditional bank advisors (high commission)" },
-];
+export const metadata = compareMetadata(META);
 
-const TERM_ULIP_FAQS = [
+const FAQS = [
   {
-    q: "Why do financial planners recommend Term Insurance + SIP over a ULIP?",
-    a: "On a ₹10,000/month budget over 30 years, a ₹1Cr term plan costs ~₹900/month while investing the remaining ₹9,100 in equity SIP at 12% CAGR builds ~₹1.5–2Cr — far ahead of a ULIP's ~₹40–80L or an endowment's 4–5% IRR.",
+    q: "Is the death benefit from life insurance taxable?",
+    a: "No. The amount paid to the nominee on death is tax-free for term, ULIP and endowment policies, whatever the premium was.",
   },
   {
-    q: "How much does ₹1 crore term insurance cost compared to endowment plans?",
-    a: "For a 35-year-old male, a ₹1 crore pure term cover costs roughly ₹900/month (₹3.24L over 30 years), whereas an endowment policy with just ₹50L cover can cost ~₹8,000/month.",
-  },
-  {
-    q: "Is there any situation where a ULIP makes sense?",
-    a: "Only rarely — if you have already exhausted all tax-saving avenues and want an extra Section 80C bucket, and even then only after scrutinizing allocation, mortality, and fund management charges.",
+    q: "Is there GST on life insurance premiums?",
+    a: "No GST is charged on individual life insurance policies since 22 September 2025. Group policies still carry 18% GST.",
   },
 ];
 
 export default function TermVsUlipVsEndowmentPage() {
-  const schema = graph([
-    article(
-      "Term vs ULIP vs Endowment: Which Life Insurance Is Best?",
-      "Cost, cover, and return comparison between pure term plans, ULIPs, and endowment policies in India.",
-      "2026-11-25"
-    ),
-    breadcrumb([
-      { name: "Home", path: "/" },
-      { name: "Comparisons", path: "/comparisons" },
-      { name: "Term vs ULIP vs Endowment", path: "/comparisons/term-vs-ulip-vs-endowment" },
-    ]),
-    faqPage(TERM_ULIP_FAQS),
-  ]);
-
   return (
-    <main className="cmp container-main py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mb-2">
-        <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← Comparison Engine</Link>
-      </div>
-      <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">Term vs ULIP vs Endowment</h1>
-      <p className="mt-3 text-ink-soft">Three types of life insurance - but only one of them is actually good value. Here's the honest breakdown that insurance agents won't tell you.</p>
-
-      <VsBand sides={["Term", "ULIP", "Endowment"]} />
-
-      {/* Strong verdict */}
-      <div className="mt-8 rounded-2xl border-2 border-forest bg-forest-soft p-5">
-        <p className="text-sm font-bold text-forest-deep mb-2">The financial planner consensus</p>
-        <p className="text-sm text-forest-deep">
-          <strong>Buy term insurance for protection. Invest separately in mutual funds for wealth creation.</strong> Mixing insurance and investment (ULIP or endowment) almost always gives you poor insurance cover AND poor investment returns - the worst of both worlds. The one exception: if you&apos;ve already maxed all tax-saving options and need one more 80C avenue, some ULIPs can work - but evaluate the charges carefully.
-        </p>
-      </div>
-
-      {/* Cost comparison example */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-3">₹1 crore cover for 30 years - what you pay</h2>
-        <div className="rounded-xl border border-line overflow-hidden">
-          <table className="w-full text-sm">
-            <thead><tr className="bg-paper-2">
-              <th className="text-left px-4 py-3 text-ink-soft">Product</th>
-              <th className="text-right px-4 py-3 text-ink">Monthly Premium</th>
-              <th className="text-right px-4 py-3 text-ink">Total paid (30yr)</th>
-              <th className="text-right px-4 py-3 text-ink">Maturity / return</th>
-            </tr></thead>
-            <tbody>
-              {[
-                { p: "Term plan (₹1Cr, 35yr male)", m: "~₹900/month", t: "₹3.24L", r: "Nil (pure cover)" },
-                { p: "ULIP (₹1Cr equivalent)", m: "~₹10,000/month", t: "₹36L", r: "Fund value (maybe ₹40-80L after charges)" },
-                { p: "Endowment (₹50L cover)", m: "~₹8,000/month", t: "₹28.8L", r: "~₹35-40L (4-5% IRR)" },
-                { p: "Term + SIP (₹9,100 invested)", m: "₹900 + ₹9,100", t: "₹36L total", r: "₹1.5-2Cr at 12% CAGR (separate)" },
-              ].map((r, i) => (
-                <tr key={r.p} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft">{r.p}</td>
-                  <td className="px-4 py-2.5 text-right text-ink">{r.m}</td>
-                  <td className="px-4 py-2.5 text-right text-ink">{r.t}</td>
-                  <td className={`px-4 py-2.5 text-right text-sm ${i === 3 ? "font-semibold text-forest" : "text-ink"}`}>{r.r}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-xs text-ink-faint mt-2">Same ₹10,000/month budget: term + SIP generates ₹1.5-2Cr corpus vs ULIP's ₹40-80L (highly variable). The difference is staggering.</p>
-      </section>
-
-      {/* Full comparison */}
-      <section className="mt-10">
-        <h2 className="font-display text-xl text-ink mb-4">Full comparison</h2>
-        <div className="overflow-x-auto rounded-xl border border-line">
-          <table className="min-w-[640px] w-full text-sm">
-            <thead><tr className="bg-paper-2">
-              <th className="text-left px-4 py-3 text-ink-soft w-1/4">Parameter</th>
-              <th className="text-left px-4 py-3 text-forest font-semibold w-1/4">Term Plan</th>
-              <th className="text-left px-4 py-3 text-brass font-semibold w-1/4">ULIP</th>
-              <th className="text-left px-4 py-3 text-ink-soft font-semibold w-1/4">Endowment</th>
-            </tr></thead>
-            <tbody>
-              {TABLE.map((r, i) => (
-                <tr key={r.param} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-2.5 text-ink-soft font-medium">{r.param}</td>
-                  <td className="px-4 py-2.5 text-ink">{r.term}</td>
-                  <td className="px-4 py-2.5 text-ink">{r.ulip}</td>
-                  <td className="px-4 py-2.5 text-ink">{r.endo}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="mt-10 space-y-3">
-        <h2 className="font-display text-xl text-ink">Term vs ULIP vs Endowment FAQs</h2>
-        <FaqAccordion items={TERM_ULIP_FAQS} />
-      </section>
-
-      <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">
-        {[
-          { label: "Floater vs Individual Health", href: "/comparisons/floater-vs-individual-health-insurance" },
-          { label: "SIP Calculator", href: "/calculators/sip" },
-          { label: "Financial Health Score", href: "/calculators/financial-health" },
-        ].map((l) => (
-          <Link key={l.href} href={l.href} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors">{l.label}</Link>
-        ))}
-      </div>
-    </main>
+    <ComparePage
+      meta={META}
+      crumb="Term vs ULIP vs Endowment"
+      h1="Term insurance vs ULIP vs endowment: which one do you need?"
+      lead="Term insurance pays only if you die during the policy, so it gives the largest cover for the lowest premium. A ULIP puts part of your premium into market funds. An endowment plan pays a fixed or bonus-based sum at the end. If your family depends on your income, cover matters first, and only term insurance gives a large cover cheaply."
+      sides={["Term", "ULIP", "Endowment"]}
+      sources="Income Tax Department, IRDAI product rules"
+      verdict={
+        <>
+          <strong>Term insurance</strong> suits anyone with dependants or a home loan. A <strong>ULIP</strong> can suit a long-term investor who checks the charges and stays 15 years or more. An <strong>endowment plan</strong> suits someone who wants a known sum and accepts a low return. ULIPs and endowments usually give a cover of about 10 times the yearly premium.
+        </>
+      }
+      example={{
+        heading: "₹1 lakh a year for 20 years: what each option gives",
+        intro: "You pay ₹20 lakh in total. The term row assumes a ₹15,000 premium for ₹1 crore of cover, with the other ₹85,000 a year in an equity fund. Your own premium depends on age, health and smoking.",
+        head: ["Option", "Life cover", "Value after 20 years, after tax"],
+        rows: [
+          ["Term + fund earning 8%", "₹1 crore, plus the fund", "₹38.92 lakh"],
+          ["Term + fund earning 10%", "₹1 crore, plus the fund", "₹48.96 lakh"],
+          ["ULIP earning 6% after charges", "About ₹10 lakh", "₹38.99 lakh"],
+          ["ULIP earning 8% after charges", "About ₹10 lakh", "₹49.42 lakh"],
+          ["Endowment returning 4%", "About ₹10 lakh", "₹30.97 lakh"],
+          ["Endowment returning 5%", "About ₹10 lakh", "₹34.72 lakh"],
+        ],
+        note: (
+          <>
+            The money values of a term plan with a fund and of a ULIP can be close, because ULIP maturity can be tax-free. The large difference is the cover: ₹1 crore against about ₹10 lakh. All returns here are examples. Test yours in the <InlineLink href="/calculators/sip">SIP calculator</InlineLink>.
+          </>
+        ),
+      }}
+      table={{
+        heading: "Term vs ULIP vs endowment: main differences",
+        head: ["Point", "Term plan", "ULIP", "Endowment plan"],
+        rows: [
+          ["What it is", "Life cover only", "Life cover plus market funds", "Life cover plus savings"],
+          ["If you die", "Full cover is paid", "Cover or fund value, whichever is higher, in most plans", "Cover plus any bonus"],
+          ["If you live to the end", "Nothing, unless you bought return of premium", "Fund value", "Agreed sum plus any bonus"],
+          ["Can the value fall?", "Not applicable", "Yes", "Guaranteed part cannot; bonuses are not promised"],
+          ["Charges", "Included in the premium", "Fund management, mortality and policy charges", "Built into the return, not shown separately"],
+          ["Leaving early", "Stop paying; the cover ends", "Money is locked for 5 years", "A surrender value applies, often well below what you paid in the first years"],
+          ["Tax at maturity", "Not applicable", "Tax-free if yearly premiums are ₹2.5 lakh or less", "Tax-free if yearly premiums are ₹5 lakh or less"],
+          ["80C deduction (old regime only)", "Yes", "Yes", "Yes"],
+        ],
+        note: "The ₹2.5 lakh limit covers ULIPs issued from 1 February 2021. The ₹5 lakh limit covers other policies issued from 1 April 2023. In both cases the cover must also be at least 10 times the yearly premium.",
+      }}
+      chooseHeading="When term insurance fits and when the others do"
+      choose={[
+        { title: "Term insurance fits when", items: ["someone depends on your income", "you have a home loan or other large debt", "you want to choose your investments separately", "your budget is small and the cover needed is large"] },
+        { title: "A ULIP or endowment may fit when", items: ["you already have enough term cover", "you will pay for the full term without a break", "you have read the charges or the guaranteed return in the benefit illustration", "you want insurance and savings in one contract and accept its limits"] },
+      ]}
+      faqHeading="Term vs ULIP vs endowment: common questions"
+      faqs={FAQS}
+      links={[
+        { label: "Term insurance guide", href: "/blog/term-insurance-guide-india" },
+        { label: "Term vs whole life insurance", href: "/blog/term-insurance-vs-life-insurance" },
+        { label: "Floater vs individual health insurance", href: "/comparisons/floater-vs-individual-health-insurance" },
+        { label: "Mutual fund vs stocks", href: "/comparisons/mutual-fund-vs-stocks" },
+        { label: "Lumpsum calculator", href: "/calculators/lumpsum" },
+      ]}
+      note="ULIPs and mutual funds are subject to market risk."
+    >
+      <CompareSection heading="How much life cover does a family need?">
+        <p>Add up what your family would have to pay without your income: living costs for the years they depend on you, loans still owed, and goals such as education. Then subtract savings they could use.</p>
+        <p>For example, ₹50,000 a month for 15 years is ₹90 lakh, before inflation. Add a ₹30 lakh loan and subtract ₹20 lakh of savings, and the need is about ₹1 crore. A policy with ₹10 lakh of cover would leave most of that open.</p>
+      </CompareSection>
+      <CompareSection heading="What if you already have an endowment plan or ULIP?">
+        <p>Ask the insurer for three numbers: the surrender value today, the paid-up value if you stop paying, and the maturity value if you continue. For policies sold since 1 October 2024, insurers must offer a surrender value after the first full year&apos;s premium.</p>
+        <p>Buy any term cover you need before you stop an old policy. Compare the return on future premiums only, because the money already paid cannot be undone.</p>
+      </CompareSection>
+    </ComparePage>
   );
 }

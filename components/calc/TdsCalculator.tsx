@@ -8,54 +8,114 @@ import { Field, Stat, Donut } from "./shared";
 type Section = {
   id: string;
   label: string;
-  code: string;
+  code: string; // section of the 1961 Act, which most people still search by
   rate: number | null; // null → slab-based (salary)
+  threshold: number; // no TDS up to this amount
+  basis: string; // what the amount and the threshold are measured over
   note: string;
 };
 
-// Current common TDS rates. Verify against the latest Finance Act / CBDT rules.
+// Rates and limits from section 393(1) of the Income-tax Act, 2025, for tax year
+// 2026-27. TDS is due on the whole amount once the limit is crossed.
 const SECTIONS: Section[] = [
   {
     id: "salary",
-    label: "Salary",
+    label: "Salary (old 192)",
     code: "192",
     rate: null,
-    note: "TDS on salary is deducted at your average income-tax slab rate, not a flat percentage. Use the income tax calculator to work out the yearly liability.",
+    threshold: 0,
+    basis: "a year",
+    note: "TDS on salary is deducted at your average income-tax rate, not a flat percentage. Use the income tax calculator to work out the yearly liability.",
   },
   {
     id: "interest",
-    label: "Interest (194A)",
+    label: "Bank or post office interest (old 194A)",
     code: "194A",
     rate: 10,
-    note: "10% on interest from banks, deposits and others. No TDS applies below the annual threshold; a valid PAN keeps you out of the higher no-PAN rate.",
+    threshold: 50000,
+    basis: "a year",
+    note: "10% once interest from one bank or post office crosses ₹50,000 in the year. You can submit Form 121 (earlier 15G) if your tax for the year is nil.",
+  },
+  {
+    id: "interest-senior",
+    label: "Bank or post office interest, age 60+ (old 194A)",
+    code: "194A",
+    rate: 10,
+    threshold: 100000,
+    basis: "a year",
+    note: "10% once interest from one bank or post office crosses ₹1,00,000 in the year. Form 121 replaces the old Form 15H.",
+  },
+  {
+    id: "interest-other",
+    label: "Interest from others (old 194A)",
+    code: "194A",
+    rate: 10,
+    threshold: 10000,
+    basis: "a year",
+    note: "10% on interest paid by a company, firm or other specified person that is not a bank, once it crosses ₹10,000 in the year.",
   },
   {
     id: "professional",
-    label: "Professional fees (194J)",
+    label: "Professional fees (old 194J)",
     code: "194J",
     rate: 10,
-    note: "10% on professional or technical fees. A lower 2% applies to certain technical services and call-centre payments.",
+    threshold: 50000,
+    basis: "a year",
+    note: "10% on professional fees above ₹50,000 in the year. For director's fees there is no minimum limit.",
+  },
+  {
+    id: "technical",
+    label: "Technical services (old 194J)",
+    code: "194J",
+    rate: 2,
+    threshold: 50000,
+    basis: "a year",
+    note: "2% on technical service fees and on payments to call centres, once they cross ₹50,000 in the year.",
   },
   {
     id: "rent",
-    label: "Rent (194I)",
+    label: "Rent of land, building or furniture (old 194I)",
     code: "194I",
     rate: 10,
-    note: "10% on rent for land, buildings or furniture; 2% on plant and machinery. TDS starts once annual rent crosses the threshold.",
+    threshold: 50000,
+    basis: "a month",
+    note: "10% when a business pays rent above ₹50,000 for a month. Rent of plant and machinery is 2%.",
+  },
+  {
+    id: "rent-individual",
+    label: "Rent paid by a tenant who is an individual (old 194-IB)",
+    code: "194-IB",
+    rate: 2,
+    threshold: 50000,
+    basis: "a month",
+    note: "2% when an individual or HUF not covered by tax audit pays rent above ₹50,000 a month. It is deducted once, from the last month's rent of the year or tenancy, on the rent for the period.",
   },
   {
     id: "contractor",
-    label: "Contractor (194C)",
+    label: "Contractor: individual or HUF (old 194C)",
     code: "194C",
     rate: 1,
-    note: "1% when the payee is an individual or HUF, 2% for companies and firms. This estimate uses 1%. Adjust if the payee is a company.",
+    threshold: 30000,
+    basis: "a single payment",
+    note: "1% on a single payment above ₹30,000. Smaller payments also face TDS once they add up to more than ₹1,00,000 in the year.",
+  },
+  {
+    id: "contractor-company",
+    label: "Contractor: company or firm (old 194C)",
+    code: "194C",
+    rate: 2,
+    threshold: 30000,
+    basis: "a single payment",
+    note: "2% on a single payment above ₹30,000. Smaller payments also face TDS once they add up to more than ₹1,00,000 in the year.",
   },
   {
     id: "commission",
-    label: "Commission (194H)",
+    label: "Commission or brokerage (old 194H)",
     code: "194H",
-    rate: 5,
-    note: "5% on brokerage or commission. This rate has been revised in recent Budgets, so confirm the current figure before deducting.",
+    rate: 2,
+    threshold: 20000,
+    basis: "a year",
+    note: "2% once commission or brokerage crosses ₹20,000 in the year. The rate was 5% until 30 September 2024. Insurance commission has its own rule.",
   },
 ];
 
@@ -66,10 +126,12 @@ export default function TdsCalculator() {
 
   const section = SECTIONS.find((s) => s.id === sectionId) ?? SECTIONS[1];
   const isSalary = section.rate === null;
+  const belowLimit = !isSalary && amount <= section.threshold;
 
   const { rate, tds, net } = useMemo(() => {
     if (isSalary || amount <= 0) return { rate: NaN, tds: NaN, net: NaN };
-    // Section 206AA: no PAN → deduct at 20% (or the section rate, whichever is higher).
+    if (amount <= section.threshold) return { rate: 0, tds: 0, net: amount };
+    // Section 397 (old 206AA): no PAN → 20%, or the normal rate if that is higher.
     const base = section.rate as number;
     const r = hasPan ? base : Math.max(base, 20);
     const t = (amount * r) / 100;
@@ -105,7 +167,7 @@ export default function TdsCalculator() {
           </div>
 
           <Field
-            label="Payment amount"
+            label={`Amount paid (${section.basis})`}
             value={amount}
             onChange={setAmount}
             min={0}
@@ -141,7 +203,7 @@ export default function TdsCalculator() {
               </button>
             </div>
             <p className="mt-2 text-xs text-ink-faint leading-relaxed">
-              Without a PAN, Section 206AA requires TDS at a higher 20%.
+              Without a valid PAN, TDS is 20% instead of the normal rate.
             </p>
           </div>
         </div>
@@ -158,7 +220,7 @@ export default function TdsCalculator() {
               Slab-based
             </p>
             <p className="mt-3 text-sm text-ink-soft leading-relaxed">
-              TDS on salary (Section 192) is deducted at your average income-tax
+              TDS on salary (section 392, old section 192) is deducted at your average income-tax
               rate across the year, not a flat percentage. Estimate it with the{" "}
               <Link
                 href="/calculators/income-tax"
@@ -175,8 +237,9 @@ export default function TdsCalculator() {
               {valid ? formatCurrency(tds) : "N/A"}
             </p>
             <p className="mt-1 text-sm text-ink-faint">
-              at {Number.isFinite(rate) ? `${rate}%` : "N/A"} under Section{" "}
-              {section.code}
+              {belowLimit
+                ? `No TDS: the limit is ${formatCurrency(section.threshold)} (${section.basis})`
+                : `at ${Number.isFinite(rate) ? `${rate}%` : "N/A"}, section 393(1), old section ${section.code}`}
             </p>
 
             {valid && (
@@ -221,9 +284,9 @@ export default function TdsCalculator() {
         </div>
 
         <p className="mt-3 text-xs text-ink-faint leading-relaxed">
-          Current common rates, shown for guidance only. TDS rates, thresholds
-          and surcharge change with each Budget. Verify with the latest
-          Income Tax Department rules before you deduct.
+          Rates and limits for payments to residents in tax year 2026-27.
+          Special cases are not covered, so check the Income Tax Department
+          rules before you deduct.
         </p>
       </div>
     </div>

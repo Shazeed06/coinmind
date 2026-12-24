@@ -40,6 +40,27 @@ function parseInputValue(v: string): Date | null {
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
+/* Whole days between two local-midnight dates. Rounding absorbs the 23 and 25
+   hour days that daylight saving creates in some time zones. */
+function wholeDays(a: Date, b: Date): number {
+  return Math.round((b.getTime() - a.getTime()) / MS_PER_DAY);
+}
+
+/* Calendar gap from `start` to a later `end`: whole months first, then the days
+   left over. If the start day does not exist in the target month (31 Jan + 1
+   month), that month's last day is used, so days can never go negative. */
+function calendarGap(start: Date, end: Date) {
+  let total =
+    (end.getFullYear() - start.getFullYear()) * 12 +
+    (end.getMonth() - start.getMonth());
+  if (end.getDate() < start.getDate()) total -= 1;
+  const y = start.getFullYear();
+  const m = start.getMonth() + total;
+  const lastDay = new Date(y, m + 1, 0).getDate();
+  const anchor = new Date(y, m, Math.min(start.getDate(), lastDay));
+  return { months: total, days: wholeDays(anchor, end) };
+}
+
 export default function AgeCalculator() {
   const today = useMemo(() => {
     const now = new Date();
@@ -67,29 +88,14 @@ export default function AgeCalculator() {
       };
     }
 
-    // --- Exact age with correct day-borrowing ---
-    let years = asOf.getFullYear() - birth.getFullYear();
-    let months = asOf.getMonth() - birth.getMonth();
-    let days = asOf.getDate() - birth.getDate();
-
-    if (days < 0) {
-      // Borrow days from the previous month (relative to the target date).
-      months -= 1;
-      const borrowMonth = asOf.getMonth(); // days in the month before asOf
-      const daysInPrevMonth = new Date(
-        asOf.getFullYear(),
-        borrowMonth,
-        0,
-      ).getDate();
-      days += daysInPrevMonth;
-    }
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
+    // --- Exact age ---
+    const age = calendarGap(birth, asOf);
+    const years = Math.floor(age.months / 12);
+    const months = age.months % 12;
+    const days = age.days;
 
     // --- Totals ---
-    const totalDays = Math.floor((asOf.getTime() - birth.getTime()) / MS_PER_DAY);
+    const totalDays = wholeDays(birth, asOf);
     const totalWeeks = Math.floor(totalDays / 7);
     const totalMonths = years * 12 + months;
     const totalHours = totalDays * 24;
@@ -124,23 +130,7 @@ export default function AgeCalculator() {
     }
 
     // Months + days until the next birthday.
-    let bdMonths = nextBday.getMonth() - asOf.getMonth();
-    let bdDays = nextBday.getDate() - asOf.getDate();
-    let bdYears = nextBday.getFullYear() - asOf.getFullYear();
-    if (bdDays < 0) {
-      bdMonths -= 1;
-      const daysInPrevMonth = new Date(
-        nextBday.getFullYear(),
-        nextBday.getMonth(),
-        0,
-      ).getDate();
-      bdDays += daysInPrevMonth;
-    }
-    if (bdMonths < 0) {
-      bdYears -= 1;
-      bdMonths += 12;
-    }
-    bdMonths += bdYears * 12;
+    const { months: bdMonths, days: bdDays } = calendarGap(asOf, nextBday);
 
     return {
       state: "ok" as const,

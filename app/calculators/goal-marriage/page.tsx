@@ -1,12 +1,13 @@
 import { calcMeta } from "@/lib/seo";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import GoalCalculator from "@/components/calc/GoalCalculator";
 import { Formula, Eq, Pow } from "@/components/calc/Formula";
 
 export const metadata = calcMeta(
   "goal-marriage",
-  "Marriage Planning Calculator - Monthly SIP for Wedding Savings",
-  "Calculate the monthly investment needed to save for a wedding in India. Accounts for ceremony, venue, jewellery and inflation."
+  "Marriage Planning Calculator: Monthly Wedding Savings",
+  "See how much to save each month for a wedding. ₹15 lakh at today's prices, 5 years away, needs about ₹27,100 a month at 8% after 6% inflation."
 );
 
 export default function Page() {
@@ -14,7 +15,7 @@ export default function Page() {
     <CalcPage
       slug="goal-marriage"
       title="Marriage Planning Calculator"
-      subtitle="Find the monthly SIP needed to save for a wedding - whether it's ₹10 lakh or ₹50 lakh."
+      subtitle="Turn a wedding budget and a date into a monthly saving."
       calculator={
         <GoalCalculator
           initialGoal={2500000}
@@ -25,45 +26,61 @@ export default function Page() {
         />
       }
       sources={[
-        { label: "AMFI - Mutual Fund SIP Data", href: "https://www.amfiindia.com" },
-        { label: "RBI - Inflation Data", href: "https://www.rbi.org.in" },
+        { label: "RBI - Reserve Bank of India", href: "https://www.rbi.org.in" },
+        { label: "AMFI - Mutual fund investor information", href: "https://www.amfiindia.com" },
       ]}
-      intro="Indian weddings are one of the largest one-time expenses a family makes. The average urban wedding in India now costs ₹15-30 lakh, and premium weddings can run to ₹50 lakh or more. Starting a dedicated wedding fund early, even with a small monthly SIP, can mean you pay for the entire celebration from your corpus without any debt. This calculator helps you work backwards from the estimated wedding budget to the monthly investment you need to start today."
+      quickAnswer={{
+        title: "How much should I save each month for a wedding?",
+        text: "For a wedding that costs ₹15 lakh at today's prices and is 5 years away, plan for about ₹20.1 lakh at 6% inflation. That needs about ₹27,100 a month at an 8% return. For ₹20 lakh, 10 years away, it is about ₹17,300 a month at 10%.",
+      }}
+      intro="There is no standard wedding budget. Costs depend on the city, the number of guests, the venue and jewellery. Get rough quotes for your own plan, add them up and enter the total at today's prices."
       how={{
         heading: "How the wedding savings SIP is calculated",
         body: (
           <>
             <p>The calculator adjusts the target wedding budget for inflation over your time horizon:</p>
             <Formula>
-              <Eq name="Future Cost">Today's Budget × (1 + inflation)<Pow>years</Pow></Eq>
+              <Eq name="Future cost">Today&apos;s budget × (1 + inflation)<Pow>years</Pow></Eq>
             </Formula>
-            <p>For a 7-year horizon, balanced hybrid funds (targeting ~10% CAGR) are appropriate - long enough to benefit from some equity upside, but with enough stability to avoid a market crash wiping out the fund just before the wedding.</p>
+            <p>
+              It then finds the monthly amount that grows to that figure. The nearer the date, the lower the return you should assume, because there is less time to recover from a fall in the market.
+            </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">What to include in the budget</h3>
+            <ul className="list-disc pl-5 space-y-2 text-ink-soft">
+              <li>Venue, food and guest rooms, which grow with the number of guests</li>
+              <li>Jewellery and clothes</li>
+              <li>Decoration, photography, invitations and travel</li>
+              <li>A buffer for late changes</li>
+            </ul>
+            <p>
+              If the money is for something else, use the <Link href="/calculators/goal" className="font-semibold text-forest hover:underline">financial goal calculator</Link>. If you are thinking of borrowing, check the cost in the <Link href="/calculators/personal-loan-emi" className="font-semibold text-forest hover:underline">personal loan EMI calculator</Link> first.
+            </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "What is a realistic wedding budget to plan for?",
-          a: "For a mid-tier urban wedding in India (2026): venue ₹3-8L, catering ₹2-5L, jewellery ₹2-5L, clothes + make-up ₹1-2L, photographer ₹1-2L, invitations + décor ₹1-2L. Total: ₹10-24L for a decent wedding. A premium wedding easily crosses ₹50L. Use your own family expectations as the input.",
+          q: "How do I estimate a wedding budget?",
+          a: "Build it from the guest list. Multiply the per-plate cost by the number of guests, then add the venue, jewellery, clothes, photography and travel. Ask for quotes in your own city, because prices vary widely.",
         },
         {
           q: "Should I invest in equity or FD for a 5-7 year wedding goal?",
-          a: "For 5-7 years, balanced hybrid funds or large-cap mutual funds are appropriate. Pure equity carries more risk for a goal this close. A 60/40 equity-debt split (or a balanced fund) targeting ~9-10% returns is a reasonable middle ground.",
+          a: "For money needed within 3 years, a deposit avoids the risk of a fall just before the date. For 5 to 7 years, some people mix equity and debt, but the value can still drop. Whatever you choose, plan to move the money to a deposit or savings account in the last 1 to 2 years.",
         },
         {
-          q: "Should the bride's family and groom's family both plan separately?",
-          a: "Yes. Both sides typically have significant expenses. Each family should have their own dedicated SIP running towards the shared event. Early planning (10+ years) makes it very manageable - even a ₹5,000/month SIP started 10 years before a wedding can build ₹11-12 lakh at 10% returns.",
+          q: "How can two families share wedding savings?",
+          a: "If both families share the cost, agree who pays for what and let each side save for its own share. A SIP of ₹5,000 a month for 10 years at 10% grows to about ₹10.3 lakh.",
         },
         {
           q: "What about gold purchases for the wedding?",
-          a: "Gold is a separate consideration. Sovereign Gold Bonds (SGBs) earn 2.5% p.a. interest + gold price appreciation and are tax-free on maturity - a better vehicle than physical gold purchases if you are buying gold specifically for a future wedding.",
+          a: "Plan jewellery as a separate goal, since the gold price moves differently from other wedding costs. Making charges and 3% GST are added to the gold price. Gold ETFs and gold funds follow the price without making charges, but you still need to buy the jewellery later.",
         },
       ]}
       extra={
         <div className="max-w-3xl">
           <h2 className="font-display text-2xl text-ink">How much to invest every month for a wedding</h2>
           <p className="mt-4 text-ink-soft leading-relaxed">
-            These are the monthly SIP amounts needed to reach a wedding budget at a 10% expected return (balanced or hybrid funds, appropriate for a 5-10 year goal), before inflation. Use the calculator above for your exact figure with inflation built in.
+            Monthly SIP needed at an assumed 10% a year, for the final budget. Use the calculator above to add inflation. At a lower return you need to save more.
           </p>
           <div className="mt-5 overflow-x-auto">
             <table className="w-full border-collapse text-sm">
@@ -83,7 +100,7 @@ export default function Page() {
             </table>
           </div>
           <p className="mt-4 text-sm text-ink-faint">
-            Starting earlier is far cheaper than saving harder: a ₹25 lakh wedding needs about ₹32,000 a month over 5 years but only ₹12,000 a month if you begin 10 years out. If both families are contributing, each side can run a separate SIP towards its share. Figures assume a 10% return and start-of-month investing; returns are not guaranteed.
+            A ₹25 lakh budget needs about ₹32,000 a month over 5 years and about ₹12,100 a month over 10 years at 10%. Returns are not guaranteed.
           </p>
         </div>
       }

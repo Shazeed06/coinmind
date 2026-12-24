@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { publisherRef } from "@/lib/ld";
 
 export const metadata: Metadata = {
-  title: { absolute: `Financial Review Process · ${site.name}` },
-  description: `How ${site.name} verifies financial data, formulas and sources for every calculator and guide. Our step-by-step financial accuracy process.`,
+  title: { absolute: `How We Check Financial Figures · ${site.name}` },
+  description: "How CoinMind checks a tax slab, interest rate or formula before it goes into a calculator, when it is checked again, and what this process leaves out.",
   alternates: { canonical: `${site.url}/financial-review-process` },
   openGraph: {
     locale: "en_IN",
-    title: "Financial Review Process",
-    description: "How ${site.name} verifies financial data, formulas and sources for every calculator and guide. Our step-by-step financial accuracy process.",
+    title: "How We Check Financial Figures",
+    description: "How CoinMind checks a tax slab, interest rate or formula before it goes into a calculator, when it is checked again, and what this process leaves out.",
     url: `${site.url}/financial-review-process`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Financial Review Process",
-    description: "How ${site.name} verifies financial data, formulas and sources for every calculator and guide. Our step-by-step financial accuracy process.",
+    title: "How We Check Financial Figures",
+    description: "How CoinMind checks a tax slab, interest rate or formula before it goes into a calculator, when it is checked again, and what this process leaves out.",
     images: ["/opengraph-image"],
   },
 };
@@ -24,43 +25,28 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     step: "1",
-    title: "Identify the primary source",
-    body: "Before writing any calculator or guide, we identify the primary official source for the relevant financial rule. For tax calculators this is the Income Tax Act and incometaxindia.gov.in. For EPF it is EPFO. For RBI-related tools it is rbi.org.in. We never use secondary sources (other websites) as the basis for financial rules.",
+    title: "Start from the official rule",
+    body: "Tax rules come from the Income-tax Act and the Finance Act. EPF rules come from EPFO, small savings rates from the Finance Ministry and lending rules from the RBI. Another website's calculator is not a source.",
   },
   {
     step: "2",
-    title: "Derive the formula from first principles",
-    body: "We derive or verify the formula from the primary source, not from similar calculators online. The formula is documented on our methodology page alongside its source. Where a formula uses standard financial mathematics (e.g., annuity formula), the derivation is stated explicitly.",
+    title: "Use one calculation in every place",
+    body: "The income tax calculator and the salary pages use the same tax code, and so do the SIP tables. When a rule changes in one place it changes everywhere. Older pages that still had their own copy of the maths caused the salary errors we fixed in December 2026.",
   },
   {
     step: "3",
-    title: "Cross-check with worked examples",
-    body: "Every calculator is tested against independently worked examples. For tax calculators we cross-check against Income Tax Department illustrations. For compound interest tools we verify against standard textbook examples. For loan EMI tools we verify against RBI's published amortisation methodology.",
+    title: "Say what is assumed",
+    body: "A result is only as good as its assumptions. A SIP projection assumes the same return every year. A gold price here is an estimate built from the world price, import duty and GST. The page should say so next to the figure.",
   },
   {
     step: "4",
-    title: "State assumptions and exclusions explicitly",
-    body: "Every calculator page states what the tool assumes and what it deliberately excludes. A SIP calculator assumes constant returns and excludes exit loads. A tax calculator excludes surcharge and cess unless stated. This is not boilerplate: it helps users understand where the estimate may differ from their actual situation.",
+    title: "Check again when a rule changes",
+    body: "The main dates are the Union Budget, RBI policy meetings, the quarterly small savings notice and EPFO's yearly rate. We do not promise a fixed number of days, so look for the date on the page and confirm important figures at the official source.",
   },
   {
     step: "5",
-    title: "Human review before publication",
-    body: `${site.author.fullName} (${site.author.credential}) reviews every calculator and article before it goes live. There is no auto-publish. AI is used as a drafting and research aid; the final content is human-reviewed.`,
-  },
-  {
-    step: "6",
-    title: "Trigger-based re-verification",
-    body: "Calculators and guides are re-verified after every Union Budget, RBI MPC announcement, SEBI investor regulation, EPFO notification, PFRDA circular or CBIC GST change that affects our tools. We monitor these sources and update within 5 working days of a material change.",
-  },
-  {
-    step: "7",
-    title: "Publish the 'Last verified' date",
-    body: "Every calculator page shows the date it was last checked against its primary source. This is not the last 'updated' date (which could reflect trivial cosmetic changes) - it is the date a human confirmed the financial data and formula were current and correct.",
-  },
-  {
-    step: "8",
-    title: "Log corrections publicly",
-    body: "When we find an error - whether discovered internally or reported by a user - we correct it and log it publicly on our corrections page with the date, what was wrong and what was changed. We never silently edit errors away.",
+    title: "Log the errors",
+    body: "When a wrong number or rule is fixed, it goes on the corrections page with the date and what changed.",
   },
 ];
 
@@ -68,9 +54,10 @@ export default function FinancialReviewProcessPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "Financial Review Process",
+    name: "How CoinMind checks financial figures",
     url: `${site.url}/financial-review-process`,
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: publisherRef(),
+    dateModified: "2026-12-24",
   };
 
   return (
@@ -81,9 +68,9 @@ export default function FinancialReviewProcessPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        <h1 className="h1 text-text">Financial Review Process</h1>
+        <h1 className="h1 text-text">How we check financial figures</h1>
         <p className="body text-text-muted mt-4">
-          Finance calculators carry real stakes. A wrong tax formula or incorrect interest rate can mislead someone about their retirement savings, their loan cost or their tax liability. This page documents exactly how we verify financial data and keep it current.
+          Every rate, tax slab and formula on {site.name} should trace back to an official source, such as the Income-tax Act or an RBI notice. We use one calculation across related pages, state what it assumes, check it again when the rule changes and log any error we find.
         </p>
 
         <div className="mt-12 space-y-6">
@@ -101,7 +88,14 @@ export default function FinancialReviewProcessPage() {
         </div>
 
         <div className="mt-12 p-6 rounded-card bg-bg-alt border border-border">
-          <h2 className="font-semibold text-text">Official sources we monitor</h2>
+          <h2 className="font-semibold text-text">What this process does not include</h2>
+          <p className="text-sm text-text-muted mt-2">
+            {site.name} is a small independent site. No outside auditor, practising Chartered Accountant or SEBI-registered adviser signs off its pages. {site.author.fullName}, who runs the site, is responsible for what is published. For a tax filing or a large decision, ask a qualified professional.
+          </p>
+        </div>
+
+        <div className="mt-6 p-6 rounded-card bg-bg-alt border border-border">
+          <h2 className="font-semibold text-text">Official sources we use</h2>
           <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
             {[
               { name: "Income Tax Department", url: "https://www.incometaxindia.gov.in" },
@@ -129,7 +123,7 @@ export default function FinancialReviewProcessPage() {
         <div className="mt-8 space-y-3 text-sm text-text-muted">
           <p>
             Related:{" "}
-            <Link href="/methodology" className="text-brand underline underline-offset-2">Calculator methodology</Link>
+            <Link href="/methodology" className="text-brand underline underline-offset-2">How the calculators work</Link>
             {" · "}
             <Link href="/corrections" className="text-brand underline underline-offset-2">Corrections log</Link>
             {" · "}

@@ -1,5 +1,6 @@
 "use client";
 
+import { setShareState, takeSharedInputs } from "@/lib/shareState";
 import { useMemo, useState, useEffect } from "react";
 import { formatCurrency, formatCompact } from "@/lib/format";
 
@@ -20,6 +21,7 @@ function Field({
       <input
         type="range" min={min} max={max} step={step} value={value}
         onChange={(e) => onChange(Number(e.target.value))}
+        aria-label={label}
         className="w-full accent-forest h-2 rounded-full"
       />
     </div>
@@ -36,16 +38,20 @@ function calcFIRE(monthlyInvest: number, returnPct: number, years: number, curre
   return fvSIP + fvCurrentPortfolio;
 }
 
-function calcYearsToFIRE(monthlyInvest: number, returnPct: number, fireNumber: number, currentPortfolio: number): number {
+/* Years until the portfolio covers the FIRE number. The FIRE number is in today's
+   money, so the target grows with inflation. Infinity = not within 50 years. */
+function calcYearsToFIRE(monthlyInvest: number, returnPct: number, fireNumber: number, currentPortfolio: number, inflationPct: number): number {
+  if (currentPortfolio >= fireNumber) return 0;
   const r = returnPct / 100 / 12;
   for (let months = 1; months <= 600; months++) {
     const fvSIP = r === 0
       ? monthlyInvest * months
       : monthlyInvest * ((Math.pow(1 + r, months) - 1) / r) * (1 + r);
     const fvPortfolio = currentPortfolio * Math.pow(1 + r, months);
-    if (fvSIP + fvPortfolio >= fireNumber) return months / 12;
+    const target = fireNumber * Math.pow(1 + inflationPct / 100, months / 12);
+    if (fvSIP + fvPortfolio >= target) return months / 12;
   }
-  return 50;
+  return Infinity;
 }
 
 export default function WhatIfSimulator() {
@@ -55,6 +61,7 @@ export default function WhatIfSimulator() {
   const [years, setYears] = useState(20);
   const [currentPortfolio, setCurrentPortfolio] = useState(500000);
   const [withdrawalRate, setWithdrawalRate] = useState(4);
+  const [inflation, setInflation] = useState(6);
 
   // What-if adjustments
   const [extraSavings, setExtraSavings] = useState(0);
@@ -62,13 +69,14 @@ export default function WhatIfSimulator() {
   const [returnBoost, setReturnBoost] = useState(0);
 
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
+    const sp = takeSharedInputs(["inc", "exp", "ret", "yrs", "pf", "wr", "inf", "es", "er", "rb"]);
     const inc = sp.get("inc"); if (inc && !isNaN(+inc)) setMonthlyIncome(+inc);
     const exp = sp.get("exp"); if (exp && !isNaN(+exp)) setMonthlyExpenses(+exp);
     const ret = sp.get("ret"); if (ret && !isNaN(+ret)) setExpectedReturn(+ret);
     const yrs = sp.get("yrs"); if (yrs && !isNaN(+yrs)) setYears(+yrs);
     const pf = sp.get("pf"); if (pf && !isNaN(+pf)) setCurrentPortfolio(+pf);
     const wr = sp.get("wr"); if (wr && !isNaN(+wr)) setWithdrawalRate(+wr);
+    const inf = sp.get("inf"); if (inf && !isNaN(+inf)) setInflation(+inf);
     const es = sp.get("es"); if (es && !isNaN(+es)) setExtraSavings(+es);
     const er = sp.get("er"); if (er && !isNaN(+er)) setExpenseReduction(+er);
     const rb = sp.get("rb"); if (rb && !isNaN(+rb)) setReturnBoost(+rb);
@@ -82,36 +90,39 @@ export default function WhatIfSimulator() {
     sp.set("yrs", String(years));
     sp.set("pf", String(currentPortfolio));
     sp.set("wr", String(withdrawalRate));
+    sp.set("inf", String(inflation));
     if (extraSavings > 0) sp.set("es", String(extraSavings));
     if (expenseReduction > 0) sp.set("er", String(expenseReduction));
     if (returnBoost > 0) sp.set("rb", String(returnBoost));
-    window.history.replaceState(null, "", `${window.location.pathname}?${sp}`);
-  }, [monthlyIncome, monthlyExpenses, expectedReturn, years, currentPortfolio, withdrawalRate, extraSavings, expenseReduction, returnBoost]);
+    setShareState(sp);
+  }, [monthlyIncome, monthlyExpenses, expectedReturn, years, currentPortfolio, withdrawalRate, inflation, extraSavings, expenseReduction, returnBoost]);
 
   const base = useMemo(() => {
     const monthly = monthlyIncome - monthlyExpenses;
     const annualExpenses = monthlyExpenses * 12;
     const fireNumber = annualExpenses / (withdrawalRate / 100);
-    const corpus = calcFIRE(monthly, expectedReturn, years, currentPortfolio);
-    const yearsToFire = calcYearsToFIRE(monthly, expectedReturn, fireNumber, currentPortfolio);
-    const passiveIncome = corpus * (withdrawalRate / 100) / 12;
+    const invested = Math.max(0, monthly);
+    const corpus = calcFIRE(invested, expectedReturn, years, currentPortfolio);
+    const yearsToFire = calcYearsToFIRE(invested, expectedReturn, fireNumber, currentPortfolio, inflation);
+    const passiveIncome = (corpus * (withdrawalRate / 100)) / 12 / Math.pow(1 + inflation / 100, years);
     return { monthly, fireNumber, corpus, yearsToFire, passiveIncome };
-  }, [monthlyIncome, monthlyExpenses, expectedReturn, years, currentPortfolio, withdrawalRate]);
+  }, [monthlyIncome, monthlyExpenses, expectedReturn, years, currentPortfolio, withdrawalRate, inflation]);
 
   const whatif = useMemo(() => {
-    const newExpenses = monthlyExpenses - expenseReduction;
+    const newExpenses = Math.max(0, monthlyExpenses - expenseReduction);
     const monthly = monthlyIncome - newExpenses + extraSavings;
     const newReturn = expectedReturn + returnBoost;
     const annualExpenses = newExpenses * 12;
     const fireNumber = annualExpenses / (withdrawalRate / 100);
-    const corpus = calcFIRE(monthly, newReturn, years, currentPortfolio);
-    const yearsToFire = calcYearsToFIRE(monthly, newReturn, fireNumber, currentPortfolio);
-    const passiveIncome = corpus * (withdrawalRate / 100) / 12;
+    const invested = Math.max(0, monthly);
+    const corpus = calcFIRE(invested, newReturn, years, currentPortfolio);
+    const yearsToFire = calcYearsToFIRE(invested, newReturn, fireNumber, currentPortfolio, inflation);
+    const passiveIncome = (corpus * (withdrawalRate / 100)) / 12 / Math.pow(1 + inflation / 100, years);
     const hasChange = extraSavings > 0 || expenseReduction > 0 || returnBoost > 0;
     return { monthly, fireNumber, corpus, yearsToFire, passiveIncome, hasChange };
-  }, [monthlyIncome, monthlyExpenses, expectedReturn, years, currentPortfolio, withdrawalRate, extraSavings, expenseReduction, returnBoost]);
+  }, [monthlyIncome, monthlyExpenses, expectedReturn, years, currentPortfolio, withdrawalRate, inflation, extraSavings, expenseReduction, returnBoost]);
 
-  const currentSavingsRate = Math.round(((monthlyIncome - monthlyExpenses) / monthlyIncome) * 100);
+  const currentSavingsRate = monthlyIncome > 0 ? Math.round(((monthlyIncome - monthlyExpenses) / monthlyIncome) * 100) : 0;
 
   return (
     <div className="space-y-6">
@@ -125,6 +136,7 @@ export default function WhatIfSimulator() {
           <Field label="Expected return" value={expectedReturn} onChange={setExpectedReturn} min={5} max={18} step={0.5} suffix="% p.a." />
           <Field label="Planning horizon" value={years} onChange={setYears} min={1} max={40} step={1} suffix=" yrs" />
           <Field label="Safe withdrawal rate" value={withdrawalRate} onChange={setWithdrawalRate} min={2} max={6} step={0.5} suffix="%" />
+          <Field label="Inflation" value={inflation} onChange={setInflation} min={2} max={10} step={0.5} suffix="% p.a." />
         </div>
         <div className="mt-4 flex items-center gap-3 text-sm text-ink-soft">
           <span>Current savings rate:</span>
@@ -132,7 +144,7 @@ export default function WhatIfSimulator() {
             {currentSavingsRate}%
           </span>
           <span className="text-ink-faint">
-            {currentSavingsRate >= 30 ? "Excellent" : currentSavingsRate >= 20 ? "Good" : "Needs improvement"}
+            {currentSavingsRate >= 30 ? "30% or more" : currentSavingsRate >= 20 ? "20% to 30%" : "Under 20%"}
           </span>
         </div>
       </div>
@@ -144,7 +156,7 @@ export default function WhatIfSimulator() {
         <div className="grid sm:grid-cols-3 gap-5">
           <div>
             <Field label="Invest extra per month" value={extraSavings} onChange={setExtraSavings} min={0} max={50000} step={500} prefix="₹" />
-            <p className="text-xs text-ink-faint mt-1">e.g. skip one OTT, pack lunch</p>
+            <p className="text-xs text-ink-faint mt-1">e.g. from a raise or side income</p>
           </div>
           <div>
             <Field label="Cut expenses by" value={expenseReduction} onChange={setExpenseReduction} min={0} max={30000} step={500} prefix="₹" />
@@ -168,7 +180,7 @@ export default function WhatIfSimulator() {
               <p className="font-display text-2xl text-ink">{formatCurrency(base.monthly)}</p>
             </div>
             <div>
-              <p className="text-xs text-ink-faint">FIRE number (corpus needed)</p>
+              <p className="text-xs text-ink-faint">FIRE number (today&apos;s money)</p>
               <p className="font-display text-2xl text-ink">{formatCompact(base.fireNumber)}</p>
             </div>
             <div>
@@ -176,12 +188,12 @@ export default function WhatIfSimulator() {
               <p className="font-display text-2xl text-forest">{formatCompact(base.corpus)}</p>
             </div>
             <div>
-              <p className="text-xs text-ink-faint">Monthly passive income (at {withdrawalRate}% SWR)</p>
+              <p className="text-xs text-ink-faint">Monthly income from it at {withdrawalRate}% (today&apos;s money)</p>
               <p className="font-display text-2xl text-brass">{formatCurrency(base.passiveIncome)}</p>
             </div>
             <div>
               <p className="text-xs text-ink-faint">Years to FIRE</p>
-              <p className="font-display text-2xl text-ink">{base.yearsToFire > 49 ? "50+" : base.yearsToFire.toFixed(1)} years</p>
+              <p className="font-display text-2xl text-ink">{Number.isFinite(base.yearsToFire) ? base.yearsToFire.toFixed(1) : "50+"} years</p>
             </div>
           </div>
         </div>
@@ -199,7 +211,7 @@ export default function WhatIfSimulator() {
                 <p className="text-xs text-forest font-medium">+{formatCurrency(whatif.monthly - base.monthly)}/month</p>
               </div>
               <div>
-                <p className="text-xs text-ink-faint">FIRE number</p>
+                <p className="text-xs text-ink-faint">FIRE number (today&apos;s money)</p>
                 <p className="font-display text-2xl text-ink">{formatCompact(whatif.fireNumber)}</p>
                 {whatif.fireNumber < base.fireNumber && (
                   <p className="text-xs text-forest font-medium">−{formatCompact(base.fireNumber - whatif.fireNumber)} lower target</p>
@@ -211,30 +223,30 @@ export default function WhatIfSimulator() {
                 <p className="text-xs text-forest font-medium">+{formatCompact(whatif.corpus - base.corpus)} more</p>
               </div>
               <div>
-                <p className="text-xs text-ink-faint">Monthly passive income</p>
+                <p className="text-xs text-ink-faint">Monthly income from it at {withdrawalRate}% (today&apos;s money)</p>
                 <p className="font-display text-2xl text-brass">{formatCurrency(whatif.passiveIncome)}</p>
                 <p className="text-xs text-forest font-medium">+{formatCurrency(whatif.passiveIncome - base.passiveIncome)}/month</p>
               </div>
               <div>
                 <p className="text-xs text-ink-faint">Years to FIRE</p>
-                <p className="font-display text-2xl text-forest">{whatif.yearsToFire > 49 ? "50+" : whatif.yearsToFire.toFixed(1)} years</p>
-                {base.yearsToFire - whatif.yearsToFire > 0.1 && (
+                <p className="font-display text-2xl text-forest">{Number.isFinite(whatif.yearsToFire) ? whatif.yearsToFire.toFixed(1) : "50+"} years</p>
+                {Number.isFinite(base.yearsToFire) && base.yearsToFire - whatif.yearsToFire > 0.1 && (
                   <p className="text-xs text-forest font-bold">
-                    {(base.yearsToFire - whatif.yearsToFire).toFixed(1)} years earlier!
+                    {(base.yearsToFire - whatif.yearsToFire).toFixed(1)} years earlier
                   </p>
                 )}
               </div>
             </div>
           ) : (
             <div className="flex items-center justify-center h-full min-h-[200px]">
-              <p className="text-sm text-ink-faint text-center">Move the "What if I…" sliders to see how your numbers change.</p>
+              <p className="text-sm text-ink-faint text-center">Move the &ldquo;What if I…&rdquo; sliders to see how your numbers change.</p>
             </div>
           )}
         </div>
       </div>
 
       <p className="text-xs text-ink-faint text-center">
-        Based on {expectedReturn}% p.a. return, {withdrawalRate}% safe withdrawal rate, {years}-year horizon. Returns are not guaranteed.
+        Current scenario uses {expectedReturn}% a year{returnBoost > 0 ? `, what-if uses ${expectedReturn + returnBoost}%` : ""}. Both use {inflation}% inflation, a {withdrawalRate}% withdrawal rate and {years} years. The corpus is in future rupees. Returns are not guaranteed.
       </p>
     </div>
   );

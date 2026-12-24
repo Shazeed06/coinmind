@@ -1,166 +1,89 @@
-import VsBand from "@/components/VsBand";
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
-import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
-import Link from "next/link";
-import FaqAccordion from "@/components/FaqAccordion";
+import ComparePage, { compareMetadata, CompareSection, InlineLink, type CompareMeta } from "@/components/compare/ComparePage";
 
-export const metadata: Metadata = {
-  title: "SIP vs Lumpsum Investment - Which Strategy is Better?",
-  description: "SIP vs lumpsum investment comparison: which strategy gives better returns, lower risk and suits your situation. With real number examples for Indian investors.",
+const META: CompareMeta = {
+  path: "/comparisons/sip-vs-lumpsum",
+  title: "SIP vs Lumpsum: Which Gives a Better Return?",
+  desc: "SIP vs lumpsum with ₹12 lakh worked out both ways: lumpsum wins when markets rise steadily, and spreading the money wins when they fall first.",
   keywords: ["sip vs lumpsum", "sip vs lumpsum investment", "which is better sip or lumpsum", "rupee cost averaging sip"],
-  alternates: { canonical: `${site.url}/comparisons/sip-vs-lumpsum` },
-  openGraph: {
-    locale: "en_IN",
-    title: "SIP vs Lumpsum Investment - Which Strategy is Better?",
-    description: "SIP vs lumpsum investment comparison: which strategy gives better returns, lower risk and suits your situation. With real number examples for Indian investors.",
-    url: `${site.url}/comparisons/sip-vs-lumpsum`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "SIP vs Lumpsum Investment - Which Strategy is Better?",
-    description: "SIP vs lumpsum investment comparison: which strategy gives better returns, lower risk and suits your situation. With real number examples for Indian investors.",
-    images: ["/opengraph-image"],
-  },
 };
 
-const SIP_LUMPSUM_FAQS = [
+export const metadata = compareMetadata(META);
+
+const FAQS = [
   {
-    q: "When is SIP better than a lumpsum investment?",
-    a: "SIP is better when you earn regular monthly income, want to invest from ₹100/month automatically, and want rupee cost averaging to accumulate more units during flat or falling markets.",
+    q: "Can I do a SIP and a lumpsum in the same fund?",
+    a: "Yes. Most funds let you run a monthly SIP and add a lumpsum to the same folio at any time. Each purchase has its own holding period for tax and exit load.",
   },
   {
-    q: "When does lumpsum outperform SIP?",
-    a: "Lumpsum outperforms in steadily rising bull markets or after a sharp market correction because the entire capital starts compounding from day 1 instead of averaging upward.",
-  },
-  {
-    q: "Can I combine SIP and lumpsum in the same mutual fund?",
-    a: "Yes. Financial planners commonly recommend running a monthly salary SIP as your core habit while deploying windfalls like annual bonuses or matured FDs as lumpsum top-ups on market dips.",
+    q: "Is a SIP taxed differently from a lumpsum?",
+    a: "The tax rates are the same, but each SIP instalment has its own purchase date. If you sell after 12 months, only the units held for more than a year get the 12.5% long-term rate. The rest are taxed at 20%.",
   },
 ];
 
 export default function SipVsLumpsumPage() {
-  const schema = graph([
-    article(
-      "SIP vs Lumpsum Investment - Which Strategy is Better?",
-      "Comparison of monthly SIP and one-time lumpsum investing in Indian mutual funds.",
-      "2026-11-25"
-    ),
-    breadcrumb([
-      { name: "Home", path: "/" },
-      { name: "Comparisons", path: "/comparisons" },
-      { name: "SIP vs Lumpsum", path: "/comparisons/sip-vs-lumpsum" },
-    ]),
-    faqPage(SIP_LUMPSUM_FAQS),
-  ]);
-
   return (
-    <main className="cmp container-main py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mb-2">
-        <Link href="/comparisons" className="text-xs text-ink-faint hover:text-forest">← All comparisons</Link>
-      </div>
-
-      <h1 className="font-display text-3xl sm:text-4xl text-ink mt-4">SIP vs Lumpsum: Which is Better?</h1>
-      <p className="mt-3 text-ink-soft max-w-2xl">Two ways to invest in mutual funds - monthly SIP or a one-time lumpsum. Which one suits your situation?</p>
-      <p className="mt-1 text-xs text-ink-faint">Last updated: September 2026</p>
-
-      <VsBand sides={["SIP", "Lumpsum"]} />
-
-      <div className="mt-8 rounded-2xl border border-forest/30 bg-forest-soft p-5">
-        <p className="text-sm font-semibold text-forest-deep">Quick verdict</p>
-        <p className="mt-1 text-sm text-forest-deep">
-          <strong>SIP is better</strong> when you have regular income and want to avoid timing the market. <strong>Lumpsum is better</strong> when you have a large amount ready and markets have just corrected significantly. Both can coexist: SIP for regular income, lumpsum for windfalls (bonus, inheritance).
-        </p>
-      </div>
-
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink">How they compare</h2>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-line">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-paper-2">
-                <th className="text-left px-4 py-3 font-semibold text-ink-soft">Parameter</th>
-                <th className="text-left px-4 py-3 font-semibold text-forest">SIP</th>
-                <th className="text-left px-4 py-3 font-semibold text-brass">Lumpsum</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                { param: "How it works", sip: "Fixed amount invested every month", lump: "One-time large investment" },
-                { param: "Timing risk", sip: "Eliminated - buy at all market levels (rupee cost averaging)", lump: "High - investing at a market peak is costly" },
-                { param: "Best in", sip: "Flat or volatile sideways markets", lump: "Bull markets (rising markets over the investment period)" },
-                { param: "Minimum to start", sip: "₹100/month", lump: "₹1,000" },
-                { param: "Requires market timing", sip: "No", lump: "Ideally yes (buy the dip)" },
-                { param: "Suitable for", sip: "Salaried investors with regular income", lump: "Investors with a lump sum (bonus, windfall)" },
-                { param: "Returns in rising markets", sip: "Slightly lower (later investments buy at higher NAV)", lump: "Higher (all money invested from day 1)" },
-                { param: "Returns in falling markets", sip: "Better (later investments buy at lower NAV)", lump: "Worse (full amount exposed to fall)" },
-                { param: "Psychological ease", sip: "High - small, regular, automatic", lump: "Lower - watching a large sum fall is stressful" },
-              ].map((row, i) => (
-                <tr key={row.param} className={i % 2 === 0 ? "bg-card" : "bg-paper-2"}>
-                  <td className="px-4 py-3 text-ink-soft font-medium">{row.param}</td>
-                  <td className="px-4 py-3 text-ink">{row.sip}</td>
-                  <td className="px-4 py-3 text-ink">{row.lump}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink">The rupee cost averaging advantage</h2>
-        <p className="mt-2 text-ink-soft text-sm">
-          SIP's main advantage is <strong>rupee cost averaging</strong>: you buy more units when NAV is low and fewer when it is high, averaging down your purchase cost over time. In a volatile market, this leads to a lower average cost per unit than investing everything at once.
-        </p>
-        <div className="mt-4 rounded-xl bg-paper-2 border border-line p-5 text-sm">
-          <p className="font-semibold text-ink mb-3">Example: ₹10,000/month SIP for 3 months in a volatile market</p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead>
-                <tr className="text-ink-faint">
-                  <th className="text-left py-1">Month</th>
-                  <th className="text-right py-1">NAV</th>
-                  <th className="text-right py-1">Amount</th>
-                  <th className="text-right py-1">Units bought</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td className="py-1">Month 1</td><td className="text-right">₹100</td><td className="text-right">₹10,000</td><td className="text-right">100</td></tr>
-                <tr><td className="py-1">Month 2</td><td className="text-right">₹80</td><td className="text-right">₹10,000</td><td className="text-right">125</td></tr>
-                <tr><td className="py-1">Month 3</td><td className="text-right">₹110</td><td className="text-right">₹10,000</td><td className="text-right">90.9</td></tr>
-                <tr className="border-t border-line font-semibold"><td className="py-1.5">Total</td><td className="text-right">Avg ₹96.9</td><td className="text-right">₹30,000</td><td className="text-right">315.9</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-2 text-ink-faint">Average cost per unit: ₹94.97 - lower than the average NAV of ₹96.67. Lumpsum at month 1 (₹30,000 at ₹100) = 300 units. SIP = 315.9 units. SIP wins in this volatile scenario.</p>
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-display text-2xl text-ink">The smart hybrid approach</h2>
-        <p className="mt-2 text-ink-soft text-sm">
-          Most financial planners recommend a <strong>combination</strong>: a regular SIP from your monthly salary, plus deploying any windfall (annual bonus, matured FD, inheritance) as a lumpsum after market corrections. This gives you both the discipline of SIP and the return advantage of lumpsum during dips.
-        </p>
-      </section>
-
-      <section className="mt-10 space-y-3">
-        <h2 className="font-display text-xl text-ink">SIP vs Lumpsum FAQs</h2>
-        <FaqAccordion items={SIP_LUMPSUM_FAQS} />
-      </section>
-
-      <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-2">
-        {[
-          { label: "SIP Calculator", href: "/calculators/sip" },
-          { label: "Lumpsum Calculator", href: "/calculators/lumpsum" },
-          { label: "SIP vs FD", href: "/comparisons/sip-vs-fd" },
-        ].map((l) => (
-          <Link key={l.href} href={l.href} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-forest hover:text-forest transition-colors">
-            {l.label}
-          </Link>
-        ))}
-      </div>
-    </main>
+    <ComparePage
+      meta={META}
+      crumb="SIP vs Lumpsum"
+      h1="SIP vs lumpsum: which is better?"
+      lead="If you invest from your salary, a SIP is the natural choice, because you do not have a large sum to put in. If you already have the money, a lumpsum does better when the market rises steadily, and spreading it does better when the market falls soon after you start. Nobody can know which will happen."
+      sides={["SIP", "Lumpsum"]}
+      sources="CoinMind calculations, Income Tax Department"
+      verdict={
+        <>
+          A <strong>SIP</strong> suits people investing monthly income. A <strong>lumpsum</strong> suits people with a bonus or sale money, a long horizon and the nerve to see it fall. Spreading a large sum over 6 to 12 months costs a little if markets rise and helps if they fall.
+        </>
+      }
+      example={{
+        heading: "₹12 lakh both ways: all at once or over 12 months",
+        intro: "One investor puts in ₹12 lakh on day one. The other invests ₹1 lakh a month for 12 months and keeps the waiting money in a savings account at 2.5%. Both hold for 10 years.",
+        head: ["What the market does", "All at once", "Spread over 12 months"],
+        rows: [
+          ["Rises 12% a year throughout", "₹37.27 lakh", "₹35.79 lakh"],
+          ["Falls 20% in year 1, then rises 12% a year", "₹26.62 lakh", "₹29.81 lakh"],
+        ],
+        note: (
+          <>
+            Values are before tax. After 12.5% long-term tax and cess, the first lumpsum figure becomes ₹34.15 lakh. Test your own amount in the <InlineLink href="/calculators/lumpsum">lumpsum calculator</InlineLink>.
+          </>
+        ),
+      }}
+      table={{
+        heading: "SIP vs lumpsum: main differences",
+        head: ["Point", "SIP", "Lumpsum"],
+        rows: [
+          ["How it works", "A fixed amount every month", "One large amount at once"],
+          ["Does better when", "Markets fall or move sideways first", "Markets rise from the day you invest"],
+          ["Timing risk", "Lower, because you buy at many prices", "Higher, because one price decides your cost"],
+          ["Money at work", "Grows as instalments go in", "All of it from day one"],
+          ["Smallest amount", "₹100 to ₹500 a month in most funds", "₹100 to ₹5,000, depending on the fund"],
+          ["Tax", "Each instalment has its own holding period", "One holding period"],
+          ["Usual source of money", "Salary", "Bonus, property sale, matured FD"],
+        ],
+      }}
+      chooseHeading="When to choose a SIP and when to choose a lumpsum"
+      choose={[
+        { title: "A SIP fits when", items: ["you invest out of monthly income", "a sudden fall would make you sell", "you want the investment to run without a decision each month"] },
+        { title: "A lumpsum fits when", items: ["the money is already in your bank account", "you will not need it for seven years or more", "you can accept that it may be worth 20% to 30% less for a while"] },
+      ]}
+      faqHeading="SIP vs lumpsum: common questions"
+      faqs={FAQS}
+      links={[
+        { label: "SIP calculator", href: "/calculators/sip" },
+        { label: "Lumpsum calculator", href: "/calculators/lumpsum" },
+        { label: "Step-up SIP calculator", href: "/calculators/step-up-sip" },
+        { label: "SIP vs FD", href: "/comparisons/sip-vs-fd" },
+        { label: "Mutual fund vs stocks", href: "/comparisons/mutual-fund-vs-stocks" },
+      ]}
+      note="Mutual funds are subject to market risk. The market paths above are examples, not forecasts."
+    >
+      <CompareSection heading="How rupee cost averaging works">
+        <p>Rupee cost averaging means a fixed monthly amount buys more units when the price is low and fewer when it is high. Say you invest ₹10,000 a month for three months and the unit price is ₹100, then ₹80, then ₹110.</p>
+        <p>You get 100, 125 and 90.91 units, or 315.91 in all. Your average cost is ₹94.96 a unit, while the average price was ₹96.67. Averaging lowers your cost in an uneven market. It does not remove the risk of loss, and it lowers your return if prices only go up.</p>
+      </CompareSection>
+      <CompareSection heading="How to spread a large amount">
+        <p>A systematic transfer plan (STP) moves money from a liquid fund to an equity fund in fixed steps. It does the same job as the 12-month example above. Each transfer counts as a sale of liquid fund units, so its small gain is taxed at your slab rate.</p>
+      </CompareSection>
+    </ComparePage>
   );
 }

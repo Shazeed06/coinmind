@@ -1,81 +1,83 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { site } from "@/lib/site";
+import { publisherRef } from "@/lib/ld";
 
 export const metadata: Metadata = {
-  title: { absolute: `Methodology - How Our Calculators Work · ${site.name}` },
-  description: "Which formulas CoinMind calculators use, the official sources they reference, what is excluded, and when each was last verified.",
+  title: { absolute: `How Our Calculators Work: Formulas and Sources · ${site.name}` },
+  description: "The formula behind the SIP, EMI, income tax, FD, PPF, NPS, GST and EPF calculators, the official rule each one follows and what it leaves out.",
   alternates: { canonical: "/methodology" },
   openGraph: {
     locale: "en_IN",
-    title: "Methodology - How Our Calculators Work",
-    description: "Which formulas CoinMind calculators use, the official sources they reference, what is excluded, and when each was last verified.",
+    title: "How Our Calculators Work: Formulas and Sources",
+    description: "The formula behind the SIP, EMI, income tax, FD, PPF, NPS, GST and EPF calculators, the official rule each one follows and what it leaves out.",
     url: `${site.url}/methodology`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Methodology - How Our Calculators Work",
-    description: "Which formulas CoinMind calculators use, the official sources they reference, what is excluded, and when each was last verified.",
+    title: "How Our Calculators Work: Formulas and Sources",
+    description: "The formula behind the SIP, EMI, income tax, FD, PPF, NPS, GST and EPF calculators, the official rule each one follows and what it leaves out.",
     images: ["/opengraph-image"],
   },
 };
 
 const METHODS = [
   {
-    name: "SIP Calculator",
-    formula: "Future value of annuity: FV = P × [((1+r)^n - 1) / r] × (1+r)",
-    source: "Standard financial mathematics; cross-checked against AMFI SIP data",
-    excludes: "Exit loads, fund-specific expense ratios, market timing risk",
-    lastChecked: "July 2026",
+    name: "SIP calculator",
+    href: "/calculators/sip",
+    formula: "FV = P × [((1 + r)^n - 1) / r] × (1 + r), where r is the yearly rate ÷ 12 and n is the number of months",
+    source: "Standard formula for equal payments made at the start of each month",
+    excludes: "Exit loads, tax and the ups and downs of real returns. Fund returns are already after the expense ratio.",
   },
   {
-    name: "EMI Calculator",
-    formula: "Reducing-balance EMI formula: EMI = P × r × (1+r)^n / ((1+r)^n - 1)",
-    source: "Standard amortisation formula used by all Indian banks per RBI guidelines",
-    excludes: "Processing fees, prepayment penalties, floating rate changes",
-    lastChecked: "July 2026",
+    name: "EMI calculator",
+    href: "/calculators/emi",
+    formula: "EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where r is the yearly rate ÷ 12",
+    source: "Standard reducing-balance loan formula",
+    excludes: "Processing fees, insurance, prepayment charges and later changes in a floating rate",
   },
   {
-    name: "Income Tax Calculator",
-    formula: "Marginal slab rates per Income Tax Act, Section 87A rebate, standard deduction",
-    source: "Income Tax Department, Government of India - incometaxindia.gov.in",
-    excludes: "Surcharge above ₹50L, marginal relief, professional tax, specific deductions beyond standard",
-    lastChecked: "July 2026 (FY 2026-27 slabs)",
+    name: "Income tax calculator",
+    href: "/calculators/income-tax",
+    formula: "Slab tax, minus the Section 87A rebate and marginal relief, plus surcharge above ₹50 lakh, plus 4% cess",
+    source: "FY 2026-27 slabs. New regime: nil up to ₹4 lakh, then 5% to 30%. Standard deduction ₹75,000. Income Tax Department, incometaxindia.gov.in",
+    excludes: "Capital gains and other income taxed at special rates, professional tax, and higher old-regime limits for senior citizens",
   },
   {
-    name: "FD Calculator",
-    formula: "Compound interest: A = P × (1 + r/n)^(n×t) with quarterly compounding",
-    source: "RBI guidelines on fixed deposit interest calculation",
-    excludes: "TDS on interest above ₹40,000 (₹50,000 for seniors), premature withdrawal penalties",
-    lastChecked: "July 2026",
+    name: "FD calculator",
+    href: "/calculators/fd",
+    formula: "A = P × (1 + r/n)^(n × t), with quarterly compounding unless you change it",
+    source: "Standard compound interest formula. Many Indian banks compound fixed deposits quarterly.",
+    excludes: "TDS, tax on the interest and the penalty for closing the deposit early",
   },
   {
-    name: "PPF Calculator",
-    formula: "Annual compounding on minimum balance between 5th and last day of month",
-    source: "Public Provident Fund Scheme rules, Ministry of Finance / National Savings Institute",
-    excludes: "Loan and partial withdrawal rules, interest rate changes (currently 7.1%)",
-    lastChecked: "July 2026",
+    name: "PPF calculator",
+    href: "/calculators/ppf",
+    formula: "One deposit at the start of each year, with interest added once a year",
+    source: "Public Provident Fund Scheme. The rate is 7.1% for October to December 2026.",
+    excludes: "Loans, partial withdrawals, future rate changes and the smaller interest on deposits made later in the year",
   },
   {
-    name: "NPS Calculator",
-    formula: "Future value of growing annuity with equity/debt split projections",
-    source: "PFRDA guidelines, NPS Trust",
-    excludes: "Annuity rates at maturity (varies by provider), tier-2 account features",
-    lastChecked: "July 2026",
+    name: "NPS calculator",
+    href: "/calculators/nps",
+    formula: "Same monthly formula as the SIP calculator, then the balance is split between a lump sum and an annuity",
+    source: "PFRDA exit rules and the NPS Trust",
+    excludes: "Separate returns for equity and debt, Tier 2 accounts, and the annuity rate you will be offered at 60",
   },
   {
-    name: "GST Calculator",
-    formula: "Add: base × (1 + rate/100). Extract: inclusive / (1 + rate/100)",
-    source: "Central Board of Indirect Taxes and Customs (CBIC)",
-    excludes: "Input tax credit, reverse charge, composition scheme",
-    lastChecked: "July 2026",
+    name: "GST calculator",
+    href: "/calculators/gst",
+    formula: "Add GST: price × (1 + rate). Remove GST: price ÷ (1 + rate)",
+    source: "Central Board of Indirect Taxes and Customs (CBIC). Main rates are 5%, 18% and 40%, with 3% on gold.",
+    excludes: "Input tax credit, reverse charge and the composition scheme",
   },
   {
-    name: "EPF Calculator",
-    formula: "Annual compounding on monthly contributions at declared EPF interest rate",
-    source: "EPFO - epfindia.gov.in",
-    excludes: "EPS (pension) component, insurance benefits, withdrawal rules",
-    lastChecked: "July 2026",
+    name: "EPF calculator",
+    href: "/calculators/epf",
+    formula: "Employee 12% plus employer 12%, less the pension (EPS) share. Interest is worked out monthly and added once a year.",
+    source: "EPFO, epfindia.gov.in. The wage ceiling is ₹25,000 a month from 17 September 2026.",
+    excludes: "The pension you get from EPS, insurance benefits, withdrawals and future rate changes",
   },
 ];
 
@@ -83,11 +85,12 @@ export default function MethodologyPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "Calculator Methodology",
+    name: "How the calculators work",
     description:
-      "Which formulas CoinMind calculators use, the official sources they reference, what is excluded, and when each was last verified.",
+      "The formula behind the SIP, EMI, income tax, FD, PPF, NPS, GST and EPF calculators, the official rule each one follows and what it leaves out.",
     url: `${site.url}/methodology`,
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: publisherRef(),
+    dateModified: "2026-12-24",
   };
 
   return (
@@ -98,34 +101,32 @@ export default function MethodologyPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        <h1 className="h1 text-text">Calculator Methodology</h1>
+        <h1 className="h1 text-text">How our calculators work</h1>
         <p className="body text-text-muted mt-4">
-          Every calculator on {site.name} runs on a published, standard formula. This page documents which formula each tool uses, the official source we verify against, what the calculator deliberately excludes, and when it was last checked.
+          {site.name} calculators use standard formulas and run in your browser. This page covers the eight most used: the formula, the rule or source behind it and what it leaves out. The tax and savings rules shown are for FY 2026-27, checked on 24 December 2026.
         </p>
         <p className="body text-text-muted mt-4">
-          All calculations run in your browser using JavaScript. We do not guess, approximate, or use black-box algorithms. Where a calculator shows a worked example, the numbers come from the same formula the tool uses.
+          Results are estimates. If one does not match your bank statement or tax return, the items under &ldquo;Leaves out&rdquo; are the first place to look.
         </p>
 
         <div className="mt-12 space-y-8">
           {METHODS.map((m) => (
             <div key={m.name} className="card p-6">
-              <h2 className="text-lg font-semibold text-text">{m.name}</h2>
+              <h2 className="text-lg font-semibold text-text">
+                <Link href={m.href} className="hover:text-brand underline-offset-2 hover:underline">{m.name}</Link>
+              </h2>
               <div className="mt-4 space-y-3 text-sm">
                 <div>
                   <p className="eyebrow text-text-muted">Formula</p>
                   <p className="text-text mt-1 font-mono text-xs">{m.formula}</p>
                 </div>
                 <div>
-                  <p className="eyebrow text-text-muted">Official source</p>
+                  <p className="eyebrow text-text-muted">Rule or source</p>
                   <p className="text-text mt-1">{m.source}</p>
                 </div>
                 <div>
-                  <p className="eyebrow text-text-muted">Excludes</p>
+                  <p className="eyebrow text-text-muted">Leaves out</p>
                   <p className="text-text mt-1">{m.excludes}</p>
-                </div>
-                <div>
-                  <p className="eyebrow text-text-muted">Last verified</p>
-                  <p className="text-text mt-1">{m.lastChecked}</p>
                 </div>
               </div>
             </div>
@@ -133,9 +134,12 @@ export default function MethodologyPage() {
         </div>
 
         <div className="mt-12 p-6 rounded-card bg-bg-alt border border-border">
-          <h2 className="text-lg font-semibold text-text">Educational use only</h2>
+          <h2 className="text-lg font-semibold text-text">Estimates, not advice</h2>
           <p className="body text-text-muted mt-2">
-            These calculators are educational tools to help you understand financial concepts. They are not a substitute for professional financial, tax or investment advice. For decisions that materially affect your money, confirm current figures with a qualified professional.
+            Confirm the current rate or rule at the{" "}
+            <Link href="/sources" className="text-brand underline underline-offset-2">official source</Link>{" "}
+            before you act on a result. Past errors are on the{" "}
+            <Link href="/corrections" className="text-brand underline underline-offset-2">corrections page</Link>.
           </p>
         </div>
       </div>

@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { aiTools } from "@/lib/data";
-import { aiToolDetails, detailBySlug, detailByName } from "@/lib/aiToolDetails";
+import { AI_TOOLS_CHECKED, aiToolDetails, detailBySlug, detailByName } from "@/lib/aiToolDetails";
 import { site } from "@/lib/site";
+import { WEBSITE_ID, authorRef, publisherRef } from "@/lib/ld";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
 import FaqAccordion from "@/components/FaqAccordion";
 import st from "../aitools.module.css";
-import { IconArrow, IconStar, IconCheck, IconX, IconBolt } from "@/components/icons";
+import { IconArrow, IconCheck, IconX } from "@/components/icons";
 
 export function generateStaticParams() {
   return aiToolDetails.map((d) => ({ slug: d.slug }));
@@ -22,10 +23,7 @@ export async function generateMetadata({
   const detail = detailBySlug(slug);
   const tool = detail && aiTools.find((t) => t.name === detail.name);
   if (!detail || !tool) return {};
-  const endsWithAi = /\bAI$/i.test(tool.name.trim());
-  const reviewLabel = endsWithAi ? tool.name : `${tool.name} AI`;
-  const title = `${reviewLabel} Review (2026): Free Access, India Pricing & Verdict`;
-  const description = `Complete ${reviewLabel} review (2026): free limits, INR pricing plans, real benchmarks, limitations, and best India alternatives compared.`;
+  const { title, description } = detail;
   return {
     title: { absolute: title },
     description,
@@ -36,10 +34,10 @@ export async function generateMetadata({
       url: `${site.url}/ai-tools/${slug}`,
       siteName: site.name,
       locale: "en_IN",
-      title: `${tool.name} Review: Pricing & Features`,
+      title,
       description,
       images: [
-        { url: "/opengraph-image", width: 1200, height: 630, alt: `${tool.name} review` },
+        { url: "/opengraph-image", width: 1200, height: 630, alt: tool.name },
       ],
     },
     twitter: {
@@ -68,22 +66,13 @@ export default async function Page({
 
   const graph: Record<string, unknown>[] = [
     {
-      "@type": "SoftwareApplication",
-      name: tool.name,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      // Editorial score (our own review), expressed as a single Review/Rating,
-      // NOT an AggregateRating, which would require real user-review counts.
-      review: {
-        "@type": "Review",
-        reviewRating: {
-          "@type": "Rating",
-          ratingValue: tool.rating,
-          bestRating: 5,
-        },
-        author: { "@type": "Organization", name: site.name },
-      },
-      publisher: { "@type": "Organization", name: tool.maker },
+      "@type": "WebPage",
+      name: detail.title,
+      url: `${site.url}/ai-tools/${slug}`,
+      isPartOf: { "@id": WEBSITE_ID },
+      author: authorRef(),
+      publisher: publisherRef(),
+      about: { "@type": "Thing", name: tool.name },
     },
     {
       "@type": "BreadcrumbList",
@@ -104,10 +93,6 @@ export default async function Page({
   ];
   const json = { "@context": "https://schema.org", "@graph": graph };
 
-  const pct = Math.max(0, Math.min(1, tool.rating / 5));
-  const R = 80;
-  const LEN = 2 * Math.PI * R;
-
   return (
     <div className={`container-main ${st.wrap}`}>
       <script
@@ -125,43 +110,24 @@ export default async function Page({
 
       <header className={st.rhero}>
           <div>
-            {/* "<Tool> Review" matches the query these pages target; a bare
-                product name competes with the vendor's own homepage. */}
-          <h1>{tool.name} Review</h1>
+          <h1>{detail.title}</h1>
           <p className={st.by}>
-              by {tool.maker} · {tool.category} · {tool.region}
+              by {detail.maker} · {tool.category} · {tool.region}
             </p>
-          <p className={st.lede}>{tool.tagline}</p>
+          <p className={st.lede}>{detail.overview}</p>
           <div className={st.cta}>
-            <a
-              href={detail.website}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className={st.btn}
-            >
-              Visit {tool.name} <IconArrow className="h-4 w-4" />
-            </a>
+            {detail.website && (
+              <a
+                href={detail.website}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className={st.btn}
+              >
+                Visit {tool.name} <IconArrow className="h-4 w-4" />
+              </a>
+            )}
             <span className={st.ctaNote}>
-              Pricing: <strong>{tool.pricing}</strong>
-            </span>
-          </div>
-        </div>
-        <div className={st.ring} role="img" aria-label={`Score ${tool.rating.toFixed(1)} out of 5, ${tool.tier}`}>
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <circle className={st.ringBg} cx="100" cy="100" r={R} />
-            <circle
-              className={st.ringFg}
-              cx="100"
-              cy="100"
-              r={R}
-              style={{ ["--len" as string]: LEN, ["--p" as string]: pct }}
-            />
-          </svg>
-          <div className={st.ringNum}>
-            <b>{tool.rating.toFixed(1)}</b>
-            <small>/ 5</small>
-            <span className={`${st.tier} ${tool.tier === "Free" ? st.tierFree : tool.tier === "Freemium" ? st.tierFreemium : st.tierPaid}`}>
-              {tool.tier}
+              Price: <strong>{detail.price}</strong>
             </span>
           </div>
         </div>
@@ -169,11 +135,6 @@ export default async function Page({
 
       <div className={st.layout}>
         <div className={st.main}>
-      <section>
-            <h2 className="font-display">What is {tool.name}?</h2>
-            <p className={st.txt}>{detail.overview}</p>
-      </section>
-
           <section className="article-body">
         <ArticleMarkdown markdown={detail.bodyMarkdown} />
       </section>
@@ -218,19 +179,7 @@ export default async function Page({
       </section>
 
           <section>
-            <h2 className="font-display">Why people like {tool.name}</h2>
-            <ul className={st.chips}>
-          {tool.benefits.map((b) => (
-                <li key={b}>
-                  <IconCheck className="h-4 w-4" />
-              {b}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-          <section>
-            <h2 className="font-display">Best {tool.name} use cases</h2>
+            <h2 className="font-display">Common uses of {tool.name}</h2>
             <ol className={st.steps}>
           {detail.useCases.map((u, i) => (
                 <li key={u}>
@@ -241,53 +190,25 @@ export default async function Page({
             </ol>
       </section>
 
-          <section>
-            <h2 className="font-display">{tool.name} tips &amp; hacks</h2>
-            <ul className={st.hacks}>
-          {detail.hacks.map((h) => (
-                <li key={h}>
-                  <IconBolt className="h-4 w-4" />
-              <span>{h}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-          <section>
-            <h2 className="font-display">{tool.name} pricing</h2>
-            <p className={st.txt}>{tool.pricing}</p>
-            <p className={st.txt} style={{ fontSize: "0.85rem" }}>
-          Pricing is indicative and can change, so always confirm on the{" "}
-              <a href={detail.website} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold underline decoration-gold decoration-2 underline-offset-4">
-            official {tool.name} website
-          </a>
-          .
-        </p>
-      </section>
-
           <section className={st.verdict}>
             <h2 className="font-display">
-              <IconStar className="h-6 w-6" /> Our verdict on {tool.name}
+              Is {tool.name} worth trying?
         </h2>
             <p>{detail.verdict}</p>
-            <span className={st.sc}>
-          {site.name} score: {tool.rating.toFixed(1)} / 5
-            </span>
       </section>
 
           <section className={st.faqBlock}>
             <h2 className="font-display">{tool.name} FAQs</h2>
-            <p className={st.txt}>
-          The questions people most often ask about {tool.name}, answered for
-          Indian users.
-        </p>
         <FaqAccordion items={detail.faq} className="mt-5" />
       </section>
 
           <div className={st.note}>
-            <strong>Note:</strong> {site.name} reviews are based
-            on hands-on research and publicly available information. We may add
-            affiliate links in future; if we do, they will never affect our ratings.
+            <strong>Note:</strong> this page is based on published information, not
+            on our own testing. We last checked it on {AI_TOOLS_CHECKED}. Prices and
+            limits change often, so confirm them with {tool.name} before you pay. See
+            our{" "}
+            <Link href="/editorial-standards" className="underline underline-offset-4">editorial standards</Link>{" "}
+            and the full <Link href="/ai-tools" className="underline underline-offset-4">list of AI tools</Link>.
           </div>
         </div>
 
@@ -295,20 +216,21 @@ export default async function Page({
           <div className={st.facts}>
             <p className={`font-display ${st.factsTitle}`}>At a glance</p>
             <dl>
-              <div><dt>Score</dt><dd>{tool.rating.toFixed(1)} / 5</dd></div>
-              <div><dt>Maker</dt><dd>{tool.maker}</dd></div>
-              <div><dt>Plan</dt><dd>{tool.tier}</dd></div>
-              <div><dt>Pricing</dt><dd>{tool.pricing}</dd></div>
+              <div><dt>Maker</dt><dd>{detail.maker}</dd></div>
+              <div><dt>Price</dt><dd>{detail.price}</dd></div>
+              <div><dt>Checked</dt><dd>{AI_TOOLS_CHECKED}</dd></div>
             </dl>
+            {detail.website && (
               <a
                 href={detail.website}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-              className={st.btn}
+                className={st.btn}
               >
                 Visit {tool.name} <IconArrow className="h-4 w-4" />
               </a>
-            </div>
+            )}
+          </div>
 
             {related.length > 0 && (
             <div className={st.more}>

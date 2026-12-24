@@ -1,20 +1,28 @@
 import { calcMeta } from "@/lib/seo";
-import { calculators } from "@/lib/data";
 import SimpleInterestCalculator from "@/components/calc/SimpleInterestCalculator";
 import CalcPage from "@/components/calc/CalcPage";
+import Link from "next/link";
 import { Formula, Eq, Frac } from "@/components/calc/Formula";
 
-const CALC = calculators.find((c) => c.slug === "simple-interest")!;
-export const metadata = calcMeta("simple-interest", CALC.title + " - Interest & Amount", CALC.blurb);
+export const metadata = calcMeta(
+  "simple-interest",
+  "Simple Interest Calculator: Formula, Months and Days",
+  "Find simple interest on any amount for years, months or days. ₹1,00,000 at 10% for 3 years earns ₹30,000. See the formula and compound interest too."
+);
 
 export default function Page() {
   return (
     <CalcPage
       slug="simple-interest"
       title="Simple Interest Calculator"
-      subtitle="Find the interest and total amount on any loan or deposit in seconds."
+      subtitle="Find the interest and total amount, and compare it with compound interest."
       calculator={<SimpleInterestCalculator />}
-      intro="Simple interest is interest charged only on the original principal, never on interest already earned. It keeps the maths predictable, which is why it turns up on short-term personal loans, most car loans, gold loans and some fixed deposits. This simple interest calculator takes your principal, annual rate and time in years and instantly returns the interest, the total amount you will pay or receive, and how the same money would have grown if it compounded instead. Seeing both side by side makes the difference obvious: over a year or two the gap is small, but stretch the period out and compounding pulls decisively ahead. Use it to check a lender's quote, verify a deposit payout, or work a school or competitive exam question."
+      quickAnswer={{
+        title: "How do you calculate simple interest?",
+        text: "Multiply the amount by the yearly rate and the years, then divide by 100. ₹1,00,000 at 10% for 3 years earns ₹30,000, so the total is ₹1,30,000. Compounded yearly, the same money would become ₹1,33,100. For months, divide them by 12 to get years.",
+        formula: "Simple interest = P × R × T ÷ 100",
+      }}
+      intro="Simple interest is charged only on the original amount. It is used for some gold loans, short loans between people, late-payment charges and many exam questions. Enter time in years, so 6 months is 0.5."
       how={{
         heading: "How simple interest is calculated",
         body: (
@@ -30,45 +38,55 @@ export default function Page() {
               the interest never earns interest of its own, it grows in a
               straight line rather than a curve.
             </p>
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">Simple interest for months and days</h3>
+            <div className="overflow-x-auto my-4">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-y border-line bg-paper-2 text-left text-ink">
+                    <th className="px-3 py-2.5 font-semibold">Time</th>
+                    <th className="px-3 py-2.5 font-semibold">Value of T</th>
+                    <th className="px-3 py-2.5 font-semibold">Interest on ₹1,00,000 at 10%</th>
+                  </tr>
+                </thead>
+                <tbody className="text-ink-soft">
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">30 days</td><td className="px-3 py-2.5">30 ÷ 365</td><td className="px-3 py-2.5">₹822</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">90 days</td><td className="px-3 py-2.5">90 ÷ 365</td><td className="px-3 py-2.5">₹2,466</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">6 months</td><td className="px-3 py-2.5">6 ÷ 12</td><td className="px-3 py-2.5">₹5,000</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">9 months</td><td className="px-3 py-2.5">9 ÷ 12</td><td className="px-3 py-2.5">₹7,500</td></tr>
+                  <tr className="border-b border-line"><td className="px-3 py-2.5 font-medium text-ink">2 years</td><td className="px-3 py-2.5">2</td><td className="px-3 py-2.5">₹20,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              To see interest added to the balance every month or quarter, use the <Link href="/calculators/compound-interest" className="font-semibold text-forest hover:underline">compound interest calculator</Link>. For a loan with monthly payments, use the <Link href="/calculators/emi" className="font-semibold text-forest hover:underline">EMI calculator</Link>. To count the days between two dates, use the <Link href="/calculators/date-difference-calculator" className="font-semibold text-forest hover:underline">date difference calculator</Link>.
+            </p>
           </>
         ),
       }}
       faqs={[
         {
-          q: "What is the simple interest formula?",
-          a: "Simple interest is SI = (P × R × T) / 100, where P is the principal, R is the yearly rate and T is the time in years. The total amount you owe or receive is the principal plus this interest.",
-        },
-        {
           q: "How is simple interest different from compound interest?",
-          a: "Simple interest is charged only on the original principal, so it stays flat each year. Compound interest is charged on the principal plus any interest already added, so it grows faster over time. This calculator shows both so you can compare.",
+          a: "Simple interest stays the same every year. Compound interest grows, because it is also charged on interest already added. On ₹1,00,000 at 10% for 10 years, simple interest is ₹1,00,000 and compound interest is ₹1,59,374.",
         },
         {
-          q: "Where is simple interest actually used?",
-          a: "It's common on short-term personal loans, most car and auto loans, some student loans and certain fixed deposits. Lenders like it because the interest is easy to understand and doesn't balloon.",
+          q: "Where is simple interest used in India?",
+          a: "Some gold loans and short loans, interest on delayed tax payments, and deposits that pay out interest every month or quarter instead of adding it. Home, car and personal loans use the reducing-balance method, which is different.",
         },
         {
-          q: "Does more frequent payment change simple interest?",
-          a: "No. Unlike compound interest, simple interest depends only on the principal, rate and total time, not on how often you pay. The formula gives the same figure regardless of payment frequency.",
+          q: "Does paying more often change simple interest?",
+          a: "For a deposit or a loan repaid in one go, no. The result depends only on the amount, rate and time. If you repay part of the loan early, interest is charged on the smaller balance from that day.",
         },
         {
-          q: "Is simple or compound interest better for me?",
-          a: "As a borrower, simple interest is cheaper because interest never stacks on interest. As a saver or investor, compound interest is better because your returns start earning their own returns. Try our compound interest calculator to see the gap.",
-        },
-        {
-          q: "How do I calculate simple interest for months or days?",
-          a: "Convert the period into a fraction of a year and use it as T. For 9 months, T is 9 ÷ 12 = 0.75, so ₹1,00,000 at 10% earns (100000 × 10 × 0.75) ÷ 100 = ₹7,500. For days, divide by 365, so 90 days gives T = 0.2466. Enter the period as a decimal number of years above and the calculator handles the rest.",
-        },
-        {
-          q: "What is the simple interest on ₹1,00,000 for 3 years at 10%?",
-          a: "Apply SI = (P × R × T) ÷ 100, which gives (100000 × 10 × 3) ÷ 100 = ₹30,000, for a total amount of ₹1,30,000. The same money at 10% compounded annually would grow to about ₹1,33,100, so compounding adds roughly ₹3,100 over three years. The gap widens quickly with time: over ten years it runs to tens of thousands on the same principal.",
+          q: "Is simple or compound interest better?",
+          a: "If you borrow, simple interest costs less at the same rate. If you save, compound interest earns more. The gap is small over 1 or 2 years and grows with time.",
         },
         {
           q: "How do I find the rate or the time from simple interest?",
-          a: "Rearrange the same formula. Rate = (SI × 100) ÷ (P × T), and Time = (SI × 100) ÷ (P × R). If ₹50,000 earned ₹12,000 of interest over 4 years, the rate is (12000 × 100) ÷ (50000 × 4) = 6%. This is a useful check on a lender's quote, because it converts a flat rupee interest figure into the annual percentage you are actually being charged.",
+          a: "Rate = (interest × 100) ÷ (amount × years). Time = (interest × 100) ÷ (amount × rate). If ₹50,000 earned ₹12,000 in 4 years, the rate is 6% a year.",
         },
         {
           q: "Do Indian banks use simple or compound interest?",
-          a: "Mostly compound. Savings accounts, fixed deposits and recurring deposits generally compound quarterly, and home, car and personal loan EMIs use a reducing-balance method rather than plain simple interest. Simple interest still appears on some short-tenure loans, gold loans, certain non-cumulative deposits that pay interest out rather than reinvesting it, and on the interest charged for delayed tax payments. Always ask which method applies before comparing two quotes.",
+          a: "Mostly compound. Fixed and recurring deposits usually compound every quarter. A deposit that pays you interest every month or quarter does not compound, because the interest leaves the account. Ask which method applies before you compare two quotes.",
         },
       ]}
     />

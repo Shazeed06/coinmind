@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { publisherRef } from "@/lib/ld";
 
 export const metadata: Metadata = {
-  title: { absolute: `Official Sources · ${site.name}` },
-  description: `The authoritative government and regulatory sources ${site.name} uses to verify all financial calculators, tax rules, interest rates and guides for India.`,
+  title: { absolute: `Official Sources for Tax, Savings and Loan Rates · ${site.name}` },
+  description: "The government and regulator websites CoinMind uses for income tax, PPF, EPF, NPS, GST, RBI and fuel price figures, with a link to check each one yourself.",
   alternates: { canonical: `${site.url}/sources` },
   openGraph: {
     locale: "en_IN",
     title: "Official Sources",
-    description: "The authoritative government and regulatory sources ${site.name} uses to verify all financial calculators, tax rules, interest rates and guides for India.",
+    description: "The government and regulator websites CoinMind uses for income tax, PPF, EPF, NPS, GST, RBI and fuel price figures, with a link to check each one yourself.",
     url: `${site.url}/sources`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Official Sources",
-    description: "The authoritative government and regulatory sources ${site.name} uses to verify all financial calculators, tax rules, interest rates and guides for India.",
+    description: "The government and regulator websites CoinMind uses for income tax, PPF, EPF, NPS, GST, RBI and fuel price figures, with a link to check each one yourself.",
     images: ["/opengraph-image"],
   },
 };
 
 const SOURCES = [
   {
-    category: "Income Tax",
+    category: "Income tax",
     items: [
       {
         name: "Income Tax Department, Government of India",
@@ -40,12 +41,12 @@ const SOURCES = [
     ],
   },
   {
-    category: "Investments & Mutual Funds",
+    category: "Investments and mutual funds",
     items: [
       {
         name: "Association of Mutual Funds in India (AMFI)",
         url: "https://www.amfiindia.com",
-        purpose: "SIP methodology, NAV data, fund category definitions",
+        purpose: "Mutual fund data, NAVs and fund category definitions",
         used: ["SIP Calculator", "Goal SIP Calculator", "Step-Up SIP Calculator"],
       },
       {
@@ -57,18 +58,18 @@ const SOURCES = [
     ],
   },
   {
-    category: "Banking & Deposits",
+    category: "Banking and deposits",
     items: [
       {
         name: "Reserve Bank of India (RBI)",
         url: "https://www.rbi.org.in",
-        purpose: "Repo rate, FD interest methodology, EMI amortisation standards, bank lending rates",
+        purpose: "Repo rate, bank lending and deposit rules",
         used: ["FD Calculator", "EMI Calculator", "Home Loan Eligibility Calculator", "RD Calculator"],
       },
     ],
   },
   {
-    category: "Savings Schemes",
+    category: "Savings schemes",
     items: [
       {
         name: "National Savings Institute / India Post",
@@ -79,7 +80,7 @@ const SOURCES = [
     ],
   },
   {
-    category: "Provident Fund & Pension",
+    category: "Provident fund and pension",
     items: [
       {
         name: "Employees' Provident Fund Organisation (EPFO)",
@@ -96,29 +97,40 @@ const SOURCES = [
     ],
   },
   {
-    category: "Tax (Indirect)",
+    category: "GST",
     items: [
       {
         name: "Central Board of Indirect Taxes and Customs (CBIC)",
         url: "https://www.cbic.gov.in",
-        purpose: "GST rates, GST calculation methodology, reverse charge, composition scheme",
+        purpose: "GST rates and rules",
         used: ["GST Calculator"],
       },
     ],
   },
   {
-    category: "Gratuity & Salary",
+    category: "Gratuity",
     items: [
       {
-        name: "Payment of Gratuity Act, 1972",
+        name: "Ministry of Labour and Employment",
         url: "https://labour.gov.in",
-        purpose: "Gratuity eligibility, formula, ceiling",
+        purpose: "Gratuity eligibility, formula and ceiling",
         used: ["Gratuity Calculator"],
       },
     ],
   },
   {
-    category: "Inflation & Macroeconomics",
+    category: "Fuel prices",
+    items: [
+      {
+        name: "Petroleum Planning & Analysis Cell (PPAC)",
+        url: "https://ppac.gov.in",
+        purpose: "Petrol and diesel prices in Delhi, Mumbai, Chennai and Kolkata, excise duty and state VAT",
+        used: ["Petrol price pages", "Diesel price pages"],
+      },
+    ],
+  },
+  {
+    category: "Inflation",
     items: [
       {
         name: "Ministry of Statistics and Programme Implementation (MoSPI)",
@@ -135,9 +147,10 @@ export default function SourcesPage() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     name: "Official Sources",
-    description: "The authoritative sources CoinMind uses to verify financial data.",
+    description: "The official sources CoinMind uses for tax, savings, loan and price figures.",
     url: `${site.url}/sources`,
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: publisherRef(),
+    dateModified: "2026-12-24",
   };
 
   return (
@@ -148,12 +161,12 @@ export default function SourcesPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        <h1 className="h1 text-text">Official Sources</h1>
+        <h1 className="h1 text-text">Official sources</h1>
         <p className="body text-text-muted mt-4">
-          Every calculator and guide on {site.name} is verified against an official primary source. This page lists every source we use, what we use it for and which tools rely on it. We link directly to the source so you can verify the data yourself.
+          Tax slabs on {site.name} come from the Income Tax Department, PPF and small savings rates from the Finance Ministry, EPF rules from EPFO and lending rules from the RBI. Use the links below to check a figure yourself before you act on it.
         </p>
         <p className="body text-text-muted mt-3">
-          We do not use other finance websites as primary sources. Official government and regulatory publications are the only basis for the financial rules in our calculators.
+          Some market prices have no official source for every city. Those pages name the source they use: published fuel price lists for most petrol and diesel cities, and an open exchange-rate feed for currency.
         </p>
 
         <div className="mt-12 space-y-10">
@@ -188,14 +201,14 @@ export default function SourcesPage() {
 
         <div className="mt-12 p-6 rounded-card bg-bg-alt border border-border text-sm text-text-muted">
           <p>
-            <strong className="text-text">Missing a source?</strong> If you believe a calculator uses an outdated or incorrect source, email us at{" "}
-            <a href={`mailto:${site.email}`} className="text-brand underline underline-offset-2">{site.email}</a>. We investigate every report.
+            <strong className="text-text">Missing a source?</strong> If a figure does not match its official source, email{" "}
+            <a href={`mailto:${site.email}`} className="text-brand underline underline-offset-2">{site.email}</a>.
           </p>
           <p className="mt-2">
             Related:{" "}
-            <Link href="/methodology" className="text-brand underline underline-offset-2">Calculator methodology</Link>
+            <Link href="/methodology" className="text-brand underline underline-offset-2">How the calculators work</Link>
             {" · "}
-            <Link href="/financial-review-process" className="text-brand underline underline-offset-2">Financial review process</Link>
+            <Link href="/financial-review-process" className="text-brand underline underline-offset-2">How we check figures</Link>
             {" · "}
             <Link href="/corrections" className="text-brand underline underline-offset-2">Corrections log</Link>
           </p>
