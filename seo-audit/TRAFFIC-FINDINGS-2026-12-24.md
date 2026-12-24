@@ -13,6 +13,15 @@ An earlier version of this file called the drop a likely reporting fault. That w
 
 The long-standing problem is real: average position about 40, CTR 0.1%, 61 Google clicks in 28 days.
 
+## Was it the redesign?
+
+The version from just before the 16 Dec redesign was rebuilt and compared with the current one on 586 pages.
+
+- Text, titles, canonicals, H1s and structured data: essentially unchanged. No header or footer links lost on the pages sampled.
+- Fault found: a scroll-reveal script made every block below the first screen invisible until the visitor scrolled, on every page (68-112 blocks per page in a rendered test). Fixed on branch `fix/never-hide-content`. Google usually renders with a very tall screen, so this may not explain the drop.
+- Four IPO pages lost 21-47% of their text: upcoming-ipo, sfc-environmental-technologies-ipo, ss-retail-ipo, zepto-ipo.
+- The move from www to the main domain in October looks healthy: www impressions faded while the main domain's grew.
+
 ## Ruled out
 
 Manual action, security issue, removal request, robots or noindex block, server errors (host status clean, 97% 200s), deindexing (URL inspection: "URL is on Google").
