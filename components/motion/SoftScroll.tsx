@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 // Soft scroll motion for every page: a reading-progress line (pure CSS) and a
-// gentle rise for blocks that start below the screen. Nothing is hidden in the
-// HTML itself, so without JavaScript, or with reduced motion, all content shows.
+// gentle rise for blocks that start below the screen. Blocks only move; they are
+// never made invisible, so every renderer sees the full page without scrolling.
 
 const WHOLE = "table,svg,form,pre,details,figure,a,button,.card,.formula,.calc-grid,.fq,[role='tabpanel']";
 const SKIP = "script,style,.sr-only,.article-sidebar,.fq,.faq-accordion,[data-no-reveal]";

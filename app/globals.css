@@ -916,8 +916,10 @@ aside h2.text-lg { font-size: 1.125rem; letter-spacing: -0.01em; }
 }
 @keyframes scroll-progress { to { transform: scaleX(1); } }
 
-[data-reveal] { transition: opacity 0.45s ease, translate 0.55s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--reveal-delay, 0ms); }
-[data-reveal="wait"] { opacity: 0; translate: 0 16px; }
+/* Movement only. Blocks waiting below the screen must stay visible: crawlers and
+   screenshot tools render without scrolling, and opacity 0 hid the whole page. */
+[data-reveal] { transition: translate 0.55s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--reveal-delay, 0ms); }
+[data-reveal="wait"] { translate: 0 16px; }
 [data-reveal] img { transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 [data-reveal="wait"] img { scale: 1.03; }
 
@@ -928,7 +930,7 @@ aside h2.text-lg { font-size: 1.125rem; letter-spacing: -0.01em; }
 }
 @keyframes settle { from { translate: 0 18px; } }
 
-@media print { [data-reveal] { opacity: 1 !important; translate: none !important; } }
+@media print { [data-reveal] { translate: none !important; } }
 
 /* Line icons: thin black strokes, no fills. They draw themselves on hover. */
 .calc-ic { overflow: visible; }
