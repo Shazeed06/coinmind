@@ -217,7 +217,7 @@ export function salaryLabel(n: number): string {
 export type NewRegimeTax = {
   taxableIncome: number; // gross minus ₹75,000 standard deduction
   taxBeforeRebate: number; // slab tax before the Section 87A rebate
-  rebate: number; // Section 87A rebate applied (equals taxBeforeRebate when eligible)
+  rebate: number; // Section 87A rebate applied, marginal relief included
   tax: number; // slab tax after rebate, before surcharge and cess
   surcharge: number; // surcharge payable, after marginal relief
   surchargeRate: number; // band rate applied, 0-1 (0 when none applies)
@@ -229,6 +229,19 @@ export type NewRegimeTax = {
   effectiveRate: number; // totalTax / gross, as a percentage (0-100)
 };
 
+/** Taxable income up to which the new regime's Section 87A rebate is full. */
+export const NEW_REGIME_REBATE_LIMIT = 1200000;
+
+/**
+ * Section 87A rebate in the new regime, with marginal relief: just above
+ * Rs 12 lakh the slab tax cannot exceed the income above Rs 12 lakh, so the
+ * rebate tapers off (it reaches zero at about Rs 12.71 lakh of taxable income).
+ */
+function newRegimeRebate(taxableIncome: number, slab: number): number {
+  if (taxableIncome <= NEW_REGIME_REBATE_LIMIT) return slab;
+  return Math.max(0, slab - (taxableIncome - NEW_REGIME_REBATE_LIMIT));
+}
+
 /**
  * Pure New-Regime tax computation. The Section 87A rebate zeroes tax when
  * taxable income is at or below ₹12,00,000, which (with the ₹75,000 standard
@@ -239,7 +252,7 @@ export type NewRegimeTax = {
 export function computeNewRegimeTax(gross: number): NewRegimeTax {
   const taxableIncome = Math.max(0, gross - 75000);
   const taxBeforeRebate = slabTax(taxableIncome, NEW_SLABS);
-  const rebate = taxableIncome <= 1200000 ? taxBeforeRebate : 0;
+  const rebate = newRegimeRebate(taxableIncome, taxBeforeRebate);
   const tax = taxBeforeRebate - rebate;
   const sur = computeSurcharge(taxableIncome, tax, NEW_SLABS, NEW_SURCHARGE_BANDS);
   const cess = (tax + sur.amount) * 0.04;

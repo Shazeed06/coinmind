@@ -696,7 +696,7 @@ export const calculators: Calculator[] = [
     title: "Zero Tax Salary Calculator",
     short: "Pay ₹0 tax on ₹10L - ₹12L CTC",
     blurb:
-      "Find out how to legally pay ₹0 income tax on ₹7.75 Lakh, ₹10 Lakh, and ₹12 Lakh salary in India with New vs Old Regime deductions.",
+      "Check whether your salary is tax-free in FY 2026-27: up to ₹12.75 lakh in the new regime, compared with the old regime.",
     category: "Tax",
     region: "IN",
     live: true,

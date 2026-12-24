@@ -184,7 +184,7 @@ export default function Page() {
                     </li>
                     <li className="flex items-start gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 text-ink shrink-0 mt-0.5" />
-                      <span>Offers lower slab rates and zero tax up to ₹7.75 Lakhs (with standard deduction).</span>
+                      <span>Offers lower slab rates and zero tax up to a ₹12.75 lakh salary (with standard deduction).</span>
                     </li>
                     <li className="flex items-start gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 text-ink shrink-0 mt-0.5" />

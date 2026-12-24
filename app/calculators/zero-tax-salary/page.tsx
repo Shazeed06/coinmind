@@ -5,8 +5,8 @@ import Link from "next/link";
 
 export const metadata = calcMeta(
   "zero-tax-salary",
-  "Zero Tax Salary Calculator India (2026): Pay ₹0 Tax on ₹10L - ₹12L CTC",
-  "Discover how to legally pay ₹0 income tax on ₹10 Lakh and ₹12 Lakh salary in India. Compare New vs Old Regime with 80C, 80D, NPS, and HRA exemptions.",
+  "Zero Tax Salary Calculator: ₹0 Tax up to ₹12.75 Lakh (FY 2026-27)",
+  "Salaried income up to ₹12.75 lakh is tax-free in the new regime for FY 2026-27. Check your own salary, compare the old regime and see what happens just above the limit.",
   "Tax"
 );
 
@@ -15,26 +15,33 @@ export default function Page() {
     <CalcPage
       slug="zero-tax-salary"
       title="Zero Tax Salary Calculator India"
-      subtitle="The complete blueprint to legally pay ₹0 tax on ₹7.75 Lakh, ₹10 Lakh, and ₹12 Lakh salary in India."
+      subtitle="Check whether your salary is tax-free in FY 2026-27, and which regime costs you less."
       calculator={<ZeroTaxSalaryCalculator />}
-      intro="Paying income tax is mandatory, but paying more than your legal minimum is not. In India for FY 2026-27 (AY 2027-28), you can legally pay exactly ₹0 tax on a salary of ₹7.75 Lakhs without investing a single rupee under the New Tax Regime, or on a salary of up to ₹10 Lakhs to ₹12 Lakhs by strategically combining Chapter VI-A deductions (Section 80C, 80D, 80CCD) and HRA exemptions under the Old Tax Regime. Use this calculator to see your exact tax under both regimes and find out how close you are to ₹0 tax."
+      intro="For FY 2026-27, a salaried person pays no income tax on a gross salary of up to ₹12.75 lakh in the new tax regime. No investments are needed: the ₹75,000 standard deduction brings taxable income to ₹12 lakh, and the Section 87A rebate cancels the tax on that. The old regime can also reach ₹0, but only if deductions bring taxable income down to ₹5 lakh. Enter your salary to see both."
       how={{
-        heading: "How to Pay ₹0 Tax on ₹10 Lakh & ₹12 Lakh Salary: Step-by-Step Blueprint",
+        heading: "How ₹0 tax works in each regime",
         body: (
           <>
             <p>
               Under the Indian Income Tax Act, you do not pay tax if your net taxable income is reduced to or below the <strong>Section 87A rebate threshold</strong>:
             </p>
             <ul className="list-disc pl-5 my-2 space-y-1 text-ink-soft">
-              <li><strong>New Tax Regime:</strong> Taxable income up to ₹7,00,000 gets a 100% rebate (zero tax). With the standard deduction of ₹75,000, anyone earning up to <strong>₹7,75,000 pays ₹0 tax</strong> automatically.</li>
-              <li><strong>Old Tax Regime:</strong> Taxable income up to ₹5,00,000 gets a 100% rebate (zero tax). By claiming eligible deductions against your gross salary, you can bring an income of ₹10,00,000 or ₹12,00,000 down to ₹5,00,000.</li>
+              <li><strong>New regime:</strong> taxable income up to ₹12,00,000 gets a full rebate. Add the ₹75,000 standard deduction and a salary of up to <strong>₹12,75,000 pays ₹0</strong>.</li>
+              <li><strong>Old regime:</strong> taxable income up to ₹5,00,000 gets a full rebate. To pay nothing on ₹10,00,000 or ₹12,00,000 you have to claim enough deductions to get down to ₹5,00,000.</li>
             </ul>
 
             <h3 className="text-lg font-bold text-ink mt-6 mb-2">
-              Blueprint 1: Paying ₹0 Tax on ₹10,00,000 Salary (Old Regime)
+              What if you earn slightly more than ₹12.75 lakh?
             </h3>
             <p>
-              To pay zero tax on a ₹10 Lakh CTC under the Old Regime, you need total deductions and exemptions of <strong>₹5,00,000</strong>:
+              You do not fall off a cliff. Marginal relief limits the tax to the amount you earn above the limit, plus 4% cess. On a ₹13,00,000 salary, taxable income is ₹12,25,000. Slab tax would be ₹63,750, but relief caps it at ₹25,000, so you pay <strong>₹26,000</strong> with cess. The relief runs out at a salary of about ₹13.46 lakh.
+            </p>
+
+            <h3 className="text-lg font-bold text-ink mt-6 mb-2">
+              ₹0 tax on a ₹10 lakh salary in the old regime
+            </h3>
+            <p>
+              A ₹10 lakh salary is already tax-free in the new regime. If your employer has you on the old one, you need total deductions and exemptions of <strong>₹5,00,000</strong>:
             </p>
 
             <div className="overflow-x-auto my-4">
@@ -92,31 +99,31 @@ export default function Page() {
             </div>
 
             <h3 className="text-lg font-bold text-ink mt-6 mb-2">
-              Blueprint 2: Paying ₹0 Tax on ₹12,00,000 Salary (Old Regime)
+              ₹0 tax on a ₹12 lakh salary in the old regime
             </h3>
             <p>
-              To eliminate tax on a ₹12 Lakh salary, you need total deductions of <strong>₹7,00,000</strong>:
+              This is also tax-free in the new regime with no paperwork. In the old regime you need total deductions of <strong>₹7,00,000</strong>:
             </p>
             <ul className="list-disc pl-5 space-y-2 text-ink-soft">
               <li><strong>Standard Deduction:</strong> ₹50,000</li>
               <li><strong>Section 80C:</strong> ₹1,50,000 (EPF + ELSS / PPF)</li>
               <li><strong>Section 80CCD(1B) NPS:</strong> ₹50,000</li>
               <li><strong>Section 80D Health Insurance:</strong> ₹50,000 (Self + Senior Citizen Parents)</li>
-              <li><strong>Section 24(b) Home Loan Interest:</strong> Up to ₹2,00,000 (or higher HRA exemption up to ₹2.5L - ₹3L)</li>
-              <li><strong>Section 10(13A) HRA:</strong> ₹2,50,000 (rent receipts submitted to employer)</li>
+              <li><strong>Section 24(b) Home Loan Interest:</strong> ₹2,00,000</li>
+              <li><strong>Section 10(13A) HRA:</strong> ₹2,00,000 (rent receipts submitted to employer)</li>
               <li><strong>Net Taxable Income:</strong> ₹12,00,000 - ₹7,00,000 = <strong>₹5,00,000 → ₹0 Tax!</strong></li>
             </ul>
 
             <h3 className="text-lg font-bold text-ink mt-6 mb-2">
-              Which Regime Should You Choose if You Cannot Claim High Deductions?
+              Which regime should you choose?
             </h3>
             <p>
-              If you live with parents (no rent receipts), have no home loan, and don&apos;t want to lock your money into tax-saving schemes, the <strong>New Tax Regime is almost always superior</strong>. In the New Regime:
+              Up to a ₹12.75 lakh salary the new regime cannot be beaten, because the tax is already zero. Above that, the old regime wins only if you have large deductions.
             </p>
             <ul className="list-disc pl-5 space-y-1 text-ink-soft">
-              <li>On ₹10 Lakh salary, New Regime tax is only ₹44,200 (vs ₹1,17,000 in Old Regime without deductions).</li>
-              <li>On ₹12 Lakh salary, New Regime tax is only ₹75,400 (vs ₹1,79,400 in Old Regime without deductions).</li>
-              <li>You don&apos;t need to lock money in 3-5 year lock-in instruments like ELSS, PPF, or NPS.</li>
+              <li>₹10 lakh salary: ₹0 in the new regime, against ₹1,06,600 in the old regime with only the standard deduction.</li>
+              <li>₹12 lakh salary: ₹0 in the new regime, against ₹1,63,800 in the old regime with only the standard deduction.</li>
+              <li>₹15 lakh salary: ₹97,500 in the new regime, against ₹2,57,400 in the old regime with only the standard deduction.</li>
             </ul>
 
             <div className="mt-6 rounded-xl border border-line bg-paper p-4">
@@ -150,24 +157,24 @@ export default function Page() {
       }}
       faqs={[
         {
-          q: "How can I pay zero tax on a 10 lakh salary in India?",
-          a: "Under the Old Tax Regime, you can pay ₹0 tax on a ₹10 Lakh salary by claiming ₹5,00,000 in deductions: Standard Deduction (₹50,000), Section 80C (₹1,50,000), Section 80CCD(1B) NPS (₹50,000), Section 80D Health Insurance (₹50,000), and HRA Exemption (₹2,00,000). This reduces your taxable income to ₹5,00,000, qualifying for a full tax rebate under Section 87A.",
+          q: "Is a ₹10 lakh salary tax-free in India?",
+          a: "Yes, in the new regime for FY 2026-27. The ₹75,000 standard deduction leaves ₹9,25,000 of taxable income, and the Section 87A rebate cancels the tax on it. You do not need any investments. In the old regime you would need ₹5,00,000 of deductions, including the ₹50,000 standard deduction, to get the same result.",
         },
         {
-          q: "Can I pay zero tax on a 12 lakh salary in India?",
-          a: "Yes. Under the Old Tax Regime, you must claim ₹7,00,000 in total deductions to bring taxable income down to ₹5,00,000. This is typically achieved with Standard Deduction (₹50k) + 80C (₹1.5L) + NPS 80CCD (₹50k) + Health Insurance 80D (₹50k) + Home loan interest under Section 24b (₹2L) + HRA exemption (₹2L).",
+          q: "Is a ₹12 lakh salary tax-free in India?",
+          a: "Yes, in the new regime for FY 2026-27. Taxable income after the ₹75,000 standard deduction is ₹11,25,000, which is within the ₹12,00,000 rebate limit, so the tax is ₹0. The old regime needs ₹7,00,000 of deductions to match that.",
         },
         {
-          q: "What is the maximum salary with zero tax under the New Tax Regime?",
-          a: "Under the New Tax Regime for FY 2025-26 and FY 2026-27, a salary of up to ₹7,75,000 attracts exactly ₹0 tax. This is because the Standard Deduction of ₹75,000 brings the taxable income down to ₹7,00,000, which gets a 100% tax rebate of ₹25,000 under Section 87A.",
+          q: "What is the maximum salary with zero tax in the new regime?",
+          a: "₹12,75,000 a year for a salaried person in FY 2025-26 and FY 2026-27. The ₹75,000 standard deduction brings it down to ₹12,00,000 of taxable income, and the rebate of up to ₹60,000 under Section 87A cancels the tax. An employer NPS contribution under Section 80CCD(2) can raise the limit further.",
         },
         {
           q: "Can I claim both HRA and Home Loan Interest deductions together?",
-          a: "Yes. You can claim both Section 10(13A) HRA exemption and Section 24(b) Home Loan Interest deduction if you own a home in another city (or in a distant suburb) and reside in a rented house closer to your workplace for employment reasons, provided you can substantiate genuine genuine rent payments and home loan interest certificates.",
+          a: "Yes. You can claim both Section 10(13A) HRA exemption and Section 24(b) Home Loan Interest deduction if you own a home in another city (or in a distant suburb) and reside in a rented house closer to your workplace for employment reasons, provided you can substantiate genuine rent payments and home loan interest certificates.",
         },
         {
-          q: "What is Section 87A rebate and how does it work?",
-          a: "Section 87A is an income tax rebate provided to individual resident taxpayers. Under the New Regime, if taxable income is ₹7,00,000 or less, you get a rebate of up to ₹25,000 (tax becomes ₹0). Under the Old Regime, if taxable income is ₹5,00,000 or less, you get a rebate of up to ₹12,500 (tax becomes ₹0).",
+          q: "What is the Section 87A rebate and how does it work?",
+          a: "It is a rebate that cancels income tax for resident individuals below a set taxable income. In the new regime the limit is ₹12,00,000 and the rebate is up to ₹60,000. In the old regime the limit is ₹5,00,000 and the rebate is up to ₹12,500. It does not cover tax charged at special rates, such as on capital gains from shares.",
         },
         {
           q: "Is EPF contribution included in the Section 80C limit?",
@@ -175,11 +182,11 @@ export default function Page() {
         },
         {
           q: "Can employer NPS contribution save tax in the New Regime?",
-          a: "Yes! Section 80CCD(2) allows employer contributions to NPS (up to 14% of Basic + DA for Central/State Govt and 14% for corporate employees under recent budget updates) as a deductible expense even under the New Tax Regime. This allows you to reduce taxable income even further in the New Regime.",
+          a: "Yes! Section 80CCD(2) allows employer contributions to NPS of up to 14% of basic pay plus DA as a deduction in the new regime, for government and private employees alike. It lowers taxable income, so it can keep a salary above ₹12.75 lakh inside the rebate limit.",
         },
         {
-          q: "What is the break-even deduction point between New and Old Regime?",
-          a: "For a ₹10 Lakh salary, the break-even deduction point is approximately ₹4,12,500. If your eligible deductions (80C + 80D + HRA + Home loan) exceed ₹4,12,500, the Old Regime saves you more tax; if your deductions are below ₹4,12,500, the New Regime is more beneficial.",
+          q: "When does the old regime beat the new regime?",
+          a: "Only above a ₹12.75 lakh salary, and only with large deductions. At ₹10 lakh or ₹12 lakh the new regime already charges ₹0, so the old regime can at best equal it. Our regime break-even table shows the exact deduction needed at each salary.",
         },
       ]}
     />

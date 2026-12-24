@@ -3,12 +3,9 @@ import { site } from "@/lib/site";
 import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
 import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 
-export const revalidate = 3600;
-
 export const metadata: Metadata = {
-  title: { absolute: "Anjali Labtech IPO: Price Band ₹512–₹539, GMP, Lot Size & Dates | CoinMind" },
-  description:
-    "Anjali Labtech IPO (18–22 Dec 2026): ₹1,100 Cr issue (₹925 Cr fresh + ₹175 Cr OFS), ₹512–₹539 price band, 27-share lot (₹14,553), GMP ~₹303 (+56%), MUFG Intime.",
+  title: { absolute: "Anjali Labtech IPO: Listing Date, Allotment Status & Subscription | CoinMind" },
+  description: "Anjali Labtech IPO closed 108.72x subscribed. Allotment was finalised on 23 Dec 2026 and listing is set for 28 Dec. How to check allotment, lot size and risks.",
   keywords: [
     "Anjali Labtech IPO",
     "Anjali Labtech IPO price band",
@@ -20,16 +17,15 @@ export const metadata: Metadata = {
   alternates: { canonical: `${site.url}/ipos/anjali-labtech-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Anjali Labtech IPO: Price Band, High GMP Trend, Lot Size & Dates",
-    description:
-      "India's largest MPCVD lab-grown diamond machine maker Anjali Labtech opens 18–22 Dec 2026 at ₹512–₹539. Full schedule, lot math & risks.",
+    title: "Anjali Labtech IPO: Listing Date, Allotment Status & Subscription",
+    description: "Anjali Labtech IPO closed 108.72x subscribed. Allotment was finalised on 23 Dec 2026 and listing is set for 28 Dec. How to check allotment, lot size and risks.",
     url: `${site.url}/ipos/anjali-labtech-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anjali Labtech IPO: Price Band ₹512–₹539, GMP & Dates",
-    description: "Anjali Labtech ₹1,100 Cr IPO opens 18–22 Dec 2026. Check lot size, GMP context & allotment portal.",
+    title: "Anjali Labtech IPO: Listing Date, Allotment Status & Subscription",
+    description: "Anjali Labtech IPO closed 108.72x subscribed. Allotment was finalised on 23 Dec 2026 and listing is set for 28 Dec. How to check allotment, lot size and risks.",
     images: ["/opengraph-image"],
   },
 };
@@ -40,24 +36,23 @@ const DATA: IpoPageConfig = {
   category: "Mainboard",
   status: "Open",
   statusLabel: "Opens 18–22 Dec 2026",
-  lastUpdated: "18 December 2026",
-  h1: "Anjali Labtech IPO: Price Band, Lot Size, GMP & Allotment Dates",
-  subtitle:
-    "Surat-based MPCVD lab-grown diamond equipment manufacturer and jewellery platform Anjali Labtech opens its ₹1,100 crore mainboard issue from 18 to 22 December 2026.",
-  quickAnswer:
-    "Anjali Labtech IPO runs from 18 December to 22 December 2026 with a price band of ₹512–₹539 per share (face value ₹5) and a 27-share retail lot costing ₹14,553 at the upper band. The ₹1,100 crore issue mixes ₹925 crore fresh growth capital with ₹175 crore OFS. Early unofficial GMP hovered near ₹303 (~56% over ₹539), ahead of 23 December allotment and 28 December BSE/NSE listing.",
+  dates: { open: "2026-12-18", close: "2026-12-22", allot: "2026-12-23", list: "2026-12-28" },
+  lastUpdated: "24 December 2026",
+  h1: "Anjali Labtech IPO: Allotment Status, Subscription and Listing Date",
+  subtitle: "The Surat maker of lab-grown diamond machines closed its ₹1,100 crore issue on 22 December 2026. Shares are scheduled to list on 28 December.",
+  quickAnswer: "The Anjali Labtech IPO was subscribed 108.72 times when it closed on 22 December 2026: QIB 238.53 times, NII 127.41 times and retail 26.53 times. Allotment was finalised on 23 December and can be checked with MUFG Intime. The issue price band was ₹512–₹539 with a 27-share lot (₹14,553), and listing on BSE and NSE is scheduled for 28 December 2026.",
   heroMetrics: [
     { label: "Price Band", value: "₹512 – ₹539", hint: "Face value ₹5 / share" },
     { label: "Lot Size / Min Bid", value: "27 Shares", hint: "₹14,553 at upper band" },
     { label: "Issue Size", value: "₹1,100.00 Cr", hint: "₹925 Cr Fresh + ₹175 Cr OFS" },
-    { label: "Indicative GMP", value: "~₹303 (+56%)", hint: "Implied ~₹842 (unofficial)", highlight: true },
+    { label: "Subscription", value: "108.72x", hint: "Retail 26.53x · listing 28 Dec", highlight: true },
   ],
   liveBanner: {
-    badge: "Fresh Capital Issue",
-    title: "84% Fresh Issue for Capacity & Expansion",
+    badge: "Allotment finalised",
+    title: "Only about 1 in 27 retail applications got a lot",
     summary:
-      "Unlike pure-exit OFS deals, ₹925 crore out of ₹1,100 crore enters Anjali Labtech directly. Keep in mind that unofficial GMP quotes (~₹303 pre-open) are unregulated and can fluctuate daily with QIB subscription.",
-    ctaLabel: "MUFG Intime Registrar",
+      "Retail bids came to 26.53 times the shares reserved for small investors, so allotment was by lottery. Money blocked for unsuccessful applications is released automatically; if yours is still blocked after listing day, contact your bank with the application number.",
+    ctaLabel: "Check allotment",
     ctaHref: OFFICIAL_REGISTRARS.linkintime.url,
   },
   details: [
@@ -67,14 +62,15 @@ const DATA: IpoPageConfig = {
     { label: "Face Value", value: "₹5 per equity share" },
     { label: "Market Lot Size", value: "27 shares (₹14,553 at upper band)" },
     { label: "Total Issue Size", value: "₹1,100.00 crore (₹925 Cr Fresh + ₹175 Cr OFS)" },
-    { label: "Basis of Allotment", value: "23 December 2026 (Tentative)" },
-    { label: "Refunds & Demat Credit", value: "24 December 2026 (Tentative)" },
+    { label: "Basis of Allotment", value: "23 December 2026" },
+    { label: "Refunds & Demat Credit", value: "24 December 2026" },
     { label: "Listing Date & Exchanges", value: "28 December 2026 on BSE & NSE" },
+    { label: "Final subscription", value: "108.72x (QIB 238.53x, NII 127.41x, retail 26.53x)" },
     { label: "Official Registrar", value: "MUFG Intime India Pvt. Ltd." },
   ],
   timeline: [
     { stage: "IPO Open Date", date: "18 Dec 2026", note: "Retail, NII & QIB bidding starts" },
-    { stage: "IPO Close Date", date: "22 Dec 2026", note: "Approve UPI mandate before 5 PM" },
+    { stage: "IPO Close Date", date: "22 Dec 2026", note: "Subscribed 108.72x" },
     { stage: "Basis of Allotment", date: "23 Dec 2026", note: "T+1 finalization via MUFG Intime" },
     { stage: "Refunds / Demat Credit", date: "24 Dec 2026", note: "Shares credited pre-listing" },
     { stage: "NSE & BSE Listing", date: "28 Dec 2026", note: "Mainboard debut at 10:00 AM" },
@@ -93,14 +89,14 @@ const DATA: IpoPageConfig = {
   strengths: [
     "Recognized as India's largest MPCVD reactor manufacturer for lab-grown diamonds, with vertical integration into cutting and jewellery.",
     "84% Fresh Issue (₹925 Cr of ₹1,100 Cr) brings substantial expansion capital onto the company balance sheet.",
-    "Strong early institutional and grey market attention (~₹303 pre-open GMP, +56% over upper band).",
+    "Heavy demand from every investor group, led by institutions at 238.53 times their quota.",
     "Structurally lower production costs compared to mined diamond supply chains.",
   ],
   risks: [
     "Global prices for lab-grown rough and polished diamonds have compressed sharply over recent years as capacity scaled.",
     "Heavy geographic concentration of manufacturing and diamond processing in Surat, Gujarat.",
     "Capital-intensive reactor buildouts and working capital intensity across jewellery inventory.",
-    "High grey market expectations can trigger volatility if listing gains normalize or global trade tariffs shift.",
+    "Very high subscription raises expectations, which can mean sharp swings in the first days of trading.",
   ],
   registrar: {
     name: "MUFG Intime India",
@@ -114,12 +110,16 @@ const DATA: IpoPageConfig = {
   },
   faqs: [
     {
+      q: "How many times was the Anjali Labtech IPO subscribed?",
+      a: "108.72 times overall by the close on 22 December 2026. Institutions bid 238.53 times their quota, non-institutional investors 127.41 times and retail investors 26.53 times.",
+    },
+    {
       q: "What is the Anjali Labtech IPO price band and lot size?",
       a: "The price band is ₹512 to ₹539 per share. One retail lot equals 27 shares, requiring ₹14,553 at the upper price band of ₹539.",
     },
     {
-      q: "What is Anjali Labtech IPO GMP today?",
-      a: "Ahead of bidding opening on 18 December 2026, unofficial grey market trackers quoted Anjali Labtech GMP near ₹303 (~56% over ₹539, implying ~₹842). Always treat GMP as non-binding sentiment.",
+      q: "How do I check Anjali Labtech IPO allotment status?",
+      a: "Open the MUFG Intime public issues page, choose Anjali Labtech Limited, then enter your PAN, application number or DP/Client ID. You can also use the application status page on BSE. Shares that were allotted appear in your demat account before listing day.",
     },
     {
       q: "When will Anjali Labtech IPO list on NSE and BSE?",
@@ -130,19 +130,22 @@ const DATA: IpoPageConfig = {
       a: "It manufactures MPCVD machines used to synthesize lab-grown diamonds and operates integrated diamond-growing, polishing, and jewellery retail ('Geer') out of Surat.",
     },
   ],
+  sources: [
+    { label: "Chittorgarh: Anjali Labtech IPO", href: "https://www.chittorgarh.com/ipo/anjali-labtech-ipo/2786/" },
+    { label: "Dhan: Anjali Labtech allotment", href: "https://dhan.co/blog/ipo/anjali-labtech-check-allotment-status-on-nse-bse/" },
+  ],
   relatedLinks: [
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Carlsberg India IPO (17–21 Dec)", href: "/ipos/carlsberg-india-ipo" },
-    { label: "Sagar Defence IPO (22–24 Dec)", href: "/ipos/sagar-defence-engineering-ipo" },
-    { label: "Supreet Chemicals IPO (22–24 Dec)", href: "/ipos/supreet-chemicals-ipo" },
+    { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo" },
+    { label: "Sagar Defence IPO", href: "/ipos/sagar-defence-engineering-ipo" },
+    { label: "Supreet Chemicals IPO", href: "/ipos/supreet-chemicals-ipo" },
     { label: "Mainboard vs SME IPO", href: "/ipos/mainboard-vs-sme-ipo" },
     { label: "Income Tax Calculator", href: "/calculators/income-tax" },
   ],
   datePublished: "2026-12-18",
-  dateModified: "2026-12-18",
-  headline: "Anjali Labtech IPO: Price Band ₹512–₹539, Lot Size, GMP & Allotment",
-  articleDescription:
-    "Complete Anjali Labtech IPO 2026 breakdown: ₹1,100 Cr fresh + OFS mix, 27-share retail lot size, tentative dates, financials & risk review.",
+  dateModified: "2026-12-24",
+  headline: "Anjali Labtech IPO: Listing Date, Allotment Status & Subscription",
+  articleDescription: "Final subscription, allotment check, listing date, lot size and risks for the Anjali Labtech IPO.",
 };
 
 export default function AnjaliLabtechIpoPage() {

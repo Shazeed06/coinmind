@@ -3,39 +3,32 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import IpoGmpTracker from "@/components/IpoGmpTracker";
+import { formatPct, getLiveIpos, groupIpos } from "@/lib/ipo-live";
 import IpoDematCta from "@/components/IpoDematCta";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "IPO GMP Guide: How Grey Market Premium & Listing Gains Work | CoinMind" },
+  title: { absolute: "IPO GMP Today: What It Means, How to Calculate It & Live IPO List | CoinMind" },
   description:
-    "How IPO Grey Market Premium (GMP) works in India, how to calculate implied listing price and lot gains, official registrar links, and SEBI risk caveats.",
-  keywords: [
-    "IPO GMP today",
-    "grey market premium today",
-    "IPO GMP guide",
-    "how to calculate IPO GMP",
-    "IPO listing price formula",
-  ],
+    "What IPO GMP means, how to turn it into an expected listing price and gain per lot, and how recent IPOs really listed. With a live table of open and upcoming IPOs.",
+  keywords: ["IPO GMP", "GMP of IPO", "IPO GMP today", "upcoming IPO GMP", "grey market premium", "GMP meaning in IPO"],
   alternates: { canonical: `${site.url}/ipos/ipo-gmp-today` },
   openGraph: {
     locale: "en_IN",
-    title: "IPO GMP Guide: Grey Market Premium, Listing Math & Allotment Links",
+    title: "IPO GMP Today: What It Means, How to Calculate It & Live IPO List",
     description:
-      "Learn how IPO Grey Market Premium (GMP) works in India, check the SEBI pipeline tracker, and access verified BSE, NSE, KFintech & Link Intime allotment portals.",
+      "What IPO GMP means, how to turn it into an expected listing price and gain per lot, and how recent IPOs really listed. With a live table of open and upcoming IPOs.",
     url: `${site.url}/ipos/ipo-gmp-today`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "IPO GMP Guide: Grey Market Premium, Listing Math & Allotment Links",
+    title: "IPO GMP Today: What It Means, How to Calculate It & Live IPO List",
     description:
-      "Learn how IPO Grey Market Premium (GMP) works in India, check the SEBI pipeline tracker, and access verified BSE, NSE, KFintech & Link Intime allotment portals.",
+      "What IPO GMP means, how to turn it into an expected listing price and gain per lot, and how recent IPOs really listed. With a live table of open and upcoming IPOs.",
     images: ["/opengraph-image"],
   },
 };
-
-export const revalidate = 3600;
 
 const FAQS = [
   {
@@ -60,18 +53,23 @@ const FAQS = [
   },
 ];
 
-export default function IpoGmpTodayPage() {
+export default async function IpoGmpTodayPage() {
+  const ipos = await getLiveIpos();
+  const { open, upcoming, awaiting, listed } = groupIpos(ipos);
+  const current = [...open, ...upcoming, ...awaiting];
+  const debuts = listed.filter((i) => i.listedAt && i.upperPrice > 0);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "IPO GMP Guide — How Grey Market Premium & Listing Gains Work",
+    headline: "IPO GMP Today: What It Means and How to Calculate It",
     description:
-      "Guide to Indian IPO grey market premium (GMP) formulas, upcoming pipeline tracker, and official BSE/NSE allotment links.",
+      "What IPO GMP means, how to calculate the expected listing price and gain per lot, and how recent IPOs actually listed.",
     url: `${site.url}/ipos/ipo-gmp-today`,
     author: { "@type": "Person", name: site.author.fullName },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     datePublished: "2026-10-18",
-    dateModified: "2026-12-18",
+    dateModified: "2026-12-24",
     mainEntityOfPage: `${site.url}/ipos/ipo-gmp-today`,
   };
 
@@ -112,15 +110,14 @@ export default function IpoGmpTodayPage() {
             <span>IPO GMP Today</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-soft border border-gold/40 text-gold-ink text-xs font-semibold mb-4">
-            IPO Pipeline &amp; GMP Reference · Verified 18 Dec 2026
-          </div>
-
           <h1 className="font-display text-3xl sm:text-4xl text-ink tracking-tight leading-tight">
-            IPO GMP Guide &amp; Pipeline Tracker
+            IPO GMP Today: Meaning, Calculation and Live IPO List
           </h1>
           <p className="mt-3 text-ink-soft max-w-[720px] leading-relaxed">
-            Understand how Grey Market Premium (GMP) works for Indian Mainboard &amp; SME IPOs, calculate implied listing percentages safely, and access official registrar allotment links.
+            IPO GMP (grey market premium) is the extra amount unofficial dealers quote for a share before it lists. Add it to the top of the price band to get the listing price those dealers expect. A GMP of ₹20 on a ₹100 share points to ₹120.
+          </p>
+          <p className="mt-3 text-sm text-ink-soft max-w-[720px] leading-relaxed">
+            We do not publish daily GMP figures. No exchange or regulator records them, and websites often show different numbers for the same IPO. The table below uses facts you can check: price band, subscription, allotment and listing price.
           </p>
         </div>
       </section>
@@ -129,14 +126,14 @@ export default function IpoGmpTodayPage() {
         <div className="container-main max-w-[960px] py-8 sm:py-12 space-y-8">
 
           {/* Interactive Live GMP Tracker Tool */}
-          <IpoGmpTracker />
+          <IpoGmpTracker ipos={ipos} />
 
           {/* Demat CTA Hook */}
           <IpoDematCta />
 
           {/* Understanding GMP Guide */}
           <div className="rounded-[24px] border border-line bg-white p-6 space-y-4">
-            <h2 className="font-display text-lg text-ink">How to Read IPO GMP & Calculate Listing Gains</h2>
+            <h2 className="font-display text-lg text-ink">How to calculate listing gain from GMP</h2>
             <p className="text-sm text-ink-soft leading-relaxed">
               Grey Market Premium (GMP) is the unofficial rate at which IPO applications and shares are traded prior to their formal stock exchange listing. If an issue has an upper price band of <strong className="text-ink">₹500</strong> and a GMP of <strong className="text-gold-ink font-bold">+₹100</strong>, market participants expect the share to list around <strong className="text-ink">₹600 (+20%)</strong>.
             </p>
@@ -145,7 +142,7 @@ export default function IpoGmpTodayPage() {
               <div className="p-4 rounded-2xl bg-paper-2 border border-line">
                 <span className="text-xs text-ink-faint uppercase font-bold tracking-wider">Formula 1</span>
                 <p className="font-bold text-ink text-sm mt-1">Estimated Listing Price</p>
-                <p className="text-xs text-gold-ink font-mono mt-1 font-semibold">Upper Band + Live GMP</p>
+                <p className="text-xs text-gold-ink font-mono mt-1 font-semibold">Upper band + GMP</p>
               </div>
               <div className="p-4 rounded-2xl bg-paper-2 border border-line">
                 <span className="text-xs text-ink-faint uppercase font-bold tracking-wider">Formula 2</span>
@@ -155,23 +152,56 @@ export default function IpoGmpTodayPage() {
               <div className="p-4 rounded-2xl bg-paper-2 border border-line">
                 <span className="text-xs text-ink-faint uppercase font-bold tracking-wider">Formula 3</span>
                 <p className="font-bold text-ink text-sm mt-1">Estimated Profit Per Lot</p>
-                <p className="text-xs text-gold-ink font-mono mt-1 font-semibold">Lot Size × Live GMP</p>
+                <p className="text-xs text-gold-ink font-mono mt-1 font-semibold">Lot size × GMP</p>
               </div>
             </div>
           </div>
 
-          {/* Active December 2026 IPO Quick Links */}
-          <div className="rounded-[24px] border border-line bg-white p-6">
-            <h2 className="font-display text-lg text-ink mb-3">Active &amp; Upcoming December 2026 IPO Guides</h2>
-            <div className="flex flex-wrap gap-2 text-xs font-semibold">
-              <Link href="/ipos/anjali-labtech-ipo" className="rounded-full bg-gold-soft border border-gold/40 text-gold-ink px-3.5 py-1.5 hover:bg-gold/25">Anjali Labtech (18–22 Dec)</Link>
-              <Link href="/ipos/carlsberg-india-ipo" className="rounded-full bg-gold-soft border border-gold/40 text-gold-ink px-3.5 py-1.5 hover:bg-gold/25">Carlsberg India (17–21 Dec)</Link>
-              <Link href="/ipos/svatantra-microfin-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 hover:border-line-strong">Svatantra Microfin (16–18 Dec)</Link>
-              <Link href="/ipos/sagar-defence-engineering-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 hover:border-line-strong">Sagar Defence (22–24 Dec)</Link>
-              <Link href="/ipos/supreet-chemicals-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 hover:border-line-strong">Supreet Chemicals (22–24 Dec)</Link>
-              <Link href="/ipos/krishna-buildspace-ipo" className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 hover:border-line-strong">Krishna Buildspace (22–24 Dec)</Link>
+          {debuts.length > 0 && (
+            <div className="rounded-[24px] border border-line bg-white p-6">
+              <h2 className="font-display text-lg text-ink">How recent IPOs actually listed</h2>
+              <p className="mt-2 text-sm text-ink-soft leading-relaxed">
+                Compare the listing price with the issue price. Even strong issues can open close to the price investors paid.
+              </p>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="text-left text-xs text-ink-faint border-b border-line">
+                      <th className="py-2 pr-4 font-medium">IPO</th>
+                      <th className="py-2 pr-4 font-medium text-right">Issue price</th>
+                      <th className="py-2 pr-4 font-medium text-right">Listed at</th>
+                      <th className="py-2 font-medium text-right">Listing gain</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {debuts.map((i) => (
+                      <tr key={i.slug} className="border-b border-line last:border-0">
+                        <td className="py-2.5 pr-4">
+                          <Link href={`/ipos/${i.slug}`} className="font-medium text-ink hover:text-gold-ink">{i.name}</Link>
+                        </td>
+                        <td className="py-2.5 pr-4 text-right tabular-nums">₹{i.upperPrice.toLocaleString("en-IN")}</td>
+                        <td className="py-2.5 pr-4 text-right tabular-nums">₹{i.listedAt!.toLocaleString("en-IN")}</td>
+                        <td className="py-2.5 text-right tabular-nums font-semibold">{formatPct((i.listedAt! / i.upperPrice - 1) * 100)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+          )}
+
+          {current.length > 0 && (
+            <div className="rounded-[24px] border border-line bg-white p-6">
+              <h2 className="font-display text-lg text-ink mb-3">Current IPO guides</h2>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                {current.map((i) => (
+                  <Link key={i.slug} href={`/ipos/${i.slug}`} className="rounded-full bg-paper-2 border border-line text-ink px-3.5 py-1.5 hover:border-line-strong">
+                    {i.name}: {i.statusText}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Important Caveat */}
           <div className="rounded-2xl bg-gold-soft/50 border border-gold/40 p-5 text-ink text-xs leading-relaxed space-y-1.5">

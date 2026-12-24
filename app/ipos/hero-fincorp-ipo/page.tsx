@@ -99,7 +99,7 @@ const DATA: IpoPageConfig = {
     },
   ],
   relatedLinks: [
-    { label: "Svatantra Microfin IPO (Open)", href: "/ipos/svatantra-microfin-ipo" },
+    { label: "Svatantra Microfin IPO", href: "/ipos/svatantra-microfin-ipo" },
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
     { label: "Upcoming 2027 Pipeline", href: "/ipos/upcoming-ipo" },
     { label: "EMI Calculator", href: "/calculators/emi" },

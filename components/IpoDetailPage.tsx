@@ -3,6 +3,8 @@ import { CheckCircle2, AlertCircle, ExternalLink, ArrowRight, ShieldCheck } from
 import { site } from "@/lib/site";
 import FaqAccordion from "@/components/FaqAccordion";
 import IpoDematCta from "@/components/IpoDematCta";
+import { connection } from "next/server";
+import { ipoPhase, phaseLabel, type IpoDates } from "@/lib/ipo-status";
 
 export type IpoMetricTile = {
   label: string;
@@ -36,8 +38,10 @@ export type IpoPageConfig = {
   companyName: string;
   slug: string;
   category: "Mainboard" | "SME";
-  status: "Open" | "Upcoming" | "Allotment Out" | "Listed";
+  status: "Open" | "Upcoming" | "Closed" | "Allotment Out" | "Listed";
   statusLabel: string;
+  /** Confirmed timetable. When set, the badge follows it instead of `status`. */
+  dates?: IpoDates;
   lastUpdated: string;
   h1: string;
   subtitle: string;
@@ -54,6 +58,8 @@ export type IpoPageConfig = {
   timeline?: IpoTimelineStep[];
   lots?: IpoLotRow[];
   financials?: IpoFinancialRow[];
+  /** Heading of the part-year column. Defaults to "H1 FY27". */
+  interimLabel?: string;
   aboutTitle?: string;
   aboutParagraphs: string[];
   strengths: string[];
@@ -64,6 +70,8 @@ export type IpoPageConfig = {
     steps: string[];
   };
   faqs: { q: string; a: string }[];
+  /** Where the figures on the page come from. */
+  sources?: { label: string; href: string }[];
   relatedLinks: { label: string; href: string; tag?: string }[];
   datePublished: string;
   dateModified: string;
@@ -71,7 +79,14 @@ export type IpoPageConfig = {
   articleDescription: string;
 };
 
-export default function IpoDetailPage({ data }: { data: IpoPageConfig }) {
+export default async function IpoDetailPage({ data }: { data: IpoPageConfig }) {
+  let { status, statusLabel } = data;
+  if (data.dates) {
+    // Render per request: a prerendered page would keep the status it had on deploy day.
+    await connection();
+    status = ipoPhase(data.dates, Date.now());
+    statusLabel = phaseLabel(data.dates, status);
+  }
   const url = `${site.url}/ipos/${data.slug}`;
 
   const articleLd = {
@@ -108,11 +123,11 @@ export default function IpoDetailPage({ data }: { data: IpoPageConfig }) {
   };
 
   const statusBadgeClass =
-    data.status === "Open"
+    status === "Open"
       ? "bg-gold text-ink"
-      : data.status === "Allotment Out"
+      : status === "Allotment Out" || status === "Closed"
       ? "bg-gold-soft text-gold-ink border border-gold/40"
-      : data.status === "Listed"
+      : status === "Listed"
       ? "bg-ink text-white"
       : "bg-paper-2 text-ink border border-line";
 
@@ -135,7 +150,7 @@ export default function IpoDetailPage({ data }: { data: IpoPageConfig }) {
 
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${statusBadgeClass}`}>
-              {data.statusLabel}
+              {statusLabel}
             </span>
             <span className="inline-flex items-center rounded-full bg-paper-2 border border-line px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-soft">
               {data.category} IPO
@@ -322,7 +337,7 @@ export default function IpoDetailPage({ data }: { data: IpoPageConfig }) {
                       {data.financials.some((r) => r.fy24) && <th className="px-4 py-3 text-right">FY24</th>}
                       {data.financials.some((r) => r.fy25) && <th className="px-4 py-3 text-right">FY25</th>}
                       {data.financials.some((r) => r.fy26) && <th className="px-4 py-3 text-right">FY26</th>}
-                      {data.financials.some((r) => r.h1fy27) && <th className="px-6 py-3 text-right">H1 FY27</th>}
+                      {data.financials.some((r) => r.h1fy27) && <th className="px-6 py-3 text-right">{data.interimLabel ?? "H1 FY27"}</th>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
@@ -428,6 +443,21 @@ export default function IpoDetailPage({ data }: { data: IpoPageConfig }) {
             </h2>
             <FaqAccordion items={data.faqs} />
           </div>
+
+          {data.sources && data.sources.length > 0 && (
+            <div className="rounded-[24px] bg-white border border-line p-6">
+              <h2 className="font-display text-base font-semibold text-ink mb-3">Sources</h2>
+              <ul className="space-y-1.5 text-sm">
+                {data.sources.map((src) => (
+                  <li key={src.href}>
+                    <a href={src.href} target="_blank" rel="noopener noreferrer" className="text-gold-ink underline underline-offset-2 hover:no-underline">
+                      {src.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Internal Links Cluster */}
           <div className="rounded-[24px] bg-white border border-line p-6">

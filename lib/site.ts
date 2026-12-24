@@ -97,12 +97,12 @@ export const navMenus: NavMenu[] = [
   {
     label: "Markets & IPO",
     href: "/ipos",
-    tagline: "Indian IPO pipeline, live gold & policy rates",
+    tagline: "IPO dates, gold prices and interest rates",
     items: [
-      { label: "Live IPO Calendar", href: "/ipos", desc: "Open & Dec 2026 mainboard IPOs", icon: "rocket", group: "IPO Desk" },
-      { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo", desc: "Open 17–21 Dec · ₹404–₹425 band", icon: "flame", group: "IPO Desk" },
-      { label: "Anjali Labtech IPO", href: "/ipos/anjali-labtech-ipo", desc: "Open 18–22 Dec · ₹512–₹539 band", icon: "flame", group: "IPO Desk" },
-      { label: "Upcoming IPOs 2026–27", href: "/ipos/upcoming-ipo", desc: "Dec 22–24 batch & 2027 UDRHPs", icon: "chart", group: "IPO Desk" },
+      { label: "IPO Calendar", href: "/ipos", desc: "Open, upcoming and listed IPOs", icon: "rocket", group: "IPO Desk" },
+      { label: "Upcoming IPOs", href: "/ipos/upcoming-ipo", desc: "Dates, price bands and lot sizes", icon: "chart", group: "IPO Desk" },
+      { label: "Upcoming IPO 2027", href: "/ipos/upcoming-ipo-2027", desc: "Razorpay, PhonePe, Tata Sons and more", icon: "flame", group: "IPO Desk" },
+      { label: "IPO GMP", href: "/ipos/ipo-gmp-today", desc: "What it means and how to use it", icon: "flame", group: "IPO Desk" },
       { label: "Allotment Status", href: "/ipos/ipo-allotment-status", desc: "BSE, NSE & MUFG/KFintech check", icon: "tax", group: "IPO Desk" },
       { label: "Finance Today", href: "/finance-today", desc: "Live RBI, FD, PPF & tax rates", icon: "live", group: "Live Rates & Data" },
       { label: "Gold Rate Live", href: "/gold-rate", desc: "22K & 24K price in 25+ cities", icon: "sparkles", group: "Live Rates & Data" },

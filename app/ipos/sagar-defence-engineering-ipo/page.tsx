@@ -3,12 +3,9 @@ import { site } from "@/lib/site";
 import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
 import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 
-export const revalidate = 3600;
-
 export const metadata: Metadata = {
-  title: { absolute: "Sagar Defence Engineering IPO: Price Band ₹93–₹98, GMP, Lot Size & Dates | CoinMind" },
-  description:
-    "Sagar Defence Engineering IPO opens 22–24 Dec 2026: ₹3,409.29 Cr issue, ₹93–₹98 price band, 153-share lot (₹14,994), early GMP ~₹27 (+27.6%), FY26 PAT ₹87.90 Cr.",
+  title: { absolute: "Sagar Defence IPO Allotment Status, Listing Date & Subscription | CoinMind" },
+  description: "Sagar Defence Engineering IPO closed 1.84x subscribed on 24 Dec 2026. Allotment is due 28 Dec and listing 30 Dec. How to check allotment, financials and risks.",
   keywords: [
     "Sagar Defence Engineering IPO",
     "Sagar Defence IPO price band",
@@ -20,16 +17,15 @@ export const metadata: Metadata = {
   alternates: { canonical: `${site.url}/ipos/sagar-defence-engineering-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Sagar Defence Engineering IPO: ₹3,409 Cr Issue Opens 22–24 Dec 2026",
-    description:
-      "Deep-tech autonomous defence systems maker Sagar Defence opens 22 Dec at ₹93–₹98. Check 153-share lot size, ₹890+ Cr order book, GMP & dates.",
+    title: "Sagar Defence IPO Allotment Status, Listing Date & Subscription",
+    description: "Sagar Defence Engineering IPO closed 1.84x subscribed on 24 Dec 2026. Allotment is due 28 Dec and listing 30 Dec. How to check allotment, financials and risks.",
     url: `${site.url}/ipos/sagar-defence-engineering-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sagar Defence Engineering IPO: Price Band ₹93–₹98 & GMP",
-    description: "Upcoming 22–24 Dec 2026 defence-tech IPO: issue size, financials, lot math & MUFG Intime portal.",
+    title: "Sagar Defence IPO Allotment Status, Listing Date & Subscription",
+    description: "Sagar Defence Engineering IPO closed 1.84x subscribed on 24 Dec 2026. Allotment is due 28 Dec and listing 30 Dec. How to check allotment, financials and risks.",
     images: ["/opengraph-image"],
   },
 };
@@ -40,24 +36,23 @@ const DATA: IpoPageConfig = {
   category: "Mainboard",
   status: "Upcoming",
   statusLabel: "Upcoming · 22–24 Dec 2026",
-  lastUpdated: "18 December 2026",
-  h1: "Sagar Defence Engineering IPO: Price Band, Lot Size, GMP & Dates",
-  subtitle:
-    "Indian autonomous defence-tech manufacturer Sagar Defence Engineering opens its ₹3,409.29 crore mainboard IPO from 22 to 24 December 2026 at ₹93–₹98 per share.",
-  quickAnswer:
-    "Sagar Defence Engineering IPO opens 22 December and closes 24 December 2026 with a price band of ₹93–₹98 per share and a 153-share lot size (₹14,994 minimum retail bid). The ₹3,409.29 crore issue comprises ₹1,199.79 crore fresh issue and ₹2,209.50 crore OFS. Revenue jumped from ₹39.50 Cr (FY24) to ₹254.59 Cr (FY26) with an ₹890+ Cr order book.",
+  dates: { open: "2026-12-22", close: "2026-12-24", allot: "2026-12-28", list: "2026-12-30" },
+  lastUpdated: "24 December 2026",
+  h1: "Sagar Defence Engineering IPO: Allotment Status, Subscription and Listing Date",
+  subtitle: "Bidding closed on 24 December 2026 with the issue subscribed 1.84 times. Allotment is scheduled for 28 December and listing for 30 December.",
+  quickAnswer: "The Sagar Defence Engineering IPO closed on 24 December 2026, subscribed 1.84 times. Allotment is scheduled for 28 December and can be checked with MUFG Intime, with listing on BSE and NSE on 30 December. The price band was ₹93–₹98 with a 153-share lot (₹14,994). The ₹3,409.29 crore issue is ₹1,199.79 crore fresh and ₹2,209.50 crore offer for sale.",
   heroMetrics: [
     { label: "Price Band", value: "₹93 – ₹98", hint: "Mainboard book-built" },
     { label: "Lot Size / Min Bid", value: "153 Shares", hint: "₹14,994 at ₹98" },
     { label: "Issue Size", value: "₹3,409.29 Cr", hint: "₹1,199.79 Cr Fresh + ₹2,209.50 Cr OFS" },
-    { label: "Early GMP Trend", value: "~₹27 (+27.6%)", hint: "Listing 30 Dec 2026", highlight: true },
+    { label: "Subscription", value: "1.84x", hint: "Listing 30 Dec 2026", highlight: true },
   ],
   liveBanner: {
-    badge: "Opens 22 Dec",
-    title: "High-Growth Defence Autonomy Play · ₹890+ Cr Order Book",
+    badge: "Bidding closed",
+    title: "Subscribed 1.84 times",
     summary:
-      "Early pre-open grey market estimates hover near ₹27 (~27.6% over ₹98), ahead of bidding starting Tuesday, 22 December 2026. Wait for anchor allocation on 21 Dec before finalizing your bid.",
-    ctaLabel: "Official Registrar Portal",
+      "1.84 times overall. On the last afternoon retail stood at about 2.74 times, non-institutional investors 1.78 times and institutions 1.47 times.",
+    ctaLabel: "Check allotment",
     ctaHref: OFFICIAL_REGISTRARS.linkintime.url,
   },
   details: [
@@ -99,13 +94,13 @@ const DATA: IpoPageConfig = {
     "Strong revenue scale-up from ₹39.50 Cr (FY24) to ₹254.59 Cr (FY26) with ₹87.90 Cr net profit (~34.5% PAT margin).",
     "Multi-domain unmanned defence IP (GENISYS autonomy stack) aligned with Indian Navy & armed forces procurement.",
     "Substantial ₹890+ crore order backlog giving multi-year execution visibility.",
-    "Combines ₹1,199.79 Cr fresh R&D/capacity capital with broad institutional defence-theme interest.",
+    "Combines ₹1,199.79 Cr fresh R&D/capacity capital with exposure to India's push for home-made defence equipment.",
   ],
   risks: [
     "64.8% of the total issue (₹2,209.50 Cr of ₹3,409.29 Cr) is Offer for Sale by existing investors.",
     "Heavy dependence on sovereign defence budgets, tender cycles, and government procurement timelines.",
     "Long working-capital cycles typical of defence contracting can tighten operating cash flow.",
-    "Large issue valuation demands sustained execution against the ₹890+ Cr order pipeline.",
+    "Demand was thin at 1.84 times, which leaves less support for the share price on listing day.",
   ],
   registrar: {
     name: "MUFG Intime India",
@@ -119,35 +114,45 @@ const DATA: IpoPageConfig = {
   },
   faqs: [
     {
+      q: "How many times was the Sagar Defence Engineering IPO subscribed?",
+      a: "1.84 times overall. On the last afternoon retail stood at about 2.74 times, non-institutional investors 1.78 times and institutions 1.47 times.",
+    },
+    {
+      q: "How do I check Sagar Defence Engineering IPO allotment status?",
+      a: "Allotment is scheduled for 28 December 2026. Open the MUFG Intime public issues page, choose Sagar Defence Engineering Limited, then enter your PAN, application number or DP/Client ID. BSE also has an application status page. If you did not get shares, the blocked money is released automatically, usually by the next working day.",
+    },
+    {
       q: "When does Sagar Defence Engineering IPO open and list?",
-      a: "It opens from 22 to 24 December 2026, with allotment scheduled for 28 December and BSE/NSE listing on 30 December 2026.",
+      a: "Bidding ran from 22 to 24 December 2026, with allotment scheduled for 28 December and BSE/NSE listing on 30 December 2026.",
     },
     {
       q: "What is the Sagar Defence IPO price band and lot size?",
       a: "The price band is ₹93 to ₹98 per share, with 153 shares per retail lot (₹14,994 minimum application).",
     },
     {
-      q: "What is Sagar Defence IPO GMP right now?",
-      a: "Early informal trackers report a tentative GMP around ₹27 (+27.6% over ₹98), though actual grey market pricing evolves once anchor and Day 1 QIB demand arrive.",
+      q: "Will I get an allotment in the Sagar Defence IPO?",
+      a: "The chance is much better than in most recent issues, because total bids were only 1.84 times the shares on offer. Retail bids were about 2.7 times the retail quota on the last afternoon, so some applicants will still miss out.",
     },
     {
       q: "What are Sagar Defence Engineering's recent financials?",
       a: "Revenue surged from ₹39.50 crore in FY24 to ₹254.59 crore in FY26, with FY26 PAT at ₹87.90 crore and an order book exceeding ₹890 crore.",
     },
   ],
+  sources: [
+    { label: "Chittorgarh: Sagar Defence Engineering IPO", href: "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/" },
+  ],
   relatedLinks: [
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Supreet Chemicals IPO (22–24 Dec)", href: "/ipos/supreet-chemicals-ipo" },
-    { label: "Krishna Buildspace IPO (22–24 Dec)", href: "/ipos/krishna-buildspace-ipo" },
-    { label: "Anjali Labtech IPO (18–22 Dec)", href: "/ipos/anjali-labtech-ipo" },
+    { label: "Supreet Chemicals IPO", href: "/ipos/supreet-chemicals-ipo" },
+    { label: "Krishna Buildspace IPO", href: "/ipos/krishna-buildspace-ipo" },
+    { label: "Anjali Labtech IPO", href: "/ipos/anjali-labtech-ipo" },
     { label: "IPO GMP Guide", href: "/ipos/ipo-gmp-today" },
     { label: "SIP Return Calculator", href: "/calculators/sip" },
   ],
   datePublished: "2026-12-18",
-  dateModified: "2026-12-18",
-  headline: "Sagar Defence Engineering IPO: Price Band ₹93–₹98, Lot Size, Financials & Dates",
-  articleDescription:
-    "Verified Sagar Defence Engineering IPO analysis: ₹3,409.29 Cr issue dates (22–24 Dec 2026), ₹890+ Cr order book, GMP trend & MUFG Intime check.",
+  dateModified: "2026-12-24",
+  headline: "Sagar Defence IPO Allotment Status, Listing Date & Subscription",
+  articleDescription: "Final subscription, allotment check, listing date, lot size and risks for the Sagar Defence Engineering IPO.",
 };
 
 export default function SagarDefenceEngineeringIpoPage() {

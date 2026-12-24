@@ -6,9 +6,8 @@ import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: { absolute: "Svatantra Microfin IPO: Price Band, Subscription, GMP & Dates | CoinMind" },
-  description:
-    "Svatantra Microfin IPO (16–18 Dec 2026): ₹104–₹110 price band, 136-share lot (₹14,960), ₹2,116.21 Cr issue, Day 2 sub (~0.50x, QIB 1.08x), GMP & allotment dates.",
+  title: { absolute: "Svatantra Microfin IPO Listing: ₹112 Debut, Subscription & Financials | CoinMind" },
+  description: "Svatantra Microfin listed on 23 Dec 2026 at ₹112, 1.8% above its ₹110 issue price, after about 2.3x subscription. Loan book, profit, allotment check and risks.",
   keywords: [
     "Svatantra Microfin IPO",
     "Svatantra Microfin IPO price band",
@@ -20,16 +19,15 @@ export const metadata: Metadata = {
   alternates: { canonical: `${site.url}/ipos/svatantra-microfin-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Svatantra Microfin IPO: Price Band ₹104–₹110, AUM ₹25,933 Cr & Dates",
-    description:
-      "Closing 18 Dec 2026: check Svatantra Microfin IPO price band, 136-share lot size, subscription status, ₹25,932 Cr AUM & MUFG Intime allotment date.",
+    title: "Svatantra Microfin IPO Listing: ₹112 Debut, Subscription & Financials",
+    description: "Svatantra Microfin listed on 23 Dec 2026 at ₹112, 1.8% above its ₹110 issue price, after about 2.3x subscription. Loan book, profit, allotment check and risks.",
     url: `${site.url}/ipos/svatantra-microfin-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Svatantra Microfin IPO: Price Band ₹104–₹110 & Subscription",
-    description: "Ananya Birla-founded Svatantra Microfin IPO closes 18 Dec 2026. Check lot size, financials & allotment link.",
+    title: "Svatantra Microfin IPO Listing: ₹112 Debut, Subscription & Financials",
+    description: "Svatantra Microfin listed on 23 Dec 2026 at ₹112, 1.8% above its ₹110 issue price, after about 2.3x subscription. Loan book, profit, allotment check and risks.",
     images: ["/opengraph-image"],
   },
 };
@@ -38,26 +36,24 @@ const DATA: IpoPageConfig = {
   companyName: "Svatantra Microfin",
   slug: "svatantra-microfin-ipo",
   category: "Mainboard",
-  status: "Open",
-  statusLabel: "Closes 18 Dec 2026 · Final Day",
-  lastUpdated: "18 December 2026",
-  h1: "Svatantra Microfin IPO: Price Band, Subscription, GMP & Dates",
-  subtitle:
-    "Founded by Ananya Birla, India's second-largest NBFC-MFI wraps up bidding on 18 December 2026 for its ₹2,116.21 crore public offer at ₹104–₹110 per share.",
-  quickAnswer:
-    "Svatantra Microfin IPO closes today, 18 December 2026, at a price band of ₹104–₹110 per share (136 shares = ₹14,960 per retail lot). The ₹2,116.21 crore issue combines ~₹1,366.21 crore fresh issue with ₹750 crore OFS. By Day 2 end, overall subscription reached ~0.47x–0.50x (led by 1.08x QIB demand), while GMP stayed flat-to-muted around ₹1–₹6.",
+  status: "Listed",
+  statusLabel: "Listed 23 Dec 2026",
+  lastUpdated: "24 December 2026",
+  h1: "Svatantra Microfin IPO: Listing Price, Subscription and Business Review",
+  subtitle: "The microfinance lender founded by Ananya Birla listed on 23 December 2026 at ₹112, slightly above its ₹110 issue price.",
+  quickAnswer: "Svatantra Microfin listed on BSE and NSE on 23 December 2026 at ₹112 per share, 1.82% above the ₹110 issue price. That is a gain of ₹272 on one 136-share lot. The ₹2,116.21 crore issue closed about 2.3 times subscribed, with institutions at 5.06 times and retail at 1.07 times, so nearly every retail applicant could expect an allotment.",
   heroMetrics: [
     { label: "Price Band", value: "₹104 – ₹110", hint: "Face value ₹10 / share" },
     { label: "Lot Size / Min Bid", value: "136 Shares", hint: "₹14,960 at ₹110" },
     { label: "Issue Size", value: "₹2,116.21 Cr", hint: "₹1,366.21 Cr Fresh + ₹750 Cr OFS" },
-    { label: "Day 2 Sub / GMP", value: "~0.50x · ₹1–6", hint: "QIB 1.08x · Flat sentiment", highlight: true },
+    { label: "Listing price", value: "₹112 (+1.8%)", hint: "23 Dec 2026, against ₹110 issue", highlight: true },
   ],
   liveBanner: {
-    badge: "Closing 18 Dec",
-    title: "Allotment Finalized 21 Dec · Listing 23 Dec",
+    badge: "Listed",
+    title: "A flat debut after modest demand",
     summary:
-      "UPI mandate approvals close on 18 December 2026 (5:00 PM IST). Check live QIB/NII/Retail final-day subscription on BSE/NSE before bidding; unofficial GMP indicates flat listing expectations (~₹1–₹6).",
-    ctaLabel: "Check MUFG Intime Status",
+      "The issue closed on 18 December about 2.3 times subscribed: QIB 5.06 times, NII 1.59 times and retail 1.07 times. Trackers differ slightly on the final figures. The shares opened at ₹112 and ended the first day near ₹112.45 on NSE.",
+    ctaLabel: "Check allotment",
     ctaHref: OFFICIAL_REGISTRARS.linkintime.url,
   },
   details: [
@@ -68,16 +64,17 @@ const DATA: IpoPageConfig = {
     { label: "Lot Size", value: "136 shares (₹14,960 minimum retail)" },
     { label: "Issue Structure", value: "₹1,366.21 Cr Fresh Issue + ₹750 Cr OFS" },
     { label: "Consolidated AUM (Sep 2026)", value: "₹25,932.67 crore across 2,410 branches" },
-    { label: "Basis of Allotment", value: "21 December 2026 (Tentative)" },
-    { label: "Listing Date", value: "23 December 2026 on BSE & NSE" },
+    { label: "Basis of Allotment", value: "21 December 2026" },
+    { label: "Listing", value: "23 December 2026 at ₹112 on BSE & NSE" },
+    { label: "Final subscription", value: "About 2.3x (QIB 5.06x, NII 1.59x, retail 1.07x)" },
     { label: "Official Registrar", value: "MUFG Intime India Pvt. Ltd." },
   ],
   timeline: [
-    { stage: "IPO Open Date", date: "16 Dec 2026", note: "Day 1 bidding opened" },
-    { stage: "IPO Close Date", date: "18 Dec 2026", note: "Final day for UPI approval" },
+    { stage: "IPO Open Date", date: "16 Dec 2026", note: "Bidding began" },
+    { stage: "IPO Close Date", date: "18 Dec 2026", note: "Subscribed about 2.3x" },
     { stage: "Basis of Allotment", date: "21 Dec 2026", note: "Check on MUFG Intime / BSE" },
     { stage: "Refunds & Demat Credit", date: "22 Dec 2026", note: "Unallotted mandates released" },
-    { stage: "BSE & NSE Listing", date: "23 Dec 2026", note: "Listed market debut" },
+    { stage: "BSE & NSE Listing", date: "23 Dec 2026", note: "Opened at ₹112" },
   ],
   lots: [
     { category: "Retail (Min)", lots: "1 Lot", shares: "136", amount: "₹14,960" },
@@ -86,8 +83,7 @@ const DATA: IpoPageConfig = {
     { category: "sHNI (Min)", lots: "14 Lots", shares: "1,904", amount: "₹2,09,440" },
   ],
   financials: [
-    { metric: "Consolidated AUM", fy26: "Reported strong CAGR (FY24–FY26)", h1fy27: "₹25,932.67 Cr (30 Sep 2026)" },
-    { metric: "Total Income", fy26: "₹4,100+ Cr", h1fy27: "Active scale expansion" },
+    { metric: "Assets under management", h1fy27: "₹25,932.67 Cr" },
     { metric: "Profit After Tax (PAT)", fy26: "₹649.40 Cr", h1fy27: "₹695.31 Cr" },
   ],
   aboutParagraphs: [
@@ -99,11 +95,11 @@ const DATA: IpoPageConfig = {
     "India's 2nd-largest NBFC-MFI by microfinance AUM (₹25,932.67 Cr) backed by Aditya Birla group founder lineage.",
     "Sharp H1 FY27 profit momentum: ₹695.31 Cr PAT in six months already ahead of FY26 full-year ₹649.40 Cr.",
     "Competitive borrowing cost (~8.14%–8.15% average cost of funds) anchored by AA/Stable credit profile.",
-    "Institutional QIB quota already topped 1.08x by Day 2 despite muted retail grey market sentiment.",
+    "Institutions subscribed 5.06 times their share of the offer.",
   ],
   risks: [
     "88.13% of the loan book is unsecured JLG microfinance, sensitive to rural income shocks and regional delinquency cycles.",
-    "Muted grey market premium (₹1–₹6 unofficial) points toward low near-term listing-day pop expectations.",
+    "Weak retail and NII demand and a flat listing show that investors are cautious about microfinance lenders.",
     "State-level microfinance regulations, over-leveraging concerns, and RBI NBFC-MFI spread rules can affect growth.",
     "₹750 crore OFS portion provides a partial exit alongside fresh Tier-I capital raise.",
   ],
@@ -119,35 +115,39 @@ const DATA: IpoPageConfig = {
   },
   faqs: [
     {
-      q: "What is the Svatantra Microfin IPO closing and listing date?",
-      a: "The IPO closes on 18 December 2026. Allotment is tentatively set for 21 December, and listing on BSE and NSE is scheduled for 23 December 2026.",
+      q: "What was the Svatantra Microfin listing price?",
+      a: "₹112 per share on 23 December 2026, 1.82% above the ₹110 issue price. One lot of 136 shares gained ₹272 at the opening price.",
     },
     {
       q: "What is the price band and lot size for Svatantra Microfin IPO?",
       a: "The price band is ₹104 to ₹110 per share, and 1 retail lot consists of 136 shares, costing ₹14,960 at the ₹110 upper price.",
     },
     {
-      q: "How much was Svatantra Microfin IPO subscribed on Day 2?",
-      a: "By the end of Day 2 (17 December 2026), overall subscription was roughly 0.47x–0.50x, led by 1.08x demand in the QIB category ahead of final-day bidding.",
+      q: "How much was the Svatantra Microfin IPO subscribed?",
+      a: "About 2.3 times overall by the close on 18 December 2026: QIB 5.06 times, NII 1.59 times and retail 1.07 times.",
     },
     {
-      q: "What is Svatantra Microfin IPO GMP today?",
-      a: "Unofficial trackers quoted a muted GMP around ₹1–₹6 per share (~1%–5%), signalling cautious near-term grey market expectations.",
+      q: "Is Svatantra Microfin a risky stock?",
+      a: "It carries the usual microfinance risks. About 88% of its loans are unsecured group loans to rural borrowers, so a bad season or local over-lending can push defaults up quickly. Profit has grown fast, but it should be judged over a full credit cycle rather than one strong half-year.",
     },
+  ],
+  sources: [
+    { label: "Chittorgarh: Svatantra Microfin IPO", href: "https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/" },
+    { label: "IPO Guru: final subscription", href: "https://www.ipoguru.in/news/svatantra-microfin-ipo-final-subscription" },
+    { label: "Zee Business: listing report", href: "https://www.zeebiz.com/markets/stocks/news-svatantra-microfin-listing-ananya-birla-backed-stock-lists-at-2-premium-heres-what-anil-singhvi-advises-407530" },
   ],
   relatedLinks: [
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Carlsberg India IPO (17–21 Dec)", href: "/ipos/carlsberg-india-ipo" },
-    { label: "Anjali Labtech IPO (18–22 Dec)", href: "/ipos/anjali-labtech-ipo" },
+    { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo" },
+    { label: "Anjali Labtech IPO", href: "/ipos/anjali-labtech-ipo" },
     { label: "Hero FinCorp NBFC Status", href: "/ipos/hero-fincorp-ipo" },
     { label: "Allotment Check Guide", href: "/ipos/ipo-allotment-status" },
     { label: "EMI & Loan Calculators", href: "/calculators/emi" },
   ],
   datePublished: "2026-12-18",
-  dateModified: "2026-12-18",
-  headline: "Svatantra Microfin IPO: Price Band ₹104–₹110, Subscription, AUM & Dates",
-  articleDescription:
-    "Svatantra Microfin IPO 2026 guide covering price band, 136-share lot size, H1 FY27 ₹695 Cr PAT, Day 2 subscription & allotment link.",
+  dateModified: "2026-12-24",
+  headline: "Svatantra Microfin IPO Listing: ₹112 Debut, Subscription & Financials",
+  articleDescription: "Listing price, final subscription, loan book, profit and risks for the Svatantra Microfin IPO.",
 };
 
 export default function SvatantraMicrofinIpoPage() {

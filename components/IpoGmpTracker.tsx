@@ -2,43 +2,44 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, TrendingUp, ShieldCheck, ExternalLink, ArrowUpRight, Clock } from "lucide-react";
+import { Search, ShieldCheck, ExternalLink, ArrowUpRight, Clock } from "lucide-react";
 
-import { ALL_IPOS, OFFICIAL_REGISTRARS, type IpoItem } from "@/lib/ipo-data";
+import { OFFICIAL_REGISTRARS } from "@/lib/ipo-data";
+import type { LiveIpo } from "@/lib/ipo-live";
 
-export type { IpoItem };
-export const LIVE_IPOS: IpoItem[] = ALL_IPOS;
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const isLive = (i: LiveIpo) => i.status === "Open" || i.status === "Closed" || i.status === "Allotment Out";
 
 type FilterTab = "ALL" | "OPEN" | "UPCOMING" | "LISTED" | "QUOTED";
 
-export default function IpoGmpTracker() {
+export default function IpoGmpTracker({ ipos }: { ipos: LiveIpo[] }) {
   const [search, setSearch] = useState("");
   const [filterType, setFilterType] = useState<FilterTab>("ALL");
 
   const counts = useMemo(
     () => ({
-      all: LIVE_IPOS.length,
-      open: LIVE_IPOS.filter((i) => i.status === "Open" || i.status === "Allotment Out").length,
-      upcoming: LIVE_IPOS.filter((i) => i.status === "Upcoming").length,
-      listed: LIVE_IPOS.filter((i) => i.status === "Listed").length,
-      quoted: LIVE_IPOS.filter((i) => i.status !== "Listed" && i.upperPrice > 0).length,
+      all: ipos.length,
+      open: ipos.filter(isLive).length,
+      upcoming: ipos.filter((i) => i.status === "Upcoming").length,
+      listed: ipos.filter((i) => i.status === "Listed").length,
+      quoted: ipos.filter((i) => i.status !== "Listed" && i.upperPrice > 0).length,
     }),
-    []
+    [ipos]
   );
 
   const filteredIpos = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return LIVE_IPOS.filter((item) => {
+    return ipos.filter((item) => {
       if (q && !`${item.name} ${item.ticker ?? ""} ${item.description ?? ""}`.toLowerCase().includes(q)) {
         return false;
       }
-      if (filterType === "OPEN") return item.status === "Open" || item.status === "Allotment Out";
+      if (filterType === "OPEN") return isLive(item);
       if (filterType === "UPCOMING") return item.status === "Upcoming";
       if (filterType === "LISTED") return item.status === "Listed";
       if (filterType === "QUOTED") return item.status !== "Listed" && item.upperPrice > 0;
       return true;
     });
-  }, [search, filterType]);
+  }, [ipos, search, filterType]);
 
   const tabClass = (active: boolean, gold?: boolean) =>
     `shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
@@ -59,7 +60,8 @@ export default function IpoGmpTracker() {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-faint" />
           <input
             type="text"
-            placeholder="Search IPO (e.g. Carlsberg, Anjali, Sagar, Jio, NSE)..."
+            aria-label="Search IPOs"
+            placeholder="Search an IPO, e.g. Oswal Cables, OYO, Jio"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-line bg-paper-2/60 focus:bg-white focus:border-ink focus:outline-none focus:ring-2 focus:ring-gold/40 transition-all text-ink placeholder:text-ink-faint"
@@ -71,7 +73,7 @@ export default function IpoGmpTracker() {
             All ({counts.all})
           </button>
           <button type="button" onClick={() => setFilterType("OPEN")} className={tabClass(filterType === "OPEN", true)}>
-            Open / Allotment ({counts.open})
+            Open / awaiting listing ({counts.open})
           </button>
           <button type="button" onClick={() => setFilterType("UPCOMING")} className={tabClass(filterType === "UPCOMING")}>
             Upcoming ({counts.upcoming})
@@ -80,7 +82,7 @@ export default function IpoGmpTracker() {
             Listed ({counts.listed})
           </button>
           <button type="button" onClick={() => setFilterType("QUOTED")} className={tabClass(filterType === "QUOTED")}>
-            <Clock className="h-3.5 w-3.5" /> Confirmed Price Band ({counts.quoted})
+            <Clock className="h-3.5 w-3.5" /> Price band set ({counts.quoted})
           </button>
         </div>
       </div>
@@ -92,9 +94,9 @@ export default function IpoGmpTracker() {
             <tr className="bg-paper-2 border-b border-line text-[11px] text-ink-soft uppercase tracking-wider font-semibold">
               <th className="px-4 py-3.5">Company &amp; Issue</th>
               <th className="px-4 py-3.5">Price Band</th>
-              <th className="px-4 py-3.5">GMP / Listing Perf.</th>
-              <th className="px-4 py-3.5">Indicative / Current Price</th>
-              <th className="px-4 py-3.5">Dates &amp; Status</th>
+              <th className="px-4 py-3.5">Subscription / listing price</th>
+              <th className="px-4 py-3.5">Issue / share price</th>
+              <th className="px-4 py-3.5">Status &amp; dates</th>
               <th className="px-4 py-3.5 text-right">Guide</th>
             </tr>
           </thead>
@@ -118,12 +120,9 @@ export default function IpoGmpTracker() {
               filteredIpos.map((ipo, idx) => {
                 const isListed = ipo.status === "Listed";
                 const hasPrice = ipo.upperPrice > 0;
-                const impliedListing = hasPrice ? ipo.upperPrice + ipo.gmp : 0;
-                const gainPct = hasPrice && ipo.gmp > 0 ? ((ipo.gmp / ipo.upperPrice) * 100).toFixed(1) : null;
-                const estProfit = hasPrice && ipo.lotSize > 0 && ipo.gmp > 0 ? ipo.lotSize * ipo.gmp : 0;
 
                 return (
-                  <tr key={idx} className="hover:bg-paper-2/50 transition-colors">
+                  <tr key={ipo.slug ?? idx} className="hover:bg-paper-2/50 transition-colors">
                     <td className="px-4 py-4">
                       <div className="font-semibold text-ink flex items-center gap-2 flex-wrap">
                         <Link
@@ -151,47 +150,35 @@ export default function IpoGmpTracker() {
                       )}
                     </td>
 
-                    <td className="px-4 py-4 whitespace-nowrap">
+                    <td className="px-4 py-4">
                       {isListed ? (
-                        <div>
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-paper-2 border border-line text-ink font-semibold text-xs">
-                            Listed {ipo.listingPrice ?? "on Exchange"}
-                          </span>
-                        </div>
-                      ) : hasPrice && ipo.gmp > 0 ? (
-                        <div className="space-y-0.5">
-                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-soft border border-gold/40 text-gold-ink font-bold text-xs">
-                            <TrendingUp className="h-3.5 w-3.5 text-ink" />
-                            +₹{ipo.gmp} ({gainPct}%)
-                          </div>
-                          {estProfit > 0 && (
-                            <span className="block text-[11px] text-ink-faint">
-                              ~₹{estProfit.toLocaleString("en-IN")} / lot (unofficial)
-                            </span>
-                          )}
-                        </div>
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-paper-2 border border-line text-ink font-semibold text-xs whitespace-nowrap">
+                          {ipo.listingPrice ? `Listed at ${ipo.listingPrice}` : "Listed"}
+                        </span>
                       ) : (
-                        <span className="text-xs text-ink-faint">{ipo.gmpNote ?? "RHP / GMP awaited"}</span>
+                        <span className="text-xs text-ink-soft">
+                          {ipo.subscription ?? (ipo.status === "Open" ? "Bidding in progress" : "Not open yet")}
+                        </span>
                       )}
                     </td>
 
                     <td className="px-4 py-4 whitespace-nowrap">
-                      {isListed ? (
+                      {ipo.live ? (
                         <>
-                          <span className="font-bold text-ink">{ipo.currentPrice ?? ipo.listingPrice ?? "Trading Live"}</span>
-                          <span className="block text-[11px] text-ink-faint">Mid-Dec 2026 range</span>
+                          <span className="font-bold text-ink">{inr(ipo.live.price)}</span>
+                          <span className="block text-[11px] text-ink-faint">
+                            {ipo.live.changePct !== null &&
+                              `${ipo.live.changePct >= 0 ? "+" : "−"}${Math.abs(ipo.live.changePct).toFixed(1)}% vs issue · `}
+                            {ipo.live.date}
+                          </span>
                         </>
                       ) : hasPrice ? (
                         <>
-                          <span className="font-bold text-ink">
-                            {ipo.gmp > 0 ? `₹${impliedListing}` : `₹${ipo.upperPrice} (Issue)`}
-                          </span>
-                          <span className="block text-[11px] text-gold-ink font-medium">
-                            {ipo.gmp > 0 ? `Implied (+${gainPct}%)` : ipo.gmpNote ?? "Flat / pre-open"}
-                          </span>
+                          <span className="font-bold text-ink">{inr(ipo.upperPrice)}</span>
+                          <span className="block text-[11px] text-ink-faint">{isListed ? "Issue price" : "Upper band"}</span>
                         </>
                       ) : (
-                        <span className="text-xs text-ink-faint">Awaited</span>
+                        <span className="text-xs text-ink-faint">Not announced</span>
                       )}
                     </td>
 
@@ -200,25 +187,17 @@ export default function IpoGmpTracker() {
                         className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                           ipo.status === "Open"
                             ? "bg-gold text-ink"
-                            : ipo.status === "Allotment Out"
+                            : ipo.status === "Allotment Out" || ipo.status === "Closed"
                             ? "bg-gold-soft text-gold-ink border border-gold/40"
-                            : ipo.status === "Listed"
+                            : isListed
                             ? "bg-ink text-white"
                             : "bg-paper-2 text-ink-soft border border-line"
                         }`}
                       >
-                        {ipo.status === "Open"
-                          ? "Open Now"
-                          : ipo.status === "Allotment Out"
-                          ? "Listing 18 Dec"
-                          : ipo.status}
+                        {ipo.status === "Upcoming" && !ipo.dates ? "No date yet" : ipo.statusText}
                       </span>
                       <span className="block text-xs text-ink-faint mt-1">
-                        {isListed
-                          ? `Listed: ${ipo.listingDate ?? ipo.openDate}`
-                          : ipo.closeDate && ipo.closeDate !== "RHP Awaited" && !ipo.closeDate.includes("Awaited") && !ipo.closeDate.includes("DRHP") && !ipo.closeDate.includes("Addendum") && !ipo.closeDate.includes("Expired")
-                          ? `${ipo.openDate} – ${ipo.closeDate}`
-                          : ipo.openDate}
+                        {ipo.dates ? `Bids: ${ipo.openDate} – ${ipo.closeDate}` : isListed ? "" : ipo.openDate}
                       </span>
                     </td>
 

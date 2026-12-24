@@ -101,10 +101,10 @@ const DATA: IpoPageConfig = {
     },
   ],
   relatedLinks: [
-    { label: "Razorpay IPO (UDRHP-I)", href: "/ipos/razorpay-ipo" },
+    { label: "Razorpay IPO", href: "/ipos/razorpay-ipo" },
     { label: "Zepto IPO Pipeline", href: "/ipos/zepto-ipo" },
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Carlsberg India IPO (Open)", href: "/ipos/carlsberg-india-ipo" },
+    { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo" },
   ],
   datePublished: "2026-09-16",
   dateModified: "2026-12-18",

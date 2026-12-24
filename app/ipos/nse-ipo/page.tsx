@@ -119,7 +119,7 @@ const DATA: IpoPageConfig = {
     { label: "Reliance Jio Listing Recap", href: "/ipos/reliance-jio-ipo" },
     { label: "EAAA India Alternatives (Listed)", href: "/ipos/eaaa-india-alternatives-ipo" },
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Carlsberg India IPO (Open)", href: "/ipos/carlsberg-india-ipo" },
+    { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo" },
     { label: "Income Tax Calculator", href: "/calculators/income-tax" },
   ],
   datePublished: "2026-09-16",

@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "At what salary is the old regime hardest to justify?",
-    a: "Around ₹12.75 lakh. At that level the new regime charges zero tax, because the ₹75,000 standard deduction brings taxable income within the ₹12,00,000 Section 87A rebate. To match zero under the old regime you would need roughly ₹6.5 lakh of deductions, which is beyond what most salaried people can claim without a very large HRA exemption.",
+    a: "Around ₹12.75 lakh. At that level the new regime charges zero tax, because the ₹75,000 standard deduction brings taxable income within the ₹12,00,000 Section 87A rebate. To match zero under the old regime you would need ₹7.25 lakh of deductions on top of the standard deduction, which is beyond what most salaried people can claim without a very large HRA exemption.",
   },
   {
     q: "Does the break-even keep rising with income?",
@@ -221,17 +221,17 @@ export default function Page() {
               The hardest income to justify the old regime is ₹12.75 lakh, not
               the highest one.
             </strong>{" "}
-            Read down the break-even column and it climbs steadily to ₹6,50,000
-            at a ₹12 lakh salary, then <em>drops</em> to about ₹4,94,000 at ₹13
-            lakh before climbing again. That is not an error. Up to roughly
-            ₹12.75 lakh of salary, the ₹75,000 standard deduction pulls taxable
-            income inside the ₹12,00,000 Section 87A rebate and the new regime
-            charges you <strong className="text-ink">nothing at all</strong>. To
-            beat zero, the old regime has to reach zero too, which means
-            deductions large enough to pull taxable income under ₹5,00,000. Once
-            your salary crosses the rebate ceiling and the new regime starts
-            charging real tax, the old regime only has to match that real
-            number, so the bar drops.
+            Read down the break-even column and it climbs to ₹6,87,500 at a ₹13
+            lakh salary, then <em>drops</em> to about ₹5,19,000 at ₹14 lakh
+            before climbing again. That is not an error. Up to ₹12.75 lakh of
+            salary, the ₹75,000 standard deduction pulls taxable income inside
+            the ₹12,00,000 Section 87A rebate and the new regime charges you{" "}
+            <strong className="text-ink">nothing at all</strong>. To match zero,
+            the old regime needs deductions large enough to pull taxable income
+            down to ₹5,00,000. Just above ₹12.75 lakh, marginal relief keeps the
+            new-regime tax small: ₹26,000 on ₹13 lakh. Once that relief runs
+            out, at a salary of about ₹13.46 lakh, the new regime charges its
+            full slab tax and the bar for the old regime drops.
           </p>
 
           <p>
@@ -262,7 +262,8 @@ export default function Page() {
             Every figure here is computed, not estimated. For each salary the
             new-regime tax is calculated using the FY 2026-27 slabs with the
             ₹75,000 standard deduction, the Section 87A rebate that zeroes tax
-            up to ₹12,00,000 of taxable income, and the 4% health and education
+            up to ₹12,00,000 of taxable income (with marginal relief just above
+            it), and the 4% health and education
             cess. The old-regime tax uses the pre-2020 slabs for taxpayers below
             60, its ₹50,000 standard deduction, its own Section 87A rebate up to
             ₹5,00,000 of taxable income, and the same 4% cess.
@@ -353,7 +354,7 @@ export default function Page() {
           href="/calculators/zero-tax-salary"
           className="inline-flex items-center gap-2 text-forest font-medium hover:underline"
         >
-          Check how to pay ₹0 tax on ₹10L - ₹12L salary
+          Check whether your salary is tax-free
           <IconArrow className="h-4 w-4" />
         </Link>
       </section>

@@ -1,3 +1,5 @@
+import type { IpoDates } from "./ipo-status";
+
 export type IpoItem = {
   name: string;
   slug: string;
@@ -6,6 +8,7 @@ export type IpoItem = {
   priceBand: string;
   upperPrice: number;
   lotSize: number;
+  /** 0 when no figure with a named source and date is available. */
   gmp: number;
   gmpNote?: string;
   status: "Open" | "Upcoming" | "Closed" | "Allotment Out" | "Listed";
@@ -13,12 +16,19 @@ export type IpoItem = {
   closeDate: string;
   listingDate?: string;
   listingPrice?: string;
-  currentPrice?: string;
   ticker?: string;
   issueSize?: string;
   registrar: "KFintech" | "Link Intime" | "Bigshare" | "Cameo" | "Other";
   registrarUrl: string;
   description?: string;
+  /** Confirmed timetable. When set, status is worked out from it, not from `status`. */
+  dates?: IpoDates;
+  /** Final issue price and first traded price, once listed. */
+  listedAt?: number;
+  /** Closing subscription, in words that name the categories. */
+  subscription?: string;
+  /** Yahoo Finance symbol, for the live share price. */
+  symbol?: string;
 };
 
 export const OFFICIAL_REGISTRARS = {
@@ -45,6 +55,64 @@ export const OFFICIAL_REGISTRARS = {
 } as const;
 
 export const ALL_IPOS: IpoItem[] = [
+  // Opening 28 Dec 2026
+  {
+    name: "Transline Technologies",
+    slug: "transline-technologies-ipo",
+    type: "Mainboard",
+    priceBand: "₹252 – ₹265",
+    upperPrice: 265,
+    lotSize: 56,
+    gmp: 0,
+    status: "Upcoming",
+    openDate: "28 Dec 2026",
+    closeDate: "30 Dec 2026",
+    listingDate: "4 Jan 2027",
+    issueSize: "₹429.07 Cr (100% OFS)",
+    registrar: "Bigshare",
+    registrarUrl: OFFICIAL_REGISTRARS.bigshare.url,
+    description:
+      "Video surveillance, biometrics and AI video analytics company; FY26 profit rose 45% to ₹70.28 Cr, but the whole issue is an offer for sale.",
+    dates: { open: "2026-12-28", close: "2026-12-30", allot: "2026-12-31", list: "2027-01-04" },
+  },
+  {
+    name: "Oswal Cables",
+    slug: "oswal-cables-ipo",
+    type: "Mainboard",
+    priceBand: "₹100 – ₹106",
+    upperPrice: 106,
+    lotSize: 141,
+    gmp: 0,
+    status: "Upcoming",
+    openDate: "28 Dec 2026",
+    closeDate: "30 Dec 2026",
+    listingDate: "4 Jan 2027",
+    issueSize: "₹435.00 Cr (₹300 Cr fresh)",
+    registrar: "Link Intime",
+    registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
+    description:
+      "Jaipur maker of high-voltage conductors and cables; six-month income to September 2026 already exceeds all of FY26.",
+    dates: { open: "2026-12-28", close: "2026-12-30", allot: "2026-12-31", list: "2027-01-04" },
+  },
+  {
+    name: "Shriram Food Industry",
+    slug: "shriram-food-industry-ipo",
+    type: "Mainboard",
+    priceBand: "₹52 – ₹57",
+    upperPrice: 57,
+    lotSize: 260,
+    gmp: 0,
+    status: "Upcoming",
+    openDate: "28 Dec 2026",
+    closeDate: "30 Dec 2026",
+    listingDate: "4 Jan 2027",
+    issueSize: "₹150.43 Cr (₹120.79 Cr fresh)",
+    registrar: "Link Intime",
+    registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
+    description:
+      "Non-basmati rice exporter with plants in Nagpur and Kachchh; FY26 profit fell 24% to ₹32.35 Cr.",
+    dates: { open: "2026-12-28", close: "2026-12-30", allot: "2026-12-31", list: "2027-01-04" },
+  },
   // Open Now / Opening Mid-Dec 2026
   {
     name: "Anjali Labtech",
@@ -53,8 +121,7 @@ export const ALL_IPOS: IpoItem[] = [
     priceBand: "₹512 – ₹539",
     upperPrice: 539,
     lotSize: 27,
-    gmp: 303,
-    gmpNote: "~₹303 (+56.2%, unofficial)",
+    gmp: 0,
     status: "Open",
     openDate: "18 Dec 2026",
     closeDate: "22 Dec 2026",
@@ -64,6 +131,8 @@ export const ALL_IPOS: IpoItem[] = [
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
       "India's largest MPCVD lab-grown diamond equipment manufacturer and Surat diamond/jewellery platform; ₹925 Cr fresh issue + ₹175 Cr OFS.",
+    dates: { open: "2026-12-18", close: "2026-12-22", allot: "2026-12-23", list: "2026-12-28" },
+    subscription: "108.72x overall (QIB 238.53x, NII 127.41x, retail 26.53x)",
   },
   {
     name: "Carlsberg India",
@@ -72,17 +141,22 @@ export const ALL_IPOS: IpoItem[] = [
     priceBand: "₹404 – ₹425",
     upperPrice: 425,
     lotSize: 35,
-    gmp: 90,
-    gmpNote: "~₹90 (+21.2%, unofficial)",
+    gmp: 0,
     status: "Open",
     openDate: "17 Dec 2026",
     closeDate: "21 Dec 2026",
     listingDate: "24 Dec 2026",
+    listingPrice: "₹509.00 (+19.8%)",
+    ticker: "NSE: CARLINDIA · BSE: 545083",
     issueSize: "₹3,672.80 Cr (100% OFS)",
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
       "Brewing subsidiary of Carlsberg Group selling Carlsberg, Tuborg, and 1664 Blanc across India with ~21.9% key-market share.",
+    dates: { open: "2026-12-17", close: "2026-12-21", allot: "2026-12-22", list: "2026-12-24" },
+    listedAt: 509,
+    subscription: "64.75x overall (QIB 178.00x, NII 46.57x, retail 7.84x)",
+    symbol: "CARLINDIA.NS",
   },
   {
     name: "Svatantra Microfin",
@@ -91,17 +165,22 @@ export const ALL_IPOS: IpoItem[] = [
     priceBand: "₹104 – ₹110",
     upperPrice: 110,
     lotSize: 136,
-    gmp: 3,
-    gmpNote: "~₹1–₹6 (muted, unofficial)",
+    gmp: 0,
     status: "Open",
     openDate: "16 Dec 2026",
     closeDate: "18 Dec 2026",
     listingDate: "23 Dec 2026",
+    listingPrice: "₹112.00 (+1.8%)",
+    ticker: "NSE: SVATANTRA",
     issueSize: "₹2,116.21 Cr",
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
       "India's 2nd largest NBFC-MFI founded by Ananya Birla with ₹25,932.67 Cr consolidated AUM as of Sept 2026.",
+    dates: { open: "2026-12-16", close: "2026-12-18", allot: "2026-12-21", list: "2026-12-23" },
+    listedAt: 112,
+    subscription: "about 2.3x overall (QIB 5.06x, NII 1.59x, retail 1.07x)",
+    symbol: "SVATANTRA.NS",
   },
   // Upcoming Late Dec 2026 (22–24 Dec)
   {
@@ -111,8 +190,7 @@ export const ALL_IPOS: IpoItem[] = [
     priceBand: "₹93 – ₹98",
     upperPrice: 98,
     lotSize: 153,
-    gmp: 27,
-    gmpNote: "~₹27 (+27.6%, unofficial)",
+    gmp: 0,
     status: "Upcoming",
     openDate: "22 Dec 2026",
     closeDate: "24 Dec 2026",
@@ -122,6 +200,8 @@ export const ALL_IPOS: IpoItem[] = [
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
       "Indian defence-tech innovator building autonomous unmanned maritime, aerial, and land systems backed by an ₹890+ Cr order book.",
+    dates: { open: "2026-12-22", close: "2026-12-24", allot: "2026-12-28", list: "2026-12-30" },
+    subscription: "1.84x overall",
   },
   {
     name: "Supreet Chemicals",
@@ -131,7 +211,6 @@ export const ALL_IPOS: IpoItem[] = [
     upperPrice: 142,
     lotSize: 105,
     gmp: 0,
-    gmpNote: "Pre-open (awaiting bidding start)",
     status: "Upcoming",
     openDate: "22 Dec 2026",
     closeDate: "24 Dec 2026",
@@ -141,6 +220,8 @@ export const ALL_IPOS: IpoItem[] = [
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
       "Vapi, Gujarat specialty and pharmaceutical chemical intermediates maker raising 100% fresh growth capital via IIFL Capital.",
+    dates: { open: "2026-12-22", close: "2026-12-24", allot: "2026-12-28", list: "2026-12-30" },
+    subscription: "45.24x overall (QIB 29.01x, NII 125.59x, retail 20.07x)",
   },
   {
     name: "Krishna Buildspace",
@@ -150,7 +231,6 @@ export const ALL_IPOS: IpoItem[] = [
     upperPrice: 136,
     lotSize: 110,
     gmp: 0,
-    gmpNote: "Pre-open (awaiting bidding start)",
     status: "Upcoming",
     openDate: "22 Dec 2026",
     closeDate: "24 Dec 2026",
@@ -160,6 +240,8 @@ export const ALL_IPOS: IpoItem[] = [
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
       "Gujarat-based integrated infrastructure, engineering, and construction company; ₹122.40 Cr fresh issue + ₹12.24 Cr OFS.",
+    dates: { open: "2026-12-22", close: "2026-12-24", allot: "2026-12-28", list: "2026-12-30" },
+    subscription: "6.52x overall (QIB 1.90x, NII 10.03x, retail 7.65x)",
   },
   // Allotment Out / Listing Dec 18, 2026
   {
@@ -170,17 +252,20 @@ export const ALL_IPOS: IpoItem[] = [
     upperPrice: 13,
     lotSize: 1153,
     gmp: 0,
-    gmpNote: "Flat (~₹0–₹0.45 pre-listing)",
     status: "Allotment Out",
     openDate: "11 Dec 2026",
     closeDate: "15 Dec 2026",
     listingDate: "18 Dec 2026",
+    listingPrice: "₹13.50 (+3.8%)",
     ticker: "PRISMOYO · BSE 545069",
     issueSize: "₹3,350.00 Cr (100% Fresh)",
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "Closed ~1.89x overall (Retail ~2.64x); allotment finalized 16 Dec 2026 ahead of 18 Dec BSE & NSE listing.",
+      "Listed 18 Dec 2026 at ₹13.50 on NSE and BSE, 3.85% above the ₹13 issue price.",
+    dates: { open: "2026-12-11", close: "2026-12-15", allot: "2026-12-16", list: "2026-12-18" },
+    listedAt: 13.5,
+    symbol: "PRISMOYO.NS",
   },
   // Recently Listed / Benchmark Mainboard & SME IPOs
   {
@@ -197,13 +282,14 @@ export const ALL_IPOS: IpoItem[] = [
     closeDate: "23 Oct 2026",
     listingDate: "28 Oct 2026",
     listingPrice: "₹1,358.00 (+21.4%)",
-    currentPrice: "~₹1,360 – ₹1,380",
     ticker: "NSE: JPL · BSE: 545004",
     issueSize: "~₹30,213 Cr (100% Fresh)",
     registrar: "KFintech",
     registrarUrl: OFFICIAL_REGISTRARS.kfintech.url,
     description:
-      "Listed on 28 Oct 2026 at ₹1,358 (+21.36% over ₹1,119 issue price); trades around ₹1,360–₹1,380 in Dec 2026.",
+      "Listed on 28 Oct 2026 at ₹1,358, 21.36% over the ₹1,119 issue price, after India's largest IPO.",
+    listedAt: 1358,
+    symbol: "JPL.NS",
   },
   {
     name: "NSE (National Stock Exchange)",
@@ -218,13 +304,14 @@ export const ALL_IPOS: IpoItem[] = [
     closeDate: "Sep 2026",
     listingDate: "24 Sep 2026",
     listingPrice: "₹1,800.00 (+0.8%)",
-    currentPrice: "~₹2,510 – ₹2,590",
     ticker: "BSE: 544937",
     issueSize: "100% Offer for Sale",
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.bse.url,
     description:
-      "Listed on BSE on 24 Sep 2026 at ₹1,800 vs ₹1,785 issue price; rallied strongly to trade ~₹2,510–₹2,590 in Dec 2026.",
+      "Listed on BSE on 24 Sep 2026 at ₹1,800, against a ₹1,785 issue price.",
+    listedAt: 1800,
+    symbol: "NSE.BO",
   },
   {
     name: "EAAA India Alternatives",
@@ -239,13 +326,14 @@ export const ALL_IPOS: IpoItem[] = [
     closeDate: "28 Oct 2026",
     listingDate: "2 Nov 2026",
     listingPrice: "₹1,675.50 (+0.6%)",
-    currentPrice: "~₹1,904",
     ticker: "NSE: EDELALTS · BSE: 545008",
     issueSize: "~₹1,200 Cr (100% OFS)",
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "Edelweiss alternative asset arm listed 2 Nov 2026; climbed from ₹1,665 issue price to ~₹1,904 (+14.4%) by mid-Dec 2026.",
+      "Edelweiss alternative asset arm listed 2 Nov 2026 at ₹1,675.50, against a ₹1,665 issue price.",
+    listedAt: 1675.5,
+    symbol: "EDELALTS.NS",
   },
   {
     name: "SFC Environmental Technologies",
@@ -260,13 +348,14 @@ export const ALL_IPOS: IpoItem[] = [
     closeDate: "29 Oct 2026",
     listingDate: "3 Nov 2026",
     listingPrice: "₹355.10 (+7.6%)",
-    currentPrice: "~₹465 – ₹478",
     ticker: "NSE: SFCTECH",
     issueSize: "₹667.53 Cr",
     registrar: "Link Intime",
     registrarUrl: OFFICIAL_REGISTRARS.linkintime.url,
     description:
-      "Wastewater treatment leader listed 3 Nov 2026 at ₹355.10 vs ₹330 issue price; trading ~₹465–₹478 (+40%+) in Dec 2026.",
+      "Wastewater treatment leader listed 3 Nov 2026 at ₹355.10, against a ₹330 issue price.",
+    listedAt: 355.1,
+    symbol: "SFCTECH.NS",
   },
   {
     name: "SS Retail",
@@ -281,13 +370,14 @@ export const ALL_IPOS: IpoItem[] = [
     closeDate: "18 Sep 2026",
     listingDate: "23 Sep 2026",
     listingPrice: "₹639.10 (+50.7%)",
-    currentPrice: "~₹634 – ₹652",
     ticker: "NSE: SSRETAIL · BSE: 544934",
     issueSize: "~₹148 Cr",
     registrar: "KFintech",
     registrarUrl: OFFICIAL_REGISTRARS.kfintech.url,
     description:
-      "Listed 23 Sep 2026 at ₹639.10 (+50.7% over ₹424 issue price); holding ~₹634–₹652 in Dec 2026.",
+      "Listed 23 Sep 2026 at ₹639.10, 50.7% over the ₹424 issue price.",
+    listedAt: 639.1,
+    symbol: "SSRETAIL.NS",
   },
   {
     name: "NTPC Green Energy",
@@ -302,15 +392,50 @@ export const ALL_IPOS: IpoItem[] = [
     closeDate: "22 Nov 2024",
     listingDate: "27 Nov 2024",
     listingPrice: "₹111.50 (+3.2%)",
-    currentPrice: "~₹79.85 – ₹80.34",
     ticker: "NSE: NTPCGREEN · BSE: 544289",
     issueSize: "₹10,000 Cr (100% Fresh)",
     registrar: "KFintech",
     registrarUrl: OFFICIAL_REGISTRARS.kfintech.url,
     description:
-      "Listed Nov 2024 at ₹108 issue price; 52-week range ₹79–₹120, trading near ₹80 (~₹67,697 Cr MCap) in Dec 2026.",
+      "Listed 27 Nov 2024 at ₹111.50, against a ₹108 issue price.",
+    listedAt: 111.5,
+    symbol: "NTPCGREEN.NS",
   },
   // 2027 Watchlist Pipeline
+  {
+    name: "Tata Sons",
+    slug: "tata-sons-ipo",
+    type: "Mainboard",
+    priceBand: "TBA (no draft filed)",
+    upperPrice: 0,
+    lotSize: 0,
+    gmp: 0,
+    status: "Upcoming",
+    openDate: "Mid-2027 (reported target)",
+    closeDate: "RHP Awaited",
+    issueSize: "Not decided",
+    registrar: "Other",
+    registrarUrl: OFFICIAL_REGISTRARS.bse.url,
+    description:
+      "RBI has told the Tata Group holding company to list; the board agreed on 30 Nov 2026, but Tata Trusts is contesting it in court.",
+  },
+  {
+    name: "Acko",
+    slug: "acko-ipo",
+    type: "Mainboard",
+    priceBand: "TBA (DRHP filed)",
+    upperPrice: 0,
+    lotSize: 0,
+    gmp: 0,
+    status: "Upcoming",
+    openDate: "DRHP filed 21 Dec 2026",
+    closeDate: "RHP Awaited",
+    issueSize: "₹1,250 Cr fresh + OFS",
+    registrar: "Other",
+    registrarUrl: OFFICIAL_REGISTRARS.bse.url,
+    description:
+      "Digital insurer backed by General Atlantic and Amazon; draft papers filed 21 Dec 2026 for a ₹1,250 Cr fresh issue plus up to 1.9 Cr shares for sale.",
+  },
   {
     name: "Razorpay",
     slug: "razorpay-ipo",

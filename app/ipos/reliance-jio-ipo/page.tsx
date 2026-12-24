@@ -124,7 +124,7 @@ const DATA: IpoPageConfig = {
     { label: "Jio GMP vs Listing Recap", href: "/ipos/jio-ipo-gmp-today" },
     { label: "NSE Share Price & Listing", href: "/ipos/nse-ipo" },
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Carlsberg India IPO (Open)", href: "/ipos/carlsberg-india-ipo" },
+    { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo" },
     { label: "SIP Calculator", href: "/calculators/sip" },
   ],
   datePublished: "2026-09-16",

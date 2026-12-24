@@ -105,7 +105,7 @@ const DATA: IpoPageConfig = {
     { label: "Mainboard vs SME IPO", href: "/ipos/mainboard-vs-sme-ipo" },
     { label: "SME IPO Guide", href: "/ipos/sme-ipo" },
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Anjali Labtech IPO (Open)", href: "/ipos/anjali-labtech-ipo" },
+    { label: "Anjali Labtech IPO", href: "/ipos/anjali-labtech-ipo" },
   ],
   datePublished: "2026-09-18",
   dateModified: "2026-12-18",

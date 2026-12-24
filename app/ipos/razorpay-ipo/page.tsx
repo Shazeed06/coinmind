@@ -108,7 +108,7 @@ const DATA: IpoPageConfig = {
     { label: "Zepto IPO Pipeline", href: "/ipos/zepto-ipo" },
     { label: "Reliance Jio Listing Recap", href: "/ipos/reliance-jio-ipo" },
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Carlsberg India IPO (Open)", href: "/ipos/carlsberg-india-ipo" },
+    { label: "Carlsberg India IPO", href: "/ipos/carlsberg-india-ipo" },
   ],
   datePublished: "2026-10-29",
   dateModified: "2026-12-18",

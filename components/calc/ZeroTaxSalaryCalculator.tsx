@@ -3,64 +3,20 @@
 import { BadgeCheck, Target, Pin, Copy } from "lucide-react";
 import { useState, useMemo, useCallback } from "react";
 import { formatCurrency, formatCompact } from "@/lib/format";
+import { computeNewRegimeTax } from "@/lib/pseo-tax";
 import { Field } from "./shared";
 import Link from "next/link";
 
 const SALARY_PRESETS = [
-  { label: "₹7.5 Lakh", val: 750000 },
   { label: "₹10 Lakh", val: 1000000 },
-  { label: "₹12 Lakh", val: 1200000 },
+  { label: "₹12.75 Lakh", val: 1275000 },
   { label: "₹15 Lakh", val: 1500000 },
   { label: "₹20 Lakh", val: 2000000 },
 ];
 
 function calcNewRegimeTax(gross: number, employerNps: number = 0) {
-  const stdDeduction = 75000;
-  const taxable = Math.max(0, gross - stdDeduction - employerNps);
-
-  // New Regime FY 2025-26 / 2026-27 Slabs:
-  // 0 - 3L: 0%
-  // 3L - 7L: 5% (max 20,000)
-  // 7L - 10L: 10% (max 30,000)
-  // 10L - 12L: 15% (max 30,000)
-  // 12L - 15L: 20% (max 60,000)
-  // Above 15L: 30%
-  let tax = 0;
-  if (taxable > 1500000) {
-    tax += (taxable - 1500000) * 0.30;
-    tax += 60000 + 30000 + 30000 + 20000; // 140,000
-  } else if (taxable > 1200000) {
-    tax += (taxable - 1200000) * 0.20;
-    tax += 30000 + 30000 + 20000; // 80,000
-  } else if (taxable > 1000000) {
-    tax += (taxable - 1000000) * 0.15;
-    tax += 30000 + 20000; // 50,000
-  } else if (taxable > 700000) {
-    tax += (taxable - 700000) * 0.10;
-    tax += 20000;
-  } else if (taxable > 300000) {
-    tax += (taxable - 300000) * 0.05;
-  }
-
-  // 87A rebate for New Regime: if taxable <= 700,000 -> full rebate (tax = 0)
-  if (taxable <= 700000) {
-    tax = 0;
-  } else if (taxable > 700000 && taxable <= 727777) {
-    // Marginal relief under 115BAC: Tax payable cannot exceed income exceeding 7,00,000
-    const excessIncome = taxable - 700000;
-    if (tax > excessIncome) {
-      tax = excessIncome;
-    }
-  }
-
-  const cess = tax * 0.04;
-  return {
-    taxable,
-    stdDeduction,
-    baseTax: Math.round(tax),
-    cess: Math.round(cess),
-    totalTax: Math.round(tax + cess),
-  };
+  const r = computeNewRegimeTax(gross - employerNps);
+  return { taxable: r.taxableIncome, totalTax: Math.round(r.totalTax) };
 }
 
 function calcOldRegimeTax(
@@ -148,7 +104,7 @@ export default function ZeroTaxSalaryCalculator() {
   const oldRegimeRequiredDeductions = Math.max(0, grossSalary - 500000);
   const oldRegimeGap = Math.max(0, oldRegimeRequiredDeductions - oldRegime.totalDeductions);
 
-  // New regime tax is 0 if taxable <= 7,00,000 => gross - 75000 - employerNps <= 700000 => gross <= 7,75,000 + employerNps
+  // New regime tax is 0 while taxable <= 12,00,000, i.e. gross <= 12,75,000 + employerNps
   const newRegimeIsZero = newRegime.totalTax === 0;
 
   const handleCopy = useCallback(() => {
@@ -322,7 +278,7 @@ Plan your taxes at https://coinmind.in/calculators/zero-tax-salary`;
                   {oldRegime.totalTax === 0
                     ? "Your total deductions bring taxable income below ₹5 Lakh (Sec 87A rebate)."
                     : newRegime.totalTax === 0
-                    ? "Your salary is under the ₹7.75 Lakh zero-tax bracket in New Regime."
+                    ? "Your salary is within the ₹12.75 lakh zero-tax limit of the new regime."
                     : `You need ${formatCurrency(oldRegimeGap, "INR")} more deductions in Old Regime to reach ₹0 Tax.`}
                 </p>
               </div>

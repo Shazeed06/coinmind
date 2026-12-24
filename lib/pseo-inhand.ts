@@ -5,39 +5,15 @@
 // so every generated page matches the interactive calculator exactly:
 // Basic = 50% of CTC, employer PF 12% of basic, gratuity 4.81% of basic,
 // employee PF 12% of basic, professional tax ₹2,400/yr, ₹75,000 standard
-// deduction and the Section 87A rebate that zeroes tax up to ₹12L taxable.
+// deduction, then computeNewRegimeTax() for the rebate, marginal relief,
+// surcharge and cess, so all tax rules live in lib/pseo-tax.ts.
 // Keep these in sync if the calculator changes.
 //
 // NOTE ON INTENT: these pages answer "what lands in my bank account each
 // month", which is deliberately a DIFFERENT question from /income-tax/[slug]
 // ("how much tax do I pay"). The two clusters cross-link rather than overlap.
 
-type Slab = [upto: number, rate: number];
-
-// New regime slabs FY 2026-27, identical to the calculator.
-const SLABS: Slab[] = [
-  [400000, 0],
-  [800000, 0.05],
-  [1200000, 0.1],
-  [1600000, 0.15],
-  [2000000, 0.2],
-  [2400000, 0.25],
-  [Infinity, 0.3],
-];
-
-/** New-regime tax including 4% cess, with the Section 87A rebate. */
-function newRegimeTax(taxable: number): number {
-  if (taxable <= 1200000) return 0; // Section 87A rebate
-  let tax = 0;
-  let lower = 0;
-  for (const [upto, rate] of SLABS) {
-    if (taxable > lower) {
-      tax += (Math.min(taxable, upto) - lower) * rate;
-      lower = upto;
-    } else break;
-  }
-  return tax * 1.04; // + 4% health & education cess
-}
+import { computeNewRegimeTax } from "./pseo-tax";
 
 /**
  * The CTC values (in lakh per annum) that get their own landing page.
@@ -106,7 +82,7 @@ export function computeInHand(lpa: number, basicPct = 50): InHandBreakdown {
   const employeePF = 0.12 * basic;
   const profTax = 2400;
   const taxableIncome = Math.max(0, gross - 75000);
-  const tax = newRegimeTax(taxableIncome);
+  const tax = computeNewRegimeTax(gross).totalTax;
   const totalDeductions = employeePF + profTax + tax;
   const netAnnual = gross - totalDeductions;
   return {

@@ -200,7 +200,7 @@ export default async function Page({
           url: site.url,
         },
         datePublished: "2026-07-24",
-        dateModified: "2026-12-01",
+        dateModified: "2026-12-24",
         mainEntityOfPage: `${site.url}/in-hand-salary/${slug}`,
       },
       {
@@ -505,6 +505,11 @@ export default async function Page({
               the 4% health and education cess. Spread across twelve months that
               is roughly {formatCurrency(r.tax / 12)} deducted as TDS from each
               payslip.
+              {r.taxableIncome < 1270588
+                ? " Marginal relief applies here: the tax before cess is limited to the amount by which your taxable income exceeds ₹12,00,000."
+                : r.taxableIncome > 5000000
+                  ? " That includes the surcharge charged on taxable income above ₹50 lakh."
+                  : ""}
             </p>
           ) : (
             <p>

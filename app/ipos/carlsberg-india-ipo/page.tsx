@@ -6,9 +6,8 @@ import IpoDetailPage, { type IpoPageConfig } from "@/components/IpoDetailPage";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: { absolute: "Carlsberg India IPO: Price Band, Lot Size, GMP & Dates | CoinMind" },
-  description:
-    "Carlsberg India IPO (17–21 Dec 2026): ₹404–₹425 price band, 35-share lot (₹14,875), ₹3,672.80 Cr OFS, Day 1 subscription, indicative GMP (~₹90), allotment & listing.",
+  title: { absolute: "Carlsberg India IPO Listing: ₹509 Debut, Subscription & Allotment | CoinMind" },
+  description: "Carlsberg India shares listed on 24 Dec 2026 at ₹509, 19.8% above the ₹425 issue price. Final subscription 64.75x, allotment check, financials and risks.",
   keywords: [
     "Carlsberg India IPO",
     "Carlsberg India IPO price band",
@@ -20,16 +19,15 @@ export const metadata: Metadata = {
   alternates: { canonical: `${site.url}/ipos/carlsberg-india-ipo` },
   openGraph: {
     locale: "en_IN",
-    title: "Carlsberg India IPO: Price Band ₹404–₹425, GMP, Lot Size & Dates",
-    description:
-      "Carlsberg India ₹3,672.80 Cr IPO opens 17–21 Dec 2026. Check price band, 35-share lot size, MUFG Intime allotment date & financial snapshot.",
+    title: "Carlsberg India IPO Listing: ₹509 Debut, Subscription & Allotment",
+    description: "Carlsberg India shares listed on 24 Dec 2026 at ₹509, 19.8% above the ₹425 issue price. Final subscription 64.75x, allotment check, financials and risks.",
     url: `${site.url}/ipos/carlsberg-india-ipo`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Carlsberg India IPO: Price Band ₹404–₹425, GMP & Dates",
-    description: "Carlsberg India IPO (17–21 Dec 2026): price band, lot size, financials, GMP context & registrar link.",
+    title: "Carlsberg India IPO Listing: ₹509 Debut, Subscription & Allotment",
+    description: "Carlsberg India shares listed on 24 Dec 2026 at ₹509, 19.8% above the ₹425 issue price. Final subscription 64.75x, allotment check, financials and risks.",
     images: ["/opengraph-image"],
   },
 };
@@ -38,26 +36,24 @@ const DATA: IpoPageConfig = {
   companyName: "Carlsberg India",
   slug: "carlsberg-india-ipo",
   category: "Mainboard",
-  status: "Open",
-  statusLabel: "Open Now · 17–21 Dec 2026",
-  lastUpdated: "18 December 2026",
-  h1: "Carlsberg India IPO: Price Band, Lot Size, GMP & Allotment Dates",
-  subtitle:
-    "The ₹3,672.80 crore mainboard issue of Tuborg and Carlsberg maker Carlsberg India is open for subscription from 17 to 21 December 2026 at ₹404–₹425 per share.",
-  quickAnswer:
-    "Carlsberg India IPO is open from 17 December to 21 December 2026 at a price band of ₹404–₹425 per share (face value ₹1). A minimum retail bid of 1 lot (35 shares) requires ₹14,875. The ₹3,672.80 crore offer is a 100% Offer for Sale (OFS) by South Asian Breweries Pte. Ltd., with allotment scheduled on 22 December and BSE/NSE listing on 24 December 2026 via registrar MUFG Intime.",
+  status: "Listed",
+  statusLabel: "Listed 24 Dec 2026",
+  lastUpdated: "24 December 2026",
+  h1: "Carlsberg India IPO: Listing Price, Subscription and Allotment",
+  subtitle: "The Tuborg and Carlsberg brewer began trading on BSE and NSE on 24 December 2026 at ₹509, against an issue price of ₹425.",
+  quickAnswer: "Carlsberg India listed on 24 December 2026 at ₹509 per share, a gain of 19.76% over the ₹425 issue price, or ₹2,940 on one 35-share lot. It closed its first day at about ₹504 on NSE. The ₹3,672.80 crore issue, entirely an offer for sale, was subscribed 64.75 times. The NSE symbol is CARLINDIA and the BSE code is 545083.",
   heroMetrics: [
     { label: "Price Band", value: "₹404 – ₹425", hint: "Face value ₹1 / share" },
     { label: "Lot Size / Min Bid", value: "35 Shares", hint: "₹14,875 at upper band" },
     { label: "Issue Size", value: "₹3,672.80 Cr", hint: "100% Offer for Sale" },
-    { label: "Indicative GMP", value: "~₹90 (+21%)", hint: "Day 1 sub ~0.56x–0.80x", highlight: true },
+    { label: "Listing price", value: "₹509 (+19.8%)", hint: "24 Dec 2026, against ₹425 issue", highlight: true },
   ],
   liveBanner: {
-    badge: "Bidding Open",
-    title: "Window Closes Monday, 21 December 2026",
+    badge: "Listed",
+    title: "Subscribed 64.75 times, listed 19.8% higher",
     summary:
-      "By 5:00 PM on Day 1 (17 Dec), the issue reached ~0.56x–0.80x overall subscription while informal grey market trackers quoted a tentative ~₹90 premium (~₹515 implied level). GMP is unofficial and swings rapidly until listing.",
-    ctaLabel: "Verify MUFG Intime Portal",
+      "Large institutions drove demand: the QIB portion was subscribed 178 times, non-institutional investors 46.57 times and retail 7.84 times. With retail bids well above the shares available, most small applicants did not get an allotment.",
+    ctaLabel: "Check allotment",
     ctaHref: OFFICIAL_REGISTRARS.linkintime.url,
   },
   details: [
@@ -68,16 +64,18 @@ const DATA: IpoPageConfig = {
     { label: "Market Lot Size", value: "35 shares (₹14,875 at cut-off)" },
     { label: "Total Issue Size", value: "₹3,672.80 crore (100% Offer for Sale)" },
     { label: "Selling Promoter", value: "South Asian Breweries Pte. Ltd. (Carlsberg Group)" },
-    { label: "Basis of Allotment", value: "22 December 2026 (Tentative)" },
-    { label: "Listing Date & Exchanges", value: "24 December 2026 on BSE & NSE" },
+    { label: "Basis of Allotment", value: "22 December 2026" },
+    { label: "Listing", value: "24 December 2026 at ₹509 on NSE" },
+    { label: "NSE symbol / BSE code", value: "CARLINDIA / 545083" },
+    { label: "Final subscription", value: "64.75x (QIB 178.00x, NII 46.57x, retail 7.84x)" },
     { label: "Official Registrar", value: "MUFG Intime India Pvt. Ltd. (formerly Link Intime)" },
   ],
   timeline: [
-    { stage: "IPO Open Date", date: "17 Dec 2026", note: "UPI / ASBA mandates active" },
-    { stage: "IPO Close Date", date: "21 Dec 2026", note: "Cut-off typically 5:00 PM IST" },
+    { stage: "IPO Open Date", date: "17 Dec 2026", note: "Bidding began" },
+    { stage: "IPO Close Date", date: "21 Dec 2026", note: "Subscribed 64.75x" },
     { stage: "Basis of Allotment", date: "22 Dec 2026", note: "Check on MUFG Intime or BSE" },
     { stage: "Refunds & Demat Credit", date: "23 Dec 2026", note: "T+1 unblocking for unallotted" },
-    { stage: "NSE & BSE Listing", date: "24 Dec 2026", note: "Pre-open 9:00 AM, trade 10:00 AM" },
+    { stage: "NSE & BSE Listing", date: "24 Dec 2026", note: "Opened at ₹509 on NSE" },
   ],
   lots: [
     { category: "Retail (Min)", lots: "1 Lot", shares: "35", amount: "₹14,875" },
@@ -106,7 +104,7 @@ const DATA: IpoPageConfig = {
     "100% Offer for Sale (OFS): zero fresh proceeds enter Carlsberg India's balance sheet; all ₹3,672.80 Cr goes to selling promoter.",
     "State-level alcohol taxation, excise hikes, pricing caps, and distribution policy changes can impact quarterly margins.",
     "Input cost cyclicality across barley malt, glass bottles, aluminium cans, and logistics.",
-    "GMP quotes (~₹90 unofficial) are unregulated and can shift sharply before the 24 Dec 2026 debut.",
+    "The shares now trade 19% or more above the issue price, so new buyers pay a higher valuation than IPO investors did.",
   ],
   registrar: {
     name: "MUFG Intime India",
@@ -120,6 +118,10 @@ const DATA: IpoPageConfig = {
   },
   faqs: [
     {
+      q: "What tax do I pay if I sell Carlsberg India shares after listing?",
+      a: "If you received shares in the IPO and sell them on the exchange within 12 months, the profit is a short-term capital gain on listed equity, taxed at 20% plus cess under current rules. Hold for more than 12 months and long-term gains are taxed at 12.5% above ₹1.25 lakh a year.",
+    },
+    {
       q: "What is the Carlsberg India IPO price band and minimum investment?",
       a: "The price band is ₹404 to ₹425 per share with a lot size of 35 shares, making the minimum retail application ₹14,875 at the upper price band of ₹425.",
     },
@@ -128,28 +130,30 @@ const DATA: IpoPageConfig = {
       a: "No. The ₹3,672.80 crore issue is a 100% Offer for Sale (OFS) by South Asian Breweries Pte. Ltd., so net offer proceeds go to the selling shareholder rather than the company.",
     },
     {
-      q: "When is the Carlsberg India IPO allotment and listing date?",
-      a: "Bidding closes on 21 December 2026. Allotment is tentatively scheduled for 22 December 2026, with shares debuting on BSE and NSE on 24 December 2026.",
+      q: "What was the Carlsberg India IPO listing price?",
+      a: "Carlsberg India listed at ₹509 on NSE on 24 December 2026, 19.76% above the ₹425 issue price. That is a listing gain of ₹84 per share, or ₹2,940 on one lot of 35 shares, before charges and tax.",
     },
     {
-      q: "What is Carlsberg India IPO GMP today?",
-      a: "Financial trackers indicate an unofficial GMP hovering around ₹90 per share during early bidding (~₹515 implied vs ₹425 upper band), though GMP is unregulated and does not guarantee listing gains.",
+      q: "How many times was the Carlsberg India IPO subscribed?",
+      a: "64.75 times overall. Qualified institutional buyers bid for 178.00 times their share, non-institutional investors 46.57 times and retail investors 7.84 times.",
     },
+  ],
+  sources: [
+    { label: "Chittorgarh: Carlsberg India IPO", href: "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/" },
   ],
   relatedLinks: [
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Anjali Labtech IPO (18–22 Dec)", href: "/ipos/anjali-labtech-ipo" },
-    { label: "Svatantra Microfin IPO (16–18 Dec)", href: "/ipos/svatantra-microfin-ipo" },
-    { label: "Sagar Defence IPO (22–24 Dec)", href: "/ipos/sagar-defence-engineering-ipo" },
+    { label: "Anjali Labtech IPO", href: "/ipos/anjali-labtech-ipo" },
+    { label: "Svatantra Microfin IPO", href: "/ipos/svatantra-microfin-ipo" },
+    { label: "Sagar Defence IPO", href: "/ipos/sagar-defence-engineering-ipo" },
     { label: "IPO GMP Guide", href: "/ipos/ipo-gmp-today" },
     { label: "How to Check Allotment", href: "/ipos/ipo-allotment-status" },
     { label: "Lumpsum Calculator", href: "/calculators/lumpsum" },
   ],
   datePublished: "2026-12-18",
-  dateModified: "2026-12-18",
-  headline: "Carlsberg India IPO: Price Band ₹404–₹425, Lot Size, GMP & Listing Date",
-  articleDescription:
-    "Verified IPO details, financials, lot sizing, MUFG Intime allotment dates, and balanced risk review for Carlsberg India Limited IPO (Dec 2026).",
+  dateModified: "2026-12-24",
+  headline: "Carlsberg India IPO Listing: ₹509 Debut, Subscription & Allotment",
+  articleDescription: "Listing price, final subscription, allotment check, financials and risks for the Carlsberg India IPO.",
 };
 
 export default function CarlsbergIndiaIpoPage() {

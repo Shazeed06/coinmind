@@ -2,31 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { formatCurrency } from "@/lib/format";
+import { computeNewRegimeTax } from "@/lib/pseo-tax";
 import { Field, Donut, Stat } from "./shared";
-
-// New regime slabs FY 2026-27 (same as the income-tax calculator).
-const SLABS: [number, number][] = [
-  [400000, 0],
-  [800000, 0.05],
-  [1200000, 0.1],
-  [1600000, 0.15],
-  [2000000, 0.2],
-  [2400000, 0.25],
-  [Infinity, 0.3],
-];
-
-function newRegimeTax(taxable: number): number {
-  if (taxable <= 1200000) return 0; // Section 87A rebate
-  let tax = 0;
-  let lower = 0;
-  for (const [upto, rate] of SLABS) {
-    if (taxable > lower) {
-      tax += (Math.min(taxable, upto) - lower) * rate;
-      lower = upto;
-    } else break;
-  }
-  return tax * 1.04; // + 4% cess
-}
 
 export default function TakeHomeSalaryCalculator() {
   const [ctc, setCtc] = useState(1200000);
@@ -39,8 +16,7 @@ export default function TakeHomeSalaryCalculator() {
     const gross = ctc - employerPF - gratuity;
     const employeePF = 0.12 * basic;
     const profTax = 2400;
-    const taxable = Math.max(0, gross - 75000);
-    const tax = newRegimeTax(taxable);
+    const tax = computeNewRegimeTax(gross).totalTax;
     const deductions = employeePF + profTax + tax;
     const netAnnual = gross - deductions;
     return {

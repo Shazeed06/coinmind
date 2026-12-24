@@ -109,7 +109,7 @@ const DATA: IpoPageConfig = {
     { label: "Reliance Jio Listing Recap", href: "/ipos/reliance-jio-ipo" },
     { label: "NSE Share Price & Listing", href: "/ipos/nse-ipo" },
     { label: "All Open & Upcoming IPOs", href: "/ipos" },
-    { label: "Sagar Defence IPO (22–24 Dec)", href: "/ipos/sagar-defence-engineering-ipo" },
+    { label: "Sagar Defence IPO", href: "/ipos/sagar-defence-engineering-ipo" },
     { label: "SIP Return Calculator", href: "/calculators/sip" },
   ],
   datePublished: "2024-11-27",
