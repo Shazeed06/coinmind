@@ -370,7 +370,7 @@ Check your exact break-even on our [Income Tax Calculator](/calculators/income-t
       "How much does a 1M or 2M subscriber YouTuber earn per month in India? Plus exact AdSense payout for 100 million views, 1M gaming channel views & Section 44ADA creator tax.",
     category: "Career",
     readMinutes: 9,
-    date: "Dec 15, 2026",
+    date: "Dec 24, 2026",
     keywords: [
       "1 million subscribers youtube income india",
       "100 million views on youtube money in india",
@@ -381,12 +381,12 @@ Check your exact break-even on our [Income Tax Calculator](/calculators/income-t
     ],
     art: { variant: "graph-up", palette: "forest" },
     keyTakeaways: [
-      "A 1 Million subscriber YouTube channel in India earns ₹75,000 to ₹4.5 lakh per month from AdSense alone (averaging 1M–3M monthly long-form views), rising to ₹3 lakh–₹12 lakh+ monthly with brand sponsorships.",
-      "100 Million (10 Crore) long-form views in India generate ₹40 lakh–₹70 lakh on entertainment/vlog channels, ₹1.5 crore–₹2.5 crore on tech channels, and ₹2.5 crore–₹4.5 crore on personal finance channels.",
-      "For Gaming channels, 1 Million long-form Indian views pay roughly ₹25,000–₹75,000 (₹25–₹75 RPM), while 1 Million YouTube Shorts views pay ₹1,500–₹3,500 across niches.",
+      "A 1 Million subscriber YouTube channel in India earns an estimated ₹25,000 to ₹4.5 lakh per month from AdSense alone (averaging 1M–3M monthly long-form views), rising to ₹3 lakh–₹12 lakh+ monthly with brand sponsorships.",
+      "100 Million (10 Crore) long-form views in India generate an estimated ₹25 lakh–₹80 lakh on entertainment/vlog channels, ₹70 lakh–₹1.8 crore on tech channels, and ₹90 lakh–₹2.5 crore on personal finance channels.",
+      "For Gaming channels, 1 Million long-form Indian views pay roughly ₹30,000–₹60,000 (₹30–₹60 RPM), while 1 Million YouTube Shorts views pay ₹1,500–₹3,500 across niches.",
       "Under Section 44ADA presumptive taxation, Indian creators up to ₹75 lakh annual receipts declare 50% profit — meaning ₹24 lakh annual YouTube revenue can legally pay ₹0 tax via the New Regime ₹12 lakh rebate.",
     ],
-    bodyMarkdown: `**Quick answer:** In India in December 2026, a **1 Million subscriber YouTube channel earns ₹75,000 to ₹4,50,000 per month from Google AdSense** (roughly ₹3 lakh–₹12 lakh+ including sponsorships), while **100 Million (10 Crore) long-form views earn ₹40 lakh to ₹4.5 crore** depending on niche.
+    bodyMarkdown: `**Quick answer:** In India in December 2026, a **1 Million subscriber YouTube channel earns roughly ₹25,000 to ₹4,50,000 per month from Google AdSense** (roughly ₹3 lakh–₹12 lakh+ including sponsorships), while **100 Million (10 Crore) long-form views earn roughly ₹25 lakh to ₹2.5 crore** depending on niche. These are estimates based on ₹25–₹250 RPM; [see our sources](/blog/youtube-earnings-per-million-views-india#youtube-cpm-and-rpm-rates-in-india-2026).
 
 Run your exact monthly views and niche mix through our [YouTube Earnings Calculator India](/calculators/youtube-earnings) or read the [1 Million Views on YouTube Money India Breakdown](/blog/youtube-earnings-per-million-views-india).
 
@@ -396,12 +396,12 @@ YouTube does not pay fixed salary per subscriber—payouts depend on **monthly m
 
 | Subscriber Milestone | Typical Monthly Views | Est. Monthly AdSense (INR) | Total Monthly Income *(With Brand Deals)* |
 |---|---|---|---|
-| **100K Subscribers** *(Silver Play)* | 1 Lakh – 3 Lakh | ₹8,000 – ₹45,000 | ₹25,000 – ₹1,20,000 |
-| **500K Subscribers** | 5 Lakh – 15 Lakh | ₹35,000 – ₹2,00,000 | ₹1,20,000 – ₹5,00,000 |
-| **1 Million Subscribers** *(Gold Play)* | 10 Lakh – 30 Lakh | **₹75,000 – ₹4,50,000** | **₹3,00,000 – ₹12,00,000** |
-| **2 Million Subscribers** | 20 Lakh – 60 Lakh | ₹1,50,000 – ₹9,00,000 | ₹6,00,000 – ₹25,00,000 |
-| **5 Million Subscribers** | 50 Lakh – 1.5 Cr | ₹3,50,000 – ₹20,00,000+ | ₹15,00,000 – ₹50,00,000+ |
-| **1 Crore (10M) Subscribers** *(Diamond)* | 1 Cr – 5 Cr | ₹8,00,000 – ₹60,00,000+ | ₹30,00,000 – ₹1.5 Crore+ |
+| **100K Subscribers** *(Silver Play)* | 1 Lakh – 3 Lakh | ₹2,500 – ₹45,000 | ₹25,000 – ₹1,20,000 |
+| **500K Subscribers** | 5 Lakh – 15 Lakh | ₹12,500 – ₹2,25,000 | ₹1,20,000 – ₹5,00,000 |
+| **1 Million Subscribers** *(Gold Play)* | 10 Lakh – 30 Lakh | **₹25,000 – ₹4,50,000** | **₹3,00,000 – ₹12,00,000** |
+| **2 Million Subscribers** | 20 Lakh – 60 Lakh | ₹50,000 – ₹9,00,000 | ₹6,00,000 – ₹25,00,000 |
+| **5 Million Subscribers** | 50 Lakh – 1.5 Cr | ₹1,25,000 – ₹22,50,000 | ₹15,00,000 – ₹50,00,000+ |
+| **1 Crore (10M) Subscribers** *(Diamond)* | 1 Cr – 5 Cr | ₹2,50,000 – ₹75,00,000 | ₹30,00,000 – ₹1.5 Crore+ |
 
 *Note: Channels relying mainly on YouTube Shorts need 5x–10x higher monthly view volume to match the AdSense revenue of a long-form channel at the same subscriber tier.*
 
@@ -411,10 +411,10 @@ Whether you are tracking a viral long-form documentary or scaling Shorts reach, 
 
 | Total Views | Gaming Channel | Vlogs / Entertainment | Tech & Education | Finance & Business | YouTube Shorts |
 |---|---|---|---|---|---|
-| **1 Million (10 Lakh)** | ₹25,000 – ₹75,000 | ₹40,000 – ₹70,000 | ₹1.2L – ₹2.5L | ₹2.5L – ₹4.5L | ₹1,500 – ₹3,500 |
-| **10 Million (1 Crore)** | ₹2.5L – ₹7.5L | ₹4L – ₹7L | ₹12L – ₹25L | ₹25L – ₹45L | ₹15,000 – ₹35,000 |
-| **100 Million (10 Crore)** | ₹25L – ₹75L | ₹40L – ₹70L | **₹1.2 Cr – ₹2.5 Cr** | **₹2.5 Cr – ₹4.5 Cr** | ₹1.5L – ₹3.5L |
-| **1 Billion (100 Crore)** | ₹2.5 Cr – ₹7.5 Cr | ₹4 Cr – ₹7 Cr | ₹12 Cr – ₹25 Cr | ₹25 Cr – ₹45 Cr | ₹15L – ₹35L |
+| **1 Million (10 Lakh)** | ₹30,000 – ₹60,000 | ₹25,000 – ₹80,000 | ₹70,000 – ₹1.8L | ₹90,000 – ₹2.5L | ₹1,500 – ₹3,500 |
+| **10 Million (1 Crore)** | ₹3L – ₹6L | ₹2.5L – ₹8L | ₹7L – ₹18L | ₹9L – ₹25L | ₹15,000 – ₹35,000 |
+| **100 Million (10 Crore)** | ₹30L – ₹60L | ₹25L – ₹80L | **₹70L – ₹1.8 Cr** | **₹90L – ₹2.5 Cr** | ₹1.5L – ₹3.5L |
+| **1 Billion (100 Crore)** | ₹3 Cr – ₹6 Cr | ₹2.5 Cr – ₹8 Cr | ₹7 Cr – ₹18 Cr | ₹9 Cr – ₹25 Cr | ₹15L – ₹35L |
 
 ### Why 1 Million Gaming Views Earn Different Payouts
 Gaming channels in India attract young audiences (ages 13–24) with lower immediate purchasing intent for financial or B2B software ads. As a result:
@@ -424,7 +424,7 @@ Gaming channels in India attract young audiences (ages 13–24) with lower immed
 
 ## Why Two Channels With 1M Subscribers Earn 10x Differently
 
-1. **Shorts-Built vs Search-Built Subscribers:** A channel gaining 1M subscribers via Shorts often gets 2M Shorts views/month (~₹5,000 AdSense), whereas a personal-finance or SaaS tutorial channel with 1M subscribers averaging 2M long-form search views easily clears ₹3L–₹6L/month in AdSense alone.
+1. **Shorts-Built vs Search-Built Subscribers:** A channel gaining 1M subscribers via Shorts often gets 2M Shorts views/month (~₹5,000 AdSense), whereas a personal-finance or SaaS tutorial channel with 1M subscribers averaging 2M long-form search views can clear about ₹1.8L–₹5L/month in AdSense alone.
 2. **8-Minute Mid-Roll Rule:** Enabling balanced mid-roll ad slots in videos longer than 8 minutes routinely adds **30%–50%** incremental RPM compared to sub-7-minute uploads.
 3. **Geography Mix:** Every 10% shift in viewer watch-hours toward **US, UK, Canada, UAE, or Australia** lifts blended channel RPM sharply because Western BFSI/software CPMs average ₹500–₹1,500 per 1K impressions.
 
@@ -436,19 +436,19 @@ Once a creator crosses steady monthly payouts:
     faq: [
       {
         q: "How much does a 1 million subscriber YouTuber earn per month in India?",
-        a: "An active 1 million subscriber YouTuber in India typically earns ₹75,000 to ₹4,50,000 per month from AdSense (depending on monthly views and niche) plus ₹2 lakh to ₹8 lakh+ per month from brand sponsorships.",
+        a: "An active 1 million subscriber YouTuber in India typically earns an estimated ₹25,000 to ₹4,50,000 per month from AdSense (depending on monthly views and niche) plus ₹2 lakh to ₹8 lakh+ per month from brand sponsorships.",
       },
       {
         q: "How much money does YouTube pay for 100 million views in India?",
-        a: "100 million (10 crore) long-form views in India pay approximately ₹40 lakh–₹70 lakh for entertainment/vlogs, ₹1.2 crore–₹2.5 crore for tech/education, and ₹2.5 crore–₹4.5 crore in personal finance, while 100 million Shorts views earn around ₹1.5 lakh–₹3.5 lakh.",
+        a: "100 million (10 crore) long-form views in India pay approximately ₹25 lakh–₹80 lakh for entertainment/vlogs, ₹70 lakh–₹1.8 crore for tech/education, and ₹90 lakh–₹2.5 crore in personal finance, while 100 million Shorts views earn around ₹1.5 lakh–₹3.5 lakh.",
       },
       {
         q: "How much does a gaming channel earn for 1 million views in India?",
-        a: "An Indian gaming channel earns roughly ₹25,000 to ₹75,000 per 1 million long-form views from AdSense (₹25–₹75 RPM), with mobile gameplay streams at the lower end and PC hardware/review channels higher.",
+        a: "An Indian gaming channel earns roughly ₹30,000 to ₹60,000 per 1 million long-form views from AdSense (₹30–₹60 RPM), with mobile gameplay streams at the lower end and PC hardware/review channels higher.",
       },
       {
         q: "How much do 2 million and 1 crore subscribers earn on YouTube in India?",
-        a: "In India, channels with 2 million subscribers average ₹1.5 lakh–₹9 lakh/month in AdSense (₹6L–₹25L total with sponsors), while 1 crore (10M) subscriber channels typically make ₹8 lakh–₹60 lakh+/month in AdSense alone.",
+        a: "In India, channels with 2 million subscribers average an estimated ₹50,000–₹9 lakh/month in AdSense (₹6L–₹25L total with sponsors), while 1 crore (10M) subscriber channels typically make about ₹2.5 lakh–₹75 lakh/month in AdSense alone.",
       },
     ],
   },

@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 // Per-city gold rate data for programmatic SEO pages.
 // adj24K: city-specific addition to the base 24K price (₹ per 10g).
 // South/West India typically runs ₹100-300 higher than Delhi.
@@ -52,72 +54,91 @@ export type GoldRateResult = {
   source: "live" | "fallback";
 };
 
-// Fallback values when API is temporarily unavailable
-const FALLBACK_PRICE_24K_10G = 88500;
-const FALLBACK_SILVER_KG = 98000;
-const FALLBACK_USD_INR = 84.8;
+// Import duty on gold and silver bullion: 10% basic customs duty + 5% AIDC,
+// in force since 13 May 2026 (it was 6% before). Domestic prices are landed cost,
+// so a wrong rate here misprices every metal page. Re-check after each Budget and
+// any CBIC notification.
+export const BULLION_IMPORT_DUTY = 0.15;
 
+// Used only when the upstream feed is down and nothing has been fetched yet.
+// These are real values for FALLBACK_AS_OF, and pages show that date with them.
+const FALLBACK_AS_OF = "2026-12-24T09:30:00.000Z";
+const FALLBACK_PRICE_24K_10G = 125700;
+const FALLBACK_SILVER_KG = 147650;
+const FALLBACK_USD_INR = 92.83;
+
+const CACHE_MS = 60 * 60 * 1000;
+let lastGood: { at: number; result: GoldRateResult } | null = null;
+
+async function fetchQuote(symbol: string): Promise<number> {
+  const res = await fetch(
+    `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?interval=1d&range=1d`,
+    { headers: { "User-Agent": "Mozilla/5.0" }, cache: "no-store", signal: AbortSignal.timeout(4000) },
+  );
+  if (!res.ok) throw new Error(`${symbol}: HTTP ${res.status}`);
+  const price = (await res.json())?.chart?.result?.[0]?.meta?.regularMarketPrice;
+  if (typeof price !== "number" || !(price > 0)) throw new Error(`${symbol}: no price`);
+  return price;
+}
+
+/**
+ * Indicative India bullion price from the international spot price.
+ *
+ * connection() keeps callers out of the prerender. The deployed incremental cache
+ * is read-only static assets, so `revalidate` can never refresh a prerendered page
+ * and the price would stay frozen at the last deploy. For the same reason the
+ * one-hour cache lives in module memory rather than in the fetch cache.
+ */
 export async function fetchGoldRate(): Promise<GoldRateResult> {
+  await connection();
+
+  if (lastGood && Date.now() - lastGood.at < CACHE_MS) return lastGood.result;
+
   try {
-    // Free Yahoo Finance public real-time market data
-    const [goldRes, silverRes, fxRes] = await Promise.all([
-      fetch("https://query1.finance.yahoo.com/v8/finance/chart/GC=F?interval=1d&range=1d", {
-        headers: { "User-Agent": "Mozilla/5.0" },
-        next: { revalidate: 3600 },
-      }),
-      fetch("https://query1.finance.yahoo.com/v8/finance/chart/SI=F?interval=1d&range=1d", {
-        headers: { "User-Agent": "Mozilla/5.0" },
-        next: { revalidate: 3600 },
-      }),
-      fetch("https://query1.finance.yahoo.com/v8/finance/chart/INR=X?interval=1d&range=1d", {
-        headers: { "User-Agent": "Mozilla/5.0" },
-        next: { revalidate: 3600 },
-      }),
+    const [goldUsdOz, silverUsdOz, usdInr] = await Promise.all([
+      fetchQuote("GC=F"),
+      fetchQuote("SI=F"),
+      fetchQuote("INR=X"),
     ]);
 
-    if (!goldRes.ok || !fxRes.ok) throw new Error("API error");
+    // 1 troy oz = 31.1035 grams.
+    const landedPerGram = (usdOz: number) =>
+      (usdOz / 31.1035) * usdInr * (1 + BULLION_IMPORT_DUTY);
+    const silverPerKg = Math.round(landedPerGram(silverUsdOz) * 1000);
 
-    const goldData = await goldRes.json();
-    const fxData = await fxRes.json();
-
-    const goldUsdOz: number = goldData?.chart?.result?.[0]?.meta?.regularMarketPrice;
-    const usdInr: number = fxData?.chart?.result?.[0]?.meta?.regularMarketPrice || FALLBACK_USD_INR;
-
-    let silverUsdOz: number | undefined;
-    if (silverRes.ok) {
-      const silverData = await silverRes.json();
-      silverUsdOz = silverData?.chart?.result?.[0]?.meta?.regularMarketPrice;
-    }
-
-    if (!goldUsdOz || !usdInr) throw new Error("Missing fields");
-
-    // 1 troy oz = 31.1035 grams. 6% import duty applied to match domestic India bullion landing cost.
-    const pricePerGram = (goldUsdOz / 31.1035) * usdInr * 1.06;
-    const price24K_10g = Math.round(pricePerGram * 10);
-
-    const silverPerKg = silverUsdOz
-      ? Math.round((silverUsdOz / 31.1035) * 1000 * usdInr * 1.06)
-      : FALLBACK_SILVER_KG;
-    const silver10g = Math.round(silverPerKg / 100);
-
-    return {
-      price24K_10g,
+    const result: GoldRateResult = {
+      price24K_10g: Math.round(landedPerGram(goldUsdOz) * 10),
       usdInr: Math.round(usdInr * 100) / 100,
       silverPerKg,
-      silver10g,
+      silver10g: Math.round(silverPerKg / 100),
       fetchedAt: new Date().toISOString(),
       source: "live",
     };
+    lastGood = { at: Date.now(), result };
+    return result;
   } catch {
+    // An older real price, shown with its own timestamp, beats a hard-coded one.
+    if (lastGood) return lastGood.result;
     return {
       price24K_10g: FALLBACK_PRICE_24K_10G,
       usdInr: FALLBACK_USD_INR,
       silverPerKg: FALLBACK_SILVER_KG,
       silver10g: Math.round(FALLBACK_SILVER_KG / 100),
-      fetchedAt: new Date().toISOString(),
+      fetchedAt: FALLBACK_AS_OF,
       source: "fallback",
     };
   }
+}
+
+/** Date the price was actually fetched, in IST (the Worker runs in UTC). */
+export function formatRateDate(iso: string, weekday = false): string {
+  return new Date(iso).toLocaleDateString("en-IN", {
+    ...(weekday ? { weekday: "long" as const } : {}),
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  });
 }
 
 export function computeCityRates(base24K_10g: number, adj24K: number) {

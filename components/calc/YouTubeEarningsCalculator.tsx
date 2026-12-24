@@ -18,49 +18,49 @@ interface NicheConfig {
 const NICHES: Record<string, NicheConfig> = {
   finance: {
     name: "Finance, Stocks & Crypto",
-    longRpm: 280,
+    longRpm: 170, // midpoint of the ₹90–₹250 estimate shown on the page
     shortsRpm: 3.5,
     sponsorRatio: 1.8,
     description: "Highest ad demand (demat apps, credit cards, insurance).",
   },
   tech: {
     name: "Tech, Gadgets & Coding",
-    longRpm: 185,
+    longRpm: 125, // ₹70–₹180
     shortsRpm: 2.8,
     sponsorRatio: 1.4,
     description: "Strong smartphone & SaaS brand sponsorships.",
   },
   education: {
     name: "Education, UPSC & Career",
-    longRpm: 120,
+    longRpm: 110, // ₹70–₹150
     shortsRpm: 2.2,
     sponsorRatio: 1.0,
     description: "EdTech platforms and book publisher sponsorships.",
   },
   health: {
     name: "Health, Fitness & Yoga",
-    longRpm: 95,
+    longRpm: 85, // ₹50–₹120
     shortsRpm: 2.0,
     sponsorRatio: 0.9,
     description: "Supplements, fitness apps, and sportswear deals.",
   },
   entertainment: {
     name: "Entertainment, Comedy & Movies",
-    longRpm: 55,
+    longRpm: 42, // ₹25–₹60
     shortsRpm: 1.6,
     sponsorRatio: 0.5,
     description: "High volume of views, moderate RPM.",
   },
   vlogs: {
     name: "Lifestyle & Daily Vlogs",
-    longRpm: 45,
+    longRpm: 55, // ₹30–₹80
     shortsRpm: 1.5,
     sponsorRatio: 0.6,
     description: "Broad mass audience; brand integrations common.",
   },
   gaming: {
     name: "Gaming & Live Streams",
-    longRpm: 38,
+    longRpm: 45, // ₹30–₹60
     shortsRpm: 1.4,
     sponsorRatio: 0.4,
     description: "Heavily boosted by SuperChats and gaming peripherals.",

@@ -96,12 +96,9 @@ const FAQS = [
 ];
 
 export default function IpoAllotmentStatusPage() {
-  const todayFormatted = new Date().toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const todayIso = new Date().toISOString().split("T")[0];
+  // Date the content was last reviewed by hand, not the build date.
+  const reviewedOn = "18 December 2026";
+  const reviewedIso = "2026-12-18";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -113,7 +110,7 @@ export default function IpoAllotmentStatusPage() {
     author: { "@type": "Person", name: site.author.fullName },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     datePublished: "2026-10-18",
-    dateModified: todayIso,
+    dateModified: reviewedIso,
     mainEntityOfPage: `${site.url}/ipos/ipo-allotment-status`,
   };
 
@@ -172,7 +169,7 @@ export default function IpoAllotmentStatusPage() {
           <p className="mt-3 text-text-muted max-w-[680px] leading-relaxed">
             After you apply for any IPO in India, you can check whether shares were allotted to you online - for free - on the <strong className="text-text">BSE website</strong>, the IPO&apos;s <strong className="text-text">registrar</strong>, or your <strong className="text-text">broker app</strong>. This is the generic, step-by-step guide that works for every IPO.
           </p>
-          <p className="mt-2 text-xs text-text-muted">Last updated: {todayFormatted}</p>
+          <p className="mt-2 text-xs text-text-muted">Last updated: {reviewedOn}</p>
         </div>
       </section>
 

@@ -9,12 +9,12 @@ import {
   getGoldCity,
   fetchGoldRate,
   computeCityRates,
+  formatRateDate,
 } from "@/lib/gold-data";
 import { graph, breadcrumb, faqPage } from "@/lib/ld";
 import GoldBillCalculator from "@/components/GoldBillCalculator";
 
 export const dynamicParams = false;
-export const revalidate = 3600; // 1 hour background revalidation
 
 export function generateStaticParams() {
   return GOLD_CITY_SLUGS.map((city) => ({ city }));
@@ -29,10 +29,9 @@ export async function generateMetadata({
   const cityData = getGoldCity(city);
   if (!cityData) return {};
   const { name, state } = cityData;
-  const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   return {
     title: { absolute: `Gold Rate Today in ${name}: 22K & 24K Price` },
-    description: `Today's 22K and 24K gold rates in ${name} per gram and 10g, with and without 3% GST. Live price trends, silver rates and buying guide.`,
+    description: `Today's 22K and 24K gold rates in ${name} per gram and 10g, with and without 3% GST. How the rate is calculated, plus a buying guide.`,
     alternates: { canonical: `/gold-rate/${city}` },
     openGraph: {
       type: "article",
@@ -63,12 +62,9 @@ export default async function Page({
   const rateResult = await fetchGoldRate();
   const rates = computeCityRates(rateResult.price24K_10g, adj24K);
 
-  const todayFull = new Date().toLocaleDateString("en-IN", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric",
-  });
-  const todayShort = new Date().toLocaleDateString("en-IN", {
-    day: "numeric", month: "long", year: "numeric",
-  });
+  // The date the price was fetched, not the date the page was rendered.
+  const todayFull = formatRateDate(rateResult.fetchedAt, true);
+  const todayShort = formatRateDate(rateResult.fetchedAt);
 
   const WEIGHTS = ["1g", "5g", "8g", "10g", "100g"] as const;
   const KARATS = ["24K", "22K", "18K"] as const;
@@ -76,7 +72,7 @@ export default async function Page({
   const faqs = [
     {
       q: `What is the gold rate in ${name} today?`,
-      a: `The 22 carat gold rate in ${name} today is ${fmt(rates["22K"]["10g"].base)} per 10 grams (${fmt(rates["22K"]["1g"].base)} per gram) before GST. The 24 carat gold rate is ${fmt(rates["24K"]["10g"].base)} per 10 grams. These prices are sourced from live international gold market data and updated every 6 hours.`,
+      a: `The 22 carat gold rate in ${name} today is ${fmt(rates["22K"]["10g"].base)} per 10 grams (${fmt(rates["22K"]["1g"].base)} per gram) before GST. The 24 carat gold rate is ${fmt(rates["24K"]["10g"].base)} per 10 grams. These are indicative prices recalculated from the international spot price at most once an hour, including 15% import duty.`,
     },
     {
       q: `What is the 22 carat gold price per gram in ${name}?`,
@@ -88,7 +84,7 @@ export default async function Page({
     },
     {
       q: "How is the gold rate calculated?",
-      a: `The gold rate is derived from the international spot price of gold in USD per troy ounce (1 troy oz = 31.1035 grams), converted to INR using the current USD/INR exchange rate. The 22K rate is 22/24 × the 24K rate. A 3% GST is added separately at the point of purchase. The IBJA (India Bullion and Jewellers Association) publishes official daily rates that jewellers follow.`,
+      a: `The gold rate is derived from the international spot price of gold in USD per troy ounce (1 troy oz = 31.1035 grams), converted to INR using the current USD/INR exchange rate, plus 15% import duty (10% basic customs duty and 5% AIDC, in force since 13 May 2026). The 22K rate is 22/24 × the 24K rate. A 3% GST is added separately at the point of purchase. The IBJA (India Bullion and Jewellers Association) publishes official daily rates that jewellers follow.`,
     },
     {
       q: "What is the difference between 22K and 24K gold?",
@@ -100,7 +96,7 @@ export default async function Page({
     },
     {
       q: "How often does the gold rate change?",
-      a: `The international gold price changes every second during market hours, just like stock prices. In practice, most Indian jewellers update their displayed rates once or twice a day (morning and sometimes evening). This page fetches live international data and updates every 6 hours. Rates on this page are indicative; always confirm the current rate with your jeweller before purchasing.`,
+      a: `The international gold price changes every second during market hours, just like stock prices. In practice, most Indian jewellers update their displayed rates once or twice a day (morning and sometimes evening). Rates on this page are recalculated from the international spot price at most once an hour and are indicative; always confirm the current rate with your jeweller before purchasing.`,
     },
     {
       q: `Where can I buy gold in ${name}?`,
@@ -145,7 +141,7 @@ export default async function Page({
       <header className="mt-6">
         <div className="inline-flex items-center gap-2 rounded-full bg-forest-soft px-3 py-1 text-xs font-medium text-forest mb-3">
           Updated {todayShort}
-          {rateResult.source === "live" ? " · Live Market Data" : " · Estimated Rate"}
+          {rateResult.source === "live" ? " · Indicative rate" : " · Last saved rate"}
         </div>
         <h1 className="font-display text-3xl sm:text-4xl text-ink leading-tight">
           Gold Rate Today in {name}
@@ -216,10 +212,10 @@ export default async function Page({
       <section className="mt-10 rounded-2xl border border-line bg-paper-2 p-6">
         <h2 className="font-display text-lg text-ink">About gold rates in {name}</h2>
         <p className="mt-3 text-sm text-ink-soft leading-relaxed">
-          The gold rate shown above is derived from the live international spot price of gold in USD, converted to INR and adjusted for {name}&apos;s local market premium. The {adj24K > 0 ? `₹${adj24K} per 10g premium over Mumbai` : "Mumbai-equivalent base rate"} reflects {state}&apos;s transportation costs and regional demand. All prices are the metal-only rate; jewellers will add making charges (typically 8–25% for ornate jewellery, 2–5% for coins) and 3% GST on the metal plus 5% GST on making charges. For investment, a gold ETF or Sovereign Gold Bond costs far less than physical jewellery.
+          The gold rate shown above is derived from the international spot price of gold in USD, converted to INR with 15% import duty and adjusted for {name}&apos;s local market premium. The {adj24K > 0 ? `₹${adj24K} per 10g premium over Mumbai` : "Mumbai-equivalent base rate"} reflects {state}&apos;s transportation costs and regional demand. All prices are the metal-only rate; jewellers will add making charges (typically 8–25% for ornate jewellery, 2–5% for coins) and 3% GST on the metal plus 5% GST on making charges. For investment, a gold ETF or Sovereign Gold Bond costs far less than physical jewellery.
         </p>
         <p className="mt-3 text-sm text-ink-soft leading-relaxed">
-          Rates on this page are updated every 6 hours from the international gold market. Always confirm the current rate with your jeweller before purchasing, as they may apply their own spread.
+          Rates on this page are recalculated from the international spot price at most once an hour. They can differ by 1–2% from the rate your local jewellers association publishes. Always confirm the current rate with your jeweller before purchasing, as they may apply their own spread.
         </p>
       </section>
 
@@ -269,7 +265,7 @@ export default async function Page({
 
       <p className="mt-8 text-xs text-ink-faint">
         Rates are indicative and sourced from international gold market data. Actual jeweller rates may vary. GST and making charges are additional. This is not financial advice.
-        {rateResult.source === "fallback" ? " (Showing estimated rates — live data temporarily unavailable.)" : ""}
+        {rateResult.source === "fallback" ? " (Showing the last saved rate because the price feed is unavailable.)" : ""}
       </p>
     </div>
   );

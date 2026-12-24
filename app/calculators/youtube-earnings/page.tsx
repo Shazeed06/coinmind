@@ -7,7 +7,7 @@ import { Formula, Eq } from "@/components/calc/Formula";
 export const metadata = calcMeta(
   "youtube-earnings",
   "YouTube Money Calculator India (2026): Views to ₹ Payout & RPM",
-  "How much does YouTube pay for 1K, 1 Lakh, 1M & 10M views in India? Check live 2026 AdSense RPM by niche, Shorts vs Long-Form split & sponsorship rates.",
+  "How much does YouTube pay for 1K, 1 Lakh, 1M & 10M views in India? See 2026 AdSense RPM estimates by niche, Shorts vs Long-Form split & sponsorship rates.",
   "Utility"
 );
 
@@ -19,11 +19,11 @@ export default function Page() {
       subtitle="Calculate how much money YouTube pays in India for 1,000 to 10 Million views across Long-form and Shorts."
       quickAnswer={{
         title: "1 Million YouTube Views Payout in India (2026)",
-        text: "1 million long-form views in India pay ₹40,000–₹70,000 for vlogs/entertainment, ₹1.2L–₹2.5L for tech/education, and ₹2.5L–₹4.5L for finance channels (Shorts pay ₹1,500–₹3,500 per 1M views). Use the calculator below for your exact niche & audience mix.",
+        text: "1 million long-form views in India pay an estimated ₹25,000–₹80,000 for vlogs/entertainment, ₹70,000–₹1.8L for tech/education, and ₹90,000–₹2.5L for finance channels (Shorts pay ₹1,500–₹3,500 per 1M views). Use the calculator below for your exact niche & audience mix.",
         formula: "Estimated AdSense = (Monetised Views ÷ 1,000) × Niche RPM × Geo Multiplier",
       }}
       calculator={<YouTubeEarningsCalculator />}
-      intro="Ever wondered how much Indian YouTubers actually earn from 1 Million views or 100,000 views? YouTube earnings in India depend heavily on your RPM (Revenue Per Mille - earnings per 1,000 views), your channel's niche, video duration, and viewer location. While entertainment and vlog channels make between ₹40 and ₹80 per 1,000 views, high-intent niches like personal finance and enterprise tech can make ₹250 to ₹500+ per 1,000 views. This calculator estimates your potential earnings from both Google AdSense and brand sponsorships."
+      intro="Ever wondered how much Indian YouTubers actually earn from 1 Million views or 100,000 views? YouTube earnings in India depend heavily on your RPM (Revenue Per Mille - earnings per 1,000 views), your channel's niche, video duration, and viewer location. While entertainment and vlog channels make roughly ₹25 to ₹80 per 1,000 views, high-intent niches like personal finance can make ₹90 to ₹250 per 1,000 views. This calculator estimates your potential earnings from both Google AdSense and brand sponsorships."
       how={{
         heading: "How YouTube Earnings in India are Calculated",
         body: (
@@ -59,58 +59,58 @@ export default function Page() {
                 <tbody className="divide-y divide-line text-ink-soft">
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">10,000 Views</td>
-                    <td className="p-3">₹400 – ₹700</td>
-                    <td className="p-3">₹1,500 – ₹2,500</td>
-                    <td className="p-3">₹2,500 – ₹4,500</td>
+                    <td className="p-3">₹250 – ₹800</td>
+                    <td className="p-3">₹700 – ₹1,800</td>
+                    <td className="p-3">₹900 – ₹2,500</td>
                     <td className="p-3">₹15 – ₹35</td>
                   </tr>
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">100,000 Views</td>
-                    <td className="p-3">₹4,000 – ₹7,000</td>
-                    <td className="p-3">₹15,000 – ₹25,000</td>
-                    <td className="p-3">₹25,000 – ₹45,000</td>
+                    <td className="p-3">₹2,500 – ₹8,000</td>
+                    <td className="p-3">₹7,000 – ₹18,000</td>
+                    <td className="p-3">₹9,000 – ₹25,000</td>
                     <td className="p-3">₹150 – ₹350</td>
                   </tr>
                   <tr className="hover:bg-paper-2 bg-forest/5 font-medium">
                     <td className="p-3 font-bold text-forest">1 Million Views (10 Lakh)</td>
-                    <td className="p-3">₹40,000 – ₹70,000</td>
-                    <td className="p-3">₹1,50,000 – ₹2,50,000</td>
-                    <td className="p-3">₹2,50,000 – ₹4,50,000</td>
+                    <td className="p-3">₹25,000 – ₹80,000</td>
+                    <td className="p-3">₹70,000 – ₹1,80,000</td>
+                    <td className="p-3">₹90,000 – ₹2,50,000</td>
                     <td className="p-3">₹1,500 – ₹3,500</td>
                   </tr>
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">2 Million Views (20 Lakh)</td>
-                    <td className="p-3">₹80,000 – ₹1,40,000</td>
-                    <td className="p-3">₹3,00,000 – ₹5,00,000</td>
-                    <td className="p-3">₹5,00,000 – ₹9,00,000</td>
+                    <td className="p-3">₹50,000 – ₹1,60,000</td>
+                    <td className="p-3">₹1,40,000 – ₹3,60,000</td>
+                    <td className="p-3">₹1,80,000 – ₹5,00,000</td>
                     <td className="p-3">₹3,000 – ₹7,000</td>
                   </tr>
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">5 Million Views</td>
-                    <td className="p-3">₹2,00,000 – ₹3,50,000</td>
-                    <td className="p-3">₹7,50,000 – ₹12,50,000</td>
-                    <td className="p-3">₹12,50,000 – ₹22,50,000</td>
+                    <td className="p-3">₹1,25,000 – ₹4,00,000</td>
+                    <td className="p-3">₹3,50,000 – ₹9,00,000</td>
+                    <td className="p-3">₹4,50,000 – ₹12,50,000</td>
                     <td className="p-3">₹7,500 – ₹17,500</td>
                   </tr>
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">10 Million Views (1 Cr)</td>
-                    <td className="p-3">₹4,00,000 – ₹7,00,000</td>
-                    <td className="p-3">₹15,00,000 – ₹25,00,000</td>
-                    <td className="p-3">₹25,00,000 – ₹45,00,000</td>
+                    <td className="p-3">₹2,50,000 – ₹8,00,000</td>
+                    <td className="p-3">₹7,00,000 – ₹18,00,000</td>
+                    <td className="p-3">₹9,00,000 – ₹25,00,000</td>
                     <td className="p-3">₹15,000 – ₹35,000</td>
                   </tr>
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">100 Million Views (10 Cr)</td>
-                    <td className="p-3">₹40,00,000 – ₹70,00,000</td>
-                    <td className="p-3">₹1.5 Cr – ₹2.5 Cr</td>
-                    <td className="p-3">₹2.5 Cr – ₹4.5 Cr</td>
+                    <td className="p-3">₹25,00,000 – ₹80,00,000</td>
+                    <td className="p-3">₹70,00,000 – ₹1.8 Cr</td>
+                    <td className="p-3">₹90,00,000 – ₹2.5 Cr</td>
                     <td className="p-3">₹1,50,000 – ₹3,50,000</td>
                   </tr>
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">1 Billion Views (100 Cr)</td>
-                    <td className="p-3">₹4 Cr – ₹7 Cr</td>
-                    <td className="p-3">₹15 Cr – ₹25 Cr</td>
-                    <td className="p-3">₹25 Cr – ₹45 Cr</td>
+                    <td className="p-3">₹2.5 Cr – ₹8 Cr</td>
+                    <td className="p-3">₹7 Cr – ₹18 Cr</td>
+                    <td className="p-3">₹9 Cr – ₹25 Cr</td>
                     <td className="p-3">₹15L – ₹35L</td>
                   </tr>
                 </tbody>
@@ -137,31 +137,31 @@ export default function Page() {
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">100K Subscribers (Silver Play)</td>
                     <td className="p-3">1 Lakh – 3 Lakh</td>
-                    <td className="p-3">₹8,000 – ₹45,000</td>
+                    <td className="p-3">₹2,500 – ₹45,000</td>
                     <td className="p-3 font-medium text-ink">₹25,000 – ₹1,20,000</td>
                   </tr>
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">500K Subscribers</td>
                     <td className="p-3">5 Lakh – 15 Lakh</td>
-                    <td className="p-3">₹35,000 – ₹2,00,000</td>
+                    <td className="p-3">₹12,500 – ₹2,25,000</td>
                     <td className="p-3 font-medium text-ink">₹1,20,000 – ₹5,00,000</td>
                   </tr>
                   <tr className="hover:bg-paper-2 bg-forest/5">
                     <td className="p-3 font-bold text-forest">1 Million Subscribers (Gold Play)</td>
                     <td className="p-3">10 Lakh – 30 Lakh</td>
-                    <td className="p-3">₹75,000 – ₹4,50,000</td>
+                    <td className="p-3">₹25,000 – ₹4,50,000</td>
                     <td className="p-3 font-bold text-forest">₹3,00,000 – ₹12,00,000</td>
                   </tr>
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">2 Million Subscribers</td>
                     <td className="p-3">20 Lakh – 60 Lakh</td>
-                    <td className="p-3">₹1,50,000 – ₹9,00,000</td>
+                    <td className="p-3">₹50,000 – ₹9,00,000</td>
                     <td className="p-3 font-medium text-ink">₹6,00,000 – ₹25,00,000</td>
                   </tr>
                   <tr className="hover:bg-paper-2">
                     <td className="p-3 font-semibold text-ink">5 Million Subscribers</td>
                     <td className="p-3">50 Lakh – 1.5 Crore</td>
-                    <td className="p-3">₹3,50,000 – ₹20,00,000+</td>
+                    <td className="p-3">₹1,25,000 – ₹22,50,000</td>
                     <td className="p-3 font-medium text-ink">₹15,00,000 – ₹50,00,000+</td>
                   </tr>
                 </tbody>
@@ -218,15 +218,15 @@ export default function Page() {
       faqs={[
         {
           q: "How much does YouTube pay for 1 million views in India?",
-          a: "In India, YouTube AdSense pays between ₹40,000 and ₹70,000 for 1 million views on entertainment, vlogs, and comedy channels (RPM of ₹40 to ₹70). On tech and tutorial channels, 1 million views generate ₹1,20,000 to ₹2,50,000. In high-paying niches like stock market, investing, and crypto, 1 million views can earn ₹2,50,000 to ₹4,50,000. For YouTube Shorts, 1 million views pay only ₹1,500 to ₹3,500.",
+          a: "In India, YouTube AdSense pays an estimated ₹25,000 to ₹80,000 for 1 million views on entertainment, vlogs, and comedy channels (RPM of ₹25 to ₹80). On tech and tutorial channels, 1 million views generate about ₹70,000 to ₹1,80,000. In high-paying niches like stock market and investing, 1 million views can earn ₹90,000 to ₹2,50,000. These are estimates, since YouTube does not publish RPM by niche. For YouTube Shorts, 1 million views pay only ₹1,500 to ₹3,500.",
         },
         {
           q: "How much does a YouTuber with 500K, 1M, or 2M subscribers earn per month in India?",
-          a: "YouTube pays per view rather than per subscriber, but a typical active Indian channel with 500K subscribers earns ₹35,000 to ₹2,00,000 per month from AdSense alone (and ₹1.2L to ₹5L with brand sponsorships). A 1 Million subscriber channel earns ₹75,000 to ₹4.5L in AdSense (₹3L to ₹12L total), while 2 Million subscribers typically generate ₹6L to ₹25L per month combined.",
+          a: "YouTube pays per view rather than per subscriber, but a typical active Indian channel with 500K subscribers earns roughly ₹12,500 to ₹2,25,000 per month from AdSense alone (and ₹1.2L to ₹5L with brand sponsorships). A 1 Million subscriber channel earns about ₹25,000 to ₹4.5L in AdSense (₹3L to ₹12L total), while 2 Million subscribers typically generate ₹6L to ₹25L per month combined.",
         },
         {
           q: "How much money does YouTube pay for 2 million or 10 million views in India?",
-          a: "For 2 million long-form views in India, AdSense pays ₹80,000 to ₹1,40,000 in entertainment/vlogs, ₹2,40,000 to ₹5,00,000 in tech, and ₹5,00,000 to ₹9,00,000 in finance. For 10 million views (1 crore), creators earn ₹4,00,000 to ₹7,00,000 in entertainment, ₹12L to ₹25L in tech, and ₹25L to ₹45L in finance. For 10 million Shorts views, payout is ₹15,000 to ₹35,000.",
+          a: "For 2 million long-form views in India, AdSense pays about ₹50,000 to ₹1,60,000 in entertainment/vlogs, ₹1,40,000 to ₹3,60,000 in tech, and ₹1,80,000 to ₹5,00,000 in finance. For 10 million views (1 crore), creators earn about ₹2,50,000 to ₹8,00,000 in entertainment, ₹7L to ₹18L in tech, and ₹9L to ₹25L in finance. For 10 million Shorts views, payout is ₹15,000 to ₹35,000.",
         },
         {
           q: "What is the difference between CPM and RPM?",
@@ -234,11 +234,11 @@ export default function Page() {
         },
         {
           q: "How much does YouTube pay for 1,000 views in India?",
-          a: "For 1,000 views in India, long-form videos pay between ₹35 and ₹350 depending on the niche. Tech pays around ₹120 to ₹250 and finance around ₹250 to ₹450 per 1k views, whereas entertainment, music, and vlogs pay around ₹35 to ₹70. YouTube Shorts pay roughly ₹1.50 to ₹3.50 per 1,000 views.",
+          a: "For 1,000 views in India, long-form videos pay roughly ₹25 to ₹250 depending on the niche. Tech pays around ₹70 to ₹180 and finance around ₹90 to ₹250 per 1k views, whereas entertainment and vlogs pay around ₹25 to ₹80. YouTube Shorts pay roughly ₹1.50 to ₹3.50 per 1,000 views.",
         },
         {
           q: "Which YouTube niches have the highest RPM in India?",
-          a: "The highest paying niches in India are Personal Finance, Stock Trading, Mutual Funds, Cryptocurrencies, Enterprise SaaS, Web Development, and Digital Marketing, with RPMs ranging from ₹250 to ₹450 per 1,000 views. Educational courses and smartphone reviews follow closely with ₹120 to ₹250 RPM.",
+          a: "The highest paying niches in India are Personal Finance, Stock Trading, Mutual Funds, Cryptocurrencies, Enterprise SaaS, Web Development, and Digital Marketing, with finance at roughly ₹90 to ₹250 per 1,000 views. Tech, educational courses and smartphone reviews follow with about ₹70 to ₹180 RPM.",
         },
         {
           q: "Why do YouTube Shorts pay so much less than long-form videos?",
@@ -254,11 +254,11 @@ export default function Page() {
         },
         {
           q: "How much does YouTube pay for 100 million views in India?",
-          a: "For 100 million (10 crore) long-form views in India, AdSense pays roughly ₹40 lakh to ₹70 lakh on entertainment/vlogs, ₹1.2 crore to ₹2.5 crore on tech/education, and ₹2.5 crore to ₹4.5 crore in personal finance niches. For 100 million YouTube Shorts views, AdSense pays around ₹1.5 lakh to ₹3.5 lakh.",
+          a: "For 100 million (10 crore) long-form views in India, AdSense pays roughly ₹25 lakh to ₹80 lakh on entertainment/vlogs, ₹70 lakh to ₹1.8 crore on tech/education, and ₹90 lakh to ₹2.5 crore in personal finance niches. For 100 million YouTube Shorts views, AdSense pays around ₹1.5 lakh to ₹3.5 lakh.",
         },
         {
           q: "How much does YouTube pay for 1 billion views in India in rupees?",
-          a: "For 1 billion (100 crore) long-form views in India, Google AdSense typically pays ₹4 crore to ₹7 crore for general entertainment/vlogs channels, ₹12 crore to ₹25 crore for tech/educational channels, and ₹25 crore to ₹45 crore in personal finance or with Western audience mix. For 1 billion YouTube Shorts views, AdSense pays roughly ₹15 lakh to ₹35 lakh.",
+          a: "For 1 billion (100 crore) long-form views in India, Google AdSense pays an estimated ₹2.5 crore to ₹8 crore for general entertainment/vlogs channels, ₹7 crore to ₹18 crore for tech/educational channels, and ₹9 crore to ₹25 crore in personal finance. For 1 billion YouTube Shorts views, AdSense pays roughly ₹15 lakh to ₹35 lakh.",
         },
         {
           q: "How much can Indian YouTubers earn from brand sponsorships?",

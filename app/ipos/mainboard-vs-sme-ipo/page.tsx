@@ -115,8 +115,9 @@ const FAQS = [
 ];
 
 export default function MainboardVsSmeIpoPage() {
-  const todayFormatted = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-  const todayIso = new Date().toISOString().split("T")[0];
+  // Date the content was last reviewed by hand, not the build date.
+  const reviewedOn = "18 December 2026";
+  const reviewedIso = "2026-12-18";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -174,7 +175,7 @@ export default function MainboardVsSmeIpoPage() {
           <p className="mt-3 text-text-muted max-w-[680px] leading-relaxed">
             India has two very different kinds of IPO. A <strong className="text-text">mainboard IPO</strong> lists big, established companies on the NSE/BSE main board; an <strong className="text-text">SME IPO</strong> lists smaller firms on a separate platform with a far larger minimum ticket. Here is how they differ and which suits you.
           </p>
-          <p className="mt-2 text-xs text-text-muted">Last updated: {todayFormatted}</p>
+          <p className="mt-2 text-xs text-text-muted">Last updated: {reviewedOn}</p>
         </div>
       </section>
 

@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { GOLD_CITIES, fetchGoldRate, computeCityRates } from "@/lib/gold-data";
+import { GOLD_CITIES, fetchGoldRate, computeCityRates, formatRateDate } from "@/lib/gold-data";
 import { graph, breadcrumb, collectionPage, faqPage } from "@/lib/ld";
 import GoldBillCalculator from "@/components/GoldBillCalculator";
 import FaqAccordion from "@/components/FaqAccordion";
 
-export const revalidate = 3600; // 1 hour background revalidation
-
 export const metadata: Metadata = {
   title: { absolute: "Gold Rate Today in India - 22K & 24K Price by City (2026)" },
-  description: "Live 22K and 24K gold rates today across major Indian cities: Mumbai, Delhi, Chennai, Bengaluru. Price per gram and 10g, trends, and buying guide.",
+  description: "Indicative 22K and 24K gold rates today across major Indian cities: Mumbai, Delhi, Chennai, Bengaluru. Price per gram and 10g, trends, and buying guide.",
   alternates: { canonical: `${site.url}/gold-rate` },
   openGraph: {
     type: "website",
@@ -18,7 +16,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_IN",
     title: "Gold Rate Today in India by City",
-    description: "Live 22K and 24K gold rate today in Mumbai, Delhi, Chennai, Bangalore and 20+ Indian cities.",
+    description: "Indicative 22K and 24K gold rate today in Mumbai, Delhi, Chennai, Bangalore and 20+ Indian cities.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Gold rate India" }],
   },
 };
@@ -26,9 +24,7 @@ export const metadata: Metadata = {
 export default async function Page() {
   const rateResult = await fetchGoldRate();
 
-  const todayShort = new Date().toLocaleDateString("en-IN", {
-    day: "numeric", month: "long", year: "numeric",
-  });
+  const todayShort = formatRateDate(rateResult.fetchedAt);
   const indiaRates = computeCityRates(rateResult.price24K_10g, 0);
 
   const faqs = [
@@ -57,7 +53,7 @@ export default async function Page() {
     ]),
     collectionPage(
       "Gold Rate Today in India by City",
-      "Live gold rate today in all major Indian cities — 22K and 24K prices.",
+      "Indicative gold rate today in all major Indian cities — 22K and 24K prices.",
       GOLD_CITIES.map((c) => ({ name: `Gold Rate in ${c.name}`, url: `/gold-rate/${c.slug}` }))
     ),
     faqPage(faqs),
@@ -79,13 +75,13 @@ export default async function Page() {
       <header className="mt-6">
         <div className="inline-flex items-center gap-2 rounded-full bg-forest-soft px-3 py-1 text-xs font-medium text-forest mb-3">
           Updated {todayShort}
-          {rateResult.source === "live" ? " · Live Data" : " · Estimated"}
+          {rateResult.source === "live" ? " · Indicative rate" : " · Last saved rate"}
         </div>
         <h1 className="font-display text-3xl sm:text-4xl text-ink leading-tight">
           Gold Rate Today in India
         </h1>
         <p className="mt-3 text-lg text-ink-soft leading-relaxed">
-          Live 22 carat and 24 carat gold price today in Mumbai, Delhi, Chennai, Bangalore and 20+ major Indian cities. Updated every 6 hours from international market data.
+          Indicative 22 carat and 24 carat gold price today in Mumbai, Delhi, Chennai, Bangalore and 20+ major Indian cities, recalculated from the international spot price at most once an hour with 15% import duty included.
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2">
@@ -93,7 +89,7 @@ export default async function Page() {
             href="/silver-rate"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-xs font-semibold hover:bg-slate-100 transition-colors"
           >
-            Looking for Silver? Check Live Silver Rate (Chandi Ka Bhav) →
+            Looking for Silver? Check Silver Rate (Chandi Ka Bhav) →
           </Link>
         </div>
       </header>
@@ -180,7 +176,7 @@ export default async function Page() {
 
       <p className="mt-8 text-xs text-ink-faint">
         Prices are indicative. Confirm with your jeweller before purchasing. GST and making charges are additional.
-        {rateResult.source === "fallback" ? " (Showing estimated rates — live data temporarily unavailable.)" : ""}
+        {rateResult.source === "fallback" ? " (Showing the last saved rate because the price feed is unavailable.)" : ""}
       </p>
     </div>
   );

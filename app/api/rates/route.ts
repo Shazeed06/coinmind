@@ -21,7 +21,7 @@ function isRateLimited(ip: string): boolean {
 // What it can do is fall back to the last payload this process fetched
 // successfully, returned with stale:true so the UI labels it instead of
 // passing it off as live.
-export const revalidate = 3600;
+const CACHE_MS = 60 * 60 * 1000;
 
 const UPSTREAM = "https://open.er-api.com/v6/latest/USD";
 const SOURCE = "open.er-api.com";
@@ -36,6 +36,7 @@ type Payload = {
 // cold serverless instance starts with nothing, in which case the response is
 // the plain "unavailable" error, never an invented number.
 let lastGood: Payload | null = null;
+let lastGoodAt = 0;
 
 export async function GET(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -43,8 +44,14 @@ export async function GET(request: Request) {
     return Response.json({ error: "Too many requests" }, { status: 429 });
   }
 
+  if (lastGood && Date.now() - lastGoodAt < CACHE_MS) {
+    return Response.json({ ...lastGood, stale: false, source: SOURCE });
+  }
+
   try {
-    const res = await fetch(UPSTREAM, { next: { revalidate: 3600 } });
+    // no-store: the deployed fetch cache is read-only, so a `revalidate` here
+    // would keep serving the build-time rates forever.
+    const res = await fetch(UPSTREAM, { cache: "no-store", signal: AbortSignal.timeout(4000) });
     if (!res.ok) throw new Error("upstream");
     const data = await res.json();
     if (!data?.rates) throw new Error("no rates");
@@ -53,6 +60,7 @@ export async function GET(request: Request) {
       rates: data.rates,
       updated: data.time_last_update_utc || null,
     };
+    lastGoodAt = Date.now();
     return Response.json({ ...lastGood, stale: false, source: SOURCE });
   } catch {
     if (lastGood) {

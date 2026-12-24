@@ -107,8 +107,9 @@ const FAQS = [
 ];
 
 export default function SmeIpoPage() {
-  const todayFormatted = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-  const todayIso = new Date().toISOString().split("T")[0];
+  // Date the content was last reviewed by hand, not the build date.
+  const reviewedOn = "18 December 2026";
+  const reviewedIso = "2026-12-18";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -166,7 +167,7 @@ export default function SmeIpoPage() {
           <p className="mt-3 text-text-muted max-w-[680px] leading-relaxed">
             A plain-English guide to SME IPOs in India - what they are, where they list, how they differ from mainboard IPOs, the ₹1 lakh+ minimum lot, the risks to weigh and the step-by-step application process.
           </p>
-          <p className="mt-2 text-xs text-text-muted">Last updated: {todayFormatted} · <span className="text-amber-600">Educational guide, not investment advice.</span></p>
+          <p className="mt-2 text-xs text-text-muted">Last updated: {reviewedOn} · <span className="text-amber-600">Educational guide, not investment advice.</span></p>
         </div>
       </section>
 

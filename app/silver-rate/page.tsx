@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { fetchGoldRate, computeSilverRates, GOLD_CITIES } from "@/lib/gold-data";
+import { fetchGoldRate, computeSilverRates, formatRateDate, GOLD_CITIES } from "@/lib/gold-data";
 import { graph, article, breadcrumb, faqPage } from "@/lib/ld";
 import GoldBillCalculator from "@/components/GoldBillCalculator";
 import FaqAccordion from "@/components/FaqAccordion";
 import { Sparkles, TrendingUp, ShieldCheck, HelpCircle, ArrowRight } from "lucide-react";
 
-export const revalidate = 3600; // 1 hour revalidation
 
 export const metadata: Metadata = {
   title: { absolute: "Silver Rate Today in India: 1 Kg, 100g & 10g Chandi Price (2026) | CoinMind" },
   description:
-    "Live silver rate today in India: real-time price per 1 kg, 100g, 10g, and 1 gram for 999 Fine Silver and 925 Sterling Silver. Sourced from MCX markets with 3% GST calculation.",
+    "Silver rate today in India: indicative price per 1 kg, 100g, 10g and 1 gram for 999 fine and 925 sterling silver, from the international spot price with import duty and 3% GST.",
   keywords: [
     "silver rate today",
     "chandi ka bhav today",
@@ -29,14 +28,14 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: "Silver Rate Today in India: 1 Kg, 100g & 10g Chandi Price",
     description:
-      "Track live silver rate today in India: 1 kg, 100g, 10g rates for 999 Fine and 925 Sterling Silver with GST invoice calculator.",
+      "Silver rate today in India: 1 kg, 100g, 10g rates for 999 Fine and 925 Sterling Silver with GST invoice calculator.",
     url: `${site.url}/silver-rate`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Silver rate India" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Silver Rate Today in India: 1 Kg & 10g Live Chandi Price",
-    description: "Track live silver rates in India across 999 Fine & 925 Sterling grades.",
+    title: "Silver Rate Today in India: 1 Kg & 10g Chandi Price",
+    description: "Indicative silver rates in India across 999 Fine & 925 Sterling grades.",
     images: ["/opengraph-image"],
   },
 };
@@ -47,14 +46,10 @@ function fmt(n: number) {
 
 export default async function SilverRatePage() {
   const rateData = await fetchGoldRate();
-  const baseSilverKg = rateData.silverPerKg || 141000;
+  const baseSilverKg = rateData.silverPerKg ?? 147650;
   const rates = computeSilverRates(baseSilverKg);
 
-  const todayStr = new Date().toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  const todayStr = formatRateDate(rateData.fetchedAt);
 
   const faqs = [
     {
@@ -78,8 +73,8 @@ export default async function SilverRatePage() {
   const schema = graph([
     article(
       "Silver Rate Today in India: 1 Kg, 100g & 10g Chandi Price",
-      "Live silver rate in India with 1kg, 100g, 10g and 1g price breakdown, GST rates, and interactive jewellery invoice calculator.",
-      new Date().toISOString().split("T")[0]
+      "Silver rate in India with 1kg, 100g, 10g and 1g price breakdown, GST rates, and interactive jewellery invoice calculator.",
+      rateData.fetchedAt.split("T")[0]
     ),
     breadcrumb([
       { name: "Home", path: "/" },
@@ -111,7 +106,7 @@ export default async function SilverRatePage() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3.5 py-1 text-xs font-semibold text-gold-ink border border-gold/40">
               <span className="h-2 w-2 rounded-full bg-gold-ink animate-pulse" />
-              Live Bullion Data · Updated {todayStr}
+              Indicative rate · Updated {todayStr}
             </span>
             <span className="text-xs text-ink-faint">USD/INR: ₹{rateData.usdInr}</span>
           </div>
@@ -121,7 +116,7 @@ export default async function SilverRatePage() {
           </h1>
 
           <p className="text-base sm:text-lg text-ink-soft max-w-3xl leading-relaxed">
-            Live prices for 999 Fine Silver and 925 Sterling Silver across India. Check rates per 1 gram, 10 grams, 100 grams, and 1 kilogram with 3% GST calculation and showroom making charges.
+            Indicative prices for 999 Fine Silver and 925 Sterling Silver in India, recalculated from the international spot price at most once an hour with 15% import duty included. Check rates per 1 gram, 10 grams, 100 grams, and 1 kilogram with 3% GST calculation and showroom making charges.
           </p>
         </header>
 
@@ -154,13 +149,13 @@ export default async function SilverRatePage() {
           <GoldBillCalculator
             initialGoldRate24K={rateData.price24K_10g}
             initialSilverRateKg={baseSilverKg}
-            cityName="India Live"
+            cityName="India"
           />
         </section>
 
         {/* Comprehensive Weight Table */}
         <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold text-text">Live Silver Rates by Weight in India</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-text">Silver Rates by Weight in India</h2>
           <p className="text-sm text-text-muted">
             Rates for pure 999 Fine Silver bars and coins as per domestic bullion trade benchmarks.
           </p>
@@ -204,7 +199,7 @@ export default async function SilverRatePage() {
               Silver rates in India are derived from international London Bullion Market (LBMA) and COMEX spot markets, where silver trades in USD per Troy Ounce (1 Troy Oz = 31.1035 grams).
             </p>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs sm:text-sm text-slate-800">
-              India 1 Kg Silver Base (₹) = (COMEX Silver Spot in USD / 31.1035) × 1000 × (USD/INR Exchange Rate) × 1.06 (Customs Duty)
+              India 1 Kg Silver Base (₹) = (COMEX Silver Spot in USD / 31.1035) × 1000 × (USD/INR Exchange Rate) × 1.15 (10% customs duty + 5% AIDC)
             </div>
             <p>
               Local bullion associations (such as Delhi Bullion Association, Mumbai Zaveri Bazaar, and Jaipur Sarafa) then factor in domestic transport logistics, supply variations, and the mandatory 3% GST on delivery.
