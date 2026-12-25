@@ -60,7 +60,7 @@ export async function generateMetadata({
       description,
       images: [
         {
-          url: "/opengraph-image",
+          url: "/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: `${label} in-hand salary breakdown`,
@@ -159,7 +159,7 @@ export default async function Page({
       "@type": "Article",
       headline: `${label} In-Hand Salary Per Month (FY 2026-27)`,
       description: quickAnswer,
-      image: [`${site.url}/opengraph-image`],
+      image: [`${site.url}/opengraph-image.png`],
       author: authorRef(),
       publisher: publisherRef(),
       datePublished: "2026-07-24",

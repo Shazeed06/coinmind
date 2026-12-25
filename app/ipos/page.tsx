@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     description:
       "IPO calendar for India: which IPOs are open today, what opens next and how recent listings trade, with price bands, lot sizes and allotment dates.",
     url: `${site.url}/ipos`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "IPO Calendar 2026–27: Open & Upcoming IPOs",
     description:
       "IPO calendar for India: which IPOs are open today, what opens next and how recent listings trade, with price bands, lot sizes and allotment dates.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

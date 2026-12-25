@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: `Affiliate Disclosure · ${site.name}`,
     description: "CoinMind is paid for by Google AdSense ads. The calculators carry no affiliate offers today. Here is how a paid link would be labelled if we add one.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
   },
 };
 

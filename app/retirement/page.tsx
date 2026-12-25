@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     siteName: "CoinMind",
     title: "Retirement Planning in India: Corpus, EPF, NPS and SWP",
     description: "How much you need to retire in India, what EPF, PPF, NPS and SIPs each add, the 2026 NPS and EPF rules, and how to turn savings into income.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "CoinMind" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "CoinMind" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Retirement Planning in India: Corpus, EPF, NPS and SWP",
     description: "How much you need to retire in India, what EPF, PPF, NPS and SIPs each add, the 2026 NPS and EPF rules, and how to turn savings into income.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

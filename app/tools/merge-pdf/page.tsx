@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       "Free online tool to combine multiple PDF files into one document, entirely in your browser - reorder pages, then download. No upload, no sign-up, 100% private.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "Merge PDF tool",

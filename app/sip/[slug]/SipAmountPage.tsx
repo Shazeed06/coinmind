@@ -89,7 +89,7 @@ export function amountMetadata(slug: string): Metadata {
       description: `What a ${amt} monthly SIP grows to at 10%, 12% and 14% over 5 to 30 years.`,
       images: [
         {
-          url: "/opengraph-image",
+          url: "/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: `${amt} monthly SIP returns`,

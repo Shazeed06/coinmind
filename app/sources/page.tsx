@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Official Sources",
     description: "The government and regulator websites CoinMind uses for income tax, PPF, EPF, NPS, GST, RBI and fuel price figures, with a link to check each one yourself.",
     url: `${site.url}/sources`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Official Sources",
     description: "The government and regulator websites CoinMind uses for income tax, PPF, EPF, NPS, GST, RBI and fuel price figures, with a link to check each one yourself.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

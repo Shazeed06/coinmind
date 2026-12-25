@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: "Oswal Cables IPO: Date, Price Band & Lot Size",
     description: "Oswal Cables IPO: 28–30 Dec 2026, ₹100–₹106, lot of 141 shares (₹14,946). ₹435 crore issue, ₹300 crore of it fresh. Dates, financials and main risks.",
     url: `${site.url}/ipos/oswal-cables-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Oswal Cables IPO: Date, Price Band & Lot Size",
     description: "Oswal Cables IPO: 28–30 Dec 2026, ₹100–₹106, lot of 141 shares (₹14,946). ₹435 crore issue, ₹300 crore of it fresh. Dates, financials and main risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

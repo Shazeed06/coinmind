@@ -29,9 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     alternates: { canonical: `/finance-prompts/${slug}` },
     openGraph: {
       type: "article", url: `${site.url}/finance-prompts/${slug}`, siteName: site.name, locale: "en_IN",
-      title, description, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: p.title }],
+      title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: p.title }],
     },
-    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
   };
 }
 

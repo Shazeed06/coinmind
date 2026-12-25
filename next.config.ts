@@ -106,6 +106,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
+      // The site-wide share images are plain PNGs in /public. Generating them with
+      // next/og pulled the image library into every page trace, and the OpenNext
+      // packaging step then re-parsed it once per page until the build ran out of
+      // memory. Old links shared without the extension still work.
+      { source: "/opengraph-image", destination: "/opengraph-image.png", permanent: true },
+      { source: "/twitter-image", destination: "/twitter-image.png", permanent: true },
+
       // Legacy /calc/* and /tool/* prefixes for pages that were later removed.
       // These exact rules must stay ABOVE the generic prefix rules below:
       // first match wins, so without them /calc/bmi would rewrite to

@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: "Krishna Buildspace IPO: Allotment & Listing Date",
     description: "Krishna Buildspace IPO closed 6.52 times subscribed on 24 Dec 2026. Allotment date 28 Dec, listing date 30 Dec, how to check, financials and main risks.",
     url: `${site.url}/ipos/krishna-buildspace-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Krishna Buildspace IPO: Allotment & Listing Date",
     description: "Krishna Buildspace IPO closed 6.52 times subscribed on 24 Dec 2026. Allotment date 28 Dec, listing date 30 Dec, how to check, financials and main risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

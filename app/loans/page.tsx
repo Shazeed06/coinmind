@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     siteName: "CoinMind",
     title: "Loans in India: Rates, EMI, Eligibility and Prepayment",
     description: "How loans work in India: what sets your rate, how much a lender will approve, what 8.5% costs over 20 years, and how prepaying cuts interest.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "CoinMind" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "CoinMind" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Loans in India: Rates, EMI, Eligibility and Prepayment",
     description: "How loans work in India: what sets your rate, how much a lender will approve, what 8.5% costs over 20 years, and how prepaying cuts interest.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

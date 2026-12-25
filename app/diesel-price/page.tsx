@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Diesel price India" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Diesel price India" }],
   },
 };
 

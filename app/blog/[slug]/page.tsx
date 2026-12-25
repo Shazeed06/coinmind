@@ -84,14 +84,14 @@ export async function generateMetadata({
       title: metaTitle,
       description: metaDesc,
       images: [
-        { url: "/opengraph-image", width: 1200, height: 630, alt: post.title },
+        { url: "/opengraph-image.png", width: 1200, height: 630, alt: post.title },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: metaTitle,
       description: metaDesc,
-      images: ["/opengraph-image"],
+      images: ["/opengraph-image.png"],
     },
   };
 }
@@ -519,7 +519,7 @@ export default async function Page({
       "@type": "Article",
       headline: post.title,
       description: post.excerpt,
-      image: [`${site.url}/opengraph-image`],
+      image: [`${site.url}/opengraph-image.png`],
       author: authorRef(),
       publisher: publisherRef(),
       publishingPrinciples: `${site.url}/editorial-standards`,

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       "Combine JPG and PNG images into a single PDF, entirely in your browser. No upload, no sign-up.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "Image to PDF converter",

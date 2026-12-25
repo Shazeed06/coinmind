@@ -48,7 +48,7 @@ export async function generateMetadata({
       locale: "en_IN",
       title,
       description,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `Diesel price ${name}` }],
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: `Diesel price ${name}` }],
     },
   };
 }

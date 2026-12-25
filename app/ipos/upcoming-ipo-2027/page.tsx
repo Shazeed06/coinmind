@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     description:
       "Upcoming IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and SEBI status for each.",
     url: `${site.url}/ipos/upcoming-ipo-2027`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Upcoming IPO 2027: Expected Dates, Size & Status",
     description:
       "Upcoming IPOs expected in India in 2027: Razorpay, PhonePe, Zepto, Tata Sons, Acko and more. Expected month, issue size and SEBI status for each.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

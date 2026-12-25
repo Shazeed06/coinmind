@@ -178,7 +178,7 @@ export function article(headline: string, description: string, date: string, ima
     publisher: publisherRef(),
     datePublished: date,
     dateModified: date,
-    image: image || `${site.url}/opengraph-image`,
+    image: image || `${site.url}/opengraph-image.png`,
   };
 }
 

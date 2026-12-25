@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     siteName: "CoinMind",
     title: "Savings Schemes in India: Rates, Tax and Lock-in (2026)",
     description: "Compare PPF, FD, NSC, SCSS, Sukanya Samriddhi and post office rates for October to December 2026, with lock-in, tax and what you keep after tax.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "CoinMind" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "CoinMind" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Savings Schemes in India: Rates, Tax and Lock-in (2026)",
     description: "Compare PPF, FD, NSC, SCSS, Sukanya Samriddhi and post office rates for October to December 2026, with lock-in, tax and what you keep after tax.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

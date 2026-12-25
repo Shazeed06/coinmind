@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: `Privacy Policy · ${site.name}`,
     description: "What CoinMind collects: analytics, ads and session replay data, but not a record of your calculator figures. See which tools send text to an AI service.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
   },
 };
 

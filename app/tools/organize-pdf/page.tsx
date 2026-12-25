@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       "Reorder pages and remove the ones you don't need, then rebuild a clean PDF - entirely in your browser. No upload, no sign-up.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "Organize PDF tool",

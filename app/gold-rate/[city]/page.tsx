@@ -43,7 +43,7 @@ export async function generateMetadata({
       locale: "en_IN",
       title: `Gold Rate Today in ${name}: 22K & 24K Price`,
       description: `Estimated 22K and 24K gold rate in ${name}, ${state}, per gram and per 10 g, with and without GST.`,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `Gold rate ${name}` }],
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: `Gold rate ${name}` }],
     },
   };
 }

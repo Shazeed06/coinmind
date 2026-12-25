@@ -64,14 +64,14 @@ export const metadata: Metadata = {
     description: site.description,
     locale: "en_IN",
     images: [
-      { url: "/opengraph-image", width: 1200, height: 630, alt: site.tagline, type: "image/png" },
+      { url: "/opengraph-image.png", width: 1200, height: 630, alt: site.tagline, type: "image/png" },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
-    images: ["/twitter-image"],
+    images: ["/twitter-image.png"],
   },
   robots: { index: true, follow: true },
   category: "finance",

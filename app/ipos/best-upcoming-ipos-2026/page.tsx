@@ -18,14 +18,14 @@ export const metadata: Metadata = {
     description:
       "Transline, Oswal Cables and Shriram Food IPOs side by side: price against profit, debt, where the money goes and the main risk of each. No recommendations.",
     url: `${site.url}/ipos/best-upcoming-ipos-2026`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Best Upcoming IPOs Compared: Price, Profit, Debt",
     description:
       "Transline, Oswal Cables and Shriram Food IPOs side by side: price against profit, debt, where the money goes and the main risk of each. No recommendations.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

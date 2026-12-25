@@ -52,7 +52,7 @@ export function yearsMetadata(slug: string): Metadata {
       description: `What a ${amt} monthly SIP grows to over ${years} years at 8%, 10%, 12% and 15%, and what starting late costs.`,
       images: [
         {
-          url: "/opengraph-image",
+          url: "/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: `${amt} SIP for ${years} years`,
@@ -143,7 +143,7 @@ export default function SipYearsPage({ slug }: { slug: string }) {
         "@type": "Article",
         headline: `${amt} SIP for ${years} Years`,
         description: quickAnswer,
-        image: [`${site.url}/opengraph-image`],
+        image: [`${site.url}/opengraph-image.png`],
         author: authorRef(),
         publisher: publisherRef(),
         datePublished: "2026-07-24",

@@ -107,7 +107,7 @@ export default async function IpoDetailPage({
     headline: data.headline,
     description: data.articleDescription,
     url,
-    image: `${site.url}/opengraph-image`,
+    image: `${site.url}/opengraph-image.png`,
     author: authorRef(),
     publisher: publisherRef(),
     datePublished: data.datePublished,

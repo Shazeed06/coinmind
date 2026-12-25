@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: `Terms of Service · ${site.name}`,
     description: "Terms for using CoinMind: the calculators are free, results are estimates and not advice, and widgets can be embedded on any website.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
   },
 };
 

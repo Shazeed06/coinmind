@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     siteName: "CoinMind",
     title: "How to Make a Monthly Budget in India (50/30/20 Method)",
     description: "Make a monthly budget from your in-hand salary: 50/30/20 amounts for ₹30,000 to ₹2 lakh, a list of Indian expenses and a one-month plan.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "CoinMind" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "CoinMind" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "How to Make a Monthly Budget in India (50/30/20 Method)",
     description: "Make a monthly budget from your in-hand salary: 50/30/20 amounts for ₹30,000 to ₹2 lakh, a list of Indian expenses and a one-month plan.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

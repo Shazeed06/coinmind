@@ -39,14 +39,14 @@ export async function generateMetadata({
       title: article.title,
       description: article.summary,
       images: [
-        { url: "/opengraph-image", width: 1200, height: 630, alt: article.title },
+        { url: "/opengraph-image.png", width: 1200, height: 630, alt: article.title },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.summary,
-      images: ["/opengraph-image"],
+      images: ["/opengraph-image.png"],
     },
   };
 }
@@ -99,7 +99,7 @@ export default async function Page({
       "@type": "NewsArticle",
       headline: article.title,
       description: article.summary,
-      image: [`${site.url}/opengraph-image`],
+      image: [`${site.url}/opengraph-image.png`],
       keywords: article.keywords.join(", "),
       articleSection: article.category,
       author: authorRef(),

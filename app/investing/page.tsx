@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     siteName: "CoinMind",
     title: "Investment Options in India: Risk, Tax and Time Needed",
     description: "Compare mutual funds, shares, FDs, PPF, NPS, gold and REITs in India by risk, tax and how long to stay invested, with a simple plan to start.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "CoinMind" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "CoinMind" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Investment Options in India: Risk, Tax and Time Needed",
     description: "Compare mutual funds, shares, FDs, PPF, NPS, gold and REITs in India by risk, tax and how long to stay invested, with a simple plan to start.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

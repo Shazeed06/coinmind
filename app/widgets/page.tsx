@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: "Free Calculator Widgets for Your Website",
     description: "Copy one iframe code to add a free Indian finance calculator to your website. No sign-up or API key.",
     url: `${site.url}/widgets`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
 };
 

@@ -12,7 +12,7 @@ type SeoDef = {
 };
 
 const BASE = site.url;
-const DEF_IMG = "/opengraph-image";
+const DEF_IMG = "/opengraph-image.png";
 
 function mk(path: string, d: SeoDef): Metadata {
   const title = d.title;

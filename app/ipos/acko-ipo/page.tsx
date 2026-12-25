@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Acko IPO: Expected Date, Size & Financials",
     description: "Acko filed draft IPO papers on 21 Dec 2026: ₹1,250 crore of new shares plus up to 1.9 crore shares for sale. No date yet. Losses, solvency and risks.",
     url: `${site.url}/ipos/acko-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Acko IPO: Expected Date, Size & Financials",
     description: "Acko filed draft IPO papers on 21 Dec 2026: ₹1,250 crore of new shares plus up to 1.9 crore shares for sale. No date yet. Losses, solvency and risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

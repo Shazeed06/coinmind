@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     siteName: "CoinMind",
     title: "Credit Score in India: Ranges, Free Check and Repair Plan",
     description: "What a good credit score is in India, what moves it, how to get your free yearly report from all four bureaus, and a month-by-month repair plan.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "CoinMind" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "CoinMind" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Credit Score in India: Ranges, Free Check and Repair Plan",
     description: "What a good credit score is in India, what moves it, how to get your free yearly report from all four bureaus, and a month-by-month repair plan.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

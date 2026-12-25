@@ -97,7 +97,7 @@ export async function generateMetadata({
       description: `New regime tax on ₹${label}: ${taxStr}, or ${rateStr}% of salary, with the slab working and the old regime figure.`,
       images: [
         {
-          url: "/opengraph-image",
+          url: "/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: `Income tax on ₹${label} salary`,
@@ -217,7 +217,7 @@ export default async function Page({
         "@type": "Article",
         headline: `Income Tax on ₹${label} Salary (FY 2026-27)`,
         description: quickAnswer,
-        image: [`${site.url}/opengraph-image`],
+        image: [`${site.url}/opengraph-image.png`],
         author: authorRef(),
         publisher: publisherRef(),
         datePublished: "2026-04-01",

@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: "Shriram Food Industry IPO: Date, Price & Lot",
     description: "Shriram Food Industry IPO: 28–30 Dec 2026, ₹52–₹57, lot of 260 shares (₹14,820). ₹150.43 crore issue. Dates, falling profit, debt and the China suspension.",
     url: `${site.url}/ipos/shriram-food-industry-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Shriram Food Industry IPO: Date, Price & Lot",
     description: "Shriram Food Industry IPO: 28–30 Dec 2026, ₹52–₹57, lot of 260 shares (₹14,820). ₹150.43 crore issue. Dates, falling profit, debt and the China suspension.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

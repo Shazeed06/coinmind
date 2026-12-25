@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: "Anjali Labtech IPO: Allotment & Listing Date",
     description: "Anjali Labtech IPO closed 103.25 times subscribed on 22 Dec 2026. How to check allotment, the 28 Dec listing date, profit, use of money and main risks.",
     url: `${site.url}/ipos/anjali-labtech-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Anjali Labtech IPO: Allotment & Listing Date",
     description: "Anjali Labtech IPO closed 103.25 times subscribed on 22 Dec 2026. How to check allotment, the 28 Dec listing date, profit, use of money and main risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${site.url}/silver-rate`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Silver rate India" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Silver rate India" }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

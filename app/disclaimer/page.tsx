@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: `Disclaimer · ${site.name}`,
     description: "CoinMind is not a SEBI-registered adviser. Calculator results are estimates, not financial, tax or investment advice. Confirm figures before you act.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
   },
 };
 

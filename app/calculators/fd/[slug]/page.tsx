@@ -45,7 +45,7 @@ export async function generateMetadata({
       locale: "en_IN",
       title: `FD of ${label} - Full Maturity Breakdown`,
       description: `See exactly how a ${label} fixed deposit grows at common bank FD rates from 6% to 8% over 1, 2, 3, 5 and 10 years with quarterly compounding.`,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `FD ${label} maturity` }],
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: `FD ${label} maturity` }],
     },
   };
 }

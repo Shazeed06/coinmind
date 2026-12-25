@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: `Editorial Policy · ${site.name}`,
     description: "Who writes CoinMind, how AI tools are used, how the site makes money, and what advertisers cannot change. Includes how to report an error on any page.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
   },
 };
 

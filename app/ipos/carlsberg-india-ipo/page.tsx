@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     title: "Carlsberg India IPO Listing Price & Subscription",
     description: "Carlsberg India listed on 24 Dec 2026 at ₹509 on NSE, 19.8% above the ₹425 issue price, and closed at ₹503.80. Subscription, allotment check and risks.",
     url: `${site.url}/ipos/carlsberg-india-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Carlsberg India IPO Listing Price & Subscription",
     description: "Carlsberg India listed on 24 Dec 2026 at ₹509 on NSE, 19.8% above the ₹425 issue price, and closed at ₹503.80. Subscription, allotment check and risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

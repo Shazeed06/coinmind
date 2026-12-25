@@ -23,13 +23,13 @@ export const metadata: Metadata = {
     title: "OYO IPO Listing Price, Share Symbol & Review",
     description: "OYO parent Oravel Stays listed on 18 Dec 2026 at ₹13.50, 3.85% above its ₹13 issue price, and trades as PRISMOYO. Subscription, profit, debt and risks.",
     url: `${site.url}/ipos/oyo-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "OYO IPO Listing Price, Share Symbol & Review",
     description: "OYO parent Oravel Stays listed on 18 Dec 2026 at ₹13.50, 3.85% above its ₹13 issue price, and trades as PRISMOYO. Subscription, profit, debt and risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

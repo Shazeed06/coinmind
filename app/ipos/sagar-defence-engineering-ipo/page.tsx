@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: "Sagar Defence IPO: Allotment & Listing Date",
     description: "Sagar Defence Engineering IPO closed 1.74 times subscribed on 24 Dec 2026. Allotment date 28 Dec, listing date 30 Dec, how to check, profit and main risks.",
     url: `${site.url}/ipos/sagar-defence-engineering-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sagar Defence IPO: Allotment & Listing Date",
     description: "Sagar Defence Engineering IPO closed 1.74 times subscribed on 24 Dec 2026. Allotment date 28 Dec, listing date 30 Dec, how to check, profit and main risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

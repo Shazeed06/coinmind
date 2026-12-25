@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Corrections: Errors We Found and Fixed",
     description: "A dated log of errors found on CoinMind calculators, price pages and guides: what was wrong, which pages it affected and what the correct figure is now.",
     url: `${site.url}/corrections`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Corrections: Errors We Found and Fixed",
     description: "A dated log of errors found on CoinMind calculators, price pages and guides: what was wrong, which pages it affected and what the correct figure is now.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

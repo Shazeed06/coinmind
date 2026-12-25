@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     title: "Zepto IPO Date 2027: Expected Window & Size",
     description: "Zepto IPO date is not announced. Press reports point to February–May 2027. The draft covers ₹8,010 crore of new shares. SEBI status, losses and risks.",
     url: `${site.url}/ipos/zepto-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Zepto IPO Date 2027: Expected Window & Size",
     description: "Zepto IPO date is not announced. Press reports point to February–May 2027. The draft covers ₹8,010 crore of new shares. SEBI status, losses and risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     title: "Svatantra Microfin IPO Listing Price & Review",
     description: "Svatantra Microfin listed on 23 Dec 2026 at ₹112, 1.8% above its ₹110 issue price, after 2.31 times subscription. Loan book, profit, bad loans and risks.",
     url: `${site.url}/ipos/svatantra-microfin-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Svatantra Microfin IPO Listing Price & Review",
     description: "Svatantra Microfin listed on 23 Dec 2026 at ₹112, 1.8% above its ₹110 issue price, after 2.31 times subscription. Loan book, profit, bad loans and risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

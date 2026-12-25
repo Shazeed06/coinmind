@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "Resize Image tool",

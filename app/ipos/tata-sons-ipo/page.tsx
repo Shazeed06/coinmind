@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Tata Sons IPO: Expected Date & RBI Order",
     description: "Tata Sons IPO has no date or draft yet. RBI requires a listing, the board agreed on 30 Nov 2026 and Tata Trusts is in court. Status and next steps.",
     url: `${site.url}/ipos/tata-sons-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Tata Sons IPO: Expected Date & RBI Order",
     description: "Tata Sons IPO has no date or draft yet. RBI requires a listing, the board agreed on 30 Nov 2026 and Tata Trusts is in court. Status and next steps.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

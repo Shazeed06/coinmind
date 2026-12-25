@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     description:
       "Upcoming IPOs in India with dates, price bands, lot sizes and minimum amounts, plus allotment and listing dates, IPOs expected in 2027 and how to apply.",
     url: `${site.url}/ipos/upcoming-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Upcoming IPO List: Dates, Price Bands & Lot Size",
     description:
       "Upcoming IPOs in India with dates, price bands, lot sizes and minimum amounts, plus allotment and listing dates, IPOs expected in 2027 and how to apply.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

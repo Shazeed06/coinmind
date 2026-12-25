@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "How We Check Financial Figures",
     description: "How CoinMind checks a tax slab, interest rate or formula before it goes into a calculator, when it is checked again, and what this process leaves out.",
     url: `${site.url}/financial-review-process`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "How We Check Financial Figures",
     description: "How CoinMind checks a tax slab, interest rate or formula before it goes into a calculator, when it is checked again, and what this process leaves out.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

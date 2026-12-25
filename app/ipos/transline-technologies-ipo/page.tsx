@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: "Transline Technologies IPO: Date, Price & Lot",
     description: "Transline Technologies IPO: 28–30 Dec 2026, ₹252–₹265, lot of 56 shares (₹14,840). All ₹429.07 crore goes to sellers. Dates, June-quarter loss and risks.",
     url: `${site.url}/ipos/transline-technologies-ipo`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Transline Technologies IPO: Date, Price & Lot",
     description: "Transline Technologies IPO: 28–30 Dec 2026, ₹252–₹265, lot of 56 shares (₹14,840). All ₹429.07 crore goes to sellers. Dates, June-quarter loss and risks.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 
